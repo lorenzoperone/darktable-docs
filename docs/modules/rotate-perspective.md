@@ -2,7 +2,7 @@
 
 Il modulo **rotate and perspective** è lo strumento principale di darktable per la correzione geometrica avanzata: raddrizza orizzonti, corregge linee convergenti (effetto “palazzo che cade”), e applica trasformazioni di tipo *lens shift* ispirate agli obiettivi tilt-shift. Basato sull’algoritmo di Markus Hebel (*ShiftN*), opera in uno spazio scene-referred e supporta sia correzioni automatiche basate su rilevamento strutturale che interventi manuali precisi[^manual-48-rotate].
 
-!!! info "Il modulo è nascosto per default"
+!!! info "I controlli prospettici sono nascosti per default"
     I controlli prospettici sono compressi sotto l’intestazione **perspective**, visibile solo dopo aver cliccato sul titolo del modulo. Questa scelta riflette il fatto che la rotazione è l’uso più comune, mentre la correzione prospettica richiede un workflow più articolato[^manual-48-rotate].
 
 ## Panoramica
@@ -15,7 +15,7 @@ Il modulo gestisce due tipi di trasformazioni distinte ma correlate:
    - Fitting automatico dei parametri di trasformazione
    - Eventuale regolazione manuale dei risultati
 
-A differenza del modulo *crop and rotate*, che opera con una semplice trasformazione affine (rotazione + ritaglio), `rotate and perspective` utilizza una trasformazione proiettiva completa che include *shear*, *lens shift* verticale/orizzontale e compensazione della distorsione geometrica[^manual-48-rotate].
+Il vecchio modulo *crop and rotate* è deprecato: il manuale indica `rotate and perspective` per rotazione e correzione keystone (il ritaglio si fa con *crop*, il flip con *orientation*). Il modulo include *shear* e *lens shift* verticale/orizzontale[^manual-48-rotate].
 
 ## Flusso di lavoro consigliato
 
@@ -32,7 +32,7 @@ Prima di qualsiasi correzione, devi fornire al modulo informazioni sulle linee c
 
 | Metodo | Come funziona | Quando usarlo | Note tecniche |
 |--------|----------------|----------------|----------------|
-| **Automatic detection** | Analisi automatica di segmenti lineari nell’immagine tramite edge detection | Scene con chiare linee architettoniche (edifici, finestre, strade) | Usa `Shift+click` per contrast enhancement e `Ctrl+click` per edge enhancement se il rilevamento fallisce[^manual-48-rotate]. Linee verdi = verticali convergenti; blu = orizzontali convergenti. |
+| **Automatic detection** | Analisi automatica dell'immagine per rilevare e valutare gli elementi strutturali (linee) | Scene con chiare linee architettoniche (edifici, finestre, strade) | `Shift+click` applica un passo di contrast enhancement e `Ctrl+click` un passo di edge enhancement prima dell'analisi[^manual-48-rotate]. Linee verdi = verticali convergenti; blu = orizzontali convergenti. |
 | **Draw structure lines** | Disegno manuale di linee con il mouse: trascina per creare segmenti | Strutture parziali o degradate (es. facciate parzialmente oscurate) | Le linee vengono classificate automaticamente come verticali (verdi) o orizzontali (blu). Più linee → migliore fitting[^manual-48-rotate]. |
 | **Draw perspective rectangle** | Disegno di un rettangolo con angoli modificabili | Correzioni keystone precise (es. facciate frontali) | Gli angoli del rettangolo definiscono le linee da rendere parallele — analogo al comportamento del modulo *crop and rotate*[^manual-48-rotate]. |
 
@@ -68,14 +68,14 @@ Dopo il fitting, regola manualmente il parametro **rotation** per affinare l’a
 | Parametro | Range | Default | Descrizione |
 |-----------|-------|---------|-------------|
 | **rotation** | -180° a +180° | 0.00° | Angolo di rotazione intorno al centro. Il limite soft è ±10°: oltre, richiede click destro per inserimento manuale[^manual-48-rotate]. |
-| **lens shift (vertical)** | -1.000 a +1.000 | 0.000 | Correzione verticale: valori positivi spostano le linee verticali verso il centro (corregge “caduta”). Valori >0.9 possono produrre artefatti[^manual-48-rotate]. |
-| **lens shift (horizontal)** | -1.000 a +1.000 | 0.000 | Correzione orizzontale: meno usato, utile per soffitti o pavimenti in interni. |
-| **shear** | -1.000 a +1.000 | 0.000 | Deformazione diagonale necessaria quando si applicano entrambi i lens shift. Se non impostato, l’immagine appare “stirata”[^manual-48-rotate]. |
-| **automatic cropping** | `off` / `largest area` / `original format` | `off` | Abilita il ritaglio automatico post-correzione. Fondamentale per evitare bordi neri[^manual-48-rotate]. |
+| **lens shift (vertical)** | cursore ±1.000 (fino a ±2 con inserimento manuale) | 0.000 | Correzione verticale (corregge la “caduta” delle linee). Per un risultato più naturale puoi correggere le distorsioni verticali all'80–90% anziché al massimo, riducendo il cursore dopo la correzione automatica[^manual-48-rotate]. |
+| **lens shift (horizontal)** | cursore ±1.000 (fino a ±2 con inserimento manuale) | 0.000 | Correzione orizzontale: meno usato, utile per soffitti o pavimenti in interni. |
+| **shear** | cursore ±0.2 (fino a ±0.5 con inserimento manuale) | 0.000 | Deformazione lungo una diagonale, necessaria quando si correggono contemporaneamente distorsioni verticali e orizzontali[^manual-48-rotate]. |
+| **automatic cropping** | `off` / `largest area` / `original format` | `largest area` | Abilita il ritaglio automatico post-correzione. Fondamentale per evitare bordi neri[^manual-48-rotate]. |
 | **lens model** | `generic` / `specific` | `generic` | Imposta i parametri ottici: `generic` assume 28mm su full-frame. `specific` richiede `focal length` e `crop factor` per maggiore accuratezza[^manual-48-rotate]. |
-| **focal length** | 10–200 mm | preso da EXIF | Solo se `lens model = specific`. Valore predefinito estratto dai metadati RAW[^manual-48-rotate]. |
-| **crop factor** | 1.0 (full-frame) a 2.7 (micro 4/3) | 1.00 | Solo se `lens model = specific`. Cruciale per calcoli geometrici precisi[^manual-48-rotate]. |
-| **aspect adjust** | -1.000 a +1.000 | 0.000 | Regolazione manuale del rapporto d’aspetto. Utile per anamorfici o correzioni estreme[^manual-48-rotate]. |
+| **focal length** | 1–2000 mm (cursore 10–1000) | preso da EXIF (28 mm se assente) | Solo se `lens model = specific`. Valore predefinito estratto dai metadati RAW[^manual-48-rotate]. |
+| **crop factor** | 0.5 – 10 (cursore 1–2) | 1.00 | Solo se `lens model = specific`. Cruciale per calcoli geometrici precisi[^manual-48-rotate]. |
+| **aspect adjust** | 0.5 – 2 | 1.000 | Con `lens model = specific`, regolazione manuale del rapporto d’aspetto; utile per “de-comprimere” immagini anamorfiche[^manual-48-rotate]. |
 
 ## Workflow avanzato: correzione manuale e precisione
 
@@ -83,11 +83,11 @@ Per massimizzare il controllo, segui questo approccio iterativo:
 
 1. **Attiva `show guides`**: visualizza griglie sovrapposte (regola dei terzi, spirale aurea) per valutare l’allineamento visivo[^manual-48-rotate].
 2. **Usa il click-drag per rotazione**: con il modulo attivo, clic destro + trascina su qualsiasi punto dell’immagine per disegnare una linea orizzontale/verticale. La rotazione viene adattata in tempo reale per renderla parallela al bordo dell’immagine[^manual-48-rotate].
-3. **Rifai il fitting dopo modifiche manuali**: se regoli `lens shift` o `shear` manualmente, clicca nuovamente su un pulsante `fit` per ricalcolare i parametri ottimali in base alle tue modifiche.
+3. **Modifica le linee disegnate**: puoi rientrare nella modalità di disegno per modificare le linee in qualsiasi momento; al termine, riseleziona un'icona *fit* per completare il processo.
 4. **Verifica con zoom 100%**: le deformazioni prospettiche sono critiche nei dettagli. Controlla sempre bordi, finestre, cornici a ingrandimento massimo.
 
 !!! tip "Perché non usare solo crop and rotate?"
-    Il modulo *crop and rotate* esegue una semplice trasformazione affine (rotazione + ritaglio). `rotate and perspective`, invece, applica una trasformazione proiettiva che mantiene le relazioni geometriche reali tra linee parallele. È indispensabile per architettura, interior design e fotografia tecnica dove la precisione geometrica è prioritaria[^manual-48-rotate].
+    Il modulo *crop and rotate* è deprecato dalla 3.8 e non va usato per nuove modifiche: `rotate and perspective` ne è il sostituto per rotazione e correzione prospettica. È indispensabile per architettura, interior design e fotografia tecnica dove la precisione geometrica è prioritaria[^manual-48-rotate].
 
 ## Esempi pratici da tutorial video
 
@@ -123,25 +123,19 @@ Questo comportamento è documentato come bug in darktable 5.5.0+. Il sistema int
 ### Problema: il rilevamento automatico non trova linee sufficienti su immagini con poca texture
 Applica `Shift+click` sul pulsante **get structure**, che esegue un contrast enhancement preliminare, oppure combina `Shift+click` e `Ctrl+click` per attivare sia contrast che edge enhancement. In casi estremi, passa al disegno manuale con **draw structure lines**, tracciando almeno 5 linee per asse[^manual-48-rotate].
 
-### Problema: artefatti di interpolazione ai bordi dopo correzione con `lens shift > 0.8`
-Valori superiori a `±0.8` causano stretching dei pixel e perdita di nitidezza. Riduci `lens shift (vertical)` a `+0.750`, aumenta `shear` a `+0.120` per compensare la deformazione, quindi applica `local contrast` con `clarity = 12` solo sulla zona centrale usando una maschera ellittica[^yt-full-edit].
+### Problema: l'immagine sembra innaturale dopo una correzione forte del lens shift
+Il manuale suggerisce di correggere le distorsioni verticali all'80–90% anziché al massimo: dopo la correzione automatica, riduci il cursore di `lens shift (vertical)` e, se serve, regola `shear`[^manual-48-rotate].
 
 ## Consigli operativi
 
-- **Non esagerare con il lens shift**: valori superiori a `±0.8` producono artefatti di interpolazione (pixel “stirati”) e perdita di dettaglio ai bordi. Se necessario, combina con un leggero `shear` per mitigare l’effetto[^manual-48-rotate].
+- **Non esagerare con il lens shift**: per un risultato più naturale correggi all'80–90% anziché al massimo[^manual-48-rotate].
 - **Usa `lens model = specific` per fotografia professionale**: inserisci manualmente lunghezza focale e crop factor (es. `24mm`, `1.5` per APS-C) per migliorare la precisione del fitting, soprattutto con obiettivi grandangolari[^manual-48-rotate].
 - **Disattiva `automatic cropping` durante il fitting**: abilitalo solo alla fine, per poter valutare l’intera immagine deformata prima del ritaglio definitivo.
 - **Salva preset per scenari ricorrenti**: crea preset con `lens model = specific` + `focal length` preimpostato per il tuo obiettivo fisso (es. “24mm Architectural”).
 
 ### Preset built-in del modulo
 
-darktable fornisce preset preconfigurati per semplificare l’uso frequente. Questi sono accessibili dal menu hamburger del modulo:
-
-| Preset | Quando usarlo | Note |
-|---|---|---|
-| **Architectural (vertical only)** | Fotografia di edifici da basso con caduta verticale marcata | Imposta `lens shift (vertical)` a `+0.500`, `shear = 0.000`, `rotation = 0.00°` |
-| **Interior (horizontal only)** | Correzione di soffitti o pavimenti in ambienti chiusi | Imposta `lens shift (horizontal)` a `-0.150`, `shear = 0.000`, `rotation = 0.00°` |
-| **Keystone correction** | Immagini frontali di facciate con convergenza su entrambi gli assi | Imposta `lens shift (vertical)` = `+0.300`, `lens shift (horizontal)` = `-0.080`, `shear` = `+0.060` |
+Il modulo non include preset preconfigurati nel codice sorgente di darktable 5.6.2.
 
 ## Riferimenti visuali
 

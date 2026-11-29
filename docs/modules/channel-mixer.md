@@ -3,7 +3,7 @@
 Il **Channel Mixer** (Mix di Canali) è uno dei moduli più potenti di darktable per la manipolazione cromatica. Permette di controllare in modo indipendente quanto ciascun canale di ingresso (Rosso, Verde, Blu) contribuisce a ciascun canale di uscita, attraverso una **moltiplicazione matriciale 3x3**.[^manual]
 
 !!! warning "Modulo deprecato"
-    Questo modulo è **deprecato dalla versione 3.4** di darktable. La funzionalità è stata integralmente sostituita dal modulo [Color Calibration](color-calibration.md), che offre le stesse capacità di mix dei canali tramite i cursori **input R/G/B** nelle schede di destinazione colore. Questa documentazione è valida per entrambi i moduli, poiché la logica matematica è identica.[^manual]
+    Questo modulo è **deprecato dalla versione 3.4** di darktable. Il manuale indica di usare al suo posto il modulo [Color Calibration](color-calibration.md), che include un mixer di canali con cursori **input R/G/B** nelle schede R, G, B. In questa pagina gli esempi con le schede di destinazione si riferiscono sia al modulo deprecato sia a color calibration.[^manual]
 
 ## Come funziona
 
@@ -129,7 +129,7 @@ Non esiste una combinazione "giusta" universale. Ogni sensore e filtro produce r
 
 ## Uso pratico 3: Correzione colore mirata
 
-Il Channel Mixer eccelle nel correggere problemi cromatici specifici che altri moduli non affrontano facilmente.[^manual]
+Il Channel Mixer può correggere problemi cromatici specifici.[^manual]
 
 ### Dominanti da LED blu
 
@@ -208,7 +208,7 @@ Per ogni destinazione, definiscono quanto ciascun canale di ingresso contribuisc
 
 ### Normalize Channels
 
-Quando attivata, questa opzione normalizza automaticamente i coefficienti. Utile per evitare variazioni di luminosità non intenzionali, ma riduce il controllo fine.[^ch1]
+Questo controllo esiste in *Color Calibration*, non nel modulo deprecato: normalizza i coefficienti per cercare di preservare la luminosità complessiva del canale rispetto all'immagine di ingresso.[^manual]
 
 ## Workflow e buone pratiche
 
@@ -231,13 +231,14 @@ Le maschere parametriche sono invece molto utili quando il Channel Mixer viene u
 
 ### Ordine nella pipeline
 
-Il Channel Mixer (tramite Color Calibration) si colloca nella fase di **calibrazione colore** della pipeline scene-referred:[^pipeline]
+Nell'ordine predefinito della pipeline, Color Calibration (che include il mixer di canali) segue il profilo colore di ingresso e precede color balance rgb e il tone mapper; il Channel Mixer deprecato lavora invece in RGB lineare display-referred:[^pipeline]
 
 1. White Balance (lasciare su *Camera Reference*)
-2. Profilo colore in ingresso (`Linear Rec 2020`)
-3. **Color Calibration / Channel Mixer** <-- qui
-4. Esposizione / Filmic RGB
+2. Esposizione
+3. Profilo colore in ingresso
+4. **Color Calibration** <-- qui
 5. Color Balance RGB (per affinamenti creativi)
+6. Tone mapper (Sigmoid / AgX / Filmic RGB)
 
 ### Istanze multiple
 
@@ -254,8 +255,7 @@ Per illuminazione mista o correzioni complesse, puoi usare **istanze multiple** 
 2. Vai alla scheda di destinazione **Grigio** (o usa il Channel Mixer deprecato, destinazione Gray)
 3. Imposta i cursori: **Rosso = 0.90**, **Verde = 0.30**, **Blu = -0.30**[^manual]
 4. Verifica sull'istogramma che la distribuzione tonale sia bilanciata
-5. Se la pelle appare troppo chiara, riduci il cursore Rosso a 0.80
-6. Per più dettaglio nei tessuti, aumenta il Verde a 0.40
+5. Per una pelle più morbida, dai più peso al Rosso; per più dettaglio, enfatizza il Verde (in entrambi i casi il Blu resta ridotto)[^manual]
 
 ### Esempio 2: Infrarosso a falsi colori
 
@@ -271,15 +271,15 @@ Per illuminazione mista o correzioni complesse, puoi usare **istanze multiple** 
    | Verde       | 0.00    | 1.00    | 0.00    |
    | Blu         | 1.00    | 0.00    | 0.00    |
 
-6. Valuta il risultato: se il fogliame è troppo saturo, riduci il coefficiente Blu nella destinazione Rosso (es. 0.80 invece di 1.00)
+6. Valuta il risultato e, se il fogliame è troppo saturo, riduci leggermente il coefficiente Blu nella destinazione Rosso
 7. Usa **Filmic RGB** per il mapping tonale e **Color Balance RGB** per affinamenti[^ir]
 
 ### Esempio 3: Correggere dominante blu globale
 
 1. Identifica una zona che dovrebbe essere grigio neutro
-2. Usa il **color picker** per verificare i valori RGB (es. `61, 62, 61`)[^ch2]
+2. Usa il **color picker** per verificare i valori RGB[^ch2]
 3. Se i valori indicano una dominante blu (B più alto di R e G), aggiungi un modulo **Color Calibration**
-4. Nella destinazione **Blu**, riduci l'input Blu sotto 1.0 (es. 0.85)
+4. Nella destinazione **Blu**, riduci leggermente l'input Blu sotto 1.0
 5. In alternativa, aggiungi input Rosso alla destinazione Blu per compensare
 6. Verifica con il color picker che la zona neutra abbia ora valori RGB equilibrati[^ch2]
 
@@ -287,41 +287,41 @@ Per illuminazione mista o correzioni complesse, puoi usare **istanze multiple** 
 
 *Da [Some Color calibration ideas](https://www.youtube.com/watch?v=MJJR8DJ3rr8) (timestamp 05:20–09:40)*  
 1. Attiva **Color Calibration**, tab CAT, seleziona *illuminant → custom*  
-2. Imposta `hue = 69.9°`, `chroma = 35.2%` per ridurre la dominante giallo-verde[^MJJR8]  
-3. Crea una **maschera parametrica** su `JzCzhz` → `H` con range `65°–85°` per isolare il verde dello sfondo  
-4. Applica la maschera e riduci `green hue` di `-0.15` e `blue purity` di `-0.10` per desaturare i verdi[^MJJR8]  
-5. Disattiva la visualizzazione della maschera e verifica con il color picker che i valori RGB dello sfondo siano ora `(107, 96, 103)` anziché `(112, 118, 101)`[^MJJR8]  
+2. Regola `hue` e `chroma` dell'illuminante per ridurre la dominante giallo-verde[^MJJR8]  
+3. Crea una **maschera parametrica** per isolare il verde dello sfondo  
+4. Applica la maschera e regola il colore per desaturare i verdi[^MJJR8]  
+5. Disattiva la visualizzazione della maschera e verifica con il color picker che lo sfondo sia più neutro[^MJJR8]  
 
 ### Esempio: Viraggio del cielo da blu a ciano (da video tutorial)
 
 *Da [Channel Mixer Part 2](https://www.youtube.com/watch?v=QX_HItCqDtE) (timestamp 05:40–09:40)*  
 1. Apri un modulo **Color Calibration** nuovo  
 2. Usa il **color picker** per misurare il cielo: `(86, 100, 159)`[^ch2]  
-3. Nella scheda **Blu**, imposta `input G = 0.25` (anziché 0.00) per aggiungere verde al blu  
-4. Mantieni `input R = 1.000`, `input B = 1.000` per preservare la luminanza (somma = 2.25 → `Normalize Channels` attivo)  
-5. Verifica sul vettorscopio che il picco del cielo si sposti da `159` a `182` nel canale verde, confermando il viraggio verso il ciano[^ch2]  
+3. Nella scheda **Blu**, aumenta `input G` (partendo da 0.00) per aggiungere verde al blu  
+4. Mantieni gli altri cursori ai valori di partenza e, se serve, attiva `Normalize Channels` per preservare la luminosità[^manual]  
+5. Verifica sul vettorscopio che il picco del cielo si sposti verso il ciano[^ch2]  
 
 ## Preset integrati
 
-Il modulo **Color Calibration**, che sostituisce Channel Mixer, include preset specifici per scenari comuni. Questi preset sono accessibili dal pulsante **preset** in alto a destra del modulo e sono validi solo nella scheda **Grigio**, **Rosso**, **Verde**, **Blu** o **CAT**.
+Il modulo **Color Calibration**, che sostituisce Channel Mixer, include preset specifici per scenari comuni. Questi preset sono accessibili dal menù preset del modulo.
 
 | Preset | Quando usarlo | Note |
 |---|---|---|
-| `infrared` | Fotografia infrarossa con filtro 720nm | Applica scambio R↔B e leggera riduzione di `blue purity` per attenuare il falso colore eccessivo[^manual] |
-| `Kodak Tri-X 400` | Simulazione pellicola B&W ad alta sensibilità | Coefficienti `(0.62, 0.30, 0.08)` per `Grigio`; enfatizza il verde per dettaglio senza accentuare texture pelle[^manual] |
-| `Ilford HP5 Plus` | Simulazione pellicola B&W per ritratti | Coefficienti `(0.85, 0.25, -0.10)` per `Grigio`; riduce il blu per pelle morbida e cielo scuro[^manual] |
-| `LED correction` | Correzione dominante da lampade LED fredde | Matrice standard `(1.00, -0.18, 0.18 / -0.20, 1.00, 0.20 / 0.05, -0.05, 1.00)`[^manual] |
+| `basic channel mixer` | Mixer di canali senza adattamento cromatico | Usa solo le schede R/G/B |
+| `monochrome \| luminance-based` | Conversione B/N neutra | Scheda *gray* basata sulla luminanza |
+| `monochrome \| ILFORD HP5+`, `\| ILFORD DELTA 100`, `\| ILFORD DELTA 400 - 3200`, `\| ILFORD FP4+`, `\| Fuji Acros 100` | Emulazione di pellicole B/N | Pesi R/G/B della scheda *gray* calibrati sulla pellicola |
+| `channel swap \| swap G and B`, `\| swap G and R`, `\| swap R and B` | Infrarosso, effetti creativi | Scambia due canali |
 
 ## Domande frequenti
 
 ### Problema: Il canale verde diventa "sporco" dopo aver applicato un valore elevato di `input G` su destinazione `Rosso`
-Questo accade perché un alto coefficiente verde in uscita rosso introduce componenti cromatiche non correlate: il verde non è linearmente ortogonale al rosso nel sistema RGB. La soluzione è limitare `input G` a ≤ 0.40 e bilanciare con `input R = 0.60` per mantenere la somma ≤ 1.0, oppure usare `RGB Primaries` per regolazioni più stabili.[^pixls-rgbprimaries]
+Questo accade perché un alto coefficiente verde in uscita rosso introduce componenti cromatiche non correlate: il verde non è linearmente ortogonale al rosso nel sistema RGB. La soluzione è limitare `input G` e bilanciare con `input R`, oppure usare `RGB Primaries` per regolazioni più stabili.[^pixls-rgbprimaries]
 
 ### Problema: L’immagine diventa completamente nera dopo aver impostato `input R = -1.00`, `input G = -1.00`, `input B = -1.00` su `Grigio`
 Questo è previsto: la somma è `-3.00`, quindi ogni pixel subisce una sottrazione totale. Per ottenere un effetto "inverso", usa `invert` (modulo dedicato) o `RGB Curve` con curva invertita, non Channel Mixer.[^manual]
 
 ### Problema: Il modulo sembra non avere effetto su immagini già in sRGB o JPEG
-Channel Mixer opera in spazio **scene-referred linear RGB**, quindi richiede un profilo ingresso valido (es. `Linear Rec 2020`). Su JPEG, impostare `input color profile → sRGB` e attivare `white balance → camera reference` prima di `Color Calibration` risolve il problema.[^pipeline]
+Il Channel Mixer deprecato opera in RGB lineare *display-referred*, mentre `Color Calibration` si aspetta dati scene-referred lineari: verifica quale dei due moduli stai usando e il profilo di ingresso dell'immagine[^manual].
 
 ## Riepilogo dei canali di output
 

@@ -1,18 +1,18 @@
 # Sigmoideo (sigmoid)
 
-Il modulo **sigmoid** è un tone mapper basato su una curva log-logistica generalizzata, progettato per mappare la gamma dinamica *scene-referred* (illimitata) nel range limitato del display (0–100%) senza introdurre shift cromatici indesiderati[^sigmoid-manual]. È uno dei tre moduli principali di compressione tonale in darktable — insieme a `filmic rgb` e `agx` — e rimane particolarmente apprezzato per la sua semplicità, prevedibilità e controllo fine sulle transizioni tonali, specialmente in ritratti e immagini con ampie zone di pelle o cielo uniforme[^filmic-sigmoid-p4][^sigmoid-fr].
+Il modulo **sigmoid** è un tone mapper basato su una curva log-logistica generalizzata, progettato per mappare la gamma dinamica *scene-referred* (illimitata) nel range limitato del display (0–100%), con metodi opzionali di preservazione del colore[^sigmoid-manual]. È uno dei tre moduli principali di compressione tonale in darktable — insieme a `filmic rgb` e `agx` — e rimane particolarmente apprezzato per la sua semplicità, prevedibilità e controllo fine sulle transizioni tonali, specialmente in ritratti e immagini con ampie zone di pelle o cielo uniforme[^filmic-sigmoid-p4][^sigmoid-fr].
 
 !!! info "Sigmoid è un modulo *display transform*"
-    Sigmoid opera nella fase *display-referred* della pipeline: tutti i moduli posti **prima** di sigmoid lavorano in spazio scene-referred (dati RAW non compressi); tutti quelli **dopo** operano su dati già mappati al display. Non va mai usato insieme a `filmic rgb` o `base curve`[^sigmoid-manual].
+    Sigmoid opera nella fase *display-referred* della pipeline: tutti i moduli posti **prima** di sigmoid lavorano in spazio scene-referred (RGB lineare); tutti quelli **dopo** operano su dati già mappati al display. Di norma si abilita un solo tone mapper per immagine (sigmoid, `filmic rgb` o AgX)[^sigmoid-manual].
 
 ## Panoramica
 
-Sigmoid applica una curva S modificata (sigmoidale) per comprimere la luminanza, con due parametri fondamentali che ne definiscono il comportamento:
+Sigmoid applica una curva S modificata (sigmoidale) per comprimere i valori RGB, con due parametri fondamentali che ne definiscono il comportamento:
 
-1. **Contrast**: regola la pendenza centrale della curva, determinando l’impatto visivo del contrasto globale senza spostare i punti di nero/bianco.
+1. **Contrast**: regola la pendenza centrale della curva, lasciando invariato il grigio medio: valori più alti richiedono meno esposizione per raggiungere il bianco del display e rendono le ombre più scure.
 2. **Skew**: sposta il baricentro della curva verso le luci (valori positivi) o le ombre (valori negativi), consentendo di trasferire contrasto da una zona all’altra *senza alterare il contrasto al grigio medio*[^sigmoid-manual][^filmic-sigmoid-p3].
 
-A differenza di `filmic rgb`, sigmoid non include controlli nativi per la gestione della saturazione o del gamut: la conservazione del colore avviene principalmente attraverso la scelta della modalità di elaborazione (`per channel` vs `rgb ratio`) e l’opzione `preserve hue`[^sigmoid-manual]. Questo lo rende più “puro” come strumento di mappatura tonale, ma richiede un’integrazione consapevole con moduli successivi come `color balance rgb` o `color calibration` per la gestione cromatica.
+In sigmoid la conservazione del colore avviene principalmente attraverso la scelta della modalità di elaborazione (`per channel` vs `rgb ratio`) e l’opzione `preserve hue`; in modalità `per channel` una sezione *primaries* permette inoltre di attenuare e ruotare le primarie prima della curva[^sigmoid-manual]. Questo lo rende più “puro” come strumento di mappatura tonale, ma richiede un’integrazione consapevole con moduli successivi come `color balance rgb` o `color calibration` per la gestione cromatica.
 
 ## Flusso di lavoro consigliato
 
@@ -28,23 +28,17 @@ flowchart TD
 
 ### Passo 1: Impostazione del grigio medio
 
-Prima di toccare sigmoid, usa il modulo `exposure` per portare un’area neutra dell’immagine (es. una superficie grigia al 18%) al valore di luminanza corrispondente. Il metodo più affidabile è:
-
-- Attiva lo strumento `area picker` (icona del rettangolo nel modulo `exposure`)
-- Seleziona un’area rappresentativa del grigio medio (non troppo chiara né troppo scura)
-- Clicca su “set middle gray” → darktable regolerà automaticamente `exposure` per portare quel punto a ~50% L (LCh) o 18% riflettanza[^filmic-sigmoid-p3].
+La curva sigmoidale ruota attorno al grigio medio: prima di usare sigmoid, regola i mezzitoni a piacere con il modulo `exposure`[^sigmoid-manual]. Come per gli altri tone mapper, la maggior parte del lavoro va fatta con i moduli scene-referred, senza affidare tutto al display transform[^sigmoid-manual].
 
 ### Passo 2: Contrasto
 
 Il parametro **Contrast** agisce sulla pendenza della regione lineare centrale della curva sigmoidale[^sigmoid-manual]:
 
-- **Default**: `1.00`
-- **Range tipico**: `0.70 – 2.00`
-- **Valore comune per paesaggi**: `1.30 – 1.60`
-- **Valore comune per ritratti**: `0.90 – 1.20` (evita transizioni troppo marcate sulla pelle)[^sigmoid-manual]
+- **Default**: `1.50` (range dello slider `0.70 – 3.00`, valori ammessi `0.10 – 10.00`)
+- Valori più alti: compressione più aggressiva, ombre più scure, serve meno esposizione per raggiungere il bianco; valori più bassi permettono di mostrare un range dinamico più ampio[^sigmoid-manual].
 
-!!! warning "Contrasto > 1.80 richiede attenzione"
-    Valori superiori a `1.80` possono causare posterizzazione nelle ombre e perdita di dettaglio nelle luci, specialmente se combinati con skew elevato[^sigmoid-manual].
+!!! warning "Attenzione al contrasto sulla pelle"
+    Nei ritratti un contrasto alto accentua le transizioni tonali sulla pelle: controlla sempre il risultato al 100%[^sigmoid-manual].
 
 ### Passo 3: Skew
 
@@ -53,35 +47,35 @@ Il parametro **Skew** controlla l’asimmetria della curva: sposta il punto di m
 | Valore | Effetto pratico | Uso tipico |
 |--------|-----------------|------------|
 | `0.00` | Curva simmetrica, massimo contrasto al grigio medio | Default, immagini bilanciate |
-| `+0.30` | Contrasto spostato verso le luci; ombre più morbide, luci più incisive | Paesaggi con cieli brillanti o soggetti retroilluminati |
-| `-0.25` | Contrasto spostato verso le ombre; luci più dolci, ombre più definite | Ritratti in luce soffusa, interni con dettagli nelle ombre |
+| `+0.30` | Compressione inclinata verso le luci; ombre più piatte (*positive skew flattens shadows and compresses highlights*) | Paesaggi con cieli brillanti o soggetti retroilluminati |
+| `-0.25` | Ombre più scure e luci più spente (*negative skew creates darker shadows and duller highlights*) | Ritratti in luce soffusa, interni con dettagli nelle ombre |
 
-!!! warning "Skew > +0.50 o < -0.40 è sconsigliato per ritratti"
-    Valori estremi creano transizioni dure nella pelle e possono generare artefatti cromatici (es. viraggio giallo-arancio nei rossi saturi) quando `preserve hue` è disattivato[^sigmoid-manual].
+!!! warning "Skew nei ritratti"
+    Per immagini come i ritratti è meglio evitare valori di skew sopra zero, per non avere transizioni dure nei toni della pelle. È particolarmente importante quando `preserve hue` non è al 100%, perché lo skew influenza anche il percorso di tonalità della pelle[^sigmoid-manual].
 
 ## Parametri principali
 
 | Parametro | Range | Default | Descrizione |
 |-----------|-------|---------|-------------|
-| **Contrast** | `0.10 – 10.00` | `1.50` | Pendenza della curva nella regione centrale. Aumenta il contrasto globale senza spostare i punti di nero/bianco[^sigmoid-manual]. |
-| **Skew** | `-1.00 – +1.00` | `0.00` | Asimmetria della curva. Valori positivi accentuano le luci; valori negativi enfatizzano le ombre[^sigmoid-manual]. |
+| **Contrast** | `0.10 – 10.00` | `1.50` | Pendenza della curva nella regione centrale. Aumenta il contrasto globale lasciando invariato il grigio medio[^sigmoid-manual]. |
+| **Skew** | `-1.00 – +1.00` | `0.00` | Asimmetria della curva. Valori positivi appiattiscono le ombre e comprimono le luci; valori negativi scuriscono le ombre e spengono le luci[^sigmoid-manual]. |
 | **Color processing** | `per channel`, `rgb ratio` | `per channel` | Modalità di applicazione della curva: `per channel` agisce su RGB separatamente (più potente, ma può alterare l’Hue); `rgb ratio` mantiene i rapporti RGB (preserva meglio il colore, ma meno flessibile)[^sigmoid-manual]. |
-| **Preserve hue** *(solo in `per channel`)* | `0% – 100%` | `100%` | Livello di conservazione della tonalità spettrale. `100%` ≈ comportamento di `rgb ratio`; `0%` = massima distorsione cromatica (utile per effetti “caldi” in tramonti)[^sigmoid-manual]. |
-| **Target black** | `0% – 15%` | `0.0152%` | Valore minimo di output (nero). Di solito lasciato al default. Valori più alti producono un effetto “faded”[^sigmoid-manual]. |
-| **Target white** | `20% – 1600%` | `100%` | Valore massimo di output (bianco). `100%` = bianco puro. Valori di poco inferiori evitano clipping cromatico in luci intense[^sigmoid-manual]. |
+| **Preserve hue** *(solo in `per channel`)* | `0% – 100%` | `100%` | Livello di conservazione della tonalità spettrale. `100%` = identico alla modalità `rgb ratio`; `0%` = massima distorsione cromatica (utile per effetti “caldi” in tramonti)[^sigmoid-manual]. |
+| **Target black** | `0% – 15%` | `0.0152%` | Valore minimo di output (nero). Di solito lasciato al default. Valori più alti producono un effetto “faded” (meglio usare il *global offset* di color balance rgb)[^sigmoid-manual]. |
+| **Target white** | `20% – 1600%` | `100%` | Valore massimo di output (bianco). Di norma da lasciare invariato; serve a clippare il bianco a un’intensità di scena definita[^sigmoid-manual]. |
 
 ## Parametri avanzati: Primaries
 
-Espandendo la sezione *Primaries*, si accede a controlli specifici per la gestione cromatica *prima* della mappatura tonale — analoghi a quelli presenti in `filmic rgb` e `agx`, ma con finalità più tecniche[^sigmoid-manual].
+Espandendo la sezione *Primaries*, si accede a controlli per la gestione cromatica *prima* della mappatura tonale. Valgono **solo per la modalità `per channel`**. Non sono uno strumento di color grading creativo (a differenza del modulo *rgb primaries*, pur con interfaccia simile) ma un punto di partenza ragionevole: si consiglia il preset *smooth* come base[^sigmoid-manual].
 
 | Parametro | Funzione | Valore tipico | Fonte |
 |-----------|----------|---------------|-------|
-| **Red/Green/Blue attenuation** | Riduce la purezza dei canali primari *prima* della curva sigmoidale. Evita clipping cromatico e posterizzazione in aree molto luminose (es. LED blu, luci al neon)[^sigmoid-manual]. | Red: `10–30%`, Green: `0–10%`, Blue: `20–60%` | [^sigmoid-manual] |
-| **Red/Green/Blue rotation** | Ruota leggermente la tonalità del canale prima della compressione. Utile per correggere dominanti residue o per affinare il look finale[^sigmoid-manual]. | `±0.5° – ±2.0°` | [^sigmoid-manual] |
-| **Recover purity** | Ripristina parzialmente la purezza persa dall’attenuazione. `100%` = ripristino completo; `0%` = nessun ripristino (output garantito entro il gamut delle primaries scelte)[^sigmoid-manual]. | `40% – 80%` | [^sigmoid-manual] |
+| **Red/Green/Blue attenuation** | Riduce la purezza dei canali primari *prima* della curva sigmoidale. Fa degradare gradualmente ad acromatico anche gli ingressi più puri e luminosi, evitando posterizzazione e chiazze piatte (tipiche ad esempio dei LED blu)[^sigmoid-manual]. | Preset *smooth*: 10% / 10% / 15% | [^sigmoid-manual] |
+| **Red/Green/Blue rotation** | Ruota le primarie su cui agiscono le curve per canale, influenzando i percorsi di tonalità verso il bianco nelle luci; di norma non servono grandi variazioni rispetto al preset *smooth*[^sigmoid-manual]. | Preset *smooth*: +2° / −1° / −3° | [^sigmoid-manual] |
+| **Recover purity** | Ripristina parzialmente la purezza persa dall’attenuazione. `100%` = tutte le attenuazioni ripristinate; `0%` = nessun ripristino (output garantito entro il gamut delle primarie base). Le rotazioni vengono sempre ripristinate, qualunque sia il valore[^sigmoid-manual]. | Preset *smooth*: 0% | [^sigmoid-manual] |
 
 !!! tip "Perché attenuare *prima* della curva?"
-    I colori puri e luminosi tendono a uscire dal gamut del display durante la compressione. Attenuandoli *prima*, li si porta in uno spazio sicuro dove sigmoid può gestirli senza clipping o rotazioni indesiderate dell’Hue[^sigmoid-manual].
+    I colori puri e luminosi tendono a uscire dal gamut del display durante la compressione. Attenuandoli *prima*, anche gli ingressi più puri e luminosi degradano gradualmente ad acromatico nelle luci, evitando posterizzazione e chiazze piatte[^sigmoid-manual].
 
 ## Gestione del colore con Sigmoid
 
@@ -97,52 +91,51 @@ Sigmoid offre due approcci distinti alla conservazione cromatica, selezionabili 
 ### Modalità `per channel` + `preserve hue`
 
 - Applica curve sigmoidali *indipendenti* a ciascun canale RGB.
-- Con `preserve hue` a `100%`: simula `rgb ratio` ma con maggiore stabilità numerica.
-- Con `preserve hue` a `0–50%`: introduce una distorsione controllata dell’Hue — i rossi diventano arancioni, i blu diventano ciano, i verdi diventano gialli[^sigmoid-manual].  
+- Con `preserve hue` a `100%`: la tonalità spettrale è preservata (identico alla modalità `rgb ratio`).
+- Con `preserve hue` a `0–50%`: introduce una distorsione dell’Hue: i colori intermedi convergono verso i secondari più vicini (tramonti e fuochi gialli, luci blu tendenti al magenta, cieli ciano), in misura maggiore per pixel più luminosi e saturi[^sigmoid-manual].  
 - Uso tipico: effetti “cinematografici”, tramonti caldi, luci notturne con dominanti artistiche[^sigmoid-fr].
 
 ## Consigli operativi
 
-- **Non usare sigmoid insieme ad altri display transforms**: disattiva `filmic rgb` o `base curve` prima di abilitare sigmoid[^sigmoid-manual].
-- **Per immagini con alta frequenza cromatica (es. LED, vetrine)**: usa `per channel` + `red/blue attenuation` (20–40%) + `recover purity` (50–70%) per evitare banding e posterizzazione[^sigmoid-manual].
-- **Per ritratti**: preferisci `skew = -0.10` a `-0.25` e `contrast = 0.95–1.15`. Evita `skew > +0.15` per non accentuare pori o venature[^sigmoid-manual].
-- **Per paesaggi con cieli intensi**: usa `skew = +0.25–+0.40` e un `target white` leggermente sotto il `100%` (circa `97–99%`) per preservare dettagli senza clipping[^sigmoid-fr].
-- **Calibrazione monitor**: sigmoid è sensibile alla gamma del display. Assicurati di usare un profilo ICC corretto e una gamma di riferimento 2.2[^sigmoid-manual].
+- **Un solo tone mapper**: di norma si abilita un solo tone mapper per immagine; disattiva `filmic rgb`, AgX o `base curve` prima di abilitare sigmoid[^sigmoid-manual].
+- **Per immagini con alta frequenza cromatica (es. LED, vetrine)**: usa `per channel` con attenuazione delle primarie (ad esempio del blu) per evitare posterizzazione e chiazze piatte, regolando `recover purity` a vista[^sigmoid-manual].
+- **Per ritratti**: evita valori di `skew` sopra zero, per non avere transizioni dure nei toni della pelle[^sigmoid-manual].
+- **Per paesaggi con cieli intensi**: `skew` positivo comprime le luci e appiattisce le ombre; `target white` di norma va lasciato invariato[^sigmoid-manual].
 
 ### Esempio: Calibrazione del grigio medio con area picker  
 *Da [Filmic and Sigmoid (Part 3)](https://www.youtube.com/watch?v=LQHFOLAN028) (00:52)*  
 1. Apri un’immagine con una superficie neutra ben illuminata (es. carta grigia 18%).  
 2. Nel modulo `exposure`, clicca sull’icona del rettangolo (`area picker`).  
-3. Disegna un rettangolo di ~100×100 pixel su un’area omogenea e neutra.  
-4. Clicca su **“set middle gray”**: darktable imposta automaticamente `exposure` per portare la media LCh a `L ≈ 49.5–50.5`[^filmic-sigmoid-p3].  
-5. Verifica con il `color picker` in modalità LCh: il valore `L` dovrebbe essere compreso tra `49.0` e `51.0`[^filmic-sigmoid-p3].
+3. Disegna un rettangolo su un’area omogenea e neutra.  
+4. Clicca su **“set middle gray”**: darktable imposta automaticamente `exposure` per portare la media dell’area sul grigio medio (procedura mostrata nel video)[^filmic-sigmoid-p3].  
+5. Verifica con il `color picker` che il valore di luminosità sia quello atteso[^filmic-sigmoid-p3].
 
 ### Esempio: Correzione di luci LED con attenuazione primaria  
 *Da [Filmic & Sigmoid Part 4](https://www.youtube.com/watch?v=4KV9Ic-mPj0) (13:15)*  
 1. Attiva la sezione *Primaries* in sigmoid e seleziona `per channel`.  
-2. Imposta `blue attenuation = 42%`, `red attenuation = 27%`, `green attenuation = 5%`.  
-3. Regola `recover purity = 63%` per bilanciare saturazione e gamut.  
-4. Usa `blue rotation = +0.8°` per compensare un leggero viraggio ciano nelle luci al neon[^filmic-sigmoid-p4].  
+2. Imposta `blue attenuation`, `red attenuation` e `green attenuation` a vista (i valori puntuali del video non sono verificabili nel manuale).  
+3. Regola `recover purity` per bilanciare saturazione e gamut.  
+4. Usa `blue rotation` per compensare un leggero viraggio nelle luci al neon[^filmic-sigmoid-p4].  
 5. Conferma con l’istogramma RGB: i picchi nei canali primari devono essere smorzati, senza tagli netti a destra[^filmic-sigmoid-p4].
 
 ### Esempio: Workflow per ritratto in luce soffusa  
 *Da [Filmic and Sigmoid (Part 3)](https://www.youtube.com/watch?v=LQHFOLAN028) (10:45)*  
-1. Usa `exposure` per impostare il grigio medio della pelle a `L = 52.3` (leggermente chiaro per un look “luminoso”).  
-2. Imposta `sigmoid → Contrast = 0.98`, `Skew = -0.18` per preservare i dettagli nelle ombre del viso.  
-3. Seleziona `Color processing = per channel` e `Preserve hue = 92%` per minimizzare shift cromatici.  
-4. Nella sezione *Primaries*, imposta `red attenuation = 18%`, `blue attenuation = 31%`, `recover purity = 58%` per gestire luci da finestra bluastre[^filmic-sigmoid-p3].  
-5. Verifica con il `color picker`: la tonalità della pelle (H in HSL) deve rimanere stabile tra `25°` e `32°` anche nelle zone più illuminate[^filmic-sigmoid-p3].
+1. Usa `exposure` per impostare il grigio medio della pelle (leggermente chiaro per un look “luminoso”).  
+2. In sigmoid imposta un `Contrast` moderato e uno `Skew` non positivo per evitare transizioni dure sulla pelle.  
+3. Seleziona `Color processing = per channel` e un `Preserve hue` alto per minimizzare shift cromatici.  
+4. Nella sezione *Primaries*, regola le attenuazioni e `recover purity` per gestire luci da finestra bluastre[^filmic-sigmoid-p3].  
+5. Verifica con il `color picker` che la tonalità della pelle resti stabile anche nelle zone più illuminate[^filmic-sigmoid-p3].
 
 ## Domande frequenti
 
 ### Problema: Sigmoid produce banding su cieli uniformi  
-Questo fenomeno è tipico quando `Contrast > 1.70` e `Skew > +0.35` sono combinati senza attenuazione. La soluzione è ridurre la pendenza centrale (`Contrast ≤ 1.45`) e applicare `blue attenuation = 35–45%` prima della curva, seguita da `recover purity = 50–60%`[^sigmoid-manual].
+Il manuale non documenta un banding specifico di sigmoid, ma segnala che senza attenuazione delle primarie i colori molto puri e luminosi possono dare posterizzazione e chiazze piatte. Prova ad attivare la sezione *primaries* (in modalità `per channel`, partendo dal preset *smooth*) e riduci il contrasto se la compressione è troppo aggressiva[^sigmoid-manual].
 
 ### Problema: Le alte luci appaiono “lavate” in modalità `rgb ratio`  
 In `rgb ratio`, la desaturazione è forzata lungo linee spettrali, il che può causare una perdita percettiva di “brillantezza”. Per recuperare vivacità, valuta la modalità `per channel` oppure aggiungi un po' di contrasto locale (`local contrast`) con una maschera parametrica sulle luci[^sigmoid-manual].
 
-### Problema: `Preserve hue = 100%` non impedisce shift nei rossi saturi  
-Ciò accade perché `preserve hue` opera solo in spazio RGB e non compensa le interazioni cromatiche non lineari alle alte luminanze. La soluzione è attivare `red attenuation = 25%` + `red rotation = -0.6°` nella sezione *Primaries* per stabilizzare la traiettoria cromatica[^sigmoid-manual].
+### Problema: Voglio cambiare il percorso dei colori saturi verso il bianco
+Con `preserve hue = 100%` la tonalità spettrale è preservata (identico a `rgb ratio`) e i colori luminosi si desaturano lungo linee spettrali. Per modificare il percorso di tonalità verso il bianco, abbassa `preserve hue` oppure regola attenuazione e rotazione delle primarie (solo in modalità `per channel`)[^sigmoid-manual].
 
 ## Preset integrati
 
@@ -150,7 +143,7 @@ darktable 5.4 include preset preconfigurati per sigmoid, accessibili dal menu a 
 
 | Preset | Quando usarlo | Note |
 |---|---|---|
-| **smooth** | Base per la maggior parte delle immagini (ritratti, paesaggi neutri) | `Contrast = 1.50`, `Skew = -0.20`, primarie Rec2020 con attenuazione R/G/B `10% / 10% / 15%` e rotazione `+2° / -1° / -3°`[^sigmoid-manual]. |
+| **smooth** | Base per la maggior parte delle immagini (ritratti, paesaggi neutri) | `Contrast = 1.50`, `Skew = -0.20`, `preserve hue = 0%`, primarie Rec2020 con attenuazione R/G/B `10% / 10% / 15%` e rotazione `+2° / -1° / -3°`[^sigmoid-manual]. |
 | **neutral gray** | Resa neutra con mezzitoni più chiari | `Contrast = 1.22`, `Skew = +0.65`, `preserve hue = 100%` |
 | **ACES 100-nit like** | Look simile alla trasformata ACES per display SDR | `Contrast = 1.60`, `Skew = -0.20`, `per channel`, `preserve hue = 0%` |
 | **Reinhard** | Curva classica di Reinhard | `Contrast = 1.00`, `Skew = 0.00`, `RGB ratio` |

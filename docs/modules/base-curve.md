@@ -11,7 +11,7 @@ La `base curve` agisce come un **primo stage di mappatura tonale**, convertendo 
 
 A differenza dei moduli `tone curve` o `rgb curve`, `base curve`:
 - Opera **prima** del modulo `input color profile`, quindi prima della conversione nello spazio di lavoro[^pixls-rgb-lab];
-- Usa **curve predefinite per marca/modello**, caricate automaticamente in base ai tag Exif (`Make`, `Model`) dell’immagine RAW[^base-curve-manual];
+- Usa **curve predefinite per marca/modello**, applicate automaticamente in base al “maker ID” nei dati Exif dell’immagine (per alcuni modelli esistono anche preset specifici; un'opzione nelle preferenze decide se usare la curva specifica della fotocamera, se trovata, o quella generica del produttore)[^base-curve-manual];
 - Non supporta l’applicazione separata su canali RGB: la curva è applicata al segnale luminanza derivato dal camera RGB[^base-curve-manual].
 
 !!! warning "Non usare base curve in workflow scene-referred"
@@ -45,14 +45,14 @@ Solo se la curva predefinita non soddisfa le esigenze creative:
 - Massimo **20 nodi** per curva[^curves-manual].
 
 !!! tip "Usa scale for graph per precisione in ombre"
-    Attiva `scale for graph` e imposta valori tra **1.0 e 3.0**: comprime le alte luci e dilata le ombre sul grafico, permettendo un controllo millimetrico sui dettagli scuri[^curves-manual].
+    Attiva `scale for graph` e imposta valori positivi: comprime le alte luci e dilata le ombre sul grafico, permettendo un controllo millimetrico sui dettagli scuri[^curves-manual].
 
 ### Passo 3: Exposure fusion (per immagini sottoesposte estreme)
 
 Per recuperare dettagli da RAW gravemente sottoesposti (es. notturni senza illuminazione):
 
 - Abilita **fusion**;
-- Imposta `exposure shift (fusion)` a **1.0–2.0 EV** (default: 1.0)[^base-curve-manual];
+- Regola `exposure shift (fusion)`, la differenza di esposizione in EV tra le immagini fuse (default: 1)[^base-curve-manual];
 - Imposta `exposure bias (fusion)` a **+1.0** per fondere con copie sovraesposte (raccomandato)[^base-curve-manual].
 
 !!! warning "Exposure fusion è computazionalmente pesante"
@@ -63,22 +63,21 @@ Per recuperare dettagli da RAW gravemente sottoesposti (es. notturni senza illum
 | Parametro | Range | Default | Descrizione |
 |-----------|-------|---------|-------------|
 | **fusion** | on/off | off | Abilita la fusione multi-esposizione per compressione dinamica HDR[^base-curve-manual]. |
-| **exposure shift (fusion)** | 0.1 – 4.0 EV | 1.00 EV | Differenza di esposizione tra le copie fuse. Valori >2.0 EV aumentano il rumore nelle ombre[^base-curve-manual]. |
-| **exposure bias (fusion)** | -1.0 – +1.0 | +1.00 | +1.0 = sovraesposizione; -1.0 = sottoesposizione; 0.0 = fusione bilanciata (sotto+sovr)[^base-curve-manual]. |
-| **interpolation method** | cubic spline / centripetal spline / monotonic spline | cubic spline | Algoritmo di interpolazione tra nodi. `cubic spline` è più preciso ma sensibile a nodi troppo ravvicinati[^curves-manual]. |
-| **preserve colors** | none / luminance / max RGB / average RGB / sum RGB / norm RGB / basic power | luminance | Metodo per calcolare la luminanza di riferimento e applicare la stessa correzione a tutti i canali RGB, riducendo gli shift cromatici[^curves-manual]. |
+| **exposure shift (fusion)** | in EV | 1 EV | Differenza di esposizione tra le copie fuse[^base-curve-manual]. |
+| **exposure bias (fusion)** | -1 – +1 | +1 | +1 = fusione con copie sovraesposte; -1 = sottoesposte; 0 = combina sovra e sotto per preservare la luminosità complessiva[^base-curve-manual]. |
+| **preserve colors** | none / luminance / max RGB / average RGB / sum RGB / norm RGB / basic power | n.d. | Metodo per calcolare la luminanza di riferimento e applicare la stessa correzione a tutti i canali RGB, riducendo gli shift cromatici[^curves-manual]. |
 
 ## Curve predefinite e personalizzazione
 
-darktable include **oltre 150 curve** per marche e modelli specifici, aggiornate regolarmente dal team di sviluppo[^base-curve-manual]. Le curve più comuni includono:
+darktable include diversi preset di curve che imitano le curve di vari produttori di fotocamere, più preset specifici per alcuni modelli[^base-curve-manual]. Le curve più comuni includono:
 
 | Marca | Modello tipico | Preset consigliato | Note |
 |--------|----------------|----------------------|------|
-| Canon | EOS R5, 5D Mark IV | `canon EOS R5` / `canon 5D Mark IV` | Curva leggermente contrastata, spalla morbida[^base-curve-manual]. |
-| Nikon | Z6 II, D850 | `nikon Z6 II` / `nikon D850` | Spalla pronunciata, toe profondo per mantenere dettagli in ombra[^base-curve-manual]. |
-| Sony | A7 IV, A1 | `sony ILCE-7M4` / `sony ILCE-A1` | Curva neutrale, alta linearità fino a 70% di luminanza[^base-curve-manual]. |
-| Fujifilm | X-T4, GFX 100S | `fujifilm X-T4` / `fujifilm GFX 100S` | Simula il look “Acros” o “Classic Chrome” solo se abbinata a LUT 3D[^base-curve-manual]. |
-| Olympus | OM-D E-M1 Mark III | `olympus OM-D E-M1 III` | Elevata saturazione nei verdi, spalla compressa per cieli blu ricchi[^base-curve-manual]. |
+| Canon | EOS R5, 5D Mark IV | `canon EOS R5` / `canon 5D Mark IV` | Preset specifico per modello[^base-curve-manual]. |
+| Nikon | Z6 II, D850 | `nikon Z6 II` / `nikon D850` | Preset specifico per modello[^base-curve-manual]. |
+| Sony | A7 IV, A1 | `sony ILCE-7M4` / `sony ILCE-A1` | Preset specifico per modello[^base-curve-manual]. |
+| Fujifilm | X-T4, GFX 100S | `fujifilm X-T4` / `fujifilm GFX 100S` | Preset specifico per modello[^base-curve-manual]. |
+| Olympus | OM-D E-M1 Mark III | `olympus OM-D E-M1 III` | Preset specifico per modello[^base-curve-manual]. |
 
 Per creare una curva personalizzata:
 - Apri un’immagine RAW ben esposta con grigio medio (18%) visibile;
@@ -108,8 +107,7 @@ Per creare una curva personalizzata:
 2. Il modulo `base curve` mostra `generic camera like`;  
 3. Clicca sulla freccia a destra del nome e seleziona `nikon like alternate` (modello con comportamento analogo di gamma e spalla);  
 4. Attiva `Edit curve`, aggiungi un nodo a `(0.15, 0.19)` per rinforzare il toe;  
-5. Imposta `interpolation method = monotonic spline` per evitare oscillazioni artificiali[^curves-manual];  
-6. Salva come preset `zenit-m-nikon-style`.
+5. Salva come preset `zenit-m-nikon-style`.
 
 ### Esempio: Workflow per fiore in luce diffusa  
 *Da [darktable 3.8 What is new?](https://www.youtube.com/watch?v=5smugZ5pXN0) (1347s)*  
@@ -126,20 +124,20 @@ Per creare una curva personalizzata:
 Verifica che il modulo sia attivo e che non sia attivo anche un tone mapper (AgX, sigmoid o filmic): in un flusso scene-referred i due si sovrappongono e conviene usarne uno solo. L'ordine dei moduli nel pixelpipe è fisso: *base curve* viene dopo *input color profile* e dopo i moduli colore scene-referred[^processing-manual].
 
 ### Problema: Il grafico della curva appare "piatto" anche dopo aver aggiunto nodi  
-Ciò accade quando `scale for graph` è impostato a 0.0 (scala lineare). Aumentare il valore a **1.0–2.0** espande visivamente la porzione inferiore del grafico, rendendo visibili i nodi nelle ombre. Questo non modifica la curva reale, ma solo la sua rappresentazione grafica[^curves-manual].
+Ciò accade quando `scale for graph` è impostato a 0.0 (scala lineare). Aumentare il valore espande visivamente la porzione inferiore del grafico, rendendo visibili i nodi nelle ombre. Questo non modifica la curva reale, ma solo la sua rappresentazione grafica[^curves-manual].
 
 ### Problema: Dopo aver applicato `fusion`, l’immagine presenta artefatti granulari in zone uniformi  
-L’artefatto è causato da `exposure shift (fusion)` >2.0 EV, che amplifica il rumore nelle copie sovraesposte. Ridurre a **1.3–1.7 EV**, abilitare `preserve colors = luminance`, e applicare `denoise (profiled)` subito dopo `base curve` risolve il problema[^base-curve-manual].
+L’artefatto è causato da `exposure shift (fusion)` >2.0 EV, che amplifica il rumore nelle copie sovraesposte. Ridurre lo shift, abilitare `preserve colors = luminance`, e applicare `denoise (profiled)` subito dopo `base curve` risolve il problema[^base-curve-manual].
 
 ## Tabella preset built-in (fonte ufficiale)
 
 | Preset | Quando usarlo | Note |
 |---|---|---|
-| `generic camera like` | Fotocamere non riconosciute o RAW sperimentali | Curva neutrale, toe piatto, spalla graduale (valore gamma ≈ 0.45) |
-| `canon like alternate` | Canon DSLR non elencate (es. 7D Mark II) | Gamma leggermente più alta (0.48), spalla più marcata rispetto al preset generico |
-| `nikon like alternate` | Nikon DSLR non elencate (es. D750) | Toe più profondo (punto di partenza a 0.02 → 0.04), gamma 0.43 |
-| `sony like alternate` | Sony Alpha non elencate (es. A6000) | Linearità maggiore fino al 65% di luminanza, poi spalla morbida |
-| `olympus like alternate` | Olympus Micro Four Thirds non elencate (es. E-M10 IV) | Elevata saturazione nei verdi (↑12% nel canale G), gamma 0.46 |
+| `generic camera like` | Fotocamere non riconosciute o RAW sperimentali | Curva generica  |
+| `canon like alternate` | Canon DSLR non elencate (es. 7D Mark II) | Curva per Canon |
+| `nikon like alternate` | Nikon DSLR non elencate (es. D750) | Curva per Nikon |
+| `sony like alternate` | Sony Alpha non elencate (es. A6000) | Curva per Sony |
+| `olympus like alternate` | Olympus Micro Four Thirds non elencate (es. E-M10 IV) | Curva per Olympus |
 
 ## Risorse aggiuntive
 

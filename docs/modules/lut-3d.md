@@ -24,7 +24,7 @@ In questo scenario, la LUT viene applicata per dare un carattere artistico all'i
 
 1.  Posizionare il modulo dopo il modulo **filmic rgb** (o AGX nelle versioni più recenti).
 2.  Applicare la LUT a un'immagine già corretta e neutra (senza modifiche stilistiche pesanti precedenti).
-3.  Assicurarsi che la LUT sia compatibile con lo spazio colore di lavoro scelto (vedere parametri).[^lut3d-manual]
+3.  Assicurarsi che la LUT sia compatibile con l'*application color space* scelto nel modulo (vedere parametri).[^lut3d-manual]
 
 ### 2. Conversione Log (Camera Log LUTs)
 
@@ -35,7 +35,7 @@ Questo caso d'uso riguarda file video o foto scattate in log (es. F-log, S-Log3)
 3.  Il profilo di input del modulo **input color profile** deve essere allineato con l'output della LUT applicata.[^lut3d-manual]
 
 !!! warning "Funzionalità sperimentale"
-    L'uso di LUT 3D per la conversione di Log camera tra *demosaic* e *input color profile* non è stato ancora testato completamente e potrebbe presentare problemi di compatibilità o accuratezza.[^lut3d-manual]
+    L'uso di LUT 3D per la conversione di Log camera tra *demosaic* e *input color profile* non è ancora stato testato.[^lut3d-manual]
 
 ## Parametri principali
 

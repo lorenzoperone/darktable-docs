@@ -1,23 +1,23 @@
 # Demosaicizzazione (demosaic)
 
-Il modulo **demosaicing** è il primo modulo tecnico obbligatorio nella pipeline di elaborazione RAW di darktable. Ricostruisce l’intero spazio colore RGB da un singolo canale per pixel (disposto secondo il pattern del filtro Bayer o X-Trans), trasformando i dati grezzi del sensore in un’immagine visualizzabile con informazioni complete su rosso, verde e blu per ogni punto. È fondamentale per la qualità finale della nitidezza, della risoluzione cromatica e della gestione del rumore, specialmente a ISO elevati[^manual-demosaic][^dt38-demosaic].
+Il modulo **demosaicing** è un modulo tecnico obbligatorio, tra i primi, nella pipeline di elaborazione RAW di darktable. Ricostruisce l’intero spazio colore RGB da un singolo canale per pixel (disposto secondo il pattern del filtro Bayer o X-Trans), trasformando i dati grezzi del sensore in un’immagine visualizzabile con informazioni complete su rosso, verde e blu per ogni punto. È fondamentale per la qualità finale della nitidezza, della risoluzione cromatica e della gestione del rumore: la scelta dell’algoritmo incide soprattutto sui dettagli più fini e sui bordi colorati[^manual-demosaic][^dt38-demosaic].
 
 !!! info "Demosaicing è obbligatorio e non disabilitabile"
-    Il modulo `demosaic` appare grigio e bloccato nella pipeline (non modificabile) in modalità *darkroom* perché è un passaggio tecnico indispensabile: senza di esso, i dati RAW rimangono una matrice di intensità monocromatiche e non possono essere interpretati come immagine RGB. Non è possibile saltarlo né bypassarlo[^pipeline-beginner].
+    Il modulo `demosaic` è marcato come obbligatorio (*mandatory*): non può essere disattivato, ma i suoi controlli (algoritmo, capture sharpen, ecc.) restano modificabili. Senza di esso, i dati RAW rimangono una matrice di intensità monocromatiche e non possono essere interpretati come immagine RGB. Non è possibile saltarlo né bypassarlo[^pipeline-beginner].
 
 ## Panoramica
 
-Il demosaicing opera dopo `raw black/white point`, `white balance` e `highlight reconstruction`, e prima di `input color profile` e di tutti i moduli creativi. La sua posizione è fissa nella *pixelpipe*, poiché lavora sui dati lineari più grezzi disponibili[^manual-demosaic]. Il suo compito primario è:
+Il demosaicing opera dopo `raw black/white point`, `white balance` e `highlight reconstruction`, e prima di `input color profile` e di tutti i moduli creativi. Nella *pixelpipe* lavora sui dati lineari più grezzi disponibili[^manual-demosaic]. Il suo compito primario è:
 
 1. **Interpolare i valori mancanti** per ogni pixel (es. un pixel verde deve stimare i valori di rosso e blu adiacenti);
-2. **Ridurre artefatti cromatici**, come false colori (fringing) e moiré;
+2. **Limitare gli artefatti tipici dell’interpolazione** (pattern «maze», moiré, bordi colorati): quanto bene ci riesce dipende dall’algoritmo scelto;
 3. **Preservare la nitidezza fine** senza introdurre aliasing o bordi frastagliati;
 4. **Fornire una base stabile** per i moduli successivi, in particolare per il `capture sharpen` integrato[^dt38-demosaic].
 
 A differenza di Lightroom — dove il demosaicing è completamente opaco — darktable espone tre livelli di controllo:  
 - **Algoritmo principale** (scelta tra RCD, AMaZE, Markesteijn, ecc.);  
 - **Smoothing cromatico** (per ridurre il rumore cromatico senza appiattire i dettagli);  
-- **Capture sharpen** (nitidezza applicata *durante* la ricostruzione, non dopo)[^dragan-effect].
+- **Capture sharpen** (nitidezza eseguita dentro il modulo `demosaic`, perché parte dell’algoritmo richiede i dati CFA grezzi; la nitidezza vera e propria agisce sui dati RGB già demosaicizzati)[^manual-demosaic].
 
 ## Flusso di lavoro consigliato
 
@@ -28,71 +28,57 @@ flowchart TD
     A["1. Punto nero/bianco<br/>RAW (fisso)"] --> B["2. Bilanciamento<br/>del bianco"] --> C["3. Demosaicizzazione<br/>(algoritmo + capture<br/>sharpen)"] --> D["4. Esposizione<br/>(grigio medio)"] --> E["5. Profilo input"]
 ```
 
-!!! tip "Capture sharpen va attivato *prima* del denoise"
-    Il `capture sharpen` integrato nel modulo `demosaic` agisce sui dati lineari *prima* che il rumore venga amplificato dai moduli successivi. Attivarlo qui è molto più efficace (e meno rumoroso) che usare il modulo `sharpen` o `diffuse or sharpen` in seguito[^dragan-effect].
+!!! tip "Capture sharpen non è una nitidezza generica"
+    Il `capture sharpen` integrato nel modulo `demosaic` serve a recuperare il micro-contrasto perso per sfocatura gaussiana (diffrazione, filtro anti-aliasing, obiettivo) e dà una base migliore ai moduli successivi. Il rumore del sensore tende comunque ad essere amplificato: il controllo `contrast sensitivity` serve proprio a escludere le zone piatte o rumorose[^manual-demosaic].
 
 ### Passo 1: Scelta dell’algoritmo
 
-Per la maggior parte degli utenti, **RCD (Raw Color Demosaicing)** è il default bilanciato: veloce, robusto, con buona gestione del rumore e dei bordi[^manual-demosaic].  
-Per immagini ad alto ISO o con dettagli finissimi (macro, paesaggi), **Markesteijn 1-pass** offre maggiore precisione ma richiede più tempo di elaborazione[^dt38-demosaic].
+Sui sensori Bayer **RCD** è l’algoritmo predefinito: offre prestazioni simili a PPG (l’ex default) con risultati migliori[^manual-demosaic].  
+Sui sensori X-Trans il default è **Markesteijn 1-pass**; **Markesteijn 3-pass** dà una qualità leggermente migliore a costo di un’elaborazione molto più lenta[^manual-demosaic].
 
-| Algoritmo | Velocità | Qualità | Raccomandato per |
-|-----------|----------|---------|-------------------|
-| **RCD** | ⚡⚡⚡⚡ | ⚡⚡⚡ | Uso generale, editing batch, ISO fino a 3200 |
-| **AMaZE** | ⚡⚡⚡ | ⚡⚡⚡⚡ | RAW con basso rumore, ISO < 800, massima fedeltà cromatica |
-| **Markesteijn 1-pass** | ⚡⚡ | ⚡⚡⚡⚡⚡ | Macro, architettura, immagini ad alta risoluzione, ISO elevati[^dt38-demosaic] |
-| **PPG** | ⚡⚡⚡⚡⚡ | ⚡⚡ | Solo se necessario per compatibilità con vecchi preset |
+| Algoritmo | Sensore | Raccomandato per |
+|-----------|----------|-------------------|
+| **RCD** | Bayer | Uso generale: default, buona ricostruzione delle alte frequenze |
+| **AMaZE** | Bayer | Massimo dettaglio ad alta frequenza, ma più incline a overshoot cromatici di RCD e di gran lunga il più lento |
+| **LMMSE** | Bayer | Immagini ad alto ISO e rumorose, o con moiré presente con altri algoritmi |
+| **Markesteijn 1-pass** / **3-pass** | X-Trans | Default X-Trans (1-pass); 3-pass leggermente migliore ma molto più lento |
+| **PPG** | Bayer | Ex default, veloce ma generalmente superato dagli altri; utile per compatibilità con vecchi preset |
+| **VNG4** | Bayer | Contenuti a bassa frequenza (cielo, neve), stabile sui pattern «maze»; non più raccomandato per la maggior parte delle immagini |
 
 ### Passo 2: Attivazione del Capture Sharpen
 
-Il `capture sharpen` è un’ottimizzazione critica per la nitidezza intrinseca, applicata direttamente sulle bande di colore interpolate. I suoi parametri sono accessibili solo quando l’algoritmo scelto lo supporta (RCD, Markesteijn, AMaZE)[^dragan-effect].
+Il `capture sharpen` è un’ottimizzazione critica per la nitidezza intrinseca, applicata direttamente sulle bande di colore interpolate. È disponibile per sensori Bayer, X-Trans e monocromatici[^manual-demosaic].
 
 - **Abilita**: checkbox `capture_sharpen` (default: disabilitato)  
-- **Iterations**: numero di passaggi iterativi per affinare il kernel (range: **1–16**, default: **8**)  
-- **Radius**: raggio di azione del kernel in pixel (range: **0.2–2.0 px**, default: **0.6 px**)  
-- **Contrast sensitivity**: soglia minima di contrasto per attivare il sharpen (range: **0.0–1.0**, default: **0.3**)  
-- **Corner boost**: rinforzo dei dettagli agli angoli (range: **0.0–1.0**, default: **0.0**)  
+- **Iterations**: l’effetto cresce con le iterazioni (range: **1–25**, default: **8**; per la maggior parte delle immagini 8 basta)  
+- **Radius**: sigma dei kernel gaussiani (range: **0.0–1.5 px**; default 0, cioè calcolato automaticamente dai dati del sensore; su sensori moderni, buon obiettivo e buon demosaicer il valore tipico è tra 0.5 e 0.8)  
+- **Contrast sensitivity**: limita la nitidezza alle zone ritenute sicure rispetto al rumore (range: **0.0–1.0**, default: **0.40**)  
+- **Corner boost**: raggio maggiore negli angoli, dove gli obiettivi sono meno nitidi (range: **0.0–1.5 px**, default: **0.0**; compare lo slider aggiuntivo `sharp center`)  
 
-!!! warning "Non esagerare con radius e iterations"
-    Un `radius > 0.8 px` o `iterations > 12` introduce artefatti di overshoot (alone bianchi/neri ai bordi) e aumenta visibilmente il rumore cromatico. Valori oltre questi limiti sono raramente utili e quasi sempre dannosi[^dragan-effect].
+!!! warning "Non esagerare con il radius"
+    Non aumentare manualmente il `radius` molto oltre il valore calcolato automaticamente: si arriva presto ad artefatti da alone (*halo*), soprattutto con molte iterazioni[^manual-demosaic].
 
 ## Parametri principali
 
 | Parametro | Range | Default | Descrizione |
 |-----------|--------|---------|-------------|
-| **Method** | RCD, AMaZE, Markesteijn 1-pass, PPG, VNG4 | RCD | Algoritmo di interpolazione principale. RCD è il più equilibrato[^manual-demosaic]. |
-| **Color smoothing** | disabled, enabled | disabled | Riduce il rumore cromatico nei piani omogenei (es. cielo). Abilitare solo se si osservano false colori[^manual-demosaic]. |
+| **Method** | Bayer: PPG, AMaZE, VNG4, RCD, LMMSE (e varianti dual); X-Trans: VNG, Markesteijn 1-pass/3-pass, frequency domain chroma | RCD (Bayer) / Markesteijn 1-pass (X-Trans) | Algoritmo di interpolazione principale[^manual-demosaic]. |
+| **Color smoothing** | disabled, once, twice, three/four/five times | disabled | Passaggi aggiuntivi di smoothing del colore. Abilitare solo se si osservano false colori[^manual-demosaic]. |
 | **Capture sharpen** | on/off | off | Abilita la nitidezza integrata durante la demosaicing[^dragan-effect]. |
-| **Iterations** | 1–16 | 8 | Numero di passaggi per affinare il kernel. Più alto = più preciso ma più lento[^dragan-effect]. |
-| **Radius** | 0.2–2.0 px | 0.6 px | Estensione spaziale del kernel. Valori alti causano overshoot[^dragan-effect]. |
-| **Contrast sensitivity** | 0.0–1.0 | 0.3 | Soglia minima di contrasto per attivare il sharpen. Valori bassi → più aggressivo[^dragan-effect]. |
-| **Corner boost** | 0.0–1.0 | 0.0 | Rinforzo specifico per gli angoli. Usare solo per dettagli strutturali marcati[^dragan-effect]. |
+| **Iterations** | 1–25 | 8 | Più iterazioni = effetto più forte[^manual-demosaic]. |
+| **Radius** | 0.0–1.5 px | 0 (auto) | Sigma dei kernel gaussiani. Valori troppo alti causano aloni[^manual-demosaic]. |
+| **Contrast sensitivity** | 0.0–1.0 | 0.40 | Immagini molto rumorose richiedono valori maggiori; con poco rumore si può abbassare[^manual-demosaic]. |
+| **Corner boost** | 0.0–1.5 px | 0.0 | Raggio extra negli angoli dell’immagine[^manual-demosaic]. |
 
 ## Algoritmi avanzati e casi d’uso
 
-### Markesteijn 1-pass: per ISO elevati e dettaglio estremo
+### Markesteijn: l’algoritmo per sensori X-Trans
 
-Introdotto in darktable 3.8, questo algoritmo è ottimizzato per immagini rumorose e per sensori Sony ARW, grazie a una stima statistica migliorata dei valori mancanti[^dt38-demosaic]. È l’unico algoritmo che supporta nativamente il `capture_sharpen` con **controllo indipendente su luci/ombre**, rendendolo ideale per:
+Markesteijn 1-pass è l’algoritmo predefinito per i sensori X-Trans (Fujifilm) e produce risultati abbastanza buoni; la variante 3-pass dà una qualità leggermente migliore a costo di un’elaborazione molto più lenta. VNG è talvolta più veloce di Markesteijn 1-pass, ma è soggetto ad artefatti[^manual-demosaic]. Sui sensori Bayer questi algoritmi non sono disponibili: lì si usano RCD, AMaZE, LMMSE e gli altri.
 
-- Fotografia notturna (ISO ≥ 6400);  
-- Macro con profondità di campo ridotta;  
-- Architettura con linee nette e texture complesse.
+### AMaZE: massimo dettaglio, più lento
 
-Valori tipici per Markesteijn + capture sharpen:
-- `Iterations`: **10–12**  
-- `Radius`: **0.5–0.7 px**  
-- `Contrast sensitivity`: **0.25–0.35**  
-- `Corner boost`: **0.1–0.2** (solo se necessario)[^dt38-demosaic]
-
-### AMaZE: per massima fedeltà cromatica (basso ISO)
-
-L’algoritmo AMaZE (Adaptive Multi-Scale Averaging) è il più conservativo: minimizza le interpolazioni aggressive e preserva la purezza cromatica originale del sensore. È ideale per:
-
-- Studio fotografico con illuminazione controllata;  
-- Scatti a ISO 100–400 su fotocamere Fujifilm X-Trans o Canon;  
-- Quando si pianifica un’elaborazione molto aggressiva in seguito (es. filmic rgb con alta latitude).
-
-⚠️ Nota: AMaZE è più lento di RCD e non include `corner boost`. Il `capture_sharpen` è supportato, ma richiede valori più cauti (`radius ≤ 0.5 px`) per evitare artefatti[^manual-demosaic].
+AMaZE e RCD ricostruiscono meglio le alte frequenze (dettagli fini, bordi, stelle) ma possono avere overshoot cromatici o rumore aggiunto nelle zone a basso contrasto. AMaZE mantiene spesso più dettaglio ad alta frequenza, ma è anche più incline di RCD agli overshoot cromatici, e di gran lunga il più lento fra gli algoritmi[^manual-demosaic].
 
 ### Dual demosaic: combinazione intelligente per zone eterogenee
 
@@ -101,15 +87,13 @@ darktable supporta algoritmi duali come **RCD + VNG4**, che applicano due metodi
 - Il primo algoritmo (es. `RCD`) elabora i dettagli fini;  
 - Il secondo (es. `VNG4`) gestisce le zone omogenee con minor rumore cromatico;  
 - La fusione avviene tramite una **maschera di blending** calcolata dalla varianza locale (gaussian-blurred luminance mask)[^manual-demosaic];  
-- Il parametro `switch dual threshold` regola la sensibilità: valori **bassi (< 0.3)** favoriscono RCD nelle zone più strutturate; valori **alti (> 0.7)** estendono VNG4 anche in zone leggermente strutturate[^manual-demosaic].
+- Il parametro `dual threshold` (range 0.0–1.0, default 0.2) regola la sensibilità: valori più bassi favoriscono l’algoritmo ad alta frequenza, valori più alti quello a bassa frequenza (VNG4). Il pulsante `display blending mask` mostra la maschera: più un pixel è luminoso, più l’output viene dall’algoritmo ad alta frequenza[^manual-demosaic].
 
 ### LMMSE: per immagini ad alto ISO con moiré preesistente
 
-L’algoritmo **LMMSE (Linear Minimum Mean Square Error)** è progettato per immagini ad alto ISO caratterizzate da rumore strutturato o moiré già presente nei dati RAW[^manual-demosaic]. Rispetto a RCD e AMaZE, LMMSE genera meno overshoot cromatico e gestisce meglio i pattern ripetitivi, ma richiede più tempo di elaborazione.
+L’algoritmo **LMMSE (Linear Minimum Mean Square Error)** è progettato per immagini ad alto ISO caratterizzate da rumore strutturato o moiré già presente nei dati RAW[^manual-demosaic]. Rispetto a RCD e AMaZE, LMMSE è più adatto alle immagini rumorose, dove quei due tendono a produrre overshoot, e può aiutare con le immagini che mostrano moiré con altri algoritmi.
 
-- Supporta il parametro `LMMSE refine` (range: **0–16**, default: **4**), che aggiunge passaggi di ricombinazione dei canali rosso/blu per migliorare la stima dei valori mancanti[^manual-demosaic];  
-- Non supporta `capture_sharpen`;  
-- È particolarmente efficace su sensori Canon e Nikon con ISO ≥ 3200 e su scatti con forti riflessi metallici o trame artificiali (tessuti, griglie)[^manual-demosaic].
+- Ha il controllo `LMMSE refine`, un menu con cinque opzioni (*basic*, *median* [default], *3x median*, *refine & medians*, *2x refine + medians*): i passaggi *median* mediano l’output, quelli *refine* ricalcolano i canali rosso e blu. Funzionano bene sul rumore di luminanza, ma possono peggiorare la qualità su immagini con forte rumore cromatico[^manual-demosaic].
 
 ## Walkthrough da video tutorial
 
@@ -117,33 +101,33 @@ L’algoritmo **LMMSE (Linear Minimum Mean Square Error)** è progettato per imm
 *Da [The Dragan effect in darktable](https://www.youtube.com/watch?v=EuvG0lh8OB8&t=110) (min 1:50)*  
 1. Seleziona `Method = RCD` nel modulo `demosaic`;  
 2. Abilita `capture_sharpen`;  
-3. Imposta `Iterations = 8`, `Radius = 0.6 px`, `Contrast sensitivity = 0.3`;  
+3. Lascia `Iterations = 8` (default) e usa il `Radius` calcolato automaticamente (pulsante accanto allo slider), regolando `Contrast sensitivity` solo se serve;  
 4. Disattiva `color_smoothing` (non necessario su ISO 200–400);  
 5. Verifica il risultato zoomando al 100% su occhi e capelli: nessun fringing rosso/ciano, dettagli dei peli ben definiti[^dragan-effect].
 
-### Esempio: Markesteijn 1-pass per macro notturna  
+### Esempio: Markesteijn 1-pass per macro notturna (sensori X-Trans)  
 *Da [darktable 3.8 What is new?](https://www.youtube.com/watch?v=5smugZ5pXN0&t=240) (min 4:00)*  
 1. Imposta `Method = Markesteijn 1-pass`;  
 2. Abilita `capture_sharpen`;  
-3. Regola `Iterations = 12`, `Radius = 0.55 px`, `Contrast sensitivity = 0.28`;  
+3. Parti da `Iterations = 8` e dal `Radius` automatico, aumentando `Contrast sensitivity` se l’immagine è molto rumorosa;  
 4. Attiva `color_smoothing` solo se si osservano falsi colori sul bordo di petali o ali d’insetto;  
-5. Usa `display blending mask` per verificare che la maschera copra uniformemente i dettagli fini senza lasciare buchi[^dt38-demosaic].
+5. Usa il pulsante di visualizzazione accanto a `Contrast sensitivity` per vedere in quali zone viene applicata la nitidezza[^manual-demosaic].
 
 ## Domande frequenti
 
 ### Problema: Comparsa di false colori (fringing rosso/ciano) su bordi contrastati  
-Attiva `color_smoothing` e verifica che `match greens` sia impostato su `full and local average` (per sensori Bayer). Se persiste, passa a `Markesteijn 1-pass` o `LMMSE`[^manual-demosaic].
+Attiva `color_smoothing` e prova un altro algoritmo (su sensori Bayer, ad esempio `LMMSE` o `VNG4`, più stabili sui pattern problematici; su X-Trans, `Markesteijn 3-pass`). `match greens` riguarda solo alcuni sensori datati[^manual-demosaic].
 
 ### Problema: Immagine “troppo morbida” nonostante capture_sharpen abilitato  
-Controlla che `capture_sharpen` sia effettivamente supportato dall’algoritmo selezionato: `PPG` e `VNG4` **non lo supportano**[^manual-demosaic]. Inoltre, assicurati che `Iterations ≥ 6` e `Radius ≥ 0.4 px`[^dragan-effect].
+Verifica che `capture_sharpen` sia attivo e che il `Radius` non sia troppo basso rispetto al valore calcolato automaticamente (pulsante accanto allo slider; il calcolo funziona meglio con l’immagine intera e non ritagliata)[^manual-demosaic].
 
 ### Problema: Alto consumo CPU e rallentamenti durante l’anteprima  
-Disabilita `color_smoothing`, riduci `Iterations` a **6** per `Markesteijn`, e usa `PPG` solo per anteprime rapide. Su hardware limitato, evita `AMaZE` (il più lento)[^manual-demosaic].
+Disabilita `color_smoothing` e, se necessario, passa a un algoritmo più veloce (PPG è veloce ma generalmente peggiore). Su hardware limitato, evita `AMaZE` (il più lento)[^manual-demosaic].
 
 ## Consigli operativi
 
 !!! tip "Verifica il risultato con zoom 100%"
-    Per valutare la qualità del demosaicing, zooma al 100% (`Alt+1` o il menu di zoom del modulo *navigation*) e osserva i bordi: cerca falsi colori (fringing rosso/ciano) e bordi instabili. Se compaiono alone cromatici, prova a abilitare `color_smoothing` o passa a Markesteijn[^manual-demosaic].
+    Per valutare la qualità del demosaicing, zooma al 100% (`Alt+1` o il menu di zoom del modulo *navigation*) e osserva i bordi: cerca falsi colori (fringing rosso/ciano) e bordi instabili. Se compaiono alone cromatici, prova a abilitare `color_smoothing` o passa a un altro algoritmo (su X-Trans, Markesteijn 3-pass)[^manual-demosaic].
 
 !!! warning "Non combinare capture_sharpen con altri moduli di nitidezza"
     Evita di usare contemporaneamente `capture_sharpen`, `sharpen`, `diffuse or sharpen` e `local contrast`. Questo crea una cascata di effetti cumulativi che distruggono la struttura naturale dell’immagine. Usa `capture_sharpen` *una sola volta*, all’inizio della pipeline[^dragan-effect].
@@ -152,19 +136,16 @@ Disabilita `color_smoothing`, riduci `Iterations` a **6** per `Markesteijn`, e u
 
 Su hardware limitato (es. Mac Mini M4 Pro con GPU integrata), RCD garantisce il miglior rapporto velocità/qualità. Se l’elaborazione è lenta:
 - Disabilita `color_smoothing` (è costoso);
-- Riduci `iterations` a **6** per Markesteijn;
 - Usa `PPG` solo per test rapidi o anteprime[^mac-mini-m4-pro].
 
 ### Preset built-in del modulo demosaic
 
-darktable include preset preconfigurati per casi comuni, accessibili dal menu hamburger del modulo[^manual-demosaic]:
+Il modulo `demosaic` non ha preset di fabbrica. Il manuale suggerisce di creare preset propri, tenendo presenti queste regole[^manual-demosaic]:
 
-| Preset | Quando usarlo | Note |
-|---|---|---|
-| `RCD default` | Uso generale, editing rapido | Basato su RCD con `capture_sharpen` disabilitato |
-| `Markesteijn high-res` | Immagini ad alta risoluzione (≥ 45 MP), macro | `Iterations = 12`, `Radius = 0.5 px`, `Contrast sensitivity = 0.25` |
-| `AMaZE low-noise` | Studio, ISO ≤ 400, massima purezza cromatica | `Radius = 0.45 px`, `Contrast sensitivity = 0.35`, `color_smoothing = disabled` |
-| `LMMSE noisy` | ISO ≥ 6400, immagini con moiré | `LMMSE refine = 8`, `color_smoothing = enabled` |
+- un preset ad applicazione automatica limitato a una specifica fotocamera è sempre sicuro;
+- se un preset creato su un sensore diverso viene applicato a un’immagine con un altro sensore, l’algoritmo viene tradotto: i sensori Bayer ricadono su RCD, gli X-Trans su Markesteijn;
+- per il capture sharpen, imposta `radius` (o `contrast sensitivity`) a zero prima di salvare il preset: sulle altre immagini i valori verranno ricalcolati automaticamente;
+- il capture sharpen non è attivo di default; conviene lasciare `iterations` a 8, e di norma è sicuro applicarlo automaticamente a immagini sotto ISO 1000 (fino a ISO 3200 con un buon sensore a basso rumore).
 
 ## Riferimenti visuali
 

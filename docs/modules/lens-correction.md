@@ -50,12 +50,12 @@ I profili Lensfun dipendono da tre parametri letti dai metadati EXIF:
 
 | Parametro | Range tipico | Default | Funzione |
 |-----------|--------------|---------|----------|
-| **Focal length** | 8–2000 mm | Auto (da EXIF) | Determina intensità di distorsione e TCA; fondamentale per zoom[^dt48-lens-correction] |
-| **Aperture** | f/1.2–f/32 | Auto (da EXIF) | Influenza forza della vignettatura e TCA; molti obiettivi non registrano aperture variabili[^dt48-lens-correction] |
-| **Focal distance** | 0.2 m – ∞ | *Non registrato* (spesso vuoto) | Critico per la vignettatura: impostalo manualmente se il valore è zero o errato[^dt48-lens-correction] |
+| **Focal length** | — | Auto (da EXIF) | Usata per distorsione, TCA e vignettatura; fondamentale per zoom[^dt48-lens-correction] |
+| **Aperture** | — | Auto (da EXIF) | Influenza forza della vignettatura e TCA; molti obiettivi non registrano aperture variabili[^dt48-lens-correction] |
+| **Focal distance** | — | *Non registrato* (spesso vuoto) | Critico per la vignettatura: impostalo manualmente se il valore è zero o errato[^dt48-lens-correction] |
 
-> ✅ **Valore tipico per paesaggio**: `focal distance = ∞`  
-> ✅ **Valore tipico per ritratto**: `focal distance = 1.5–3.0 m`  
+> ✅ **Paesaggio**: `focal distance` all'infinito  
+> ✅ **Ritratto**: distanza reale approssimata del soggetto  
 > ❌ **Non lasciare vuoto**: se manca, la vignettatura sarà inaccurata[^dt48-lens-correction].
 
 ## Parametri principali
@@ -67,7 +67,7 @@ I profili Lensfun dipendono da tre parametri letti dai metadati EXIF:
 | **Target geometry** | `rectilinear`, `fisheye`, `panoramic`, `equirectangular`, `orthographic`, `stereographic`, `equisolid angle`, `Thoby fisheye` | `rectilinear` | Cambia la proiezione dell’immagine: usare `fisheye` per correggere obiettivi fish-eye, `panoramic` per immagini stitched[^dt48-lens-correction] |
 | **Scale** | 0.70–1.50 | Auto | Ridimensiona l’immagine per evitare angoli neri dopo correzione; il pulsante *auto scale* calcola il fattore ottimale[^dt48-lens-correction] |
 | **Mode** | `correct` (default), `distort` | `correct` | In `distort`, inverte gli effetti: simula distorsione di un obiettivo specifico (utile per test o effetti)[^dt48-lens-correction] |
-| **TCA overwrite** | checkbox | disattivato | Abilita i controlli manuali `TCA red` / `TCA blue`[^dt48-lens-correction] |
+| **TCA override** | checkbox | disattivato | Abilita i controlli manuali `TCA red` / `TCA blue`[^dt48-lens-correction] |
 | **TCA red** | -100.0–+100.0 | Auto | Compensa lo shift cromatico del canale rosso; spostalo finché le frange rosse ai bordi non scompaiono[^dt48-lens-correction] |
 | **TCA blue** | -100.0–+100.0 | Auto | Compensa lo shift cromatico del canale blu; spostalo finché le frange blu non scompaiono[^dt48-lens-correction] |
 
@@ -78,7 +78,7 @@ I profili Lensfun dipendono da tre parametri letti dai metadati EXIF:
 
 | Parametro | Range | Default | Funzione |
 |-----------|-------|---------|----------|
-| **Use latest algorithm** | checkbox | disattivato | Abilita l’algoritmo di correzione più recente (richiede ricarica immagine)[^dt48-lens-correction] |
+| **Use latest algorithm** | checkbox | — | Compare solo per immagini con una versione precedente dell’algoritmo *embedded metadata*: attivandola si passa in modo irreversibile al nuovo algoritmo[^dt48-lens-correction] |
 | **Fine-tuning button** | toggle | nascosto | Espande i controlli manuali per distorsione, vignettatura, TCA red/blue e scala immagine[^dt48-lens-correction] |
 
 ### Controlli Manual Vignetting Correction
@@ -106,7 +106,7 @@ Se Lensfun non riconosce correttamente il tuo obiettivo (es. obiettivo terzo pro
 
 ### Correzione per obiettivi anamorfici
 
-Per obiettivi anamorfici, **non usare** `target geometry`. Usa invece il modulo *rotate and perspective* per correggere il rapporto d’aspetto e la distorsione verticale/horizontale separatamente[^dt48-lens-correction].
+Per obiettivi anamorfici, **non usare** `target geometry`. Usa invece il modulo *rotate and perspective* per correggere il rapporto d’aspetto[^dt48-lens-correction].
 
 ### Performance e artefatti
 
@@ -117,7 +117,7 @@ Per obiettivi anamorfici, **non usare** `target geometry`. Usa invece il modulo 
 ### Esempio: Correzione TCA su immagine urbana con skyline nitido  
 *Da [A Dabble in Photography — Lens Correction Workflow](https://www.youtube.com/watch?v=TahuhILulgY&t=240) (timestamp 2:40)*  
 1. Attiva `lens correction` e seleziona `correction method = Lensfun database`  
-2. Imposta `TCA overwrite = on` per sbloccare i controlli manuali  
+2. Imposta `TCA override = on` per sbloccare i controlli manuali  
 3. Zooma al 100% su un edificio con contorno netto contro il cielo  
 4. Regola `TCA red = +12.3` e `TCA blue = -18.7` finché le frange cromatiche ai bordi verticali scompaiono  
 5. Verifica che `mode = correct` e `scale = auto` sia attivo[^dt-yt-comparison]
@@ -136,10 +136,10 @@ Per obiettivi anamorfici, **non usare** `target geometry`. Usa invece il modulo 
 Questo errore compare quando darktable non trova un profilo Lensfun corrispondente alla combinazione esatta di `camera` + `lens` nei metadati EXIF. La soluzione non è modificare i metadati, ma selezionare manualmente un profilo compatibile: apri il menu a tendina `lens`, espandi la voce *“other lenses”*, e scegli il modello più vicino (es. `Canon EF-S 10-22mm f/3.5-4.5 USM` anziché `Canon EF-S 10-22mm f/3.5-4.5 USM II`, se assente). Se nessun profilo funziona, esegui `lensfun-update-data` e verifica la presenza del tuo obiettivo su [lensfun.github.io/lenslist](https://lensfun.github.io/lenslist/)[^dt48-lens-correction].
 
 ### Problema: vignettatura corretta male nonostante EXIF corretti  
-La vignettatura dipende criticamente da `focal distance`, parametro raramente registrato dai sensori. Se il valore è zero o assente, la correzione sarà sistematicamente errata. Imposta manualmente `focal distance = ∞` per paesaggi, `1.5–3.0m` per ritratti, `0.5–1.2m` per macro. Verifica l’effetto attivando la maschera (`mask` accanto a `strength`) e confrontando con l’anteprima senza correzione[^dt48-lens-correction].
+La vignettatura dipende criticamente da `focal distance`, parametro raramente registrato dai sensori. Se il valore è zero o assente, la correzione sarà sistematicamente errata. Imposta manualmente `focal distance` alla distanza reale del soggetto (infinito per i paesaggi). Verifica l’effetto attivando la maschera (`mask` accanto a `strength`) e confrontando con l’anteprima senza correzione[^dt48-lens-correction].
 
 ### Problema: distorsione residua dopo correzione automatica  
-Alcuni obiettivi zoom (es. Tamron 28-75mm f/2.8 G2) mostrano errori residui di distorsione radiale oltre il ±5% a determinate focali. In questi casi, abilita `TCA overwrite` e usa i cursori `distortion` (nella sezione *fine-tuning* per `embedded metadata`) o `distortion` (nel modulo *rotate and perspective* se `lens correction` è disattivato) per affinamenti sub-pixel: valori tipici sono `distortion = +2.1` per under-corrected barrel o `-3.8` per over-corrected pincushion[^dt48-lens-correction].
+Alcuni obiettivi zoom possono mostrare errori residui di distorsione radiale a determinate focali. In questi casi, con il metodo `embedded metadata` usa i cursori di *fine-tuning* (`distortion`), oppure correggi con il modulo *rotate and perspective*; il controllo `TCA override` riguarda solo la TCA con il metodo Lensfun[^dt48-lens-correction].
 
 ## Preset built-in
 

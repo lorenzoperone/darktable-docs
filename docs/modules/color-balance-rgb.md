@@ -1,6 +1,6 @@
 # Bilanciamento colore RGB (color balance rgb)
 
-Il modulo **color balance rgb** è uno strumento avanzato di color grading cinematografico integrato nel flusso scene-referred di darktable. Progettato per operazioni creative e non correttive, si distingue per la sua capacità di manipolare cromaticità, saturazione e luminosità in modo percettivamente uniforme, mantenendo l’intonazione cromatica costante durante le regolazioni [^dt48-color-balance-rgb]. Non è adatto ai principianti: richiede una solida comprensione della teoria del colore e della separazione tra *primary* (correzione neutrale) e *secondary* (stilizzazione creativa) color grading [^dt48-color-balance-rgb].
+Il modulo **color balance rgb** è uno strumento avanzato di color grading cinematografico integrato nel flusso scene-referred di darktable. Pensato per interventi correttivi o creativi, si distingue per la sua capacità di manipolare cromaticità, saturazione e luminosità in modo percettivamente uniforme, mantenendo l’intonazione cromatica costante durante le regolazioni [^dt48-color-balance-rgb]. Non è adatto ai principianti: richiede una solida comprensione della teoria del colore e della separazione tra *primary* (correzione neutrale) e *secondary* (stilizzazione creativa) color grading [^dt48-color-balance-rgb].
 
 !!! info "Non è un sostituto di color calibration"
     Il modulo **color balance rgb** opera *dopo* la calibrazione dell’illuminante e non deve essere utilizzato per rimuovere dominanti cromatiche globali. Questo compito spetta al modulo **color calibration**, che agisce in uno spazio fisicamente coerente con i dati RAW [^dt48-color-balance-rgb].
@@ -11,8 +11,8 @@ Il modulo implementa un’estensione migliorata dello standard ASC CDL (American
 
 Opera principalmente in due spazi colore distinti:
 
-- **Spazio lineare RGB personalizzato**: usato per *chroma*, *contrast*, *vibrance* e *global power*. Garantisce una scala lineare della luminanza e una distribuzione uniforme delle tonalità percettive [^dt48-color-balance-rgb].
-- **Spazio JzAzBz o darktable UCS**: usato per *saturation* e *brilliance*. Fornisce una gestione percettivamente accurata della cromaticità, correggendo effetti come l’Helmholtz-Kohlrausch (colore vivido che appare più luminoso) [^dt48-color-balance-rgb].
+- **Spazio lineare RGB personalizzato**: usato per i controlli *4 ways*, *chroma*, *vibrance* e *contrast*. Garantisce una scala lineare della luminanza e una distribuzione uniforme delle tonalità percettive [^dt48-color-balance-rgb].
+- **Spazio JzAzBz o darktable UCS**: usato per *saturation* e *brilliance*. Fornisce una gestione percettivamente accurata della cromaticità; delle due formule, solo *darktable UCS (2022)* tiene conto dell’effetto Helmholtz-Kohlrausch (colore vivido che appare più luminoso) [^dt48-color-balance-rgb].
 
 Il modulo produce un output scene-referred, ma può delinearizzare il segnale se abilitati `contrast` o `power`. In uscita, esegue un *soft saturation clipping* a tonalità costante per riportare i colori fuori gamut (es. Rec. 2020) verso valori validi, senza generare artefatti cromatici [^dt48-color-balance-rgb].
 
@@ -26,74 +26,70 @@ flowchart TD
 ```
 
 !!! tip "Posizione nella pipeline"
-    `color balance rgb` si aspetta dati scene-referred lineari [^dt48-color-balance-rgb]: nel pixelpipe si trova sempre *dopo* `color calibration` e *prima* del tone mapper (AGX/Filmic RGB/Sigmoid). Puoi regolarlo in qualsiasi momento, ma la sua posizione è fissa.
+    `color balance rgb` si aspetta dati scene-referred lineari [^dt48-color-balance-rgb]: nell’ordine predefinito della pipeline si trova *dopo* `color calibration` e *prima* del tone mapper (AGX/Filmic RGB/Sigmoid). Puoi regolarlo in qualsiasi momento.
 
 ### Passo 1: Scegliere il profilo di partenza
 
 darktable fornisce preset preconfigurati nella sezione *Presets* del modulo:
 
-- **basic colorfulness|standard**: impostazione neutrale, ottimale per iniziare [^dt48-color-balance-rgb][^agx-guide]
-- **creative|teal-orange**: base per lo stile cinematografico “Teal & Orange” [^dt48-color-balance-rgb]
-- **monochrome|high-contrast**: ottimizzato per immagini in bianco e nero [^dt48-color-balance-rgb]
+- **basic colorfulness | standard**: impostazione neutrale, ottimale per iniziare [^dt48-color-balance-rgb][^agx-guide]
+- **basic colorfulness | natural skin**, **vibrant colors**, **legacy**: varianti dello stesso gruppo (vedi *Tabella preset built-in*) [^dt48-color-balance-rgb]
 
 ### Passo 2: Regolazione globale (scheda Master)
 
-Inizia sempre dalla scheda **Master**, dove i controlli agiscono sull’intera immagine:
+Inizia dalla scheda **Master**, che raccoglie hue shift, vibrance, contrast e i controlli globali (e per maschera tonale) di chroma, saturation e brilliance:
 
-- **Hue shift**: rotazione globale della cromaticità su piano CIE, a luminanza e croma costanti. Utile per correggere spill di luce o cambiare rapidamente il colore di un oggetto.  
+- **Hue shift**: rotazione di tutti i colori sul piano della cromaticità, a luminanza e croma costanti. Utile per correggere spill di luce colorata o cambiare rapidamente il colore di un oggetto; di solito è meglio applicarlo localmente con le maschere.  
   - *Range*: −180° a +180°  
-  - *Default*: 0.0°  
-  - *Valore tipico*: ±5–15° per correzioni fini [^dt48-color-balance-rgb]
+  - *Default*: 0.0° [^dt48-color-balance-rgb]
 
 - **Global vibrance**: aumenta la cromaticità dei colori a bassa croma, preservando quelli già saturi. Ideale per ravvivare tonalità neutre senza esagerare nei rossi o blu.  
   - *Range*: −100% a +100%  
-  - *Default*: 0.0%  
-  - *Valore tipico*: +20%–+45% per immagini piatte [^dt48-color-balance-rgb]
+  - *Default*: 0.0% [^dt48-color-balance-rgb]
 
-- **Contrast**: modifica la luminanza lungo una curva S, con punto di fulcro regolabile (vedi scheda *Masks*).  
+- **Contrast**: modifica la luminanza a tonalità e croma costanti, con un punto di fulcro regolabile (vedi scheda *Masks*, `contrast gray fulcrum`).  
   - *Range*: −100% a +100%  
-  - *Default*: 0.0%  
-  - *Valore tipico*: +15%–+35% per impatto visivo moderato [^dt48-color-balance-rgb]
+  - *Default*: 0.0% [^dt48-color-balance-rgb]
 
 !!! warning "Contrast ≠ Exposure"
     Il controllo `contrast` non è equivalente all’esposizione: agisce sulla pendenza della curva luminosa, non sul livello assoluto. Un valore positivo amplifica la distanza tra zone chiare e scure *intorno al fulcro*, non illumina l’intera immagine [^dt48-color-balance-rgb].
 
 ### Passo 3: Affinamento tonale (scheda 4 Ways)
 
-La scheda **4 Ways** permette regolazioni separate per ombre, mezzi toni e luci, usando coordinate indipendenti (luminanza, tonalità, croma):
+La scheda **4 Ways** contiene quattro gruppi di controlli (*global offset*, *shadows lift*, *highlights gain*, *global power*); ciascuno ha tre cursori: luminance, hue e chroma. Il colore dei mezzi toni è calcolato indirettamente dalle maschere di ombre e luci:
 
-| Sezione | Equivalente CDL | Funzione | Range tipico | Default |
+| Sezione | Equivalente CDL | Funzione | Range dei cursori | Default |
 |---------|----------------|----------|--------------|---------|
-| **Global offset** | Offset | Aggiunge un valore RGB costante (come un black offset) | −1.0 a +1.0 | 0.0 |
-| **Shadows lift** | Lift | Moltiplica i pixel mascherati nelle ombre | 0.0 a 2.0 | 1.0 |
-| **Highlights gain** | Slope | Moltiplica i pixel mascherati nelle luci | 0.0 a 2.0 | 1.0 |
-| **Global power** | Power | Applica un esponente RGB; richiede normalizzazione tramite `white fulcrum` | 0.1 a 3.0 | 1.0 |
+| **Global offset** | Offset | Aggiunge un valore RGB costante a tutti i pixel (come il black offset di exposure); non usa maschere | luminance −100% a +100%, chroma 0% a 100%, hue 0° a 360° | 0 |
+| **Shadows lift** | Lift (implementato in modo diverso) | Moltiplica per un valore RGB costante i pixel mascherati dalla maschera ombre | idem | 0 |
+| **Highlights gain** | Slope | Moltiplica per un valore RGB costante i pixel mascherati dalla maschera luci | idem | 0 |
+| **Global power** | Power | Applica un esponente RGB costante; non è mascherato e richiede normalizzazione tramite `white fulcrum` | idem | 0 |
 
-!!! tip "Perché usare ‘lift/gain’ invece di ‘offset/gain’?"
-    Le operazioni `lift` e `gain` sono moltiplicative, quindi mantengono meglio la relazione proporzionale tra canali e riducono il rischio di dominanti cromatiche indesiderate rispetto alle addizioni lineari [^dt48-color-balance-rgb].
+!!! tip "Offset, lift e gain"
+    `global offset` aggiunge un valore costante a tutti i pixel senza maschere, mentre `lift` e `gain` moltiplicano i pixel selezionati rispettivamente dalle maschere ombre e luci [^dt48-color-balance-rgb]. Ogni cursore *hue* ha un selettore che calcola il colore opposto della zona scelta: utile per annullare una dominante.
 
 ## Parametri principali
 
 | Parametro | Range | Default | Descrizione |
 |-----------|--------|---------|-------------|
-| **Hue shift** | −180° to +180° | 0.0° | Rotazione della cromaticità su piano CIE. Usa la pipetta per selezionare l’opposto cromatico di una dominante [^dt48-color-balance-rgb]. |
+| **Hue shift** | −180° to +180° | 0.0° | Rotazione dei colori sul piano della cromaticità a luminanza e croma costanti; di solito meglio applicata localmente con le maschere [^dt48-color-balance-rgb]. |
 | **Global vibrance** | −100% to +100% | 0.0% | Aumenta la croma dei colori a bassa croma, evitando di sovraccaricare quelli già saturi [^dt48-color-balance-rgb]. |
 | **Contrast** | −100% to +100% | 0.0% | Curva S sulla luminanza, centrata sul `contrast gray fulcrum`. Valori positivi aumentano il contrasto, negativi lo riducono [^dt48-color-balance-rgb]. |
 | **Global chroma** | −100% to +100% | 0.0% | Modifica la croma linearmente (non percettivamente). Utile per correzioni tecniche precise [^dt48-color-balance-rgb]. |
 | **Global saturation** | −100% to +100% | 0.0% | Modifica la saturazione in spazio JzAzBz o darktable UCS. Preserva l’intonazione cromatica [^dt48-color-balance-rgb]. |
-| **Global brilliance** | −100% to +100% | 0.0% | Modifica simultaneamente luminanza e croma in direzione ortogonale alla saturazione: simula un cambio di esposizione percettiva [^dt48-color-balance-rgb]. |
+| **Global brilliance** | −100% to +100% | 0.0% | Modifica simultaneamente luminanza e croma in direzione ortogonale alla saturazione: simula un cambio di esposizione percettiva; valori oltre ±20% rischiano di creare artefatti [^dt48-color-balance-rgb]. |
 
 ## Parametri avanzati (scheda Masks)
 
 La scheda **Masks** contiene controlli fondamentali per la precisione del grading:
 
-| Parametro | Funzione | Valore tipico | Fonte |
+| Parametro | Funzione | Range / default | Fonte |
 |-----------|----------|----------------|-------|
-| **Shadows fall-off** | Controlla la morbidezza della transizione della maschera ombre | 0.10 to 0.50 | [^dt48-color-balance-rgb] |
-| **Mask middle-gray fulcrum** | Luminanza centrale (50% opacità) per tutte e tre le maschere | 0.18 to 0.22 (18–22%) | [^dt48-color-balance-rgb] |
-| **Highlights fall-off** | Controlla la morbidezza della transizione della maschera luci | 0.10 to 0.50 | [^dt48-color-balance-rgb] |
-| **White fulcrum** | Punto di riferimento per la normalizzazione di `global power` | 1.0 to 10.0 EV | [^dt48-color-balance-rgb] |
-| **Contrast gray fulcrum** | Punto neutro della curva `contrast`: lasciato inalterato | 0.1845 (18.45%) | [^dt48-color-balance-rgb] |
+| **Shadows fall-off** | Controlla la morbidezza della transizione della maschera ombre | 0%–300%, default 100% | [^dt48-color-balance-rgb] |
+| **Mask middle-gray fulcrum** | Luminanza in cui tutte e tre le maschere hanno il 50% di opacità | 0%–100%, default 18.45% | [^dt48-color-balance-rgb] |
+| **Highlights fall-off** | Controlla la morbidezza della transizione della maschera luci | 0%–300%, default 100% | [^dt48-color-balance-rgb] |
+| **White fulcrum** | Punto di bianco in EV, usato per normalizzare `global power` e i livelli di luminosità | −16 a +16 EV, default 0 EV | [^dt48-color-balance-rgb] |
+| **Contrast gray fulcrum** | Punto neutro della curva `contrast`: lasciato inalterato | default 18.45% (di norma intorno a 18–20%) | [^dt48-color-balance-rgb] |
 | **Saturation formula** | Algoritmo di saturazione: `JzAzBz (2021)` o `darktable UCS (2022)` | `darktable UCS (2022)` | [^dt48-color-balance-rgb] |
 
 !!! info "Perché darktable UCS è preferibile"
@@ -108,34 +104,34 @@ Il modulo include un sistema di protezione automatica del gamut:
 
 ## Consigli pratici per migranti da Lightroom/Photoshop
 
-- ✅ **Sostituisci “Vibrance” con `global vibrance`**: funziona esattamente come in Lightroom, ma con maggiore coerenza cromatica.
-- ✅ **Sostituisci “Split Toning” con `hue shift` + maschere tonali**: usa la pipetta per trovare l’opposto cromatico di una dominante, poi applica `shadows lift` o `highlights gain` per bilanciare.
-- ❌ **Non usare `global saturation` come “Saturation” di LR**: è più aggressivo e percettivamente diverso. Preferisci `global vibrance` per regolazioni generali.
+- ✅ **Sostituisci “Vibrance” con `global vibrance`**: dà priorità ai colori a bassa croma senza esagerare nei pixel già molto colorati.
+- ✅ **Sostituisci “Split Toning” con `hue shift` + maschere tonali**: usa la pipetta dei cursori *hue* (scheda 4 ways) per trovare l’opposto cromatico di una dominante, poi applica `shadows lift` o `highlights gain` per bilanciare.
+- ⚠️ **`global saturation` non equivale a “Saturation” di LR**: agisce in uno spazio percettivo a tonalità costante. Per regolazioni generali puoi preferire `global vibrance`.
 - ⚠️ **Attenzione al `global power`**: richiede sempre la regolazione di `white fulcrum` per evitare compressioni asimmetriche. Usa `highlights gain` per interventi più intuitivi [^dt48-color-balance-rgb].
 
 !!! tip "Workflow per immagini in bianco e nero"
-    Anche in B/N, `color balance rgb` è potente: usa `shadows lift` per schiarire le ombre senza perdere profondità, `highlights gain` per definire i riflessi, e `hue shift` per controllare la tonalità del grigio (es. spostare i blu verso il viola per un look più freddo) [^dt48-color-balance-rgb].
+    Anche in B/N, `color balance rgb` è potente: usa `shadows lift` per schiarire le ombre senza perdere profondità, `highlights gain` per definire i riflessi, e `hue shift` per controllare la tonalità del grigio. Nota: `global chroma` a −100% non produce un vero monocromatico (resta una leggera dominante) [^dt48-color-balance-rgb].
 
 ### Esempio: Bilanciamento cromatico su foto notturna con illuminazione mista  
 *Da [ENG] Darktable landscape edit with AI (OERXOFz9lEo) (timestamp 12:30)*  
 1. Attiva `color balance rgb` (nella pipeline si trova dopo `color calibration` e prima di AGX).  
-2. Nella scheda **Master**, imposta `hue shift = +6.2°` per neutralizzare una dominante arancione da lampade stradali.  
+2. Nella scheda **Master**, regola `hue shift` per neutralizzare una dominante arancione da lampade stradali.  
 3. Nella scheda **4 Ways**, regola `shadows lift` con una `hue` verso il magenta e una `chroma` bassa per attenuare il verde nelle ombre (la `chroma` dei controlli 4 ways non è mai negativa: per correggere una dominante si sposta la tinta verso il colore opposto).  
-4. Nella scheda **Masks**, regola `mask middle-gray fulcrum = 0.20` per allineare il punto di separazione ombre/luci con la scena reale [^OERXOFz9lEo-1230].
+4. Nella scheda **Masks**, regola `mask middle-gray fulcrum` per allineare il punto di separazione ombre/luci con la scena reale [^OERXOFz9lEo-1230].
 
 ### Esempio: Stile “Teal & Orange” su ritratto in esterno  
 *Da [ENG] darktable Full edit #1 (DzdGL30lYjU) (timestamp 1513s)*  
-1. Carica il preset **creative|teal-orange**, che imposta `hue shift = −27°`, `global saturation = +12%`, `global vibrance = +28%`.  
-2. Nella scheda **4 Ways**, imposta `highlights gain` → `hue = −32°`, `chroma = +15%` per intensificare il teal nelle luci.  
-3. Imposta `shadows lift` → `hue = +18°`, `chroma = +22%` per accentuare l’orange nelle ombre.  
-4. Regola `shadows fall-off = 0.32` e `highlights fall-off = 0.28` per ottenere transizioni naturali [^DzdGL30lYjU-1513s].
+1. Parti da zero o da un preset *basic colorfulness* (non esiste un preset nativo teal-orange).  
+2. Nella scheda **4 Ways**, imposta `highlights gain` con una `hue` verso il teal e una `chroma` moderata per intensificare il teal nelle luci.  
+3. Imposta `shadows lift` con una `hue` verso l’orange e una `chroma` moderata per accentuare l’orange nelle ombre.  
+4. Regola `shadows fall-off` e `highlights fall-off` per ottenere transizioni naturali [^DzdGL30lYjU-1513s].
 
 ### Esempio: Controllo preciso della tonalità del grigio in B/N  
 *Da [ENG] Full b&w edits in darktable (f9szYMJ9wYo) (timestamp 05:45)*  
 1. Disattiva `global saturation` e `global vibrance`; usa solo `hue shift` e `global chroma`.  
-2. Imposta `hue shift = −12.5°` per spostare i toni freddi (blu/viola) verso il neutro.  
-3. Nella scheda **4 Ways**, imposta `mid-tones` → `hue = −4.3°`, `luminance = +3.1%` per chiarire i dettagli della pelle.  
-4. Usa `global chroma = −5%` per ridurre leggermente la croma residua e garantire una conversione puramente tonale [^f9szYMJ9wYo-0545].
+2. Regola `hue shift` per spostare i toni freddi (blu/viola) verso il neutro.  
+3. Nella scheda **4 Ways**, regola `global power` (luminance) per intervenire sui mezzi toni, ad esempio per chiarire i dettagli della pelle.  
+4. Riduci leggermente `global chroma` per ridurre la croma residua (a −100% resta comunque una leggera dominante) [^f9szYMJ9wYo-0545].
 
 ## Tabella preset built-in
 
@@ -153,13 +149,13 @@ Per altri look (teal & orange, bianco e nero, ecc.) non esistono preset nativi: 
 ## Domande frequenti
 
 ### Problema: `global power` genera clipping asimmetrico nelle luci  
-Se `global power` viene applicato senza regolare `white fulcrum`, il segnale viene normalizzato rispetto a un valore errato (default 0 EV), causando compressioni non bilanciate. La soluzione è usare la pipetta accanto a `white fulcrum` per selezionare una zona chiara ma non bruciata, oppure impostare manualmente `white fulcrum = 4.2 EV` per una scena con sole diretto [^dt48-color-balance-rgb].
+Se `global power` viene applicato senza regolare `white fulcrum`, il segnale viene normalizzato rispetto al valore di default (0 EV), e possono comparire artefatti nei moduli a valle (ad esempio la ricostruzione delle alte luci di filmic rgb). La soluzione è usare la pipetta accanto a `white fulcrum` per selezionare una zona chiara ma non bruciata [^dt48-color-balance-rgb].
 
 ### Problema: `hue shift` non sembra avere effetto su immagini in B/N  
-Questo avviene perché `hue shift` opera su coordinate cromatiche (CIE u′v′ o JzAzBz), che richiedono almeno una minima quantità di croma per essere visibili. Per immagini monocromatiche, prima applica `global chroma = +3%` per introdurre una base di croma manipolabile, quindi `hue shift` [^f9szYMJ9wYo-0545].
+Questo avviene perché `hue shift` ruota i colori sul piano della cromaticità a croma costante: senza croma non c’è nulla da ruotare. Per immagini monocromatiche, prima aggiungi un po’ di `global chroma` per introdurre una base di croma manipolabile, quindi `hue shift` [^f9szYMJ9wYo-0545].
 
 ### Problema: `global saturation` fa apparire i colori “artificiali”  
-`global saturation` opera in spazio JzAzBz, che non compensa l’effetto Helmholtz-Kohlrausch. La soluzione è passare a `darktable UCS (2022)` nella scheda **Masks**, che bilancia la percezione di luminosità e croma, rendendo i colori più naturali anche a valori alti (+40%) [^dt48-color-balance-rgb].
+Con la formula `JzAzBz (2021)`, che non tiene conto dell’effetto Helmholtz-Kohlrausch, `global saturation` può dare colori “artificiali”. Passa a `darktable UCS (2022)` nella scheda **Masks** (è già il default dei nuovi preset *basic colorfulness*, tranne *legacy*), che tiene conto di quell’effetto e ha una mappatura del gamut più accurata ed efficiente [^dt48-color-balance-rgb].
 
 ## Riferimenti visuali
 

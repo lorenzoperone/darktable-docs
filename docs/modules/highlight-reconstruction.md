@@ -3,7 +3,7 @@
 Il modulo **highlight reconstruction** è il primo modulo della pipeline di elaborazione in darktable dedicato al recupero delle informazioni cromatiche nelle zone *clippate* — ovvero dove uno o più canali RGB hanno raggiunto il valore massimo registrabile dal sensore o dal file RAW. A differenza dei moduli di tone mapping (come AGX o Filmic RGB), che operano su dati già bilanciati e profilati, **highlight reconstruction agisce molto precocemente**, dopo `white balance` ma prima di `demosaic`, `input color profile` e `color calibration`, su un segnale ancora grezzo e privo di significato cromatico definito [^dt48-highlight].
 
 !!! info "Posizione critica nella pipeline"
-    Il modulo si trova subito dopo `white balance` e prima di `demosaic` (e quindi di `input color profile`). Questa posizione è fondamentale: poiché non esiste ancora un concetto di "bianco" o "colore" ben definito, i metodi di ricostruzione devono basarsi esclusivamente su gradienti spaziali e rapporti tra pixel adiacenti — non su valori cromatici assoluti [^dt48-highlight].
+    Il modulo si trova subito dopo `white balance` e prima di `demosaic` (e quindi di `input color profile`). Questa posizione è fondamentale: poiché non esiste ancora un concetto di "bianco" o "colore" ben definito, i metodi di ricostruzione usano i canali non clippati e/o i pixel adiacenti per ricostruire il dato mancante [^dt48-highlight].
 
 ## Panoramica
 
@@ -16,11 +16,11 @@ Il modulo offre **cinque metodi principali**, ciascuno con un diverso compromess
 | **inpaint opposed** (default) | Ricostruisce pixel clippati usando la media dei pixel adiacenti *non clippati* nello stesso canale. | La maggior parte delle immagini, soprattutto con aree clippate piccole e omogenee. Rapido e affidabile. | [^dt48-highlight] |
 | **segmentation based** | Identifica regioni clippate come “segmenti” separati e stima il colore corretto analizzando i rapporti cromatici dei pixel circostanti, scartando quelli troppo scuri o su bordi. | Aree clippate ampie e strutturate (es. cieli, finestre, superfici lucide). Più accurato di `inpaint opposed` ma più lento. | [^dt48-highlight] |
 | **guided laplacians** | Algoritmo multi-scala che propaga gradienti e dettagli da regioni valide in quelle clippate, senza fare ipotesi sul colore. Usa rumore Poisson per mascherare la differenza di texture. | Spotlights, riflessi speculari, aree clippate fino a ~256 px (a risoluzione RAW). Massima coerenza visiva, ma computazionalmente pesante. | [^dt48-highlight] |
-| **clip highlights** | Forza il clipping di tutti i canali al livello del canale più basso (es. se G=1.0, R e B vengono troncati a 1.0). | Oggetti naturalmente desaturati (nubi, marmo, neve) dove la perdita di colore è accettabile. | [^dt48-highlight] |
+| **clip highlights** | Forza il clipping di tutti i pixel al white level, cioè i canali rimanenti vengono troncati al punto di clipping del canale clippato (es. R e B al punto di clipping di G). | Oggetti naturalmente desaturati (es. nubi) dove la perdita di colore è accettabile. | [^dt48-highlight] |
 | **reconstruct in LCh** | Analizza blocchi di sensori (3 pixel per Bayer, 8 per X-Trans) e ricostruisce in spazio LCh: preserva luminanza ma rende le alte luci monochrome. | Immagini con curve base ad alto contrasto che già desaturano naturalmente le luci. | [^dt48-highlight] |
 
 !!! warning "Limiti fondamentali"
-    Nessun metodo può “recuperare magicamente” dati persi. La ricostruzione è sempre un'**inferenza plausibile**, non un ripristino fisico. Come sottolineato nel manuale ufficiale: *"think of this method more as a way to 'disguise' clipped areas with something plausible, rather than a way to 'magically' repair them"* [^dt48-highlight].
+    La ricostruzione è sempre un'**inferenza plausibile**, non un ripristino fisico. A proposito di `segmentation based`, il manuale ufficiale sottolinea: *"think of this method more as a way to 'disguise' clipped areas with something plausible, rather than a way to 'magically' repair them"* [^dt48-highlight].
 
 ## Flusso di lavoro consigliato
 
@@ -37,7 +37,7 @@ Il parametro **clipping threshold** definisce il valore oltre il quale un pixel 
 
 - Clicca sull’icona accanto allo slider per visualizzare la **maschera di clipping** (aree rosse = clippate).
 - Se la maschera non corrisponde all’avviso RAW overexposed (visualizzato premendo `O`), aggiusta il threshold [^dt48-highlight].
-- Valori tipici: `0.995`–`0.999` (per RAW lineari), ma può variare da `0.97` (sensori rumorosi) a `0.9999` (sensori ad alta precisione) [^dt48-highlight].
+- Per regolarlo con precisione: usa `exposure` per verificare che nessuna alta luce sia clippata nell'istogramma, poi alza la soglia finché le alte luci non sono più bianche e riabbassala lentamente fino a un risultato accettabile [^dt48-highlight].
 
 ### Passo 2: Scelta del metodo
 
@@ -51,41 +51,41 @@ Per la maggior parte degli utenti, **inpaint opposed** è sufficiente. Passa a m
 
 ### Passo 3: Ottimizzazione guided laplacians (se usato)
 
-Questo metodo richiede regolazioni precise per bilanciare qualità e prestazioni:
+I valori predefiniti danno in genere risultati ragionevoli; i controlli seguenti servono per affinare il compromesso tra qualità e prestazioni (intervalli e default dal codice sorgente di darktable 5.6.2):
 
 | Parametro | Range | Default | Descrizione | Fonte |
 |-----------|--------|---------|-------------|-------|
-| **noise level** | 0.0 – 1.0 | 0.05 | Aggiunge rumore Poisson per mimare il rumore fotonico reale. Utile per nascondere la “troppa pulizia” delle aree ricostruite. | [^dt48-highlight] |
-| **iterations** | 1 – 10 | 3 | Ogni iterazione migliora la coerenza del gradiente, ma raddoppia il tempo di calcolo. Usa 3–5 per la maggior parte dei casi; evita >7 se non strettamente necessario. | [^dt48-highlight] |
+| **noise level** | 0.0 – 0.5 | 0.00 | Aggiunge rumore Poisson per mimare il rumore fotonico reale. Utile per nascondere la “troppa pulizia” delle aree ricostruite. | [^dt48-highlight] |
+| **iterations** | 1 – 256 | 30 | Ogni nuova iterazione affina la ricostruzione precedente ma rallenta il modulo: aumenta gradualmente solo se resta del magenta. | [^dt48-highlight] |
 | **inpaint a flat color** | 0% – 100% | 0% | Abilita un “trucco” per accelerare la rimozione del magenta in grandi aree clippate. **Usa con cautela**: può causare contaminazione cromatica (es. cielo blu che “sanguina” in una nuvola bianca). | [^dt48-highlight] |
-| **diameter of the reconstruction** | 64 – 1024 px | 256 px | Scala massima utilizzata dall’algoritmo. Imposta a ~2× il diametro dell’area clippata più grande. Non superare 512 px: oltre, il tempo sale esponenzialmente e i risultati peggiorano. | [^dt48-highlight] |
+| **diameter of the reconstruction** | menu: da 2 px a 4096 px (potenze di 2) | 128 px | Scala massima utilizzata dall’algoritmo. Imposta a circa 2× il diametro dell’area clippata più grande. Valori grandi aumentano memoria e tempi (le voci da 128 px in su sono etichettate come lente) e possono introdurre colori estranei. | [^dt48-highlight] |
 
 !!! tip "Workflow ibrido consigliato"
-    Per aree clippate molto estese (>512 px), combina i metodi: usa `guided laplacians` con `diameter = 512` per il 90% del lavoro, poi attiva la ricostruzione integrata in `filmic rgb` (scheda *Reconstruct*) per completare il resto. Questo dà risultati simili con tempi di rendering gestibili [^dt48-highlight].
+    Per aree clippate molto estese (molto grandi), combina i metodi: usa `guided laplacians` con un `diameter` elevato per la parte principale del lavoro, poi attiva la ricostruzione integrata in `filmic rgb` (scheda *Reconstruct*) per completare il resto. Questo dà risultati simili con tempi di rendering gestibili [^dt48-highlight].
 
 ## Parametri principali
 
 | Parametro | Range | Default | Descrizione | Fonte |
 |-----------|--------|---------|-------------|-------|
 | **method** | `inpaint opposed`, `segmentation based`, `guided laplacians`, `clip highlights`, `reconstruct in LCh`, `reconstruct color` | `inpaint opposed` | Algoritmo di ricostruzione. | [^dt48-highlight] |
-| **clipping threshold** | 0.0001 – 0.9999 | Variabile per fotocamera | Valore di soglia oltre il quale un pixel è considerato clippato. | [^dt48-highlight] |
-| **combine** (solo `segmentation based`) | 0 – 100 | 20 | Raggio entro cui segmenti vicini vengono uniti. Aumenta per oggetti continui (es. un muro), riduci per oggetti separati (es. foglie singole). | [^dt48-highlight] |
-| **candidating** (solo `segmentation based`) | 0 – 100 | 50 | Bilancia tra analisi segmentale (valori alti) e `inpaint opposed` (valori bassi). Visualizza i candidati cliccando sul pulsante accanto. | [^dt48-highlight] |
-| **rebuild** (solo `segmentation based`) | `small`, `large`, `flat small`, `flat large`, `generic` | `generic` | Strategia di ricostruzione per segmenti con *tutti i canali clippati*. `flat` ignora dettagli fini (es. fili, rami); `generic` sceglie automaticamente. | [^dt48-highlight] |
+| **clipping threshold** | 0.0 – 2.0 | 1.0 | Valore di soglia oltre il quale un pixel è considerato clippato. | [^dt48-highlight] |
+| **combine** (solo `segmentation based`) | 0 – 8 | 2 | Raggio entro cui segmenti vicini vengono uniti. Aumenta per oggetti continui (es. un muro), riduci per oggetti separati (es. foglie singole). | [^dt48-highlight] |
+| **candidating** (solo `segmentation based`) | 0 – 100 % | 40 % | Bilancia tra analisi segmentale (valori alti) e `inpaint opposed` (valori bassi). Visualizza i candidati cliccando sul pulsante accanto. | [^dt48-highlight] |
+| **rebuild** (solo `segmentation based`) | `off`, `generic`, `flat generic`, `small segments`, `large segments`, `flat small segments`, `flat large segments` | `off` | Strategia di ricostruzione per segmenti con *tutti i canali clippati*. `flat` ignora dettagli fini (es. fili, rami); `generic` sceglie automaticamente. | [^dt48-highlight] |
 
 ## Parametri avanzati (guided laplacians)
 
 | Parametro | Funzione | Valore tipico | Fonte |
 |-----------|----------|----------------|-------|
-| **noise level** | Maschera la differenza di texture tra zona ricostruita e originale. | `0.03`–`0.08` (ISO medio-alto) | [^dt48-highlight] |
-| **iterations** | Numero di passaggi per affinare la propagazione del gradiente. | `1`–`256` (default `30`) | [^dt48-highlight] |
-| **inpaint a flat color** | “Booster” per rimuovere magenta in grandi aree. | `0%` (disattivato di default); `20%`–`40%` solo se necessario | [^dt48-highlight] |
-| **diameter of the reconstruction** | Dimensione massima della scala usata. | `256` px (per aree <128 px); `512` px (massimo raccomandato) | [^dt48-highlight] |
+| **noise level** | Maschera la differenza di texture tra zona ricostruita e originale. | utile ad ISO alti; default `0.00` | [^dt48-highlight] |
+| **iterations** | Numero di passaggi per affinare la propagazione del gradiente. | `1`–`256` (default `30`); aumenta gradualmente | [^dt48-highlight] |
+| **inpaint a flat color** | “Booster” per rimuovere magenta in grandi aree. | `0%` (default); aumenta solo se necessario | [^dt48-highlight] |
+| **diameter of the reconstruction** | Dimensione massima della scala usata. | `128` px (default); circa 2× l'area clippata più grande | [^dt48-highlight] |
 
 !!! warning "Parametri da evitare senza motivo"
-    - **`diameter of the reconstruction` > 512 px**: rallenta drasticamente il rendering e introduce artefatti (colori estranei, dettagli non pertinenti). | [^dt48-highlight] |
-    - **`inpaint a flat color` > 40%**: aumenta il rischio di contaminazione cromatica. | [^dt48-highlight] |
-    - **`iterations` > 7**: guadagno minimo in qualità vs costo computazionale elevatissimo. | [^dt48-highlight] |
+    - **`diameter of the reconstruction` molto grande**: rallenta drasticamente il rendering e può introdurre colori o dettagli estranei [^dt48-highlight].
+    - **`inpaint a flat color` alto**: può produrre bordi non uniformi e colori estranei [^dt48-highlight].
+    - **`iterations` molto alte**: ogni iterazione costa prestazioni [^dt48-highlight].
 
 ## Interazione con Filmic RGB
 
@@ -120,7 +120,7 @@ In pratica:
 1. Carica l’immagine RAW e verifica che `raw black/white point` sia configurato correttamente per la fotocamera (Nikon Z5 II).  
 2. Applica `white balance auto`: l’istogramma mostra una forte predominanza di verde, confermando che il bilanciamento è essenziale prima della ricostruzione.  
 3. Attiva `highlight reconstruction` e seleziona `segmentation based`.  
-4. Imposta `clipping threshold = 0.995`, `combine = 45`, `candidating = 70` per privilegiare l’analisi segmentale su un cielo stratificato.  
+4. Imposta `clipping threshold = 0.995`, `combine = 4`, `candidating = 70` per privilegiare l’analisi segmentale su un cielo stratificato.  
 5. Clicca sul pulsante accanto a `combine`: la visualizzazione mostra i contorni dei segmenti nuvolosi uniti coerentemente.  
 6. Usa `rebuild = flat large` per ignorare i dettagli sottili (es. fili elettrici) e ottenere una transizione morbida tra nuvole e cielo.
 
@@ -135,23 +135,17 @@ In pratica:
 ## Domande frequenti
 
 ### Problema: Il modulo non rileva alcun clipping nonostante l’avviso `RAW overexposed` sia attivo  
-Ciò indica che il `clipping threshold` è troppo alto per il sensore. Riducilo progressivamente da `0.999` a `0.995`; per sensori Canon CR3 o Sony ARW con alto rumore, prova `0.985`–`0.992`. Verifica anche che `raw black/white point` sia configurato correttamente nelle preferenze: un white point errato falsa la soglia di saturazione [^dt48-highlight].
+Ciò indica che il `clipping threshold` è troppo alto per il sensore. Riducilo progressivamente fino a ottenere una maschera coerente con l'avviso. Verifica anche che `raw black/white point` sia configurato correttamente nelle preferenze: un white point errato falsa la soglia di saturazione [^dt48-highlight].
 
 ### Problema: Dopo `guided laplacians`, compaiono artefatti cromatici su bordi netti (es. orizzonte contro cielo)  
 Questo è dovuto a una `diameter of the reconstruction` troppo grande. Riducila a `128` o `256` px e abilita `inpaint a flat color = 20%` solo per quel segmento. Se persiste, sostituisci il modulo con `segmentation based` e usa `rebuild = flat large` per smorzare i gradienti [^dt48-highlight].
 
 ### Problema: `reconstruct color` genera pattern “a labirinto” su sfondi ad alto contrasto  
-Questo comportamento è documentato come limite intrinseco del metodo [^dt48-highlight]. Disattivalo immediatamente e passa a `segmentation based` con `candidating = 30` (per privilegiare `inpaint opposed`) oppure a `guided laplacians` con `iterations = 4` e `noise level = 0.04`. Evita di usare `reconstruct color` su immagini con foreground ben delineato davanti a background sovraesposto [^dt48-highlight].
+Questo comportamento è documentato come limite intrinseco del metodo [^dt48-highlight]. Disattivalo immediatamente e passa a `segmentation based` con `candidating = 30%` (per privilegiare `inpaint opposed`) oppure a `guided laplacians` con `iterations = 4` e `noise level = 0.04`. Evita di usare `reconstruct color` su immagini con foreground ben delineato davanti a background sovraesposto [^dt48-highlight].
 
 ## Preset built-in
 
-Il modulo non include preset preconfigurati nel codice sorgente, ma alcuni workflow comuni sono documentati nei tutorial ufficiali come configurazioni ricorrenti:
-
-| Preset | Quando usarlo | Note |
-|---|---|---|
-| `Fast recovery (Bayer)` | Fotografie di paesaggio con piccole aree clippate (finestre, lampade) | `method = inpaint opposed`, `clipping threshold = 0.996` |
-| `Clouds & Snow (X-Trans)` | Immagini Fujifilm con cieli aperti o neve illuminata | `method = reconstruct in LCh`, `clipping threshold = 0.9985` |
-| `Specular highlights (Bayer)` | Riflessi su vetro/acqua/lampadine | `method = guided laplacians`, `diameter = 256`, `iterations = 5`, `noise level = 0.06` |
+Il modulo non include preset preconfigurati.
 
 ## Riferimenti visuali
 

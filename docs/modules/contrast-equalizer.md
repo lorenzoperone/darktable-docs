@@ -1,6 +1,6 @@
 # Equalizzatore contrasto (contrast equalizer)
 
-Il modulo **contrast equalizer** è uno strumento avanzato per il controllo del contrasto locale e globale basato sulla decomposizione wavelet. Opera nello spazio colore CIE LCh (Luminanza, Crominanza, Tonalità), permettendo di regolare separatamente luminosità (*luma*) e saturazione (*chroma*) a diverse scale di dettaglio — dalle strutture grossolane (*coarse*) a quelle finissime (*fine*) — senza introdurre artefatti cromatici o gradient reversal[^dt48-manual]. È il modulo di riferimento per nitidezza selettiva, bloom controllato, riduzione del rumore multiscala e chiaroscuro strutturale in darktable 5.4+[^dt54-update][^pixls-rgb].
+Il modulo **contrast equalizer** è uno strumento avanzato per il controllo del contrasto locale e globale basato sulla decomposizione wavelet. Opera nello spazio colore CIE LCh (Luminanza, Crominanza, Tonalità), permettendo di regolare separatamente luminosità (*luma*) e saturazione (*chroma*) a diverse scale di dettaglio — dalle strutture grossolane (*coarse*) a quelle finissime (*fine*) — con una edge awareness che aiuta a ridurre aloni e gradient reversal[^dt48-manual]. È il modulo di riferimento per nitidezza selettiva, bloom controllato, riduzione del rumore multiscala e chiaroscuro strutturale in darktable 5.4+[^dt54-update][^pixls-rgb].
 
 !!! tip "Contrast Equalizer ≠ Local Contrast"
     Il modulo *local contrast* applica un filtro Laplaciano su una singola scala, mentre *contrast equalizer* lavora su **6–7 scale wavelet indipendenti**, offrendo granularità superiore e compatibilità con la pipeline scene-referred. Usalo quando hai bisogno di controllo fine (es. preservare i peli di un insetto senza accentuare il rumore dello sfondo)[^dt48-manual][^video-firststeps].
@@ -11,7 +11,7 @@ Contrast Equalizer non è un semplice “sharpening”: è un sistema di equaliz
 
 1. **Luma** — Controllo del contrasto luminoso a ogni scala wavelet  
 2. **Chroma** — Regolazione della saturazione cromatica a ogni scala  
-3. **Edges** — Affinamento dell’*edge awareness* per prevenire *halo* e *gradient reversals*[^dt48-manual]
+3. **Edges** — Affinamento dell’*edge awareness* per ridurre *halo* e *gradient reversals*[^dt48-manual]
 
 Opera in spazio **CIE LCh**, quindi è insensibile alle variazioni di bilanciamento del bianco e mantiene la linearità fisica dei dati fino alla fase finale della pipeline[^pixls-rgb]. Questo lo rende ideale per flussi scene-referred, dove il contrasto deve essere applicato *prima* del tone mapping (AGX/Sigmoid) e *dopo* la correzione tecnica (denoise, demosaic)[^dt54-update].
 
@@ -38,24 +38,20 @@ flowchart TD
 
 ### Passo 1: Imposta la scala di visualizzazione
 
-Prima di modificare qualsiasi curva, **zooma all’80–100%**. Le bande alternate (chiare/scure) nel fondo della griglia indicano quali scale sono visibili a quella risoluzione:  
+Prima di modificare qualsiasi curva, **zooma** per vedere i livelli di dettaglio che ti interessano. Le bande alternate (chiare/scure) nel fondo della griglia indicano quali scale sono visibili al tuo zoom attuale:  
 - Le bande **visibili** = scale che avranno effetto immediato  
 - Le bande **non visibili** = scale troppo piccole per essere percepite — evita di modificarle[^dt48-manual]  
 
 ### Passo 2: Usa la modalità “difference” per testare le curve
 
-Attiva la **modalità blend “difference”** (clicca sull’icona della maschera nella barra degli strumenti). In questa modalità, solo le aree modificate appaiono in bianco/nero:  
+Imposta il **blend mode** su “difference”. In questa modalità l'immagine diventa nera tranne nelle aree in cui l'uscita del modulo differisce dall'ingresso:  
 - Sollevare un punto sulla curva *luma* → compare il contorno dei dettagli a quella scala  
 - Sollevare un punto sulla curva *chroma* → compare la saturazione locale a quella scala  
 Questo ti permette di verificare *esattamente* quale struttura stai influenzando[^dt48-manual].
 
 ### Passo 3: Regola il controllo “mix”
 
-Lo slider **mix** controlla l’intensità complessiva dell’effetto:  
-- **Default**: `1.000`  
-- **Valori positivi** (`0.3–1.5`) → effetto progressivo  
-- **Valori negativi** (`-0.5–-1.0`) → inverte la curva (utile per *softening* o *de-emphasis*)  
-- **Valore 0.000** → disabilita completamente il modulo[^dt48-manual]
+Lo slider **mix** controlla l’intensità complessiva dell’effetto e, con valori negativi, inverte il grafico (utile per *softening* o *de-emphasis*)[^dt48-manual].
 
 > ⚠️ Attenzione: Quando il mouse è sopra la curva, la preview mostra l’effetto come se `mix = 1.0`, indipendentemente dal valore reale. Allontana il mouse per vedere l’effetto effettivo[^dt48-manual].
 
@@ -63,26 +59,20 @@ Lo slider **mix** controlla l’intensità complessiva dell’effetto:
 
 | Parametro | Range | Default | Descrizione |
 |-----------|-------|---------|-------------|
-| **mix** | `-1.000` to `+2.000` | `1.000` | Intensità globale dell’effetto. Valori negativi invertono la curva[^dt48-manual]. |
-| **smooth** | `0.000` to `1.000` | `0.000` | Smoothing della curva tra i punti di controllo. Utile per eliminare transizioni troppo brusche[^dt48-manual]. |
-| **luma curve** | `-1.000` to `+1.000` per ogni punto | `0.000` su tutti i punti | Aumenta (+) o diminuisce (-) il contrasto luminoso a ciascuna scala wavelet[^dt48-manual]. |
-| **chroma curve** | `-1.000` to `+1.000` per ogni punto | `0.000` su tutti i punti | Aumenta (+) o diminuisce (-) la saturazione cromatica a ciascuna scala[^dt48-manual]. |
-| **edges curve** | `-1.000` to `+1.000` per ogni punto | `0.000` su tutti i punti | Regola la sensibilità ai bordi per prevenire halo. Valori >0 aumentano l’edge awareness[^dt48-manual]. |
+| **mix** | n.d. | n.d. | Intensità globale dell’effetto. Valori negativi invertono la curva[^dt48-manual]. |
+| **luma curve** | per ogni punto | curva piatta | Aumenta o diminuisce il contrasto luminoso a ciascuna scala wavelet[^dt48-manual]. |
+| **chroma curve** | per ogni punto | curva piatta | Aumenta o diminuisce la saturazione cromatica a ciascuna scala[^dt48-manual]. |
+| **edges curve** | per ogni punto | posizione centrale | Regola l'edge awareness della trasformata wavelet, per ridurre aloni e gradient reversal[^dt48-manual]. |
 
-### Scale wavelet disponibili (default: 7 scale)
+### Scale wavelet
 
-Le 7 scale corrispondono a raggi approssimati di dettaglio (calcolati in pixel a 100% zoom):  
-| Scala | Raggio approssimativo | Tipico utilizzo |  
-|-------|------------------------|------------------|  
-| 1 (sinistra) | ~1 px | Peluria, texture pelle, rumore fine |  
-| 2 | ~2 px | Dettagli occhi, venature foglie |  
-| 3 | ~4 px | Contorni, linee sottili |  
-| 4 | ~8 px | Strutture medie (fiori, tessuti) |  
-| 5 | ~16 px | Forme globali (sfondo, cielo) |  
-| 6 | ~32 px | Blocchi tonali (ombre profonde, luci ampie) |  
-| 7 (destra) | ~64 px | Strutture molto grossolane (bloom, glow) |  
+Il modulo scompone l'immagine in scale di dettaglio: l'**estremità sinistra** del grafico agisce sui dettagli **grossolani** (coarse), l'**estremità destra** sui dettagli **fini**[^dt48-manual]. Le bande chiare/scure sullo sfondo indicano i livelli di dettaglio visibili al livello di zoom corrente.
 
-> 🔍 Nota: Il numero massimo di scale dipende dalla risoluzione dell’immagine. Per immagini < 2 MP, darktable usa automaticamente 6 scale[^video-diffuse-sharpen].
+| Posizione nel grafico | Dettaglio | Tipico utilizzo |
+|-----------------------|-----------|------------------|
+| Sinistra | Grossolano | Forme globali, blocchi tonali, bloom/glow |
+| Centro | Medio | Strutture medie (fiori, tessuti) |
+| Destra | Fine | Peluria, texture, rumore fine, nitidezza |
 
 ## Uso pratico per casi d’uso comuni
 
@@ -90,53 +80,41 @@ Le 7 scale corrispondono a raggi approssimati di dettaglio (calcolati in pixel a
 
 - **Obiettivo**: enfatizzare dettagli senza amplificare il rumore  
 - **Impostazioni**:  
-  - Scheda **luma**: solleva i punti di controllo alle scale **1–3** (valori tipici: `+0.25` a scala 1, `+0.15` a scala 2, `+0.10` a scala 3)  
-  - Scheda **chroma**: lascia a `0.000` o abbassa leggermente (`-0.05`) per evitare “fringe” cromatici  
-  - Scheda **edges**: imposta a `+0.10` su scale 1–2 per proteggere i bordi  
+  - Scheda **luma**: solleva i punti di controllo all'estremo **destro** del grafico (dettagli fini)  
+  - Scheda **chroma**: lascia al default o abbassa leggermente per evitare “fringe” cromatici  
+  - Scheda **edges**: regola l'edge awareness solo se compaiono aloni  
 - **Consiglio**: usa una maschera parametrica su `Jz` o `Cz` per limitare l’effetto alle zone con sufficiente crominanza[^video-masks-ep4].
 
 ### ✅ Bloom / Glow artistico
 
 - **Obiettivo**: creare un bagliore morbido attorno alle luci  
 - **Impostazioni**:  
-  - Scheda **luma**: solleva solo il punto più a **destra** (scala 7) a `+0.40`  
-  - Scheda **chroma**: solleva il punto più a destra a `+0.20` per aggiungere calore al bloom  
-  - **mix**: riduci a `0.600` per un effetto sottile  
+  - Scheda **luma**: solleva solo il punto più a **sinistra** (strutture grossolane)  
+  - Scheda **chroma**: solleva leggermente lo stesso punto per aggiungere calore al bloom  
+  - **mix**: riducilo per un effetto sottile  
 - **Consiglio**: combina con una maschera parametrica su `Jz > 0.8` per limitare il bloom solo alle alte luci[^video-night-sky].
 
 ### ✅ Riduzione del rumore multiscala
 
 - **Obiettivo**: eliminare rumore fine senza appiattire i dettagli  
 - **Impostazioni**:  
-  - Scheda **luma**: abbassa i punti di controllo alle scale **1–2** a `-0.30`  
-  - Scheda **chroma**: abbassa i punti di controllo alle scale **1–3** a `-0.40`  
-  - Scheda **edges**: lascia a `0.000`  
+  - Scheda **luma**: alza la denoising spline (in basso) all'estremo dei dettagli fini  
+  - Scheda **chroma**: alza la denoising spline, più aggressivamente sulle scale grandi  
+  - Scheda **edges**: lascia al default  
 - **Consiglio**: usa *prima* il modulo **denoise profilato**, poi contrast equalizer solo per il rumore residuo[^dt54-update].
 
 ### ✅ Recupero dettagli in ombre sfocate (low-light)
 
 - **Obiettivo**: far emergere struttura nelle zone scure senza aumentare il rumore  
 - **Impostazioni**:  
-  - Scheda **luma**: solleva leggermente le scale **4–5** (`+0.10`) per migliorare la definizione delle forme  
-  - Scheda **chroma**: abbassa leggermente le scale **1–2** (`-0.05`) per stabilizzare i colori  
-  - **mix**: `0.700`  
+  - Scheda **luma**: solleva leggermente i punti centrali per migliorare la definizione delle forme  
+  - Scheda **chroma**: regola con moderazione per stabilizzare i colori  
+  - **mix**: riducilo per un effetto più sottile  
 - **Consiglio**: abbinare con una maschera luminanza su `Jz < 0.2` per isolare le ombre[^video-lowlight].
 
 ## Parametri avanzati della curva
 
-Espandendo la sezione *Advanced Curve Parameters*, si accede a controlli di precisione:
-
-| Parametro | Funzione | Range | Default | Quando usarlo |
-|-----------|----------|-------|---------|---------------|
-| **curve smoothing** | Interpolazione tra i punti di controllo | `0.000`–`1.000` | `0.000` | Aumenta per curve più morbide (evita “spikes”) |
-| **radius** | Raggio di influenza del cursore | `1`–`256` px | `16` px | Aumenta per modificare più punti contemporaneamente |
-| **feathering radius** | Sfumatura della maschera associata | `0.0`–`100.0` px | `0.0` px | Solo se usi una maschera — mai necessario in modalità base |
-
-!!! warning "Non toccare questi parametri senza motivo"
-    I seguenti valori sono quasi sempre ottimali di default e devono essere modificati solo in casi specifici:  
-    - `radius > 64 px`: rischio di perdita di controllo locale  
-    - `curve smoothing > 0.300`: può appiattire dettagli fini  
-    - `feathering radius > 0.0` in assenza di maschera: inefficace[^dt48-manual]
+Passando il mouse sul grafico compare un cerchio bianco che indica il **raggio di influenza**: si ridimensiona con la rotellina del mouse. Più è grande, più punti di controllo vengono modificati insieme[^dt48-manual].
 
 ## Gestione del rumore con contrast equalizer
 
@@ -144,57 +122,55 @@ Contrast Equalizer include due spline di denoise integrate, una per **luma**, un
 
 - **Spline luma denoise**:  
   - Si attiva cliccando *sopra* uno dei triangoli in basso e trascinando verso l’alto  
-  - **Effetto**: riduce il rumore luminoso *solo* alla scala selezionata  
-  - **Valore tipico**: `+0.20` a scala 1 per ISO ≥ 1600[^dt48-manual]  
+  - **Effetto**: riduce il rumore luminoso alla scala wavelet selezionata[^dt48-manual]  
 
 - **Spline chroma denoise**:  
   - Simile alla luma, ma agisce sul rumore cromatico  
-  - **Valore tipico**: `+0.35` a scala 1, `+0.15` a scala 2 (il rumore cromatico è più aggressivo alle scale fini)[^dt48-manual]  
+  - Il denoise chroma può generalmente essere più aggressivo sulle scale grandi e ha meno effetto sulle scale piccole[^dt48-manual]  
 
-> 📌 Nota: Il denoise wavelet è più efficace su scale **basse** (1–3). Su scale alte (5–7) ha scarso effetto perché il rumore non esiste a quelle dimensioni[^dt48-manual].
+> 📌 Nota: nell'esempio del manuale la denoising spline luma è alzata all'estremo dei dettagli fini del grafico, per compensare il rumore amplificato dall'aumento del contrasto locale[^dt48-manual].
 
 ### Esempio: Denoise con contrast equalizer su foto ad alto ISO
 
 *Da [ENG] Darktable first steps EP05 (YouTube, timestamp 06:12)*[^video-firststeps]  
-1. Apri un’immagine scattata a ISO 6400 con evidente rumore cromatico nelle ombre  
-2. Attiva la scheda **chroma**, zooma all’80–100%  
-3. Clicca *sopra il triangolo più a sinistra* (scala 1) e trascina verso l’alto fino a `+0.35`  
-4. Ripeti per il triangolo successivo (scala 2) fino a `+0.15`  
-5. Passa alla scheda **luma**, solleva il triangolo a scala 1 a `+0.20`  
-6. Verifica in modalità *difference*: il rumore appare attenuato senza perdita di dettagli strutturali  
+1. Apri un’immagine ad ISO alto con evidente rumore cromatico nelle ombre  
+2. Attiva la scheda **chroma** e zooma per vedere i livelli di dettaglio fini  
+3. Clicca *sopra i triangoli* verso le scale grossolane (sinistra) e trascina verso l’alto: il denoise chroma può essere più aggressivo sulle scale grandi  
+4. Passa alla scheda **luma** e solleva la denoising spline all'estremo dei dettagli fini (destra)  
+5. Verifica in modalità *difference*: il rumore appare attenuato senza perdita di dettagli strutturali  
 
 ### Esempio: Bloom artistico con maschera parametrica
 
 *Da [ENG] darktable Night Sky Full Edit (YouTube, timestamp 04:28)*[^video-night-sky]  
-1. Attiva la scheda **luma**, seleziona la scala più a destra (scala 7)  
-2. Solleva il punto di controllo a `+0.40`  
-3. Vai nella scheda **chroma**, solleva lo stesso punto a `+0.20`  
-4. Clicca sull’icona della maschera → *parametric mask* → scegli `Jz`  
-5. Imposta `Jz > 0.8` e `Cz < 0.15` per isolare solo le luci fredde e brillanti  
-6. Regola **mix** a `0.550` per un effetto naturale e non invasivo  
+1. Attiva la scheda **luma**, seleziona il punto più a sinistra (strutture grossolane)  
+2. Sollevalo moderatamente  
+3. Vai nella scheda **chroma** e solleva lo stesso punto leggermente  
+4. Clicca sull'icona della maschera → *parametric mask* → scegli `Jz`  
+5. Limita l'effetto alle luci brillanti  
+6. Riduci **mix** per un effetto naturale e non invasivo  
 
 ### Esempio: Nitidezza selettiva su ritratto con edge protection
 
 *Da [ENG] The diffuse and sharpen module (YouTube, timestamp 07:45)*[^video-diffuse-sharpen]  
-1. Attiva la scheda **luma**, zooma all’100% su un occhio  
-2. Solleva i punti di controllo a scale 1–3: `+0.30`, `+0.22`, `+0.15`  
-3. Passa alla scheda **edges**, solleva i primi due punti a `+0.12` e `+0.08`  
+1. Attiva la scheda **luma**, zooma al 100% su un occhio  
+2. Solleva i punti di controllo all'estremo destro (dettagli fini)  
+3. Passa alla scheda **edges** e regola l'edge awareness solo se compaiono artefatti  
 4. Attiva la modalità *difference*: osserva come i bordi degli occhi restano puliti senza halo  
-5. Aggiungi una maschera disegnata su pelle e occhi, con *feathering radius = 8 px*  
+5. Aggiungi una maschera disegnata su pelle e occhi  
 
 ## Domande frequenti
 
 ### Problema: Il contrast equalizer genera artefatti cromatici intorno ai bordi  
-Usa la scheda **edges** per aumentare l’edge awareness (valori da `+0.05` a `+0.15` su scale 1–3), oppure abbassa leggermente la curva **chroma** alle stesse scale. Se persiste, applica una maschera parametrica su `Cz < 0.05` per escludere le zone con bassa crominanza[^video-diffuse-sharpen].
+Usa la scheda **edges** per regolare l'edge awareness (parti dalla posizione centrale di default), oppure abbassa leggermente la curva **chroma** alle stesse scale. Se persiste, applica una maschera parametrica per escludere le zone con bassa crominanza[^video-diffuse-sharpen].
 
 ### Problema: L’effetto non è visibile anche dopo aver modificato la curva  
-Verifica che tu sia zoomato all’80–100% e che le bande alternate nella griglia siano visibili sotto i punti modificati. Se le bande non appaiono, la scala è troppo fine per la risoluzione corrente: riduci lo zoom o usa un’immagine più grande[^dt48-manual].
+Verifica che tu sia abbastanza zoomato e che le bande alternate nella griglia siano visibili sotto i punti modificati: le modifiche fuori dalla zona a bande non producono effetto visibile. Zooma per vedere i livelli di dettaglio più fini[^dt48-manual].
 
 ### Problema: Il bloom appare innaturale o “finto”  
-Riduci il valore **mix** (da `0.400` a `0.250`), abbassa il valore **luma** alla scala 7 (da `+0.40` a `+0.22`), e applica una maschera parametrica su `Jz > 0.75` per limitarlo alle luci più intense[^video-night-sky].
+Riduci il valore **mix**, abbassa il contributo **luma** all'estremo sinistro (struttura grossolana) e applica una maschera parametrica per limitare l'effetto alle luci più intense[^video-night-sky].
 
 ### Problema: La curva luma produce “halo” nei bordi netti  
-Attiva la scheda **edges**, solleva il primo punto (scala 1) a `+0.10`, quindi abbassa leggermente la curva **luma** alla stessa scala di `0.05`. Questo riduce la sensibilità del filtro alle transizioni brusche[^dt48-manual].
+Attiva la scheda **edges** e prova a spostare la curva dalla posizione centrale (il default è un buon punto di partenza): una edge awareness ridotta al minimo produce aloni, troppo alta produce gradient reversal. Può servire un po' di sperimentazione[^dt48-manual].
 
 ## Preset integrati
 

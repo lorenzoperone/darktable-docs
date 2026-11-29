@@ -1,6 +1,6 @@
 # Aberrazioni cromatiche (chromatic aberrations)
 
-Il modulo **chromatic aberrations** corregge le aberrazioni cromatiche trasversali (TCA) *dopo* la demosaicizzazione, quindi funziona su immagini già convertite in RGB — a differenza del modulo `raw chromatic aberrations`, che opera direttamente sui dati RAW Bayer[^chromatic-aberrations-manual]. È il modulo principale da utilizzare per la correzione TCA su immagini non-RAW (JPEG, TIFF, PNG) o quando il modulo `lens correction` non riesce a risolvere completamente i bordi colorati[^chromatic-aberrations-manual].
+Il modulo **chromatic aberrations** corregge le aberrazioni cromatiche trasversali (TCA) *dopo* la demosaicizzazione, quindi funziona su immagini già convertite in RGB — a differenza del modulo `raw chromatic aberrations`, che opera direttamente sui dati RAW Bayer[^chromatic-aberrations-manual]. A differenza di `raw chromatic aberrations`, non richiede dati RAW in ingresso, quindi è adatto anche a immagini non-RAW e a sensori non Bayer[^chromatic-aberrations-manual].
 
 !!! info "TCA ≠ LCA: due fenomeni distinti"
     Le **aberrazioni cromatiche trasversali (TCA)** compaiono come bordi colorati (rosso/ciano o blu/giallo) lungo i contorni ad alto contrasto, specialmente ai bordi dell’immagine. Sono causate da una dispersione angolare delle lunghezze d’onda diverse e sono *correggibili*. Le **aberrazioni cromatiche longitudinali (LCA)**, invece, appaiono come frange di colore su tutta l’area di un oggetto fuori fuoco (es. bokeh verde/rossastro) e richiedono approcci diversi (come il modulo deprecato `defringe`[^defringe-manual]). Il modulo `chromatic aberrations` **non corregge LCA**[^chromatic-aberrations-manual].
@@ -9,12 +9,12 @@ Il modulo **chromatic aberrations** corregge le aberrazioni cromatiche trasversa
 
 Le aberrazioni cromatiche si manifestano principalmente come:
 
-- **Bordi rossi/ciani** sul lato destro/sinistro dei contorni (spostamento del canale rosso rispetto al verde)
-- **Bordi blu/gialli** sul lato superiore/inferiore dei contorni (spostamento del canale blu rispetto al verde)
+- **Bordi rossi/ciani** lungo i contorni ad alto contrasto
+- **Bordi blu/gialli** lungo i contorni ad alto contrasto
 
-Il modulo `chromatic aberrations` applica una correzione basata su un modello geometrico radiale: sposta i pixel dei canali R e B rispetto al canale G (considerato di riferimento) in modo proporzionale alla distanza dal centro dell’immagine[^chromatic-aberrations-manual].
+Il modulo `chromatic aberrations` usa un canale colore scelto dall’utente (*guide*) come riferimento per correggere gli altri canali[^chromatic-aberrations-manual].
 
-A differenza del modulo `lens correction`, che corregge TCA usando profili Lensfun o metadati incorporati (e agisce *prima* della demosaicizzazione), `chromatic aberrations` opera in uno spazio RGB già elaborato e offre un controllo più fine e visivo[^chromatic-aberrations-manual][^lens-correction-manual].
+A differenza del modulo `lens correction`, che corregge TCA usando profili Lensfun o metadati incorporati, `chromatic aberrations` opera in uno spazio RGB già elaborato e offre un controllo più fine e visivo[^chromatic-aberrations-manual][^lens-correction-manual].
 
 ### Flusso di lavoro consigliato
 
@@ -26,50 +26,46 @@ flowchart TD
 ```
 
 !!! tip "Correggi prima nel modulo lens correction"
-    La correzione TCA nel modulo [`lens correction`](lens-correction.md) è più precisa perché opera su dati lineari e non ancora interpolati. Usa `chromatic aberrations` solo *dopo* aver esaurito le possibilità di `lens correction`[^chromatic-aberrations-manual].
+    La correzione TCA nel modulo [`lens correction`](lens-correction.md) è il primo passo consigliato dal manuale: attenua la TCA il più possibile con i cursori TCA di `lens correction`, poi passa a `chromatic aberrations`[^chromatic-aberrations-manual].
 
 ### Passo 1: Preparazione con lens correction
 
 Prima di attivare `chromatic aberrations`, assicurati che:
 
 - Il modulo `lens correction` sia abilitato e configurato con un profilo Lensfun valido o metadati incorporati[^lens-correction-manual]
-- La casella **TCA overwrite** sia deselezionata (per usare i parametri automatici) o, se selezionata, che i valori `TCA red` e `TCA blue` siano regolati finemente[^lens-correction-manual]
-- Il modulo `raw chromatic aberrations` sia **disabilitato**, altrimenti si verificherà un conflitto di correzione[^raw-chromatic-aberrations-manual]
+- La casella **TCA override** sia deselezionata (per usare i parametri automatici) o, se selezionata, che i valori `TCA red` e `TCA blue` siano regolati finemente[^lens-correction-manual]
+- Non usare insieme la correzione TCA di `lens correction` e il modulo `raw chromatic aberrations`: i due moduli entrano in conflitto[^raw-chromatic-aberrations-manual]
 
 ### Passo 2: Attivazione e impostazione base
 
 1. Attiva il modulo `chromatic aberrations`
-2. Imposta innanzitutto il parametro **radius**:
-   - Inizia con `radius = 0.50` (valore medio)
-   - Aumenta progressivamente fino a quando i bordi colorati scompaiono
-   - Valori tipici: `0.30 – 0.90`. Oltre `1.00` è raro e può introdurre artefatti[^chromatic-aberrations-manual]
-3. Regola **strength**:
-   - Default: `1.00`
-   - Riduci (`0.60–0.85`) se la correzione “lava” i colori o crea bordi invertiti
-   - Aumenta (`1.10–1.30`) solo se necessario dopo aver massimizzato `radius`[^chromatic-aberrations-manual]
+2. Aumenta temporaneamente **strength** per vedere meglio l’effetto[^chromatic-aberrations-manual]
+3. Aumenta **radius** (il cursore più importante del modulo; default `5`, range `1`–`500`) fino a quando i bordi colorati scompaiono; se non basta, prova `very large chromatic aberrations`[^chromatic-aberrations-manual]
+4. Scegli la **guide** che dà il miglior risultato in termini di nitidezza e artefatti
+5. Riduci **strength** (default `0.50`, range `0`–`4`) per non desaturare troppo i colori[^chromatic-aberrations-manual]
 
 ### Passo 3: Selezione del canale guida
 
-Il parametro **guide** determina quale canale RGB viene usato come riferimento fisso per lo spostamento degli altri due[^chromatic-aberrations-manual]:
+Il parametro **guide** determina quale canale RGB viene usato come riferimento per correggere gli altri[^chromatic-aberrations-manual]. Se alcuni canali sono sfocati, usa il canale più nitido; se compaiono artefatti, prova a cambiare guida:
 
 | Guida | Comportamento | Quando usarla |
 |--------|----------------|----------------|
-| **Red** | Canale R fisso; sposta G e B | Se i bordi dominanti sono *ciano* (R troppo esterno) |
-| **Green** | Canale G fisso; sposta R e B | **Default e raccomandato** — G è il canale più affidabile nei sensori Bayer[^chromatic-aberrations-manual] |
-| **Blue** | Canale B fisso; sposta R e G | Se i bordi dominanti sono *gialli* (B troppo esterno) |
+| **Red** | Canale R come riferimento | Se è il canale più nitido o se la guida verde dà artefatti |
+| **Green** | Canale G come riferimento | **Default**[^chromatic-aberrations-manual] |
+| **Blue** | Canale B come riferimento | Se è il canale più nitido o se la guida verde dà artefatti |
 
 !!! warning "Evita guide errate"
-    Usare una guida sbagliata (es. `Red` su un'immagine con bordi ciano) può *peggiorare* la TCA. Se non sei sicuro, mantieni `Green`[^chromatic-aberrations-manual].
+    Scegli la guida che dà il miglior risultato in termini di nitidezza e artefatti; se non sei sicuro, mantieni `Green`[^chromatic-aberrations-manual].
 
 ## Parametri principali
 
 | Parametro | Range | Default | Descrizione |
 |-----------|--------|---------|-------------|
-| **guide** | `Red`, `Green`, `Blue` | `Green` | Canale di riferimento per lo spostamento radiale[^chromatic-aberrations-manual] |
-| **radius** | `0.00 – 2.00` | `0.50` | Raggio di influenza della correzione. Aumenta fino a eliminare i bordi. Valori >1.00 richiedono attenzione[^chromatic-aberrations-manual] |
-| **strength** | `0.00 – 2.00` | `1.00` | Intensità della correzione. Riduci per preservare saturazione e dettaglio[^chromatic-aberrations-manual] |
-| **correction mode** | `all`, `brighten only`, `darken only` | `all` | Limita la correzione alle zone chiare o scure. Utile per evitare artefatti su ombre profonde o luci intense[^chromatic-aberrations-manual] |
-| **very large chromatic aberrations** | `off` / `on` | `off` | Abilita un algoritmo iterativo per aberrazioni estreme (es. obiettivi ultra-grandangolari). Aumenta il tempo di elaborazione[^chromatic-aberrations-manual] |
+| **guide** | `Red`, `Green`, `Blue` | `Green` | Canale di riferimento per la correzione degli altri canali[^chromatic-aberrations-manual] |
+| **radius** | `1 – 500` (cursore consigliato 1–20) | `5` | Raggio dell’effetto. Aumenta fino a eliminare i bordi: è il cursore più importante del modulo[^chromatic-aberrations-manual] |
+| **strength** | `0 – 4` | `0.50` | Funziona da salvaguardia: bilancia la correzione e la conservazione dei colori. Valori alti possono causare overshooting e bleeding ai bordi[^chromatic-aberrations-manual] |
+| **correction mode** | `standard`, `brighten only`, `darken only` | `standard` | Limita la correzione ai pixel da schiarire o da scurire; da combinare con blend mode R/G/B e istanze multiple[^chromatic-aberrations-manual] |
+| **very large chromatic aberrations** | `off` / `on` | `off` | Rende l’algoritmo iterativo per ridurre aberrazioni cromatiche molto grandi[^chromatic-aberrations-manual] |
 
 ## Strategie avanzate
 
@@ -79,60 +75,57 @@ Per casi complessi, il manuale ufficiale suggerisce approcci multi-istanza e mir
 
 Crea due istanze separate del modulo:
 
-- **Istanza 1**: `correction mode = brighten only`, `strength = 0.70`, `radius = 0.60`  
-  → Corregge bordi ciano su zone luminose (es. cielo contro edifici)
-- **Istanza 2**: `correction mode = darken only`, `strength = 0.50`, `radius = 0.45`  
-  → Corregge bordi gialli su zone scure (es. ombre di alberi)
+- **Istanza 1**: `correction mode = brighten only`
+- **Istanza 2**: `correction mode = darken only`
 
-Questo evita di sovracorreggere aree neutre[^chromatic-aberrations-manual].
+È anche possibile usare più istanze a bassa `strength` per correggere poco alla volta senza degradare i colori[^chromatic-aberrations-manual].
 
 ### Maschere parametriche
 
 Usa maschere per applicare la correzione solo dove serve:
 
-- Crea una maschera parametrica su `LCh` → `Chroma` (basso) + `Lightness` (alto) per isolare i bordi colorati
-- Applica la maschera al modulo `chromatic aberrations` con `opacity = 100%`
-- Questo preserva la saturazione nelle aree pure (es. cielo blu senza bordi)[^chromatic-aberrations-manual]
+- Usa una maschera parametrica o disegnata per limitare la correzione alle zone con bordi colorati
+- Questo preserva la saturazione nelle aree prive di aberrazioni[^chromatic-aberrations-manual]
 
 ### Blend mode RGB
 
 Combina il modulo con blend mode specifici:
 
 - `RGB Red`: applica la correzione *solo* al canale rosso → utile se solo il rosso è sfasato
-- `RGB Green`: disattiva la correzione sul verde (canale di riferimento) → mai necessario
+- `RGB Green`: applica la correzione *solo* al canale verde
 - `RGB Blue`: applica la correzione *solo* al canale blu → utile per frange gialli isolate[^chromatic-aberrations-manual]
 
 ## Confronto con moduli correlati
 
 | Modulo | Dati di ingresso | Momento nella pipeline | Note chiave |
 |--------|------------------|--------------------------|--------------|
-| **`lens correction`** | RAW o RGB | Dopo la demosaicizzazione, prima di `input color profile` | Usa profili Lensfun/metadati; migliore precisione; **primo passo obbligatorio**[^lens-correction-manual] |
-| **`raw chromatic aberrations`** | Solo RAW Bayer | Prima di `demosaic` | Più aggressivo; richiede bilanciamento del bianco accurato; **disabilitare se usi `lens correction`**[^raw-chromatic-aberrations-manual] |
+| **`lens correction`** | RGB | Dopo la demosaicizzazione, prima di `input color profile` | Usa profili Lensfun/metadati; migliore precisione; **primo passo obbligatorio**[^lens-correction-manual] |
+| **`raw chromatic aberrations`** | Solo RAW Bayer | Prima di `demosaic` | Corregge le aberrazioni sui dati RAW; **non usarlo insieme alla correzione TCA di `lens correction`** (rischio di sovracorrezione)[^raw-chromatic-aberrations-manual] |
 | **`chromatic aberrations`** | RGB (qualsiasi formato) | Subito dopo `lens correction`, prima di `input color profile` | Controllo visivo diretto; ideale per affinamento; **secondo passo**[^chromatic-aberrations-manual] |
-| **`(deprecated) defringe`** | RGB | Qualsiasi posizione | Obsoleto da darktable 3.6; progettato per LCA, non TCA; **non usare**[^defringe-manual] |
+| **`(deprecated) defringe`** | Lab | Modulo deprecato | Obsoleto da darktable 3.6; **non usare**[^defringe-manual] |
 
 !!! warning "Non combinare raw chromatic aberrations e lens correction"
-    L’uso simultaneo causa sovracorrezione e artefatti visibili (es. bordi “doppi” o frange invertite). Scegli *uno solo* dei due moduli principali[^raw-chromatic-aberrations-manual][^lens-correction-manual].
+    L’uso simultaneo causa sovracorrezione e artefatti visibili (es. bordi “doppi” o frange invertite). Se usi `raw chromatic aberrations`, disattiva la correzione TCA di `lens correction`[^raw-chromatic-aberrations-manual][^lens-correction-manual].
 
 ### Esempio: Workflow video tutorial (A Dabble in Photography)
 *Da [ENG] darktable 3.8 What is new? (timestamp 1:45–3:20)*[^video-dabble-38]
 1. Apri l’immagine con evidenti bordi ciano lungo i contorni laterali (es. silhouette di un edificio contro il cielo).
-2. Attiva `lens correction`, verifica che `TCA overwrite` sia **deselezionato**, e conferma che il profilo Lensfun per il tuo obiettivo (es. `Sigma 14mm f/1.8 DG HSM Art`) sia caricato correttamente.
-3. Passa a `chromatic aberrations`, imposta `guide = Green`, `radius = 0.62`, `strength = 0.87`.
+2. Attiva `lens correction`, verifica che `TCA override` sia **deselezionato**, e conferma che il profilo Lensfun per il tuo obiettivo (es. `Sigma 14mm f/1.8 DG HSM Art`) sia caricato correttamente.
+3. Passa a `chromatic aberrations`, imposta `guide = Green` e regola `radius` e `strength`.
 4. Attiva `correction mode = brighten only` e osserva la scomparsa dei bordi ciano sulle zone chiare.
-5. Aggiungi una seconda istanza del modulo con `correction mode = darken only`, `radius = 0.48`, `strength = 0.63` per correggere frange gialle in ombra.
+5. Aggiungi una seconda istanza del modulo con `correction mode = darken only` per correggere le frange nelle zone scure.
 6. Usa la vista `zoom 1:1` per verificare che non siano presenti artefatti di sovracorrezione (es. bordi blu invertiti).
 
 ## Domande frequenti
 
 ### Problema: La correzione introduce bordi colorati "inversi" (es. ciano diventa rosso)
-Questo indica una sovracorrezione o una guida errata. Riduci `strength` sotto `0.75` e reimposta `guide = Green`. Se persiste, diminuisci `radius` di `0.05` alla volta fino a stabilizzare i bordi[^discussion-pixls-2023-05].
+Questo indica una sovracorrezione o una guida errata. Riduci `strength` e prova a cambiare `guide`. Se persiste, diminuisci `radius` gradualmente fino a stabilizzare i bordi[^discussion-pixls-2023-05].
 
-### Problema: I bordi rimangono visibili anche con `radius = 1.20` e `strength = 1.30`
-Ciò suggerisce che la TCA è troppo estrema per il modello radiale standard. Abilita `very large chromatic aberrations = on` e ripeti la regolazione partendo da `radius = 0.40`. Nota che questo aumenta il tempo di rendering del 30–50%[^chromatic-aberrations-manual].
+### Problema: I bordi rimangono visibili anche con `radius` e `strength` elevati
+Ciò suggerisce che la TCA è molto estrema. Abilita `very large chromatic aberrations` (rende l’algoritmo iterativo) e ripeti la regolazione[^chromatic-aberrations-manual].
 
 ### Problema: La correzione sembra "sciolta" o genera artefatti di sfocatura
-Verifica che il modulo `chromatic aberrations` sia posizionato **dopo** `input color profile` e **prima** di `sharpen` o `local contrast`. Una posizione errata nella pipeline può amplificare gli artefatti[^discussion-darktable-org-2024-02].
+Verifica che il modulo `chromatic aberrations` sia posizionato **dopo** `lens correction` e **prima** di `input color profile` (ordine predefinito della pipeline). Una posizione errata nella pipeline può amplificare gli artefatti[^discussion-darktable-org-2024-02].
 
 ## Preset integrati
 

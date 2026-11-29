@@ -5,7 +5,7 @@ Il modulo **Graduated Density** simula un filtro a densità neutra graduata (ND 
 Una linea interattiva viene mostrata sullo schermo, permettendo di modificare la posizione e la rotazione del gradiente direttamente con il mouse.[^manual-gd]
 
 !!! warning "Artefatti di Banding"
-    Questo modulo è noto per provocare artefatti di banding (sfasature o bande di colore) sotto certe condizioni, specialmente in aree uniformi come i cieli. Si consiglia vivamente di attivare il modulo **dither or posterize** per alleviare questi problemi.[^manual-gd]
+    Questo modulo è noto per provocare artefatti di banding (sfasature o bande di colore) sotto certe condizioni, specialmente in aree uniformi come i cieli. Il manuale suggerisce di considerare l'attivazione del modulo **dither or posterize** per alleviare questi problemi.[^manual-gd]
 
 ## Panoramica
 
@@ -13,7 +13,7 @@ Una linea interattiva viene mostrata sullo schermo, permettendo di modificare la
 
 1.  **Bilanciare l'esposizione**: Scurendo un cielo sovraesposto (simulando un filtro ND fisico).
 2.  **Correzioni coloristiche**: Applicare viraggi selettivi (es. scaldare il cielo).
-3.  **Controllo locale**: Modificare contrasto o saturazione in una zona specifica se combinato con altri moduli o maschere (anche se questo modulo opera principalmente sulla densità e colore base).[^manual-gd]
+3.  **Dominante colorata**: aggiungere una dominante cromatica al gradiente con i controlli *hue* e *saturation* (il modulo non regola il contrasto).[^manual-gd]
 
 A differenza di Lightroom, dove lo strumento è una pennellata, qui l'interazione avviene tramite una linea guida che definisce la direzione e la durezza della transizione.
 
@@ -34,11 +34,11 @@ Il modulo offre un set limitato ma efficace di controlli per gestire l'intensit�
 
 | Parametro | Range/Descrizione | Default | Dettagli |
 |-----------|-------------------|---------|----------|
-| **density** | Non specificato (EV) | N/A | Imposta la densità del filtro. Un valore basso sottoespone leggermente l'area, mentre un valore alto crea un filtro forte e scuro.[^manual-gd] |
-| **hardness** | Non specificato | N/A | Controlla la progressività del gradiente. Un valore basso crea una transizione morbida e sfumata, mentre un valore alto rende la transizione più brusca e definita.[^manual-gd] |
-| **rotation** | Non specificato (gradi) | N/A | Angolo di rotazione del filtro. I valori negativi ruotano in senso orario. Può essere impostato anche trascinando l'estremità della linea con il mouse.[^manual-gd] |
-| **hue** | Spettro colori | N/A | Sceglie una tonalità per aggiungere una dominante cromatica al gradiente (utile per effetti creativi o correzioni colore).[^manual-gd] |
-| **saturation** | Non specificato (%) | 0 | La saturazione della dominante cromatica. Il valore predefinito è 0, che corrisponde a un filtro neutro (senza colore). Aumentalo per applicare il colore selezionato in *hue*.[^manual-gd] |
+| **density** | da -8 a +8 EV | 1 EV | Imposta la densità del filtro. Un valore basso sottoespone leggermente l'area, mentre un valore alto crea un filtro forte e scuro.[^manual-gd] |
+| **hardness** | 0% – 100% | 0% | Controlla la progressività del gradiente. Un valore basso crea una transizione morbida e sfumata, mentre un valore alto rende la transizione più brusca e definita.[^manual-gd] |
+| **rotation** | -180° – +180° | 0° | Angolo di rotazione del filtro. I valori negativi ruotano in senso orario. Può essere impostato anche trascinando l'estremità della linea con il mouse.[^manual-gd] |
+| **hue** | 0° – 360° | 0° | Sceglie una tonalità per aggiungere una dominante cromatica al gradiente (utile per effetti creativi o correzioni colore).[^manual-gd] |
+| **saturation** | 0% – 100% | 0% | La saturazione della dominante cromatica. Il valore predefinito è 0, che corrisponde a un filtro neutro (senza colore). Aumentalo per applicare il colore selezionato in *hue*.[^manual-gd] |
 
 ## Consigli
 
@@ -46,7 +46,7 @@ Il modulo offre un set limitato ma efficace di controlli per gestire l'intensit�
     Per un posizionamento preciso, usa il mouse per trascinare le "maniglie" alle estremità della linea sul canvas invece di affidarti solo allo slider numerico della rotazione. Questo permette di allineare il gradiente perfettamente all'orizzonte o ad altre linee guida nell'immagine.[^manual-gd]
 
 !!! warning "Limiti dei valori numerici"
-    La documentazione fornita non specifica range numerici esatti (es. -100 a +100) per tutti i parametri. Fai affidamento sull'anteprima visiva e sul feedback dell'istogramma per valutare l'intensità di **density** e **hardness**.[^manual-gd]
+    Il manuale ufficiale non riporta i range numerici dei parametri (quelli in tabella provengono dal codice sorgente di darktable 5.6.2). Fai affidamento sull'anteprima visiva e sul feedback dell'istogramma per valutare l'intensità di **density** e **hardness**.[^manual-gd]
 
 ## Risorse
 

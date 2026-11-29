@@ -3,13 +3,13 @@
 Il modulo **color harmonizer**, introdotto in darktable 5.6, riduce la *dissonanza cromatica* spingendo le tonalità verso una palette di colori selezionata.[^manual-ch] La palette è definita da un insieme di angoli di tonalità chiamati **nodi armonici**: i colori "fuori palette" vengono attratti dolcemente verso il nodo più vicino, mentre quelli già su un nodo restano invariati. Un moltiplicatore di saturazione per nodo può inoltre aumentare o ridurre la vividezza dei colori vicini a ciascun nodo.[^manual-ch]
 
 !!! info "Posizione nella pipeline"
-    Opera in spazio scene-referred sulla ruota delle tonalità: usalo come passo di armonizzazione cromatica prima della compressione tonale (agx, filmic rgb).
+    Riceve e restituisce dati RGB lineari scene-referred, ed elabora le tonalità in uno spazio percettivo (darktable UCS / JCH). Nell'ordine predefinito della pipeline precede i tone mapper: usalo come passo di armonizzazione cromatica prima della compressione tonale (agx, filmic rgb).
 
 ## Come funziona
 
-Ogni colore viene spostato in funzione della sua **prossimità ai nodi**: lo spostamento è massimo per i pixel a metà strada tra due nodi e nullo per i pixel esattamente su un nodo.[^manual-ch] L'entità e la profondità dell'attrazione si regolano con `pull strength` e `pull width`; i toni neutri si proteggono con `neutral color protection`.
+Ogni colore viene spostato in funzione della sua **prossimità ai nodi**: lo spostamento è massimo per i pixel tra i nodi e minimo (o nullo) per i pixel esattamente su un nodo.[^manual-ch] L'entità e la profondità dell'attrazione si regolano con `pull strength` e `pull width`; i toni neutri si proteggono con `neutral color protection`.
 
-Il modulo è nato dalla community ed è stato integrato ufficialmente in darktable; la discussione di sviluppo documenta scelte e casi d'uso.[^discuss-ch]
+Il modulo è stato integrato ufficialmente in darktable; la discussione di sviluppo documenta scelte e casi d'uso.[^discuss-ch]
 
 ## Controlli principali
 
@@ -71,7 +71,7 @@ L'effetto è pesato dalla prossimità gaussiana del pixel al nodo e ulteriorment
 
 ## Consigli d'uso
 
-- Correggi il **bilanciamento del bianco** prima di usare il modulo: i nodi armonici si calcolano sulla ruota delle tonalità, e un bianco sbagliato distorce il riferimento.
+- Correggi il **bilanciamento del bianco** prima di usare il modulo: un bianco sbagliato sposta le tonalità di partenza e quindi la loro posizione rispetto ai nodi.
 - Tieni il **vectorscope** aperto durante l'editing: l'overlay armonico mostra quali colori sono dentro o fuori palette e rende valutabile l'effetto.
 - Parti da `infer from image`, poi affina regola e anchor manualmente.
 - Alza `pull strength` con gradualità su gradienti morbidi (cieli, pelle) per evitare transizioni innaturali; verifica a 100%.

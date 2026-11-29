@@ -1,6 +1,6 @@
 # Ritaglio (crop)
 
-Il modulo **crop** è il modulo dedicato al ritaglio geometrico in darktable 5.4+, progettato per sostituire definitivamente il modulo obsoleto *crop and rotate* a partire dalla versione 3.8[^crop-rotate-deprecated]. È posizionato *dopo* i moduli di correzione geometrica (*rotate and perspective*) e *prima* di quelli di ritocco (*retouch*), garantendo che l’intera immagine originale rimanga disponibile per la creazione di sorgenti (*source spots*) nel modulo *retouch*[^crop-manual][^pipeline-order].
+Il modulo **crop** è il modulo dedicato al ritaglio geometrico in darktable 5.4+, progettato per sostituire definitivamente il modulo obsoleto *crop and rotate* a partire dalla versione 3.8[^crop-rotate-deprecated]. È posizionato nella pixelpipe *dopo* il modulo *retouch* (e più avanti del vecchio *crop and rotate*), garantendo che l’intera immagine originale rimanga disponibile per la creazione di sorgenti (*source spots*) nel modulo *retouch*[^crop-manual][^pipeline-order].
 
 !!! info "Posizione strategica nella pipeline"
     Il modulo `crop` è collocato nella fase finale della pipeline tecnica, subito prima dei moduli creativi (es. `color balance rgb`, `AGX`). Questo ordine permette di eseguire ritagli artistici *dopo* aver corretto rotazione, prospettiva e orientamento, preservando la massima flessibilità per interventi locali successivi[^crop-manual][^pipeline-beginner].
@@ -16,7 +16,7 @@ Il modulo fornisce due modalità di controllo:
 - **Interattiva**: trascinamento diretto dei maniglioni sullo schermo
 - **Numerica**: impostazione precisa tramite slider *Margins* o input testuale del rapporto d’aspetto[^crop-manual]
 
-A differenza del vecchio `crop and rotate`, non offre controlli per l’angolo né per la prospettiva: tentativi di utilizzo per tali scopi genereranno risultati imprecisi o artefatti di interpolazione[^crop-rotate-deprecated].
+A differenza del vecchio `crop and rotate`, non offre controlli per l’angolo né per la prospettiva: per queste operazioni usa i moduli *rotate and perspective* e *orientation*[^crop-rotate-deprecated].
 
 ## Flusso di lavoro consigliato
 
@@ -24,7 +24,7 @@ Il flusso di lavoro ottimale per il ritaglio in darktable segue una sequenza rig
 
 ```mermaid
 flowchart TD
-    A["1. Ruota e prospettiva<br/>(angolo e prospettiva)"] --> B["2. Orientamento<br/>(flip H/V)"] --> C["3. Ritaglia e ruota<br/>(ritaglio artistico)"]
+    A["1. Ruota e prospettiva<br/>(angolo e prospettiva)"] --> B["2. Orientamento<br/>(flip H/V)"] --> C["3. Crop<br/>(ritaglio artistico)"]
 ```
 
 !!! tip "Regola d’oro: ritaglia sempre per ultimo"
@@ -67,11 +67,11 @@ Espandi la sezione *Margins* per controllare con precisione la percentuale di im
 
 ## Guide e sovrapposizioni
 
-Il modulo supporta guide visive per il composizione, attivabili con la casella *show guides*[^crop-manual]:
+Il modulo supporta guide visive per il composizione, attivabili con la casella *guides*[^crop-manual]:
 
 - **Tipi disponibili**: `rule of thirds`, `golden spiral`, `diagonal`, `harmonious triangle`, `grid`, `centerline`[^dt38-what-new]
 - **Attivazione rapida**: premi `G` per mostrare/nascondere le guide globalmente[^dt38-what-new]
-- **Personalizzazione**: clicca sull’icona a destra di *show guides* per modificare colore, opacità e tipo[^crop-manual]
+- **Personalizzazione**: clicca sull’icona a destra di *guides* per modificare colore, opacità e tipo[^crop-manual]
 
 !!! tip "Guide per la stampa fisica"
     Per stampe con dimensioni esatte (es. 13×18 cm), combina il rapporto `13:18` con la guida `rule of thirds`: la griglia ti aiuta a posizionare elementi chiave secondo i principi compositivi standard, mantenendo il rapporto fisico richiesto[^crop-secrets].
@@ -109,7 +109,7 @@ Il modulo `crop` è intenzionalmente posizionato *dopo* `retouch` nella pipeline
 
 *Da [The secrets of cropping](https://www.youtube.com/watch?v=WRIzHRTA_N4) (timestamp 195s)*  
 1. Imposta *aspect* su `freehand`  
-2. Attiva *show guides* e seleziona `golden spiral`  
+2. Attiva *guides* e seleziona `golden spiral`  
 3. Allinea l’occhio destro del soggetto con il centro della spirale (posizione approssimativa: 62% dall’alto, 38% da sinistra)  
 4. Ridimensiona il crop finché il volto occupa circa il 65% dell’altezza totale  
 5. Usa i margini numerici per confermare: `top = 18.2%`, `bottom = 16.8%`, `left = 22.1%`, `right = 22.9%`  
@@ -124,7 +124,7 @@ Quando `rotate and perspective` applica *automatic cropping*, genera un crop tem
 I rapporti personalizzati devono essere definiti nel file `$HOME/.config/darktable/darktablerc` con sintassi esatta: `plugins/darkroom/clipping/extra_aspect_ratios/NOME=x:y`, dove `x` e `y` sono interi positivi (es. `191:100`, non `1.91:1`). Dopo la modifica, riavvia darktable. Se il nome contiene caratteri speciali o spazi, potrebbe non caricarsi[^crop-manual].
 
 ### Problema: Il crop interattivo "salta" durante il trascinamento
-Questo comportamento si verifica quando il cursore si muove troppo velocemente sopra i maniglioni, causando un "effetto slittamento". Soluzione: riduci la sensibilità del mouse nel sistema operativo o usa `Shift` durante il trascinamento per attivare il *fine adjustment mode*, che limita il movimento a incrementi di 0.1% per margine[^crop-manual].
+Questo comportamento si verifica quando il cursore si muove troppo velocemente sopra i maniglioni, causando un "effetto slittamento". Soluzione: riduci la sensibilità del mouse nel sistema operativo oppure regola i valori numerici dei margini con i cursori[^crop-manual].
 
 ## Preset built-in del modulo crop
 

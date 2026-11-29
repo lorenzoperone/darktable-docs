@@ -1,17 +1,17 @@
 # Calibrazione colore (color calibration)
 
-Il modulo **Color Calibration** esegue l'adattamento cromatico usando il modello **CAT16** (Chromatic Adaptation Transform). È il sostituto moderno del bilanciamento del bianco tradizionale, progettato per operare in uno spazio *scene-referred*, dopo l’applicazione del profilo colore di input e prima della mappatura tonale finale[^manual].
+Il modulo **Color Calibration** esegue l'adattamento cromatico usando il modello **CAT16** (Chromatic Adaptation Transform). Lavora in coppia con il modulo *white balance* (non lo sostituisce): il bilanciamento del bianco esegue una correzione tecnica iniziale, mentre *color calibration* calcola un bilanciamento percettivamente più accurato dopo l’applicazione del profilo colore di input[^manual].
 
 ## Approccio a due stadi
 
 | Stadio | Modulo | Funzione |
 |--------|--------|----------|
-| 1 | **White Balance** | Lasciare su *Camera Reference* — corregge solo la dominante verde Bayer e rende più accurato il demosaic[^pipeline] |
+| 1 | **White Balance** | Lasciare su *Camera Reference* — esegue un bilanciamento tecnico piatto (grigi sotto illuminante D65 resi acromatici) e rende più accurato il demosaic[^manual] |
 | 2 | **Color Calibration** (tab CAT) | Adattamento cromatico percettivo reale, basato sul modello CAT16 e sull’illuminante effettivo della scena[^manual] |
 
-> *Color calibration provides a more accurate white balance than the legacy white balance module using the CAT16 chromatic adaptation transform from the CIE.*[^manual]
+> *[…] the white balance module makes some initial adjustments (required for the demosaic module to work effectively), and the color calibration module then calculates a more perceptually-accurate white balance after the input color profile has been applied.*[^manual]
 
-Questo flusso è fondamentale: il modulo **White Balance** opera *prima* del profilo colore di input e serve esclusivamente a stabilizzare il processo di demosaic; **Color Calibration**, invece, agisce *dopo* il profilo e calcola un adattamento fisicamente coerente con le proprietà dell’illuminante reale — non una semplice correzione RGB fissa[^manual]. Se si modifica manualmente i coefficienti RGB nel modulo *White Balance*, si invalida la predittività del CAT[^manual].
+Questo flusso è fondamentale: il modulo **White Balance** opera *prima* del profilo colore di input e serve esclusivamente a stabilizzare il processo di demosaic; **Color Calibration**, invece, agisce *dopo* il profilo e calcola un adattamento fisicamente coerente con le proprietà dell’illuminante reale — non una semplice correzione RGB fissa[^manual]. Perché il modulo funzioni in modo prevedibile, i coefficienti RGB del modulo *White Balance* devono essere accurati; alcuni sensori possono richiedere piccole correzioni in quel modulo, e in tal caso gli avvisi del modulo possono essere ignorati[^manual].
 
 !!! tip "Workflow moderno abilitato"
     Attivare `Preferences > Processing > Auto-apply chromatic adaptation defaults > modern` per applicare automaticamente *White Balance* (camera reference) + *Color Calibration* (CAT16, as shot) a ogni nuovo RAW. Questo evita errori umani e garantisce coerenza tra immagini dello stesso set[^manual].
@@ -23,12 +23,12 @@ Questo flusso è fondamentale: il modulo **White Balance** opera *prima* del pro
 
 | Parametro | Descrizione | Range / Default | Note |
 |-----------|-------------|-----------------|------|
-| **Illuminant** | Tipo di illuminante (as shot, detect surfaces, detect edges, manual) | — | Il valore predefinito è `as shot in camera`, ma richiede metadati EXIF completi. Per RAW senza dati EXIF (es. DNG da smartphone), usare `detect from surfaces` o `detect from edges`[^manual]. |
-| **Adaptation** | Modello di adattamento cromatico | `CAT16` (default), `Linear Bradford (1985)`, `Non-linear Bradford (1985)`, `XYZ`, `none (disable)` | `CAT16` è raccomandato per tutti gli scenari: evita colori immaginari anche con illuminanti estremi (LED, fluorescenza) e ha maggiore robustezza rispetto a Bradford[^manual]. `XYZ` è deprecato e utile solo per debug[^manual]. |
+| **Illuminant** | Tipo di illuminante (same as pipeline (D50), CIE standard illuminant, custom, as shot in camera, più i metodi di rilevamento) | — | L’illuminante predefinito viene inizializzato dai metadati Exif del RAW (`as shot in camera`). In alternativa si può usare il color picker su un colore neutro dell’immagine o, in mancanza, sull’intera immagine[^manual]. |
+| **Adaptation** | Modello di adattamento cromatico | `CAT16` (default), `Linear Bradford (1985)`, `Non-linear Bradford (1985)`, `XYZ`, `none (disable)` | `CAT16` è l’opzione predefinita: è più robusta nell’evitare colori immaginari con gamut ampi o ciani e viola saturi, e nella maggior parte dei casi più accurata di Bradford[^manual]. `XYZ` è il metodo meno accurato, sconsigliato salvo test e debug[^manual]. |
 | **Temperature** | Temperatura correlata di colore dell'illuminante (CCT) | in kelvin; default `5003 K` (D50), di norma impostata dal rilevamento dell'illuminante | Disponibile **solo** per illuminanti vicini al locus Planckiano (D-daylight o black body). Non appare per `custom` o `invalid CCT`[^manual]. |
-| **Hue** | Tinta (LCh space) per illuminante personalizzato | `0°`–`360°`, default `0°` | Usa con estrema cautela: variazioni di ±5° già causano shift cromatici visibili. Preferire il color picker o la selezione di aree neutre[^pipeline]. |
-| **Chroma** | Saturazione dell’illuminante personalizzato | `0%`–`100%`, default `0%` | Valori >40% indicano illuminanti fortemente cromatici (es. LED rossi o blu); valori <10% suggeriscono un errore di rilevamento[^manual]. |
-| **R / G / B** | Moltiplicatori canale per correzione manuale (tab Channel Mixer) | `-1.000` a `+1.000`, default `0.000` | Usati per *cross-talk grading*: es. `R=+0.150`, `G=-0.050`, `B=0.000` aggiunge magenta ai rossi. Non modificare se non si intende fare color grading creativo[^manual]. |
+| **Hue** | Tinta (LCh space) per illuminante personalizzato | `0°`–`360°`; il valore dipende dall’illuminante corrente (non c’è un default fisso) | Usa con cautela: preferire il color picker o la selezione di aree neutre[^manual]. |
+| **Chroma** | Saturazione dell’illuminante personalizzato | `0%`–`100%` (estendibile oltre il range del cursore); il valore dipende dall’illuminante corrente | Cromaticità dell’illuminante personalizzato nello spazio LCh (derivato da CIE Luv)[^manual]. |
+| **R / G / B** | Coefficienti del mixer di canali (schede R, G, B) | `-2.000` a `+2.000`; default = matrice identità (1 sul canale omologo, 0 sugli altri) | Su ciascuna scheda i cursori R, G, B scelgono quanto i canali in ingresso influenzano il canale di uscita della scheda: spostando a destra le aree diventano più rosse/verdi/blu (scheda R/G/B), a sinistra più ciano/magenta/gialle. Non modificare se non si intende fare color grading creativo[^manual]. |
 
 ## Metodi di rilevamento illuminante
 
@@ -36,21 +36,16 @@ Questo flusso è fondamentale: il modulo **White Balance** opera *prima* del pro
     Punto di partenza consigliato. Usa i metadati EXIF della fotocamera (white balance tag, color matrix, ecc.). Richiede che la fotocamera abbia registrato correttamente il WB al momento dello scatto[^manual].
 
 === "Detect from surfaces"
-    Analizza le superfici neutre nell’immagine usando l’algoritmo *gray-world with covariance filtering*. Cerca aree con alta correlazione tra canali cromatici (YUV) e alta varianza intra-canale, scartando zone omogenee (es. cielo blu) o rumorose[^manual].  
+    Stima l’illuminante dalle superfici dell’immagine, assumendo che il colore medio di una scena naturale sia neutro (ipotesi *gray-world*)[^manual].  
     ✅ Ideale per scene naturali con grigi realistici (pavimenti, muri, pietre).  
     ❌ Fallisce con superfici artificiali dipinte (es. muri gialli, erba sintetica) o immagini fortemente saturate[^manual].
 
 === "Detect from edges"
-    Usa l’algoritmo *gray-edge* basato sulla norma di Minkowski (p=8) del laplaciano. Assume che i bordi debbano avere lo stesso gradiente su tutti i canali (grigi)[^manual].  
-    ✅ Eccellente per scene artificiali, architetture, prodotti, dove non esistono superfici neutre.  
-    ❌ Sensibile al rumore: sconsigliato per ISO >1600 o immagini con forte noise reduction applicato[^manual].
+    Stima l’illuminante a partire dai bordi dell’immagine, assumendo che i bordi abbiano lo stesso gradiente su tutti i canali. Metodo alternativo a *detect from surfaces* quando mancano superfici neutre.  
+    ❌ Come per ogni rilevamento automatico, verificare il risultato (CCT e color patch) prima di fidarsene.
 
 === "Istanze multiple"
-    Per illuminazione mista (finestra + incandescenza): usa istanze separate con maschere per correggere zone diverse[^manual].  
-    Esempio pratico:  
-    - Prima istanza → maschera su finestra (`detect from edges`) → illuminante `D65`  
-    - Seconda istanza → maschera su lampada da tavolo (`detect from surfaces`) → illuminante `A (incandescent)`  
-    - Terza istanza → globale, `as shot`, per bilanciamento base  
+    Per illuminazione mista (finestra + incandescenza): usa istanze separate con maschere non sovrapposte per correggere zone diverse, ciascuna con il proprio illuminante; in questo caso gli avvisi di doppia correzione del modulo possono essere ignorati[^manual].  
 
 ## Tab CAT: workflow avanzato
 
@@ -73,26 +68,26 @@ La **color patch** mostra l’illuminante calcolato proiettato nello spazio sRGB
 
 | Opzione | Quando usarla | Effetto sul flusso |
 |----------|--------------|---------------------|
-| `same as pipeline (D50)` | Per usare *solo* il Channel Mixer senza adattamento | Disabilita CAT, ma mantiene la possibilità di mascherare e miscelare canali[^manual] |
-| `CIE standard illuminant` | Se si conosce esattamente la sorgente luminosa (es. lampada da studio 5500K D55) | Usa valori CIE pre-calcolati: D65, D50, A, F2, F11, LED-B5, etc. Richiede un profilo input accurato[^manual] |
-| `custom` | Per correzioni precise o illuminanti non standard | Abilita i controlli `hue`/`chroma` in LCh e permette di salvare preset specifici per scena[^manual] |
+| `same as pipeline (D50)` | Per usare *solo* il Channel Mixer senza adattamento | Non esegue adattamento cromatico in questa istanza: resta solo il mixing dei canali nello spazio scelto in *adaptation*[^manual] |
+| `CIE standard illuminant` | Se si conosce esattamente la sorgente luminosa (es. lampada da studio 5500K D55) | Illuminanti CIE standard (daylight, incandescent, fluorescent, equi-energy, black body) più un illuminante “LED light” non standard: valori pre-calcolati, affidabili se il sensore è ben profilato[^manual] |
+| `custom` | Per correzioni precise o illuminanti non standard | Illuminante scelto con il color picker su un grigio neutro o manualmente con i cursori `hue`/`chroma` in LCh[^manual] |
 
-## Tab Channel Mixer: uso avanzato
+## Mixer di canali: uso avanzato
 
 Oltre all’adattamento cromatico, **Color Calibration** funziona come un potente *channel mixer*:
 
-- **Grayscale output**: attivare `gray` + `normalize channels` per una conversione in scala di grigi basata sulla luminanza (pesi R=0.2126, G=0.7152, B=0.0722)  
-- **Cross-talk grading**: modificare `R/G/B` per introdurre interazioni tra canali (es. `R=+0.120`, `G=-0.080` → magenta nei rossi)  
-- **Gamut compression**: attivare `gamut compression` e regolare `clip negative RGB from gamut` per gestire overflow cromatici in uscita[^manual]  
-- **Black & White**: combinare con `color equalizer` per controllare la luminosità dei canali *prima* della conversione in bianco e nero[^bw-edit]
+- **Grayscale output**: usare la scheda `gray` con `normalize channels` per una conversione monocromatica: i cursori R, G, B scelgono il contributo di ciascun canale (l’immagine viene convertita solo se la somma è diversa da zero)[^manual]  
+- **Cross-talk grading**: modificare `R/G/B` nelle schede R, G, B per introdurre interazioni tra canali (sulla scheda G, spostando a sinistra il cursore R le aree rosse virano verso il magenta)[^manual]  
+- **Gamut compression**: regolare il cursore `gamut compression` e mantenere attivo `clip negative RGB from gamut` (opzione on/off, da disattivare solo per gestire il gamut mapping manualmente)[^manual]  
+- **Black & White**: le schede *brightness* e *colorfulness* regolano luminosità e saturazione in base ai canali R, G, B in ingresso[^manual]
 
 Esempio pratico (da tutorial street photography):
 ```text
 Prima istanza (bilanciamento): 
-  illuminant = as shot, adaptation = CAT16, temperature = 0
+  illuminant = as shot in camera, adaptation = CAT16
 
 Seconda istanza (B/W conversione):
-  tab = gray, normalize channels = ON, R=G=B=0.000, opacity = 100%
+  tab = gray, normalize channels = ON, cursori R/G/B con somma diversa da zero, opacity = 100%
 ```
 
 ## Consigli operativi
@@ -104,45 +99,45 @@ Seconda istanza (B/W conversione):
     Questo evita artefatti di sovrapposizione e garantisce transizioni fluide[^landscape].
 
 !!! warning "Tinta (hue): mai regolarla in isolamento"
-    Il cursore `hue` è estremamente sensibile: ±2° genera shift cromatici visibili. Usarlo **solo** dopo aver fissato `chroma` e `illuminant`. Meglio usare il color picker su una superficie neutra o creare una maschera su un oggetto grigio noto[^pipeline].
+    Il cursore `hue` agisce direttamente sul colore dell’illuminante: usarlo solo dopo aver fissato `illuminant`. Meglio usare il color picker su una superficie neutra o creare una maschera su un oggetto grigio noto[^pipeline].
 
 !!! info "Profilo input: linear rec 2020 RGB è obbligatorio per scene-referred"
-    Mantenere *linear rec 2020 RGB* come profilo colore di input per garantire compatibilità con AGX, Filmic e tutti i moduli scene-referred. Profili non lineari (es. sRGB) causano clipping e perdita di precisione numerica[^pipeline].
+    I valori predefiniti di *color calibration* presuppongono la matrice standard nel modulo *input color profile*: eventuali impostazioni non standard vengono ignorate, e l’uso di matrici personalizzate è sconsigliato[^manual].
 
 !!! tip "Calibrazione con color checker: workflow ottimale"
     1. Scattare foto del chart sotto illuminazione identica alla scena  
     2. Importare in darktable → attivare `color calibration`  
-    3. Nella tab CAT: selezionare `custom` → usare il color picker sul quadrato grigio centrale  
-    4. Passare alla tab `Channel Mixer`: cliccare `calibrate with a color checker`  
-    5. Salvare il preset come `MyCamera-MyLighting`[^pixls-profiling]
+    3. In fondo al modulo, aprire la sezione `calibrate with a color checker`, scegliere modello e produttore del chart e trascinare gli angoli dell’overlay sui riferimenti del chart  
+    4. Premere il pulsante di refresh per calcolare il profilo e controllare il *Profile quality report*  
+    5. Salvare il profilo in un preset o stile[^manual]
 
 ### Esempio: Correzione multi-illuminante con maschera parametrica
 *Da [Some Color calibration ideas](https://www.youtube.com/watch?v=MJJR8DJ3rr8) (05:20–09:40)*  
-1. Creare prima istanza di `color calibration` con maschera parametrica su sfondo verde (JzCzhz → H: 80–120, z: 0.02–0.15)  
-2. Impostare `illuminant = custom`, `hue = 69.9°`, `chroma = 35.2%`, `adaptation = CAT16`  
+1. Creare prima istanza di `color calibration` con maschera (parametrica o disegnata) sullo sfondo verde  
+2. Impostare `illuminant = custom`, regolare `hue` e `chroma` a occhio, `adaptation = CAT16`  
 3. Creare seconda istanza con maschera disegnata sulla coccinella, invertita rispetto alla prima  
 4. Nella seconda istanza, impostare `illuminant = detect from edges` (la temperatura viene calcolata dal modulo)  
-5. Attivare `gamut compression` in entrambe le istanze con `clip negative RGB from gamut = ON`  
-6. Regolare `opacity` della seconda istanza a `85%` per evitare over-correction del rosso[^MJJR8DJ3rr8]
+5. Lasciare attivo `clip negative RGB from gamut` in entrambe le istanze  
+6. Ridurre l’`opacity` della seconda istanza se la correzione risulta eccessiva sul rosso[^MJJR8DJ3rr8]
 
 ### Esempio: Conversione in bianco e nero con controllo tonale preciso
 *Da [Full b&w edits in darktable for street photography](https://www.youtube.com/watch?v=f9szYMJ9wYo) (12:15–15:40)*  
-1. Attivare prima istanza di `color calibration` con `tab = gray`, `normalize channels = ON`, `R=G=B=0.000`  
-2. Aggiungere seconda istanza con `tab = Channel Mixer`, `R=+0.120`, `G=-0.030`, `B=-0.020` per accentuare il contrasto nei rossi  
-3. Applicare maschera tonale (L: 0.15–0.45) sulla seconda istanza per limitare l’effetto alle ombre-medie  
-4. Impostare `blend mode = normal`, `opacity = 65%`  
+1. Attivare prima istanza di `color calibration` con `tab = gray`, `normalize channels = ON` e cursori R/G/B con somma diversa da zero  
+2. Aggiungere seconda istanza con mixing sulle schede R/G/B per accentuare il contrasto nei rossi  
+3. Applicare una maschera tonale sulla seconda istanza per limitare l’effetto alle ombre-medie  
+4. Regolare `blend mode` e `opacity` a gusto  
 5. Verificare con `color assessment mode (Ctrl+B)` che i grigi siano neutri prima di proseguire[^bw-edit]
 
 ## Domande frequenti
 
 ### Problema: Il modulo non rileva correttamente l’illuminante in interni con LED bianchi freddi  
-Quando si usa `detect from surfaces` su illuminazione LED con CCT >6500K, il risultato è spesso `CCT = 6800 K (invalid)` con `chroma >55%`. In questi casi, `detect from edges` produce un illuminante più stabile (CCT ≈ 6200K, chroma ≈ 28%). Si raccomanda quindi di usare `detect from edges` per LED freddi e `detect from surfaces` per sorgenti continue come tungsteno o fluorescenza[^discussion-pixls-2025-LED].
+Con luci LED (in particolare blu) il rilevamento può dare un illuminante con CCT `(invalid)`: l’adattamento funziona comunque, ma conviene passare a `custom` e regolare `hue`/`chroma`. Per le scene con LED blu abilitare anche `gamut compression` e `clip negative RGB from gamut`[^manual].
 
 ### Problema: Dopo aver applicato `color calibration`, i verdi appaiono “sbiaditi” o “giallastri”  
-Questo fenomeno è tipico quando `hue` è impostato sopra 75° in presenza di illuminanti con dominante verde (es. luci al sodio o LED verdi). Ridurre `hue` a 55–62° e aumentare leggermente `chroma` a 38–42% ripristina la saturazione naturale del verde senza generare artefatti. Evitare di compensare con `color equalizer`: la correzione deve avvenire a livello di illuminante[^MJJR8DJ3rr8].
+Verificare l’illuminante: con un illuminante `custom` impostato male, `hue` e `chroma` spostano il colore dell’intera scena. Meglio correggere a livello di illuminante (color picker su un neutro) che compensare con altri moduli[^MJJR8DJ3rr8].
 
 ### Problema: Il color picker non risponde o restituisce valori anomali  
-Il color picker richiede che il modulo `input color profile` sia impostato su `linear rec 2020 RGB` e che `white balance` sia su `camera reference`. Se si usa un profilo custom o `white balance` manuale, il picker restituisce valori non affidabili (es. `xyY = [0.33, 0.33, 1.0]` indipendentemente dalla zona selezionata). Verificare lo stato del modulo `input color profile` prima di usare il picker[^manual].
+Il color picker per l’illuminante funziona al meglio su un colore neutro (o sull’intera immagine, con l’ipotesi *gray-world*, che non vale per scene artificiali, ad esempio con superfici dipinte)[^manual]. Verificare anche che `input color profile` usi la matrice standard e che `white balance` sia su `camera reference`, perché il modulo assume queste impostazioni[^manual].
 
 ## Preset integrati
 
@@ -172,7 +167,5 @@ I preset integrati di `color calibration` sono accessibili dal menu preset del m
 [^manual]: *darktable User Manual — Color Calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-color-calibration.md`
 [^pipeline]: *[The darktable pipeline for beginners](https://www.youtube.com/watch?v=1nPW6WPhhTo)* — A Dabble in Photography
 [^landscape]: *[Landscape edit with AI](https://www.youtube.com/watch?v=OERXOFz9lEo)* — A Dabble in Photography
-[^pixls-profiling]: *PIXLS.US — Profiling a Camera with Darktable Chart*, [pixls.us](https://pixls.us/articles/profiling-a-camera-with-darktable-chart/) | `processed/pixls-articles/articles-profiling-a-camera-with-darktable-chart.md`
 [^bw-edit]: *[Full b&w edits in darktable for street photography](https://www.youtube.com/watch?v=f9szYMJ9wYo)* — A Dabble in Photography
 [^MJJR8DJ3rr8]: *[Some Color calibration ideas](https://www.youtube.com/watch?v=MJJR8DJ3rr8)* — A Dabble in Photography, timestamp 05:20–09:40 | `processed/video-tutorials/MJJR8DJ3rr8.md`
-[^discussion-pixls-2025-LED]: *[LED lighting and CAT16 accuracy](https://discuss.pixls.us/t/led-lighting-and-cat16-accuracy/24189)* — PIXLS.US forum, 2025-03-12 | `processed/discussion-pixls-us/24189.md`

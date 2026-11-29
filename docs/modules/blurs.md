@@ -1,8 +1,8 @@
 # Sfocature (blurs)
 
-Il modulo **blurs** simula sfocature fisicamente accurate nello spazio RGB scene-referred. A differenza dei semplici filtri di sfocatura, questo modulo utilizza una rappresentazione grafica della *Point Spread Function* (PSF) per mostrare come ogni punto luminoso della scena verrà trasformato in una macchia di luce dall'operatore di sfocatura selezionato.[^manual-blurs]
+Il modulo **blurs** simula sfocature ottiche e di movimento fisicamente accurate nello spazio RGB scene-referred (il terzo tipo, gaussian blur, non è una sfocatura ottica). A differenza dei semplici filtri di sfocatura, questo modulo utilizza una rappresentazione grafica della *Point Spread Function* (PSF) per mostrare come ogni punto luminoso della scena verrà trasformato in una macchia di luce dall'operatore di sfocatura selezionato.[^manual-blurs]
 
-Il modulo offre tre distinti tipi di sfocatura, ciascuno con caratteristiche e controlli specifici, adatti sia per la correzione che per effetti creativi.[^manual-blurs]
+Il modulo offre tre distinti tipi di sfocatura, ciascuno con caratteristiche e controlli specifici, adatti soprattutto a effetti creativi (il gaussian blur può servire anche per la riduzione del rumore).[^manual-blurs]
 
 !!! info "Introduzione del modulo"
     Il modulo unifica e potenzia le capacità di sfocatura precedentemente disponibili o sparse in altri moduli.[^video-blurs]
@@ -19,7 +19,7 @@ Un diagramma posizionato nella parte superiore del modulo visualizza la forma ge
 
 ## Flusso di lavoro consigliato
 
-L'utilizzo del modulo dipende dall'obiettivo (correzione o creatività):
+L'utilizzo del modulo dipende dall'obiettivo:
 
 1.  **Selettività**: Se desideri sfocare solo una parte dell'immagine (es. lo sfondo), disegna prima una maschera disegnata (drawn mask) o utilizza una maschera parametrica per limitare l'area d'azione.[^video-blurs]
 2.  **Scelta del tipo**: Seleziona il `blur type` appropriato (lens, motion o gaussian) nel pannello generale.[^manual-blurs]

@@ -13,7 +13,6 @@ Il modulo **Exposure** controlla la luminosità globale dell’immagine nel domi
 | **Exposure** | -18.0 ... +18.0 EV | 0.0 EV | Compensazione espositiva globale. Il valore massimo esteso a ±18 EV (accessibile con click destro sullo slider) consente correzioni estreme per immagini molto sottoesposte o sovraesposte[^manual]. Valori tipici per correzioni standard: da -1.5 a +2.0 EV. |
 | **Black level correction** | -0.1 ... +0.1 | 0.0 | Regolazione fine del punto nero. Un valore positivo solleva leggermente i neri, riducendo il clipping negativo; un valore negativo li abbassa. **Attenzione**: non usare per aggiungere densità ai neri, perché può generare valori RGB negativi fuori gamut[^manual]. Per questo, preferire `filmic rgb` (scheda *scene*) o `base curve`. |
 | **Compensate camera exposure** | On / Off | Off | Rimuove automaticamente la compensazione espositiva registrata nei metadati EXIF (es. se la fotocamera era impostata su +0.7 EV). Utile per uniformare serie di immagini scattate con diverse impostazioni di esposizione manuale[^manual]. |
-| **Clipping threshold** | 0.001% ... 10.0% | 0.010% | Soglia di rilevamento del clipping per i canali RGB. Determina quali pixel vengono considerati «clippati» durante le operazioni automatiche (es. auto-exposure). Valori più bassi sono più sensibili al clipping[^manual]. |
 
 ### Area exposure mapping (nuovo in darktable 4.0+)
 

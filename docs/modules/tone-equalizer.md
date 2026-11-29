@@ -4,7 +4,7 @@ Il Tone Equalizer opera nel dominio lineare utilizzando una **maschera guidata**
 
 ## Panoramica
 
-Il Tone Equalizer è un modulo *dodge and burn* avanzato progettato per operare in spazio lineare RGB, sostituendo efficacemente combinazioni di moduli come *shadows and highlights*, *tone curve*, *base curve* e *zone system* (deprecato)[^dt48]. Funziona in sinergia con *filmic rgb*: insieme costituiscono il nucleo della pipeline *scene-referred*, permettendo una compressione dinamica precisa senza appiattire il contrasto locale[^dt48]. A differenza dei classici equalizzatori tonali, non modifica direttamente i pixel, ma agisce tramite una **maschera intermedia** — una versione sfocata e quantizzata dell’immagine stessa — che funge da “mappa di istruzioni” per dove applicare le correzioni di esposizione[^dt48].
+Il Tone Equalizer è un modulo *dodge and burn* avanzato progettato per operare in spazio lineare RGB, sostituendo efficacemente combinazioni di moduli come *shadows and highlights*, *tone curve* e *zone system* (deprecato)[^dt48]. Funziona in sinergia con *filmic rgb*: insieme costituiscono il nucleo della pipeline *scene-referred*, permettendo una compressione dinamica precisa senza appiattire il contrasto locale[^dt48]. A differenza dei classici equalizzatori tonali, non modifica direttamente i pixel, ma agisce tramite una **maschera intermedia** — una versione sfocata e quantizzata dell’immagine stessa — che funge da “mappa di istruzioni” per dove applicare le correzioni di esposizione[^dt48].
 
 Il flusso interno è: *input → guided mask generation → mask post-processing → exposure lookup → output*.
 
@@ -23,7 +23,7 @@ Prima di qualsiasi regolazione tonale, è essenziale ottimizzare la maschera gui
 3. Scegli `preserve details` → **eigf** (default, garantisce uniformità di sfocatura tra ombre e luci)[^dt48]
 4. Regola `smoothing diameter`:  
    - Per EIGF: **1–10%** della lunghezza del lato maggiore dell’immagine  
-   - Valore tipico: **5%** (equivalente a ~100 px su un’immagine 2000×3000)[^dt48]  
+   - Valore tipico: **5%** (percentuale del lato maggiore dell’immagine: circa 150 px su un’immagine 2000×3000)[^dt48]  
 5. Usa i pulsanti bacchetta magica accanto a `mask exposure compensation` e `mask contrast compensation` per centrare e dilatare automaticamente l’istogramma della maschera[^dt54]  
 6. Verifica la qualità della maschera cliccando su **«display exposure mask»**: la maschera deve mostrare transizioni morbide tra aree di diversa luminanza, senza granularità eccessiva né perdita di dettaglio nei bordi[^dt48]
 
@@ -41,14 +41,14 @@ La funzionalità più potente del Tone Equalizer:
 
 Durante questa operazione, il cursore mostra informazioni critiche:
 - **Croce**: posizione esatta del pixel
-- **Cerchio esterno**: intensità della maschera in EV (es. `–3.2 EV`)
+- **Etichetta di testo**: intensità della maschera in quel punto, in EV (es. `–3.2 EV`); la tonalità del **cerchio esterno** indica la stessa intensità
 - **Cerchio interno**: intensità modificata dopo applicazione della curva (più chiaro = schiarito, più scuro = scurito)
 - **Arco sinistro**: entità della modifica (lunghezza proporzionale a ±EV applicati)[^dt48]
 
 ### 3. Affinamento manuale e combinazione con altri moduli
 Dopo aver impostato le basi con l’interazione mouse:
 - Passa alla scheda **«Simple»** per regolazioni globali rapide (es. sollevare tutti i mezzi toni di +0.3 EV)
-- Usa **«Advanced»** per correggere transizioni: aumenta `curve smoothing` fino a **0.6** per evitare oscillazioni matematiche[^dt48]
+- Usa **«Advanced»** per correggere transizioni: sposta `curve smoothing` a destra per rendere più graduali le transizioni tra i punti di controllo, ma oltre circa **0.6** la curva può diventare instabile (oscillazioni)[^dt48]
 - Combina con *filmic rgb*: se *filmic* comprime le alte luci, usa *tone equalizer* per rilanciare specifiche zone (es. volti in controluce) senza riaprire il clipping[^nightsky]
 
 ### 4. Workflow da video tutorial: maschere parametriche e selezione cromatica
@@ -62,7 +62,7 @@ Dopo aver impostato le basi con l’interazione mouse:
 
 ### 5. Workflow da video tutorial: correzione di sovraesposizione HDR
 *Da [ENG] Darktable first steps EP04 (video-tutorials)*[^KABRMukapek]
-1. Apri un’immagine con avviso arancione (toni >0 EV sulla maschera): significa che la maschera non copre tutto il range utile
+1. Apri un’immagine e guarda l’istogramma della maschera (da –8 a 0 EV): se i toni si concentrano in una zona stretta, la maschera non copre tutto il range utile
 2. Vai nella scheda **«Masking»**, clicca la bacchetta magica su `mask exposure compensation` per centrare l’istogramma
 3. Regola manualmente `mask exposure compensation` a **–0.8 EV** per spostare l’istogramma verso sinistra e includere i toni chiari
 4. Aumenta `mask contrast compensation` a **+0.35** per dilatare l’istogramma e migliorare la separazione tra cielo e nuvole
@@ -74,11 +74,11 @@ Dopo aver impostato le basi con l’interazione mouse:
 | Parametro | Descrizione | Range / Default | Note |
 |-----------|-------------|-----------------|------|
 | **Exposure boost** | Compensazione globale di esposizione applicata prima della maschera | –4.00 a +4.00 EV / **0.00 EV** | Utile per correzioni grossolane prima di entrare nel dettaglio tonale[^dt48] |
-| **Blacks / Shadows / Midtones / Highlights / Whites / Speculars** | Regolazione per zona (corrisponde ai 6 punti centrali della curva Advanced) | –4.00 a +4.00 EV / **0.00 EV** | Nella scheda Simple, questi sono i 6 slider centrali dei 9 totali (–8, –6, –4, –2, 0, +2 EV)[^dt48] |
+| **9 cursori per zona tonale** (*blacks*, *deep shadows*, *shadows*, *light shadows*, *mid-tones*, *dark highlights*, *highlights*, *whites*, *speculars*) | Correzione in EV per ciascuna delle nove zone della maschera, da –8 a 0 EV in passi di 1 EV | –2.00 a +2.00 EV / **0.00 EV** | Nomi, intervallo e default dai sorgenti 5.6.2 (`toneequal.c`); il manuale parla di «nove zone» da –8 a 0 EV[^dt48] |
 | **Mask exposure compensation** | Sposta orizzontalmente l’istogramma della maschera | –4.00 a +4.00 EV / **0.00 EV** | Fondamentale dopo aver usato *exposure*: ricentra la maschera se l’immagine è stata globalmente schiarita/scurita[^dt54] |
 | **Mask contrast compensation** | Dilata o comprime l’istogramma della maschera | –1.00 a +1.00 / **0.00** | Valori >0.3 migliorano la separazione tra zone tonali simili (es. cielo e nuvole)[^dt48] |
 | **Curve smoothing** | Interpolazione tra i punti di controllo della curva | 0.00 a 1.00 / **0.00** | Valori >0.6 possono causare instabilità matematica (oscillazioni); 0.3–0.5 è il range sicuro per transizioni naturali[^dt48] |
-| **Filter diffusion** | Numero di iterazioni del filtro di sfocatura | 1–5 / **1** | Valore 2 = sfocatura 2× più intensa; valori >3 aumentano significativamente i tempi di elaborazione[^dt48] |
+| **Filter diffusion** | Numero di iterazioni del filtro di sfocatura | 1–20 / **1** | Più iterazioni rendono la maschera più sfocata di un solo passaggio; il manuale non indica un fattore preciso[^dt48] |
 | **Edges refinement/feathering** | Precisione nel seguire i bordi ad alto contrasto | 0–10000 / **100** | Valori alti (>1000) migliorano la definizione di contorni netti (es. orizzonte), ma richiedono più RAM[^dt48] |
 | **Opacity** | Intensità complessiva dell’effetto | 0–100% / **100%** | Ridurre l’opacità è preferibile a modificare drasticamente la curva, per mantenere la forma della curva integra[^nightsky] |
 
@@ -107,7 +107,7 @@ Dopo aver impostato le basi con l’interazione mouse:
 #### ✅ Correzione di un ritratto in controluce
 - Problema: soggetto scuro, sfondo sovraesposto  
 - Soluzione:  
-  1. Attivare `display exposure mask` per verificare che la maschera distingua bene il volto (–2.5 EV) dal cielo (+0.5 EV)  
+  1. Attivare `display exposure mask` per verificare che la maschera distingua bene il volto (–2.5 EV) dal cielo (–0.5 EV)  
   2. Con il mouse sul volto: rotellina **su** per +0.7 EV  
   3. Con il mouse sul cielo: rotellina **giù** per –0.4 EV  
   4. Ridurre `opacity` a **85%** per evitare un effetto "incollato"  
@@ -137,10 +137,10 @@ Dopo aver impostato le basi con l’interazione mouse:
 Questo indica una `mask quantization` troppo alta o una `smoothing diameter` insufficiente. Riduci `mask quantization` a **0.0** e aumenta `smoothing diameter` a **6–8%**, quindi verifica con `display exposure mask`. Se persiste, passa da `eigf` a `averaged eigf` per mitigare la sfocatura eccessiva[^dt48].
 
 ### Problema: Effetto "halo" attorno ai bordi dopo regolazione
-È causato da una `curve smoothing` >0.6 o da una `smoothing diameter` troppo grande rispetto alla scala dei dettagli. Riduci `curve smoothing` a **0.35**, imposta `smoothing diameter` a **3–4%**, e usa `edges refinement/feathering` a **1500–2000** per forzare il filtro a seguire meglio i contorni[^dt48].
+Di solito dipende da un valore troppo basso di `edges refinement/feathering` (valori bassi danno gradienti più morbidi ma possono produrre aloni) o da uno `smoothing diameter` troppo grande rispetto alla scala dei dettagli: alza il feathering e riduci il diametro per far seguire meglio i contorni alla maschera. Un `curve smoothing` oltre circa 0.6 non causa aloni ma oscillazioni della curva[^dt48].
 
 ### Problema: Nessun effetto visibile anche dopo regolazione della curva
-Verifica che l’istogramma della maschera copra effettivamente il range EV del punto modificato: se il punto a –4.0 EV è attivo ma l’istogramma della maschera ha picco solo tra –1.0 e +0.5 EV, quel punto non influenzerà nulla. Usa la bacchetta magica su `mask exposure compensation` e `mask contrast compensation` per espanderlo[^dt54].
+Verifica che l’istogramma della maschera copra effettivamente il range EV del punto modificato: se il punto a –4.0 EV è attivo ma l’istogramma della maschera ha picco solo tra –1.0 e 0 EV, quel punto non influenzerà nulla. Usa la bacchetta magica su `mask exposure compensation` e `mask contrast compensation` per espanderlo[^dt54].
 
 ## Preset integrati
 

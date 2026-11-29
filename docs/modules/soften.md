@@ -2,7 +2,7 @@
 
 Il modulo **soften** (ammorbidisci) è uno strumento creativo che permette di creare un'immagine digitalmente ammorbidita utilizzando l'effetto Orton. Questa tecnica prende il nome dal fotografo Michael Orton, che originariamente otteneva questo risultato su pellicola diapositiva combinando due esposizioni della stessa scena: una ben esposta e una sovraesposta. In camera oscura, le due immagini venivano sovrapposte, con quella sovraesposta che risultava sfocata.[^manual-soften]
 
-Il modulo `soften` riproduce fedelmente questo processo nel dominio digitale, fondendo un'immagine nitida con una versione sovraesposta e sfocata della stessa fotografia per ottenere un look "sognante" e delicato.[^manual-soften]
+Il modulo `soften` è una quasi-copia di questo processo analogico nel dominio digitale, fondendo un'immagine nitida con una versione sovraesposta e sfocata della stessa fotografia per ottenere un look "sognante" e delicato.[^manual-soften]
 
 ## Panoramica
 
@@ -34,10 +34,10 @@ Il modulo offre quattro controlli principali per manipolare l'effetto.[^manual-s
 
 | Parametro | Range tipico | Default | Descrizione |
 |-----------|-------------|---------|-------------|
-| **size** | Non specificato | Non specificato | La dimensione della sfocatura applicata all'immagine sovraesposta. Più grande è il valore, più morbido sarà il risultato.[^manual-soften] |
-| **saturation** | Non specificato | Non specificato | La saturazione dell'immagine sovraesposta. Può essere usato per rendere i colori dell'effetto più vividi o più tenui.[^manual-soften] |
-| **brightness** | Non specificato | Non specificato | La luminosità (espressa in EV) dell'immagine sovraesposta. Controlla l'intensità del bagliore aggiunto all'immagine.[^manual-soften] |
-| **mix** | Non specificato | Non specificato | Definisce come le due immagini vengono miscelate. Un valore del 50% rappresenta un mix equo tra l'immagine ben esposta e quella sovraesposta.[^manual-soften] |
+| **size** | 0% – 100% | 50% | La dimensione della sfocatura applicata all'immagine sovraesposta. Più grande è il valore, più morbido sarà il risultato.[^manual-soften] |
+| **saturation** | 0% – 100% | 100% | La saturazione dell'immagine sovraesposta. Può essere usato per rendere i colori dell'effetto più vividi o più tenui.[^manual-soften] |
+| **brightness** | -2 – +2 EV | +0,33 EV | La luminosità (espressa in EV) dell'immagine sovraesposta. Regola la luminosità dell'immagine sovraesposta.[^manual-soften] |
+| **mix** | 0% – 100% | 50% | Definisce come le due immagini vengono miscelate. Un valore del 50% rappresenta un mix equo tra l'immagine ben esposta e quella sovraesposta.[^manual-soften] |
 
 ## Consigli
 

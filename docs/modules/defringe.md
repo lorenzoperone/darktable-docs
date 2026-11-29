@@ -9,7 +9,7 @@ Il modulo **defringe** è uno strumento legacy progettato per rimuovere il color
 
 Il modulo agisce tramite un algoritmo di *edge-detection* (rilevamento dei bordi). Quando vengono rilevati pixel identificati come frange, il modulo ricostruisce il colore utilizzando pixel vicini meno saturi.[^manual-defringe]
 
-Sebbene efficace in passato, il suo approccio basato sulla desaturazione locale è stato superato da metodi più sofisticati disponibili nel modulo *chromatic aberrations*, che gestisce meglio sia le aberrazioni trasversali (TCA) che longitudinali (LCA).
+Sebbene efficace in passato, il suo approccio basato sulla desaturazione locale è stato sostituito dal modulo *chromatic aberrations*.
 
 ## Flusso di lavoro
 
@@ -25,11 +25,11 @@ Se devi manutenere vecchi file `.xmp` creati con versioni precedenti a darktable
 
 ## Parametri principali
 
-Poiché il modulo è deprecato, i parametri sono mantenuti principalmente per compatibilità con le versioni precedenti. Le fonti non forniscono range numerici specifici (es. 0-100), ma descrivono il comportamento qualitativo degli slider.[^manual-defringe]
+Poiché il modulo è deprecato, i parametri sono mantenuti principalmente per compatibilità con le versioni precedenti. Il manuale non riporta range numerici; dal codice sorgente di darktable 5.6.2: `edge detection radius` 0.5–20 (default 4), `threshold` 0.5–128 (default 20), `operation mode` default `global average`.[^manual-defringe]
 
 | Parametro | Descrizione | Comportamento |
 |-----------|-------------|---------------|
-| **operation mode** | Metodo di calcolo per il rilevamento e la correzione | **global average**: Solitamente il più veloce, ma potrebbe mostrare anteprime imprecise ad alto ingrandimento o proteggere regioni di colore errate.<br>**local average**: Più lento perché calcola riferimenti di colore locali per ogni pixel. Offre una migliore protezione del colore e ricostruzione dove necessario.<br>**static threshold**: Non usa un riferimento di colore, ma usa direttamente la soglia impostata dall'utente.[^manual-defringe] |
+| **operation mode** | Metodo di calcolo per il rilevamento e la correzione | **global average**: Solitamente il più veloce, ma potrebbe mostrare anteprime leggermente imprecise ad alto ingrandimento o proteggere regioni di colore troppo o troppo poco rispetto al local average.<br>**local average**: Più lento perché calcola riferimenti di colore locali per ogni pixel. Potrebbe proteggere meglio il colore rispetto al global average e permette di ricostruire il colore dove effettivamente serve.<br>**static threshold**: Non usa un riferimento di colore, ma usa direttamente la soglia impostata dall'utente.[^manual-defringe] |
 | **edge detection radius** | Estensione spaziale del blur gaussiano usato per rilevare i bordi | Aumenta questo valore se vuoi un rilevamento più forte delle frange o se lo spessore dei bordi delle frange è troppo elevato.[^manual-defringe] |
 | **threshold** | Soglia sopra la quale un pixel viene contato come "fringe" | Prova ad **abbassare** questo valore se non vengono rilevate abbastanza frange. **Aumenta** il valore se troppi pixel vengono desaturati (perdita di colore nelle zone corrette).[^manual-defringe] |
 

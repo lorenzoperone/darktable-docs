@@ -1,20 +1,20 @@
 # Fusione (composite)
 
-Il modulo **composite** è uno strumento avanzato per la fusione di livelli in darktable, introdotto ufficialmente come funzionalità stabile a partire dalla versione 5.0.0[^dt50-update]. Non è un semplice “livello di sfocatura”, ma un sistema completo per combinare due versioni della stessa immagine (originale + modificata) con modalità di fusione, maschere e controlli di opacità finemente granulari[^orton-tutorial]. È il cuore tecnico per replicare effetti classici come **Orton**, **Dragan**, **glow** o **double exposure**, senza uscire dall’ecosistema scene-referred di darktable[^dabble-orton][^dabble-dragon].
+Il modulo **composite** è un modulo che sovrappone all'immagine corrente un'altra immagine già elaborata, trascinata dalla filmstrip, con controlli di opacità, rotazione, scala, allineamento e offset[^orton-tutorial]. È il cuore tecnico per replicare effetti classici come **Orton**, **Dragan**, **glow** o **double exposure**, senza uscire dall’ecosistema scene-referred di darktable[^dabble-orton][^dabble-dragon].
 
 !!! tip "Composite ≠ Soften"
-    Il modulo **soften** offre un'alternativa rapida per effetti glow, ma opera su un singolo livello con sfocatura interna. **Composite**, invece, richiede esplicitamente una *duplicata* dell’immagine ed è progettato per fusioni precise tra due stati distinti della pipeline — ideale per workflow non distruttivi e per effetti che richiedono controllo fine sulla luminanza e sul colore[^orton-tutorial].
+    Il modulo **soften** offre un'alternativa rapida per effetti glow, ma opera su un singolo livello con sfocatura interna. **Composite**, invece, sovrappone un'altra immagine già elaborata (trascinata dalla filmstrip) e permette fusioni precise tra due stati distinti — ideale per workflow non distruttivi e per effetti che richiedono controllo fine sulla luminanza e sul colore[^orton-tutorial].
 
 ## Panoramica
 
-Composite opera *dopo* tutti i moduli di sviluppo (es. `exposure`, `AgX`, `color balance rgb`) e prima del profilo di output. La sua architettura prevede due flussi paralleli:
+Composite lavora in spazio lineare RGB scene-referred. L'immagine sovrapposta viene importata a soli 8 bit per pixel e include solo la parte della sua pixelpipe fino al modulo composite stesso. La sua architettura prevede due flussi:
 
 1. **Livello base** (background): l’immagine originale, non modificata o leggermente corretta  
 2. **Livello composito** (foreground): una copia duplicata, elaborata con effetti specifici (es. forte sfocatura, conversione in bianco e nero, inversione)  
 
 Il modulo combina questi due flussi tramite:
 - Una **modalità di fusione** (blend mode), simile a Photoshop (Multiply, Screen, Overlay, etc.)
-- Un **controllo di opacità globale** (opacity)
+- Un controllo di **opacità** dell'immagine sovrapposta (opacity)
 - Una **maschera di fusione** (blend mask) opzionale, per applicare l’effetto solo su aree selezionate[^dabble-orton]
 
 Questo approccio consente di costruire effetti complessi mantenendo la separazione logica tra correzione globale e trattamento creativo — un vantaggio fondamentale rispetto ai workflow esterni o ai moduli monolitici[^dabble-dragon].
@@ -29,7 +29,7 @@ flowchart TD
 ```
 
 !!! info "Posizionamento critico nella pipeline"
-    Composite deve essere inserito **dopo** tutti i moduli di tonalità e colore, ma **prima** di `output color profile` e `watermark`. Se posizionato troppo presto, interferisce con la compressione tonale; se troppo tardi, viene ignorato nel rendering finale[^dt50-update].
+    Poiché l'immagine sovrapposta è importata a 8 bit, eventuali modifiche importanti applicate dopo composite possono introdurre banding: il manuale consiglia di fare il più possibile prima del modulo composite e di spostarlo di conseguenza nella pixelpipe (se compare banding, spostarlo dopo `output color profile`)[^dt50-update].
 
 ### Passo 1: Creazione e configurazione del duplicato
 
@@ -49,9 +49,7 @@ Nel modulo **composite**, abilita il pulsante `enable` e imposta:
 | Parametro | Valore tipico | Descrizione |
 |-----------|----------------|-------------|
 | **Blend mode** | `multiply` | Per effetto Orton: aumenta il contrasto e genera glow nelle luci. Usato con livello sfocato e leggermente sovraesposto[^dabble-orton] |
-| **Opacity** | 30–60% | Controlla l’intensità dell’effetto. Valori >70% tendono a oscurare eccessivamente[^dabble-orton] |
-| **Foreground opacity** | 100% | Lascia invariata l’opacità del livello composito (duplicato) |
-| **Background opacity** | 100% | Lascia invariata l’opacità del livello base (originale) |
+| **Opacity** | a gusto | Controlla l’intensità dell’effetto (percentuale di trasparenza dell'immagine sovrapposta)[^dabble-orton] |
 
 !!! warning "Multiply ≠ Screen: differenze critiche"
     - `Multiply`: scurisce le zone scure, illumina le luci — ideale per glow morbido e caldo  
@@ -72,12 +70,11 @@ Per applicare l’effetto solo su parti specifiche (es. cielo, sfondo, pelle), u
 | Parametro | Range | Default | Descrizione |
 |-----------|--------|---------|-------------|
 | **Blend mode** | `normal`, `multiply`, `screen`, `overlay`, `softlight`, `hardlight`, `difference`, `addition`, `subtract`, `divide`, `darken only`, `lighten only` | `normal` | Modalità di fusione tra i due livelli. `multiply` e `screen` sono le più usate per effetti creativi[^dabble-orton] |
-| **Opacity** | 0% – 100% | 50% | Opacità globale dell’intera operazione composite. Valori bassi (20–35%) per effetti sottili[^dabble-dragon] |
-| **Foreground opacity** | 0% – 100% | 100% | Opacità del livello composito (duplicato). Riduci per attenuare l’effetto senza toccare la fusione[^dt50-update] |
-| **Background opacity** | 0% – 100% | 100% | Opacità del livello base (originale). Utile per bilanciare esposizione quando il duplicato è molto luminoso[^dabble-dragon] |
-| **Blend mask** | — | `none` | Maschera parametrica o disegnata da applicare alla fusione. Richiede una maschera già creata nel *mask manager*[^dabble-orton] |
-| **Mask opacity** | 0% – 100% | 100% | Opacità della maschera stessa (non del livello) — utile per soft transition[^dabble-dragon] |
-| **Mask contrast** | -100% – +100% | 0% | Aumenta o riduce il contrasto della maschera, affinando i bordi dell’effetto[^dt50-update] |
+| **Opacity** | percentuale | n.d. | Percentuale di trasparenza applicata all'immagine sovrapposta[^dabble-dragon] |
+| **rotation** | — | — | Rotazione dell'immagine sovrapposta attorno al punto di allineamento[^dt50-update] |
+| **scale** / **scale on** | — | — | Riduzione dell'immagine sovrapposta e criterio su cui basare la scala[^dt50-update] |
+| **alignment** | — | — | Area su cui allineare l'immagine sovrapposta[^dt50-update] |
+| **x offset** / **y offset** | — | — | Spostamento orizzontale/verticale dell'immagine sovrapposta[^dt50-update] |
 
 ## Workflow pratici per effetti specifici
 
@@ -140,7 +137,7 @@ Per applicare l’effetto solo su parti specifiche (es. cielo, sfondo, pelle), u
 La maschera è stata creata nel `mask manager`, ma non è visibile nell’anteprima né influisce sul risultato. Questo accade perché il modulo `composite` non ha accesso diretto alle forme disegnate: queste devono essere esplicitamente *assegnate* tramite il pulsante `+` sotto `Blend mask`, non semplicemente create. Inoltre, verificare che la maschera non sia stata accidentalmente disattivata con `Invert mask`[^mask-manager-assign].
 
 ### Problema: Composite genera artefatti cromatici (fringing) su bordi netti
-Si osservano bordi violacei o verdi lungo i contorni del soggetto dopo fusione con `multiply` o `screen`. Ciò è causato da una discrepanza tra spazio colore del livello base (es. `Rec.2020`) e quello del livello composito (es. `sRGB`). La soluzione è forzare la stessa gamma: applicare `input color profile → Rec.2020` a entrambi i livelli prima di `composite`, oppure usare `output color profile → Rec.2020` come ultimo modulo[^color-space-fringing].
+Si osservano bordi violacei o verdi lungo i contorni del soggetto dopo fusione con `multiply` o `screen`. Il manuale segnala invece che l'immagine sovrapposta è importata a soli 8 bit per pixel: modifiche importanti dopo composite possono introdurre banding. Fai il più possibile prima del modulo composite e spostalo nella pixelpipe di conseguenza (se compare banding, dopo `output color profile`)[^color-space-fringing].
 
 ### Problema: Performance estremamente lenta durante l’editing con composite attivo
 Il modulo rallenta notevolmente il refresh dell’anteprima anche su hardware moderno. Ciò è dovuto al fatto che `composite` richiede il rendering completo di *entrambi* i flussi (base + foreground) ad ogni aggiornamento. La soluzione ottimale è disattivare temporaneamente `composite` con il pulsante `enable` durante l’editing di altri moduli, riattivandolo solo per valutazioni finali[^dt50-update-perf].

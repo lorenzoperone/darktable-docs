@@ -1,18 +1,18 @@
 # AgX
 
-Il modulo **AGX** (Academy Color Encoding System-inspired tone mapping) e' il tone mapper predefinito in darktable 5.4+. Sostituisce gradualmente Filmic RGB e Sigmoid, offrendo un approccio ispirato al workflow cinematografico ACES per la compressione tonale scene-referred.[^agx-guide][^manual-agx]
+Il modulo **AGX** e' un tone mapper ispirato all'AgX di Blender: deriva dalla display transform omonima di T. J. Sobotka, Eary_Chow, Sakari Kapanen e altri. Il suo punto di forza e' una gestione del colore avanzata (le *primarie*) che garantisce un aspetto naturale, simile alla pellicola, evitando la sovrasaturazione tipica dei tone mapper piu' semplici. Si affianca a Filmic RGB e Sigmoid per la compressione tonale scene-referred.[^agx-guide][^manual-agx]
 
-!!! info "AGX e' il default da darktable 5.4"
-    Dalla versione 5.4, AGX e' il modulo di tone mapping predefinito nella pipeline scene-referred. Questo significa che ogni nuova immagine RAW verra' elaborata con AGX automaticamente.[^dt54-update]
+!!! info "Applicare AGX automaticamente"
+    Puoi attivare AGX in automatico sulle nuove immagini impostando `preferences > processing > auto-apply pixel workflow defaults` su `scene-referred (AgX)`.[^manual-agx]
 
 ## Panoramica
 
 AGX gestisce due aspetti fondamentali in un unico modulo:
 
-1. **Compressione tonale** (scheda *Primaries* / *Tone*) -- comprime l'ampia gamma dinamica del RAW nel range visualizzabile dello schermo
-2. **Gestione del colore** (scheda *Color* / *Primaries*) -- controlla saturazione, rotazioni e recupero della puretta cromatica dopo la compressione[^agx-guide][^dt54-update]
+1. **Compressione tonale** (scheda *settings*) -- comprime l'ampia gamma dinamica del RAW nel range visualizzabile dello schermo
+2. **Gestione del colore** (scheda *primaries*) -- controlla attenuazione e rotazione delle primarie prima della curva, e purity boost e reverse rotation dopo la compressione[^manual-agx]
 
-A differenza di Filmic RGB, AGX gestisce la saturazione seguendo il comportamento della pellicola analogica: i colori molto luminosi si desaturano naturalmente, come avviene nella realta'.[^manual-agx] Questo risolve il cosiddetto problema dei "**Notorious 6**" -- sei comportamenti problematici dei tone mapper precedenti con colori saturi e luminosi.[^agx-guide]
+AGX gestisce la saturazione con un approccio filmico: i colori molto luminosi si desaturano naturalmente.[^manual-agx] Le primarie servono a prevenire il cosiddetto effetto "**Notorious 6**": con una semplice curva per canale, gli oggetti colorati tendono a spostarsi verso colori primari o secondari puri e innaturali al crescere dell'intensita'.[^manual-agx]
 
 ## Flusso di lavoro consigliato
 
@@ -36,7 +36,7 @@ Il primo passo pratico in AGX e' quasi sempre il pulsante **Auto Tune Levels**:[
 
 ### Passo 2: Contrasto
 
-Il parametro **Contrast** controlla la pendenza della curva S globale:[^agx-guide]
+Il parametro **Contrast** imposta la pendenza della curva nel punto pivot (valore scalato internamente per mantenere coerente il contrasto di output):[^manual-agx]
 
 - **Default**: 3.00 in darktable 5.6 (i tutorial su darktable 5.4 partono da 2.80)
 - **Aumenta** per piu' impatto visivo (tipicamente 3.0-4.5)
@@ -54,11 +54,11 @@ Questi due parametri controllano separatamente le estremita' della curva:[^agx-g
 
 | Parametro | Cosa controlla | Effetto pratico |
 |-----------|---------------|-----------------|
-| **Shoulder Power** | Compressione alte luci | Aumenta per recuperare dettagli nelle zone luminose (cieli, finestre). Valori alti schiariscono le luci gradualmente.[^agx-guide] |
-| **Toe Power** | Compressione ombre | Aumenta per aprire le ombre senza appiattirle. Valori alti schiariscono le zone scure mantenendo profondita'.[^agx-guide] |
+| **Shoulder Power** | Compressione alte luci | Determina quanto in fretta il contrasto cala avvicinandosi al bianco: valori alti = curva piu' decisa, che mantiene il contrasto piu' a lungo prima di un roll-off piu' brusco.[^manual-agx] |
+| **Toe Power** | Compressione ombre | Determina quanto in fretta il contrasto cala avvicinandosi al nero: valori alti = curva piu' decisa, che mantiene il contrasto piu' a lungo prima di un roll-off piu' brusco.[^manual-agx] |
 
 !!! warning "Non esagerare"
-    Valori estremi di shoulder/toe power possono distruggere la forma a S della curva, riducendo il controllo locale. Se la curva diventa arancione nelle estremita', stai spingendo troppo.[^agx-guide]
+    Se il contrasto complessivo non basta a raggiungere il punto nero e/o bianco, una o entrambe le estremita' della curva possono "invertirsi" e shoulder/toe power diventano inefficaci. In tal caso compare un'icona di avviso accanto allo slider (con un suggerimento nel tooltip) e, con *show curve* espanso, la parte interessata della curva e' evidenziata in giallo.[^manual-agx]
 
 ## Parametri principali
 
@@ -66,10 +66,10 @@ Questi due parametri controllano separatamente le estremita' della curva:[^agx-g
 |-----------|-------------|---------|-------------|
 | **White relative exposure** | 2.0 - 8.0 EV | 6.50 EV | Punto piu' luminoso dell'immagine. Usa la pipetta per campionare.[^agx-guide] |
 | **Black relative exposure** | -4.0 - -15.0 EV | -10.00 EV | Punto piu' scuro dell'immagine. Usa la pipetta per campionare.[^agx-guide] |
-| **Dynamic range scaling** | -50% - +50% | +10.00% | Scala simmetricamente il range dinamico calcolato. Utile come margine di sicurezza per luminanze estreme.[^dt54-update] |
+| **Dynamic range scaling** | -50% - +200% | +10.00% | Margine di sicurezza applicato quando si usano i picker per selezionare white e black relative exposure.[^manual-agx] |
 | **Pivot relative exposure** | Variabile | +0.00 EV | Punto di massimo contrasto sulla curva. Spostalo sulla zona dell'immagine che vuoi sia piu' nitida.[^agx-guide] |
 | **Pivot target output** | 0% - 50% | 18.00% | Luminanza di output del pivot. 18% corrisponde al grigio medio (riflettanza neutra).[^agx-guide] |
-| **Contrast** | 1.0 - 5.0 | 3.00 | Pendenza della curva S. Controlla il contrasto globale.[^agx-guide] |
+| **Contrast** | 0.1 - 5.0 | 3.00 | Pendenza della curva S. Controlla il contrasto globale.[^agx-guide] |
 | **Shoulder power** | 1.0 - 5.0 | 3.30 | Controllo della compressione nelle alte luci.[^agx-guide] |
 | **Toe power** | 1.0 - 5.0 | 1.50 | Controllo della compressione nelle ombre.[^agx-guide] |
 
@@ -81,15 +81,15 @@ Espandendo la sezione *Advanced Curve Parameters*, si trovano controlli aggiunti
 |-----------|----------|---------------|
 | **Shoulder start** | Dove inizia la compressione delle luci | Per anticipare o ritardare la curva nella zona luminosa[^agx-guide] |
 | **Toe start** | Dove inizia la compressione delle ombre | Per controllare da dove parte la curva nelle zone scure[^agx-guide] |
-| **Target white** | Luminanza massima di output | Di solito 100%. Abbassare per look desaturato.[^agx-guide] |
+| **Target white** | Limite superiore a cui converge la curva, relativo al picco di output | Default 100%. Abbassalo per limitare la luminanza massima di output.[^manual-agx] |
 | **Target black** | Luminanza minima di output | Alza leggermente (1-3%) per effetto "pellicola sbiadita" (black lift)[^agx-guide] |
-| **Curve Y gamma** | Gamma della curva | Workaround quando shoulder/toe non bastano. Aumenta per schiarire senza perdere controllo sulla spalla.[^agx-guide] |
-| **Slope** | Pendenza lineare | Regolazione fine della pendenza globale[^agx-guide] |
+| **Curve Y gamma** | Sposta la rappresentazione del pivot sull'asse y senza cambiarne la luminanza di output (default 2.2; parametro interno, non deve coincidere col gamma del display) | Serve a mantenere la forma a S della curva, cosi' che shoulder/toe power restino efficaci. Disabilitato se e' attiva *keep the pivot on the diagonal*.[^manual-agx] |
+| **Slope** (sezione *look*) | Moltiplica i valori di output; il nero non e' influenzato | Valori sopra 1 schiariscono e aumentano il contrasto, sotto 1 scuriscono e riducono il contrasto. Operazione display-referred: puo' causare clipping[^manual-agx] |
 
 !!! warning "Parametri da non toccare (di solito)"
     I seguenti parametri sono sconsigliati per l'uso quotidiano:[^agx-guide]
 
-    - **Dynamic range scaling** oltre +/-10% -- rischio clipping
+    - **Dynamic range scaling** -- e' solo un margine di sicurezza per i picker (default +10%)
     - **Target white/black** estremi -- effetto sbiadito innaturale
     - **Parametri avanzati della curva** -- usa solo se shoulder/toe non sono sufficienti
 
@@ -117,9 +117,9 @@ Dopo la compressione, puoi recuperare la vividezza cromatica persa:[^dt54-update
 
 | Parametro | Funzione | Quando usarlo |
 |-----------|----------|---------------|
-| **Recover purity** | Recupera saturazione persa dal tone mapping | Quando i colori sembrano spenti dopo AGX[^dt54-update] |
-| **Master purity boost** | Aumento globale di purezza cromatica | Per dare piu' "pop" ai colori[^dt54-update] |
-| **Red/Green/Blue purity boost** | Aumento selettivo per canale | Per correggere dominanti o enfatizzare colori specifici[^dt54-update] |
+| **Reverse all** / **Set from above** | *Reverse all* imposta il processing come se i master reversal fossero al 100% e i purity boost uguali alle attenuazioni; *Set from above* copia i valori dalla sezione *before tone mapping* e lascia gli slider regolabili | Per semplificare l'interfaccia o come punto di partenza[^manual-agx] |
+| **Master purity boost** | Moltiplicatore globale dei purity boost per canale | Per aumentare o ridurre in blocco il loro effetto[^manual-agx] |
+| **Red/Green/Blue purity boost** | Ripristina la purezza cromatica dopo la curva | Piu' colore, ma con artefatti se esagerato; combinato con l'attenuazione desatura selettivamente le luci[^manual-agx] |
 
 ### Reversals (inversioni)
 
@@ -127,12 +127,11 @@ I controlli *reversal* permettono di "tornare indietro" parzialmente sulle corre
 
 | Parametro | Funzione |
 |-----------|----------|
-| **Master rotation reversal** | Inverte parzialmente le rotazioni di tonalità |
-| **Red/Green/Blue attenuation reversal** | Recupera parte dell'attenuazione applicata |
-| **Red/Green/Blue rotation reversal** | Corregge la rotazione dopo l'attenuazione |
+| **Master rotation reversal** | Moltiplicatore globale delle reverse rotation per canale |
+| **Red/Green/Blue reverse rotation** | Inverte, in parte o del tutto, gli spostamenti di tonalita' introdotti dalle rotazioni delle primarie (soprattutto in ombre e mezzitoni) |
 
 !!! info "Come funzionano le reversals"
-    Le reversals non annullano le correzioni, ma ne mitigano l'effetto. Questo permette un controllo fine: attenui molto per evitare clipping, poi recuperi parzialmente con la reversal.[^dt54-update]
+    Le reverse rotation possono invertire solo in parte gli spostamenti di tonalita' (quelle sulle luci dovuti al "Notorious 6" non vengono recuperati del tutto); per la saturazione si usano invece i purity boost.[^manual-agx]
 
 ## Uso della pipetta (eyedropper)
 
@@ -141,10 +140,10 @@ AGX offre strumenti pipetta per impostare automaticamente i parametri:[^agx-guid
 | Strumento | Cosa fa | Come usarlo |
 |-----------|---------|-------------|
 | **Auto tune levels** | Calcola white/black exposure | Clicca una volta dopo aver regolato l'esposizione[^agx-guide] |
-| **Pipetta pivot** | Campiona l'esposizione media di un'area | Trascina un rettangolo sulla zona che vuoi sia a massimo contrasto[^agx-guide] |
+| **Picker del pivot** | Quello accanto a *pivot relative exposure* regola solo l'input del pivot; quello accanto a *pivot target output* regola input e output, cercando di mantenere la luminosita' media della zona | Usalo su una zona uniforme del soggetto[^manual-agx] |
 
 !!! tip "Tecnica del rettangolo"
-    Quando usi la pipetta per il pivot, non cliccare su un singolo pixel. Trascina un rettangolo sulla zona di interesse (es. il soggetto principale) per campionare l'esposizione media di quell'area.[^agx-guide]
+    Per risultati piu' prevedibili usa i picker su aree uniformi: transizioni tonali improvvise nell'area selezionata fanno variare molto i valori medi, quindi pivot input e output.[^manual-agx]
 
 ## Casi d'uso pratici
 
@@ -185,17 +184,17 @@ I tramonti sono la sfida piu' difficile per un tone mapper a causa dei colori es
 3. **Blue attenuation**: aumenta significativamente (30-70%) per evitare clipping dei blu[^dt54-update]
 4. **Red attenuation**: 10-20% per gestire i rossi saturi[^dt54-update]
 5. **Contrast**: 2.5-3.5
-6. **Recover purity**: 50-100% per recuperare vividezza dopo la compressione[^dt54-update]
+6. **Purity boost** (rosso/verde/blu o master): alza per recuperare vividezza dopo la compressione[^manual-agx]
 
 !!! warning "Attenzione al color banding"
-    I tramonti con colori molto saturi possono mostrare *color banding* (bande di colore) nelle zone di transizione. Se succede, aumenta l'attenuazione del blu e del rosso, poi recupera con *recover purity*.[^dt52-release]
+    I tramonti con colori molto saturi possono mostrare *color banding* (bande di colore) nelle zone di transizione. Se succede, aumenta l'attenuazione del blu e del rosso, poi recupera con i *purity boost*.[^dt52-release]
 
 ### Scene in scarsa luce (Lowlight)
 
 Per foto scattate in condizioni di scarsa luce:[^lowlight]
 
 1. **Exposure**: aumenta significativamente (+1.0 a +2.0 EV o piu')
-2. **AgX** come tone mapper (evita tonalita' magenta indesiderate)[^lowlight]; il profilo colore di uscita resta sRGB
+2. **AgX** come tone mapper[^lowlight]; il profilo colore di uscita resta sRGB
 3. **Black relative exposure**: spingi piu' in basso (-15 a -20 EV) per pulire il rumore nelle ombre[^lowlight]
 4. **Shoulder power**: 2.0-2.5 (proteggi le luci artificiali)
 5. **Toe power**: 1.5-2.0 (controlla le ombre sollevate dall'esposizione)
@@ -220,32 +219,17 @@ Per il look ad alto contrasto stile Andrzej Dragan:[^dragan-effect]
 
 ## I "Notorious 6"
 
-I "Notorious 6" sono sei problemi noti dei tone mapper scene-referred (in particolare Filmic RGB e Sigmoid) quando gestiscono colori molto saturi e luminosi:[^agx-guide]
+Il manuale usa l'espressione "Notorious 6" per un effetto tipico delle curve per canale: i colori vivaci tendono a spostarsi verso i colori primari (rosso, verde, blu) e secondari (giallo, ciano, magenta) puri, in modo innaturale, man mano che l'intensita' cambia, soprattutto nelle alte luci.[^manual-agx]
 
-| # | Problema | Descrizione | Come AGX lo risolve |
-|---|----------|-------------|---------------------|
-| 1 | **Hue shift** | Le tonalità cambiano quando i colori diventano molto luminosi | AGX preserva le tonalità durante la compressione, seguendo il modello ACES[^agx-guide] |
-| 2 | **Luminance inversion** | Colori saturi appaiono piu' scuri del previsto | La mappatura AGX mantiene la relazione luminanza-saturazione della pellicola[^manual-agx] |
-| 3 | **Gamut clipping** | Colori fuori gamut vengono troncati bruscamente | AGX comprime il gamut gradualmente, come farebbe una pellicola[^agx-guide] |
-| 4 | **Desaturation delle luci** | Le alte luci perdono colore troppo rapidamente | Il comportamento filmico di AGX desatura in modo naturale e progressivo[^manual-agx] |
-| 5 | **Saturation pumping** | Alcuni colori diventano innaturalmente saturi | La compressione AGX e' uniforme su tutti i canali[^agx-guide] |
-| 6 | **Black crush** | Le ombre collassano perdendo dettaglio | Il controllo toe power indipendente permette di aprire le ombre senza distruggere il contrasto[^agx-guide] |
-
-!!! info "Perche' si chiamano cosi'"
-    Il termine "Notorious 6" nasce nella community di darktable per descrivere i sei comportamenti piu' problematici che si manifestavano con Filmic RGB quando si elaboravano immagini con colori saturi (tramonti, luci al neon, fiori).[^agx-guide] AGX e' stato progettato specificamente per risolvere questi problemi.
+AgX affronta il problema costruendo uno spazio colore su misura per la curva tonale: regolando le primarie *prima* della curva si ottiene un "percorso verso il bianco" piu' graduale, in cui i colori si desaturano e cambiano tonalita' in modo piu' naturale. Le curve per canale desaturano comunque le alte luci, indipendentemente dall'attenuazione; AgX sfrutta anzi lo spostamento "Notorious 6" per esaltare le variazioni di tonalita' date dalla rotazione delle primarie (ad esempio per ottenere tramonti arancioni invece che rosa). Quanto di questo spostamento consentire si controlla con lo slider *preserve hue* nella sezione *look*.[^manual-agx]
 
 ## AGX vs Filmic RGB vs Sigmoid
 
 | Caratteristica | AGX | Sigmoid | Filmic RGB |
 |---------------|-----|---------|------------|
-| **Complessita'** | Media | Bassa | Alta |
-| **Notorious 6** | Risolti | Parzialmente | Parzialmente |
-| **Toni pelle** | Buoni | Ottimi | Buoni con tuning |
-| **Controllo** | Buono | Minimo | Massimo |
-| **Curve visualizzabile** | Si' | No | Si' |
-| **Gestione saturazione** | Automatica (filmica) | Manuale | Manuale |
-| **Default dt 5.4** | **Si'** | No | No |
-| **Ideale per** | Uso generale, tramonti, ritratti | Ritratti, editing rapido | Controllo totale, B/N |
+| **Controlli colore** | Tab *primaries* dedicata (attenuazione, rotazione, purity boost, reverse rotation) | Sezione *primaries* comprimibile, piu' semplice | Non documentati qui |
+| **Reversal della rotazione** | A scelta dell'utente | Sempre completo | -- |
+| **Curva visualizzabile** | Si' (sezione *show curve*, non interattiva) | Non documentato qui | Si' |
 
 !!! tip "Quale scegliere?"
     - **AGX**: default consigliato per la maggior parte delle situazioni. Eccelle con tramonti, paesaggi e scene ad alto contrasto cromatico.[^agx-guide]
@@ -253,7 +237,7 @@ I "Notorious 6" sono sei problemi noti dei tone mapper scene-referred (in partic
     - **Filmic RGB**: preferito da alcuni per il bianco e nero, dove offre un controllo granulare su curve e latitudine.[^dt52-release]
 
 !!! danger "Usa un solo tone mapper alla volta"
-    Non attivare mai piu' di un tone mapper simultaneamente. AGX, Sigmoid e Filmic RGB sono mutualmente esclusivi: usarne due insieme crea artefatti imprevedibili.[^manual-agx][^manual-sigmoid]
+    AGX e' un tone mapper: di norma si abilita un solo tone mapper per immagine (AGX, Sigmoid o Filmic RGB).[^manual-agx][^manual-sigmoid]
 
 ## Errori comuni e come evitarli
 
@@ -265,15 +249,15 @@ I "Notorious 6" sono sei problemi noti dei tone mapper scene-referred (in partic
 
 ### 2. Contrast troppo alto
 
-**Problema**: Valori di contrasto > 5.0 distruggono la forma a S, riducono il controllo di shoulder/toe e possono generare artefatti.[^agx-guide]
+**Problema**: Se il contrasto complessivo non e' adeguato al range impostato, le estremita' della curva possono "invertirsi" e shoulder/toe power smettono di avere effetto (icona di avviso accanto agli slider, curva evidenziata in giallo).[^manual-agx]
 
-**Soluzione**: Resta tra 2.5 e 4.0 per la maggior parte delle immagini. Se serve piu' contrasto, usa shoulder/toe power.[^agx-guide]
+**Soluzione**: Regola contrasto e *curve y gamma* (o attiva *keep the pivot on the diagonal*) finche' l'avviso scompare. Lo slider del contrasto va da 0.1 a 5.0 (range soft); per la maggior parte delle immagini restare tra 2.5 e 4.0 e' una buona regola pratica.[^manual-agx]
 
 ### 3. Ignorare l'attenuazione delle primarie
 
 **Problema**: Colori molto saturi (tramonti, luci al neon) causano clipping cromatico e color banding.[^dt54-update]
 
-**Soluzione**: Attenua i blu (e talvolta i rossi) *prima* del tone mapping, poi recupera con *recover purity*.[^dt54-update]
+**Soluzione**: Attenua i blu (e talvolta i rossi) *prima* del tone mapping, poi recupera con i *purity boost*.[^dt54-update]
 
 ### 4. Pivot mal posizionato
 
@@ -283,9 +267,9 @@ I "Notorious 6" sono sei problemi noti dei tone mapper scene-referred (in partic
 
 ### 5. Dynamic range scaling aggressivo
 
-**Problema**: Valori estremi di dynamic range scaling causano clipping nelle alte luci o nelle ombre.[^agx-guide]
+**Problema**: Il dynamic range scaling e' un margine di sicurezza applicato quando si usano i picker per white e black relative exposure; un valore poco adatto sposta quei punti e puo' far perdere dettaglio.[^manual-agx]
 
-**Soluzione**: Mantieni il dynamic range scaling tra -10% e +10%. Il default +10% va bene per la maggior parte dei casi.[^agx-guide]
+**Soluzione**: Il default +10% va bene per la maggior parte dei casi; dopo i picker puoi comunque correggere a mano white e black relative exposure.[^manual-agx]
 
 ### 6. Target black troppo alto
 
@@ -325,21 +309,21 @@ I "Notorious 6" sono sei problemi noti dei tone mapper scene-referred (in partic
 
 ## Note sulla curva arancione
 
-In AGX, quando la curva tonale mostra una porzione **arancione** nelle estremita', questo e' un **avviso**, non un errore:[^agx-guide]
+In AGX, quando una parte della curva tonale e' evidenziata in **giallo** (con un'icona di avviso accanto a shoulder power o toe power), significa che l'estremita' della curva e' "invertita":[^manual-agx]
 
-- Indica che la curva sta raggiungendo limiti dove ulteriori correzioni potrebbero generare artefatti
-- A differenza di Filmic RGB (dove l'arancione era un errore bloccante), in AGX e' solo un suggerimento
-- Se vedi arancione: riduci il contrasto o aggiusta shoulder/toe power per riportare la curva in zona sicura[^agx-guide]
+- Shoulder/toe power in quel punto non hanno piu' effetto
+- Il tooltip dell'icona suggerisce le azioni correttive
+- Per rimediare, aggiusta il contrasto (o curve y gamma) in modo che la curva raggiunga il punto nero/bianco[^manual-agx]
 
 ## Walkthrough da video tutorial
 
 ### Esempio: Regolazione AGX per concerti notturni  
 *Da [Lowlight photos in darktable](https://www.youtube.com/watch?v=O7wXgmQZqiU) (01:40–05:50)*  
 1. Imposta `exposure = +1.000 EV` per illuminare i soggetti principali  
-2. Nella scheda *Tone*: imposta `white relative exposure = 5.93 EV`, `black relative exposure = -19.20 EV`  
+2. Nella scheda *settings*: imposta `white relative exposure = 5.93 EV`, `black relative exposure = -19.20 EV`  
 3. Regola `shoulder power = 2.31` per proteggere le luci artificiali  
 4. Imposta `toe power = 1.68` per preservare dettagli nelle ombre senza appiattirle  
-5. Attiva `Preserve Hue = 100%` per evitare hue shift nei colori saturi[^lowlight]  
+5. Alza `preserve hue` (default 60%) per ripristinare parzialmente le tonalita' di input ed evitare hue shift nei colori saturi; non garantisce una conservazione completa del colore[^lowlight][^manual-agx]  
 
 ### Esempio: AGX per paesaggi con cielo nuvoloso  
 *Da [Darktable landscape edit with AI](https://www.youtube.com/watch?v=OERXOFz9lEo) (02:20–05:00)*  
@@ -362,7 +346,7 @@ In AGX, quando la curva tonale mostra una porzione **arancione** nelle estremita
 AgX è un modulo (tone mapper), non un profilo colore: non compare nel menu dei profili di ingresso o di uscita. Per applicarlo di default, imposta `Preferences > Processing > auto-apply pixel workflow defaults` su `scene-referred (AgX)`[^discussion-pixls-54755]; in alternativa attivalo a mano dal gruppo dei moduli.  
 
 ### Problema: La curva tonale non si aggiorna in tempo reale  
-Questo accade quando OpenCL non è completamente inizializzato. Controlla i popup di avvio: l’elaborazione sarà più lenta fino al completamento dell’inizializzazione di OpenCL in background. Disabilitare temporaneamente `OpenCL` in `Preferences > Performance` risolve il problema, ma riduce le prestazioni[^darktable-fr-4.6]  
+Il grafico della sezione *show curve* non è interattivo: illustra soltanto l’effetto degli slider, quindi si aggiorna quando li muovi, non il contrario. Se non lo vedi, espandi la sezione *show curve*[^manual-agx]  
 
 ### Problema: Maschere parametriche non funzionano con AGX  
 Le maschere parametriche richiedono che i moduli siano posizionati *prima* di AGX nella pipeline (es. `exposure`, `color equalizer`). Se applichi una maschera a un modulo *dopo* AGX, i valori tonali saranno già compressi e la maschera perderà precisione. Usa sempre `tone equalizer` o `color calibration` *prima* di AGX per mascherature precise[^discussion-pixls-54755]  
@@ -384,4 +368,3 @@ Le maschere parametriche richiedono che i moduli siano posizionati *prima* di AG
 [^manual-agx]: *darktable User Manual -- AgX*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/agx/)
 [^manual-sigmoid]: *darktable User Manual -- Sigmoid*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/)
 [^discussion-pixls-54755]: *[darktable 5.4 - A Introductory Beginner Workflow](https://discuss.pixls.us/t/darktable-5-4-a-introductory-beginner-workflow-and-interactive-walkthrough/54755)* -- discuss.pixls.us
-[^darktable-fr-4.6]: *[Version 4.6.0 - darktable FR](https://darktable.fr/posts/2023/12/notes-version-4.6/)* -- darktable.fr

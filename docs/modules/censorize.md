@@ -53,7 +53,7 @@ Per sharpening selettivo in spazio RGB scene-referred:
 1.  Applica una sfocatura semplice.
 2.  Imposta la modalità di fusione su **subtract** (sottrai).
 3.  Usa un'opacità bassa.
-Questo funziona in modo simile al modulo **sharpen**, ma operando nello spazio lineare.[^censorize-manual]
+Questo funziona in modo simile al modulo **sharpen**, ma in uno spazio RGB scene-referred.[^censorize-manual]
 
 ### Fusione con il resto dell'immagine
 Se sfochi solo una parte dell'immagine, quella regione potrebbe risultare innaturalmente pulita rispetto al resto della fotografia (che contiene sempre un minimo di rumore). È buona norma aggiungere un po' di rumore sopra la parte sfocata per fonderla meglio con il resto. Questo può essere fatto usando direttamente il parametro **noise level** di **censorize** oppure il modulo **grain**.[^blurs-manual][^censorize-manual]

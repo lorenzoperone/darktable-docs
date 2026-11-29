@@ -59,8 +59,8 @@ La diffusione naturale avviene dai punti ad alto potenziale (pixel luminosi) ver
 | Direzione | Comportamento |
 |-----------|--------------|
 | **Isotropa** (anisotropia = 0) | Tutte le direzioni hanno lo stesso peso, come la diffusione del calore |
-| **Parallela al gradiente** (anisotropia positiva) | Diffusione attraverso i bordi degli oggetti, crea bordi fantasma |
-| **Perpendicolare al gradiente / isofota** (anisotropia negativa) | Diffusione contenuta dentro i bordi, come una goccia d'acquerello |
+| **Parallela al gradiente** (anisotropia negativa) | La diffusione segue i gradienti, attraverso i bordi degli oggetti: può creare bordi fantasma |
+| **Perpendicolare al gradiente / isofota** (anisotropia positiva) | Diffusione contenuta dentro i bordi, come una goccia d'acquerello |
 
 ### Velocita'
 
@@ -165,7 +165,7 @@ Valori **positivi** = la diffusione evita i bordi (isofote). Valori **negativi**
 - `central_radius` non-zero (definisce la scala del contrasto locale)
 - `radius_span` = 3/4 del raggio centrale massimo
 - Velocita' negative per accentuare i dettagli
-- Anisotropia elevata (es. +200% al 1° e 3° ordine) per guidare la diffusione lungo le direzioni legittime dei bordi reali
+- Anisotropia: nel preset nativo `local contrast | normal` il 1° e il 4° ordine hanno anisotropia negativa (-250%)
 
 !!! tip "Preservare i neri"
     Quando il contrasto locale "mangia" i neri, usare `edge_threshold` positivo e una **maschera parametrica** per escludere le zone molto scure. Nel workflow B/N di street photography, il narratore usa una maschera parametrica su Jz con `emphasize mask` per proteggere le ombre profonde.[^street-bw]
@@ -174,13 +174,13 @@ Valori **positivi** = la diffusione evita i bordi (isofote). Valori **negativi**
 
 **Scopo:** Rimuovere foschia e nebbia atmosferica.[^manual]
 
-**Parametri tipici dal workflow reale:**
-- `iterations` = 1 (minimo sufficiente)
+**Parametri del preset nativo `dehaze | default` (darktable 5.6.2):**
+- `iterations` = 10
 - `central_radius` = 0 px
-- `radius_span` = 4 px (ridotto, agisce sui dettagli fini)
-- Velocita' = -25% su tutti gli ordini
-- Anisotropia = +100% su tutti gli ordini (diffusione contenuta nei bordi)
-- `edge_sensitivity` = 1.0
+- `radius_span` = 512 px
+- Velocita' = -20% / +10% / -20% / +10% (1°/2°/3°/4° ordine)
+- Anisotropia = +200% al 1° e 3° ordine
+- `edge_sensitivity` = 2.5, `edge_threshold` = 0.25
 
 !!! tip "Dehaze al posto dell'high-pass"
     Usare il preset _dehaze_ in Diffuse or Sharpen invece del tradizionale filtro high-pass. Offre nitidezza piu' pulita ed evita i bordi neri indesiderati tipici dell'approccio high-pass.[^dragan]
@@ -189,7 +189,7 @@ Valori **positivi** = la diffusione evita i bordi (isofote). Valori **negativi**
 
 **Scopo:** Creare un bagliore morbido sulle alte luci, simile all'effetto Orton.[^manual]
 
-**Parametri tipici dal workflow reale:**
+**Parametri del preset nativo `artistic effects | bloom` (darktable 5.6.2):**
 - `iterations` = 1
 - `central_radius` = 0 px
 - `radius_span` = 32 px
@@ -211,8 +211,8 @@ Valori **positivi** = la diffusione evita i bordi (isofote). Valori **negativi**
 | Nitidezza di cattura (demosaicing) | **Demosaic** (capture sharpening) | Piu' leggero, integrato nel demosaicing[^denoise] |
 | Nitidezza per scale wavelet | **Contrast Equalizer** | Stesso approccio wavelet, interfaccia piu' intuitiva[^manual] |
 | Contrasto locale rapido | **Local Contrast** | Piu' veloce, anche se piu' sottile -- ideale nel workflow lowlight[^lowlight] |
-| Nitidezza fisica multiscala / Dehaze / Bloom | **Diffuse or Sharpen** | Unico con modello fisico, adatto a tutti questi usi[^manual] |
-| Nitidezza semplice e veloce | **Sharpen** (modulo base) | Leggero, ma senza controllo multiscala o edge-aware[^manual] |
+| Nitidezza fisica multiscala / Dehaze / Bloom | **Diffuse or Sharpen** | Modello fisico di diffusione, adatto a tutti questi usi (esistono anche `haze removal` e `bloom` dedicati)[^manual] |
+| Nitidezza semplice e veloce | **Sharpen** (modulo base) | Sconsigliato dal manuale (blur in Lab, può dare effetti indesiderati): preferire i preset di contrast equalizer o local contrast[^manual] |
 
 !!! info "Alternativa veloce"
     Il modulo **Local Contrast** e' piu' veloce di Diffuse or Sharpen, anche se piu' sottile. Preferirlo nel workflow lowlight quando le prestazioni sono priorita'.[^lowlight]
@@ -309,17 +309,17 @@ Nel workflow per infrarosso a falsi colori, il modulo viene utilizzato per recup
 
 ## Riepilogo parametri per preset
 
-| Parametro | Sharpen demosaic | Lens deblur | Local contrast | Dehaze | Bloom |
+| Parametro | Sharpen demosaic (no AA filter) | Lens deblur (medium) | Local contrast (normal) | Dehaze (default) | Bloom |
 |-----------|:-:|:-:|:-:|:-:|:-:|
-| **iterations** | variabili | medio-alte | 10-15 | 1 | 1 |
-| **central_radius** | 0 px | 0 px | 0 px | 0 px | 0 px |
-| **radius_span** | ridotto | ≈ blur lente | 512 px | 4 px | 32 px |
-| **1st/2nd/3rd/4th speed** | negativi | negativi | -20%/+10%/-20%/+20% | -25% tutti | +50% tutti |
-| **1st/3rd anisotropy** | elevata | elevata | +210%/+250% | +100% tutti | 0% (isotropo) |
-| **edge_sensitivity** | medio-alta | medio-alta | 1.0-2.5 | 1.0 | 0.0 |
-| **edge_threshold** | leggero positivo | positivo | +0.30 | 0.0 | 0.0 |
+| **iterations** | 1 | 16 | 10 | 10 | 1 |
+| **central_radius** | 0 px | 0 px | 512 px | 0 px | 0 px |
+| **radius_span** | 4 px | 10 px | 384 px | 512 px | 32 px |
+| **1st/2nd/3rd/4th speed** | -25%/-25%/-25%/-25% | -25%/+12,5%/-50%/+25% | -50%/0%/0%/-50% | -20%/+10%/-20%/+10% | +50% tutti |
+| **1st/3rd anisotropy** | +100%/+100% | +100%/+100% | -250%/0% | +200%/+200% | 0% (isotropo) |
+| **edge_sensitivity** | 1.0 | 3.0 | 1.0 | 2.5 | 0.0 |
+| **edge_threshold** | 0.0 | 1.0 | 1.0 | 0.25 | 0.0 |
 
-> I valori sono indicativi e variano in base all'immagine. Partire sempre dai preset inclusi e regolare di conseguenza.[^manual]
+> Valori dei preset nativi (darktable 5.6.2). Partire sempre dai preset inclusi e regolare di conseguenza.[^manual]
 
 ---
 
@@ -337,11 +337,11 @@ Nel workflow per infrarosso a falsi colori, il modulo viene utilizzato per recup
 ### Esempio: Controllo del rumore combinato a nitidezza
 *Da [ENG] darktable diffuse and sharpen (shorter version) (05:50–10:00)*  
 1. Usare `2nd order speed = +100%` mentre gli altri ordini sono a `0%`  
-2. Questo attiva una diffusione *lungo i gradienti*, utile per smorzare il rumore senza appiattire i bordi  
+2. La direzione della diffusione dipende dall'anisotropia di 2° ordine (a zero è isotropa)  
 3. Combinare con `1st order speed = −15%` per un affilamento conservativo  
 4. Regolare `edge_threshold = +0.15` per proteggere le ombre profonde  
 5. Confermare con l’istogramma: la distribuzione dei pixel deve mostrare un picco più stretto nelle medie tonalità  
-6. Evitare valori superiori a `+120%` sulla somma `1st + 2nd order` per prevenire artefact[^DV8eey79ukc]
+6. Evitare che la somma `1st + 2nd order` superi ±100% per prevenire artefatti[^DV8eey79ukc]
 
 ### Esempio: Mascheratura per bloom sul cielo
 *Da [ENG] Full b&w edits in darktable for street photography (13:00–15:20)*  
@@ -360,7 +360,7 @@ Nel workflow per infrarosso a falsi colori, il modulo viene utilizzato per recup
 Alcuni utenti riportano tempi di elaborazione >30 secondi su immagini 24MP con OpenCL disabilitato. La causa è l’uso forzato della CPU per l’intero calcolo PDE. La soluzione è abilitare OpenCL nelle preferenze (`Processing → OpenCL`) e selezionare il dispositivo GPU corretto. Se la GPU ha <2GB VRAM, impostare `OpenCL memory fraction = 700` nel file `darktablerc` per evitare fallback a CPU[^mem-perf].
 
 ### Problema: Artefact “ghost edges” con anisotropia positiva
-Questo comportamento si verifica quando `1st order anisotropy > +200%` in combinazione con `iterations > 10`. La soluzione è ridurre l’anisotropia a `+150%` e aumentare `edge_sensitivity` a `2.0`. In alternativa, sostituire `1st order speed` con `3rd order speed` per gestire i bordi a scala più fine[^jHlPh7gt3Y0].
+I ghost edges compaiono quando la diffusione è forzata parallelamente ai gradienti (anisotropia negativa), cioè attraverso i bordi degli oggetti. La soluzione è riportare l’anisotropia verso valori positivi o zero e controllare `edge_sensitivity`. In alternativa, sostituire `1st order speed` con `3rd order speed` per gestire i bordi a scala più fine[^jHlPh7gt3Y0].
 
 ### Problema: Clipping nero dopo deblur
 Il deblur può amplificare il clipping nei neri se il livello nero non è stato corretto. Prima di applicare `Lens deblur`, verificare che il modulo `Exposure` abbia `black level correction` impostato a un valore negativo (es. `−0.0002`) per ripristinare i dettagli nelle ombre. Se persiste, usare `edge_threshold = +0.20` per limitare la diffusione nelle aree scure[^DzdGL30lYjU].

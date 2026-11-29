@@ -1,13 +1,13 @@
 # Contrasto locale (local contrast)
 
-Il modulo **local contrast** è uno strumento di *enhancement* mirato al miglioramento del contrasto locale — ovvero il contrasto tra dettagli vicini — senza alterare il contrasto globale dell’immagine. Non è un modulo di *tone mapping*, né un sostituto di **AGX**, **Filmic RGB** o **Sigmoid**: opera esclusivamente sul canale **L** dello spazio colore **Lab**, in modo indipendente dall’esposizione globale e dalla compressione tonale[^manual-local-contrast]. È particolarmente efficace per enfatizzare texture, contorni morbidi e micro-dettagli (es. peli, tessuti, granulato, superfici ruvide), ma richiede attenzione per evitare artefatti come *halo* o *banding*[^manual-local-contrast].
+Il modulo **local contrast** è uno strumento di *enhancement* mirato al miglioramento del contrasto locale — ovvero il contrasto tra dettagli vicini — gestendo contrasto locale e globale separatamente. Non sostituisce **AGX**, **Filmic RGB** o **Sigmoid**, ma i controlli `highlights` e `shadows` agiscono anche sulla tonalità globale (la modalità *local laplacian* supporta il recupero delle ombre e la compressione delle alte luci, in modo simile a *shadows and highlights*). Opera sul canale **L** dello spazio colore **Lab**[^manual-local-contrast]. È particolarmente efficace per enfatizzare texture, contorni morbidi e micro-dettagli (es. peli, tessuti, granulato, superfici ruvide), ma richiede attenzione per evitare artefatti come *halo* o *banding*[^manual-local-contrast].
 
 !!! info "Due modalità fondamentali"
     Il modulo offre due algoritmi distinti: **local laplacian** (predefinito e raccomandato) e **bilateral grid**. Il primo è progettato per essere robusto contro halo e inversioni di gradiente; il secondo è più semplice ma meno preciso nelle transizioni tonali[^manual-local-contrast].
 
 ## Panoramica
 
-Il modulo **local contrast** non modifica i valori assoluti di luminanza (come fa **exposure**) né comprime la gamma dinamica (come fa **AGX**). Invece, applica una curva S *localmente*: aumenta il contrasto nelle zone dove sono presenti variazioni di luminanza su piccola scala, lasciando intatte le transizioni ampie (es. cielo uniforme vs. prima piana)[^manual-local-contrast].
+Il modulo **local contrast** applica una curva S *localmente* e, con `highlights`, `shadows` e `mid-tone range`, può anche sollevare le ombre, abbassare le alte luci e comprimere la gamma dinamica (abbassando il contrasto in luci e ombre)[^manual-local-contrast].
 
 La sua azione è simile a quella del modulo **shadows and highlights**, ma con differenze critiche:
 
@@ -55,20 +55,20 @@ I parametri **highlights** e **shadows** agiscono *sulle estremità* della curva
 
 | Parametro | Range | Default | Effetto pratico | Quando usarlo |
 |-----------|--------|---------|------------------|----------------|
-| **highlights** | `0%` to `100%` | `50%` | Controlla il contrasto nelle **alte luci**. Valori bassi (sotto il 50%) *comprimono* i dettagli luminosi (es. nuvole, riflessi); valori alti li *accentuano*[^manual-local-contrast] | Per recuperare dettagli in cieli sovraesposti (senza clipping), o per dare “pop” ai riflessi su capelli/metalli |
-| **shadows** | `0%` to `100%` | `50%` | Controlla il contrasto nelle **ombre**. Valori alti *aumentano il contrasto* nelle zone scure; valori bassi *sollevano le ombre* (simula una “fill light” locale)[^manual-local-contrast] | Per rendere più vividi i dettagli in ombra (es. pieghe di un abito, rametti in penombra), senza appiattire le zone nere |
+| **highlights** | `0%` to `200%` | `50%` | Controlla il contrasto nelle **alte luci**. Valori bassi (sotto il 50%) *comprimono* i dettagli luminosi (es. nuvole, riflessi); valori alti li *accentuano*[^manual-local-contrast] | Per recuperare dettagli in cieli sovraesposti (senza clipping), o per dare “pop” ai riflessi su capelli/metalli |
+| **shadows** | `0%` to `200%` | `50%` | Controlla il contrasto nelle **ombre**. Valori alti *aumentano il contrasto* nelle zone scure; valori bassi *sollevano le ombre* (simula una “fill light” locale)[^manual-local-contrast] | Per rendere più vividi i dettagli in ombra (es. pieghe di un abito, rametti in penombra), senza appiattire le zone nere |
 
 !!! warning "Attenzione al banding"
-    Valori estremi di `highlights` o `shadows` (vicini a `0%` o `100%`) possono causare **banding** (strisce di tono) nell’immagine, specialmente in aree con gradazioni continue (cieli, pareti lisce). Se noti artefatti, riduci il valore e compensa con `detail`[^manual-local-contrast].
+    Valori estremi di `mid-tone range` possono causare **banding** (strisce di tono) nell’immagine, a causa di come darktable calcola l'approssimazione veloce del filtro laplaciano locale. Se noti artefatti, riporta `mid-tone range` verso il valore predefinito[^manual-local-contrast].
 
 ## Parametri principali (modalità *local laplacian*)
 
 | Parametro | Range | Default | Descrizione |
 |-----------|--------|---------|-------------|
 | **detail** | `0%` – `500%` | `125%` | Intensità della curva S centrale. Aumenta il contrasto locale nei mezzi toni[^manual-local-contrast] |
-| **highlights** | percentuale | `50%` | Contrasto locale nelle alte luci[^manual-local-contrast] |
-| **shadows** | percentuale | `50%` | Contrasto locale nelle ombre[^manual-local-contrast] |
-| **mid-tone range** | `0.001` – `1.0` | `0.50` | Cosa conta come “mezzi toni”. Valori bassi comprimono meglio la gamma dinamica (meno contrasto in ombre e luci); valori alti danno un contrasto locale più forte[^manual-local-contrast] |
+| **highlights** | `0%` – `200%` | `50%` | Contrasto locale nelle alte luci[^manual-local-contrast] |
+| **shadows** | `0%` – `200%` | `50%` | Contrasto locale nelle ombre[^manual-local-contrast] |
+| **mid-tone range** | `0.001` – `1.0` | `0.50` | Cosa conta come “mezzi toni”. Valori bassi comprimono meglio la gamma dinamica (meno contrasto in ombre e luci); valori alti danno un contrasto locale più forte. Valori estremi possono causare banding[^manual-local-contrast] |
 
 ## Parametri avanzati (modalità *bilateral grid*)
 
