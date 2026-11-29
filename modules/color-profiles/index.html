@@ -4618,44 +4618,38 @@
 
 
 <h1 id="profilo-colore-di-ingresso-input-color-profile">Profilo colore di ingresso (input color profile)<a class="headerlink" href="#profilo-colore-di-ingresso-input-color-profile" title="Permanent link">¶</a></h1>
-<p>Il modulo <strong>input color profile</strong> definisce come darktable interpreterà i dati cromatici dell’immagine in ingresso, convertendoli dallo spazio colore nativo della sorgente (fotocamera, scanner, file JPEG/TIFF) a uno spazio colore di lavoro standardizzato. È il primo modulo <em>obbligatorio</em> nella pipeline di elaborazione RAW e agisce prima di qualsiasi regolazione espositiva o cromatica — un errore qui compromette irreversibilmente tutti i passaggi successivi<sup id="fnref:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
+<p>Il modulo <strong>input color profile</strong> definisce come darktable interpreterà i dati cromatici dell’immagine in ingresso, convertendoli dallo spazio colore nativo della sorgente (fotocamera, scanner, file JPEG/TIFF) a uno spazio colore di lavoro standardizzato. È un modulo <em>obbligatorio</em>: i moduli successivi della pipeline non devono occuparsi delle specificità del dispositivo di ingresso, perché lavorano in uno spazio colore comune<sup id="fnref:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
 <div class="admonition info">
-<p class="admonition-title">Posizione critica nella pipeline</p>
-<p>Il modulo <code>input color profile</code> si trova <strong>dopo</strong> <code>white balance</code>, <code>demosaic</code> ed <code>exposure</code>, e <strong>prima di <code>color calibration</code></strong>, nel flusso scene-referred. Non è modificabile per immagini RAW: se disabilitato, appare grigio e bloccato nella pipeline<sup id="fnref:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">2</a></sup>. Questa posizione garantisce che la mappatura colore avvenga sui dati grezzi, non su valori già bilanciati o esposti<sup id="fnref8:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
+<p class="admonition-title">Comportamento predefinito</p>
+<p>Per i file RAW il modulo applica di norma una matrice colore standard o <em>enhanced</em> specifica per il modello di fotocamera. Se l'immagine contiene informazioni sullo spazio colore incorporate (ad esempio un profilo ICC), il modulo le usa. L'utente può anche specificare esplicitamente uno spazio colore o fornire un profilo ICC personalizzato<sup id="fnref9:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
 </div>
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
 <p>Il modulo svolge tre funzioni fondamentali:</p>
 <ol>
-<li><strong>Mappatura del colore da sensore</strong> — applica una matrice colore specifica per il modello di fotocamera (es. <code>enhanced matrix</code> per Fujifilm X-T2) o usa una matrice standard quando non disponibile<sup id="fnref9:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</li>
-<li><strong>Gestione profili ICC embedded</strong> — riconosce e applica automaticamente i profili ICC inclusi in file JPEG, TIFF o DNG<sup id="fnref10:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>. Se presente, il tooltip sul menù a tendina mostra i dettagli del profilo (nome, versione, intento).</li>
-<li><strong>Controllo del gamut</strong> — limita i colori fuori gamma tramite <em>gamut clipping</em>, prevenendo artefatti come pixel neri in aree di blu saturi (es. cieli al tramonto con luci LED)<sup id="fnref11:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</li>
+<li><strong>Mappatura del colore da sensore</strong> — applica una matrice colore standard o <em>enhanced</em> specifica per il modello di fotocamera<sup id="fnref10:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</li>
+<li><strong>Gestione profili ICC embedded</strong> — riconosce e applica automaticamente i profili ICC inclusi in file a bassa gamma dinamica come JPEG o in file RAW DNG<sup id="fnref11:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>. Se presente, il tooltip sul menù a tendina mostra i dettagli del profilo incorporato.</li>
+<li><strong>Controllo del gamut</strong> — limita i colori fuori gamma tramite <em>gamut clipping</em>, prevenendo artefatti come pixel neri in aree di blu saturi (es. cieli al tramonto con luci LED)<sup id="fnref12:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</li>
 </ol>
-<p>A differenza di Lightroom, darktable non “assume” uno spazio colore di ingresso: ogni RAW viene trattato con una matrice calibrata per quel sensore, garantendo coerenza tra modelli diversi<sup id="fnref:dt54-update"><a class="footnote-ref" href="#fn:dt54-update">4</a></sup>. Per immagini non-RAW (JPEG), il modulo è invece opzionale e può essere bypassato.</p>
+<p>A differenza di Lightroom, darktable non “assume” uno spazio colore di ingresso: ogni RAW viene trattato con una matrice calibrata per quel sensore, garantendo coerenza tra modelli diversi<sup id="fnref:dt54-update"><a class="footnote-ref" href="#fn:dt54-update">4</a></sup>. Anche per le immagini non-RAW (es. JPEG) il modulo resta obbligatorio e usa per default il profilo incorporato, se presente<sup id="fnref2:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
-<p>Il flusso ottimale è semplice ma rigido:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>1. raw black/white point (automatico)
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   |
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>2. input color profile (automatico — non toccare)
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>   |
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>3. white balance (regolazione manuale o auto)
-</code></pre></div>
+<p>Per i RAW il modulo lavora in automatico: di norma non serve intervenire.</p>
 <div class="admonition tip">
-<p class="admonition-title">Non modificare mai input color profile su RAW</p>
-<p>Per file RAW, lascia sempre <code>input profile</code> impostato su <strong><code>camera default</code></strong> o <strong><code>enhanced matrix</code></strong> (se disponibile per la tua fotocamera). Modificarlo manualmente introduce errori di mappatura cromatica difficili da diagnosticare, specialmente con colori neutri e pelle<sup id="fnref2:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">2</a></sup><sup id="fnref12:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
+<p class="admonition-title">Per i RAW, di norma, lascia il default</p>
+<p>Per file RAW lascia <code>input profile</code> sulla matrice proposta da darktable (standard o <em>enhanced</em>, se disponibile per la tua fotocamera). L'<em>enhanced matrix</em> è pensata per un look più vicino a quello del produttore della fotocamera<sup id="fnref13:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
 </div>
 <h3 id="passo-1-verifica-del-profilo-automatico">Passo 1: Verifica del profilo automatico<a class="headerlink" href="#passo-1-verifica-del-profilo-automatico" title="Permanent link">¶</a></h3>
 <p>All’apertura di un RAW:
-- Controlla che il menù <code>input profile</code> mostri una voce specifica per la tua fotocamera (es. <code>Fujifilm X-T2 enhanced matrix</code>) anziché <code>generic matrix</code>.
-- Se vedi <code>embedded icc profile</code>, significa che l’immagine non è RAW ma JPEG/TIFF/DNG con profilo incorporato<sup id="fnref2:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.
-- Usa il tooltip (passa il mouse sul menù) per verificare i dettagli: nome del profilo, gamma, intento di rendering<sup id="fnref3:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
+- Controlla che il menù <code>input profile</code> mostri la matrice (standard o <em>enhanced</em>) per la tua fotocamera.
+- Se vedi <code>embedded icc profile</code>, l’immagine contiene un profilo ICC incorporato (tipico di JPEG o DNG), che darktable usa per default; puoi ripristinarlo selezionando questa voce<sup id="fnref3:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.
+- Passa il mouse sul menù: il tooltip mostra i dettagli del profilo incorporato<sup id="fnref4:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
 <h3 id="passo-2-profilo-personalizzato-solo-per-casi-avanzati">Passo 2: Profilo personalizzato (solo per casi avanzati)<a class="headerlink" href="#passo-2-profilo-personalizzato-solo-per-casi-avanzati" title="Permanent link">¶</a></h3>
-<p>Puoi fornire un profilo ICC personalizzato solo se:
-- Hai generato un profilo con uno strumento esterno (es. <code>Argyll CMS</code>, <code>DisplayCAL</code>)
-- Lo hai salvato nella cartella <code>$HOME/.config/darktable/color/in/</code> (creala manualmente se assente)<sup id="fnref4:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>
-- Hai attivato il modulo <code>unbreak input profile</code> per abilitarne l’uso<sup id="fnref5:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></p>
+<p>Puoi fornire un profilo ICC personalizzato:
+- Ottenuto con uno strumento esterno (es. <code>Argyll CMS</code>) o dal software fornito con la fotocamera
+- Salvato in <code>color/in</code> nella cartella di configurazione di darktable (o in <code>share/darktable/color/in</code> nella cartella di installazione); queste cartelle non vengono create dall’installazione, vanno create a mano<sup id="fnref5:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>
+- Potrebbe essere necessario attivare il modulo <code>unbreak input profile</code> per usarlo<sup id="fnref6:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></p>
 <div class="admonition warning">
 <p class="admonition-title">Profilazione custom = rischio alto</p>
-<p>I profili personalizzati richiedono calibrazione precisa del sensore. Un ICC errato causa shift cromatici sistematici (es. rossi che diventano arancioni, verdi che virano gialli) e non è recuperabile nei moduli successivi<sup id="fnref13:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
+<p>I profili personalizzati richiedono calibrazione precisa del sensore. Un ICC non adatto al sensore falsa la mappatura dei colori: usa profili realizzati per la tua fotocamera<sup id="fnref14:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
 </div>
 <h2 id="parametri-principali">Parametri principali<a class="headerlink" href="#parametri-principali" title="Permanent link">¶</a></h2>
 <table>
@@ -4670,21 +4664,21 @@
 <tbody>
 <tr>
 <td><strong>input profile</strong></td>
-<td><code>camera default</code>, <code>enhanced matrix</code>, <code>generic matrix</code>, <code>embedded icc profile</code>, <code>linear Rec. 2020 RGB</code>, <code>Adobe RGB (compatible)</code>, <code>sRGB</code>, <code>linear Rec. 709 RGB</code></td>
-<td><code>camera default</code> (per RAW)<br><code>embedded icc profile</code> (per JPEG)</td>
-<td>Seleziona la matrice o il profilo da applicare. Le voci <code>enhanced matrix</code> sono disponibili solo per alcuni modelli (Sony ARW, Fujifilm RAF, Canon CR3)<sup id="fnref20:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup><sup id="fnref2:dt38-new"><a class="footnote-ref" href="#fn:dt38-new">3</a></sup>.</td>
+<td>Matrici colore (standard ed <em>enhanced</em>), <code>embedded icc profile</code>, profili ICC in <code>color/in</code></td>
+<td>Matrice standard o <em>enhanced</em> per i RAW<br><code>embedded icc profile</code> per JPEG/DNG con profilo incorporato</td>
+<td>Seleziona la matrice o il profilo da applicare. Le matrici <em>enhanced</em> sono disponibili solo per alcuni modelli di fotocamera<sup id="fnref24:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>working profile</strong></td>
-<td><code>linear Rec. 2020 RGB</code>, <code>Adobe RGB (compatible)</code>, <code>sRGB</code>, <code>linear Rec. 709 RGB</code>, <code>ACEScg</code></td>
+<td>Elenco di profili RGB</td>
 <td><code>linear Rec. 2020 RGB</code></td>
-<td>Spazio colore interno usato dai moduli successivi. <code>linear Rec. 2020 RGB</code> è raccomandato per workflow scene-referred: offre il più ampio gamut senza clipping prematuro<sup id="fnref21:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</td>
+<td>Spazio colore usato dai moduli di elaborazione (ogni modulo può richiederne uno alternativo, con conversione). <code>linear Rec. 2020 RGB</code> è una buona scelta nella maggior parte dei casi<sup id="fnref25:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>gamut clipping</strong></td>
-<td><code>off</code>, <code>on</code></td>
+<td><code>off</code> oppure un profilo RGB (<code>linear Rec. 2020 RGB</code>, <code>Adobe RGB (compatible)</code>, <code>sRGB</code>, <code>linear Rec. 709 RGB</code>)</td>
 <td><code>off</code></td>
-<td>Attiva il meccanismo di taglio dei colori fuori gamma. Abilitalo <strong>solo</strong> se compaiono artefatti visibili (pixel neri isolati in zone di blu intenso o luci LED)<sup id="fnref22:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</td>
+<td>Attiva il meccanismo di taglio dei colori fuori gamma, limitandoli al gamut del profilo scelto. Nella maggior parte dei casi va lasciato <code>off</code>; può servire in presenza di artefatti (pixel neri in zone di blu intenso o luci LED)<sup id="fnref26:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</td>
 </tr>
 </tbody>
 </table>
@@ -4693,29 +4687,28 @@
 <ul>
 <li><strong>Attivalo solo se</strong>:  </li>
 <li>L’immagine mostra <strong>pixel neri isolati</strong> in aree di blu saturo (es. cielo notturno con luci LED, neon blu)  </li>
-<li>L’istogramma RGB mostra picchi estremi su blu senza corrispondenti valori in rosso/verde  </li>
 <li>
-<p>Il problema persiste anche dopo aver regolato <code>white balance</code> e <code>color calibration</code><sup id="fnref17:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></p>
+<p>L’immagine contiene sorgenti luminose blu molto sature<sup id="fnref19:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></p>
 </li>
 <li>
-<p><strong>Scegli il working profile in base al clipping</strong>:<br>
-  | Profilo | Gamut | Quando usarlo |<br>
-  |---------|--------|----------------|<br>
-  | <code>linear Rec. 2020 RGB</code> | Più ampio | Default per RAW — minimo clipping naturale<sup id="fnref18:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup> |<br>
-  | <code>Adobe RGB (compatible)</code> | Medio | Se <code>Rec. 2020</code> genera artefatti ma <code>sRGB</code> è troppo stretto |<br>
-  | <code>sRGB</code> | Più stretto | Solo per output web finale — evita in fase di editing<sup id="fnref19:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup> |  </p>
+<p><strong>Scegli il profilo di gamut clipping</strong>: scegli quello che evita gli artefatti mantenendo la massima dinamica cromatica:<br>
+  | Profilo | Clipping |<br>
+  |---------|----------|<br>
+  | <code>linear Rec. 2020 RGB</code> | Più ampia gamma di colori non tagliati<sup id="fnref20:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup> |<br>
+  | <code>Adobe RGB (compatible)</code> | Più ampia gamma di colori non tagliati<sup id="fnref21:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup> |<br>
+  | <code>sRGB</code> | Clipping più stretto<sup id="fnref22:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup> |<br>
+  | <code>linear Rec. 709 RGB</code> | Clipping più stretto<sup id="fnref23:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup> |  </p>
 </li>
 </ul>
 <div class="admonition tip">
-<p class="admonition-title">Test rapido con maschera</p>
-<p>Per identificare i pixel fuori gamut: attiva la visualizzazione della maschera (<code>M</code>), seleziona <code>gamut clipping</code> nel menù contestuale e osserva le aree in rosso scuro. Se non compaiono, il clipping non è necessario<sup id="fnref14:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
+<p class="admonition-title">Test rapido</p>
+<p>Se nell’immagine non compaiono pixel neri artefatti in corrispondenza di blu saturi, il clipping non è necessario<sup id="fnref15:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
 </div>
 <h2 id="interazione-con-altri-moduli">Interazione con altri moduli<a class="headerlink" href="#interazione-con-altri-moduli" title="Permanent link">¶</a></h2>
 <p><code>input color profile</code> influenza direttamente:</p>
 <ul>
-<li><strong><code>white balance</code></strong>: lavora sui dati già mappati. Una matrice errata qui rende impossibile un bilanciamento preciso del bianco<sup id="fnref3:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">2</a></sup>.</li>
-<li><strong><code>color calibration</code></strong>: riceve dati già convertiti nel <code>working profile</code>. Se il working profile è <code>sRGB</code>, la calibrazione avrà meno margine per manipolare i primari<sup id="fnref15:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</li>
-<li><strong><code>AGX</code> / <code>Filmic RGB</code></strong>: dipendono dalla linearità e dall’accuratezza della mappatura iniziale. Un input profile scorretto causa under/over-saturazione sistematica, specialmente nei rossi e nei blu<sup id="fnref5:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">6</a></sup>.</li>
+<li><strong>Moduli successivi</strong>: lavorano nel <code>working profile</code>; ogni modulo può specificare uno spazio alternativo, e in quel caso darktable esegue una conversione<sup id="fnref16:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</li>
+<li><strong><code>output color profile</code></strong>: il profilo usato in esportazione è controllato da quel modulo, non da <code>input color profile</code><sup id="fnref17:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</li>
 </ul>
 <h2 id="consigli-pratici-per-migranti-da-lightroom">Consigli pratici per migranti da Lightroom<a class="headerlink" href="#consigli-pratici-per-migranti-da-lightroom" title="Permanent link">¶</a></h2>
 <table>
@@ -4729,23 +4722,18 @@
 <tbody>
 <tr>
 <td>“I colori non corrispondono all’anteprima della fotocamera”</td>
-<td>Usa <code>enhanced matrix</code> invece di <code>generic matrix</code>. Verifica che il modello sia supportato nella <a href="https://raw.pixinsight.com/">lista ufficiale</a><sup id="fnref3:dt38-new"><a class="footnote-ref" href="#fn:dt38-new">3</a></sup></td>
-<td><sup id="fnref23:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
+<td>Usa la matrice <em>enhanced</em> (disponibile solo per alcuni modelli), pensata per un look più vicino a quello del produttore<sup id="fnref27:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
+<td><sup id="fnref28:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
 </tr>
 <tr>
 <td>“Le immagini JPEG sembrano sbiadite”</td>
-<td>Imposta <code>input profile</code> su <code>embedded icc profile</code> e <code>working profile</code> su <code>linear Rec. 2020 RGB</code> — non usare <code>sRGB</code> come working<sup id="fnref24:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
-<td><sup id="fnref25:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
-</tr>
-<tr>
-<td>“Il bianco non è neutro anche con WB corretto”</td>
-<td>Controlla che <code>input profile</code> non sia impostato su <code>sRGB</code> o <code>linear Rec. 709 RGB</code> — questi profilano per display, non per editing<sup id="fnref26:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
-<td><sup id="fnref27:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
+<td>Il profilo incorporato è usato per default; per ripristinarlo seleziona <code>embedded icc profile</code><sup id="fnref29:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
+<td><sup id="fnref30:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
 </tr>
 <tr>
 <td>“Voglio replicare il look della fotocamera”</td>
-<td>Usa <code>enhanced matrix</code> + <code>color calibration</code> con tab <code>colorfulness</code> e <code>adaptation = none</code><sup id="fnref2:dt54-update"><a class="footnote-ref" href="#fn:dt54-update">4</a></sup></td>
-<td><sup id="fnref3:dt54-update"><a class="footnote-ref" href="#fn:dt54-update">4</a></sup></td>
+<td>Usa la matrice <em>enhanced</em>, progettata per un look più vicino a quello del produttore<sup id="fnref31:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
+<td><sup id="fnref32:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -4753,25 +4741,25 @@
 <p><em>Da [ENG] darktable Full edit #1 (timestamp 02:00–06:20)</em><sup id="fnref:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">6</a></sup><br>
 1. Scatta un’immagine RAW a un foglio bianco illuminato in luce diffusa (D50)<br>
 2. Importa l’immagine in darktable e apri il modulo <code>white balance</code><br>
-3. Usa il color picker per selezionare un’area neutra: i coefficienti mostrati saranno <code>red = 2.009</code>, <code>green = 1.000</code>, <code>blue = 1.450</code> (valori tipici per Fujifilm GFX100s)<sup id="fnref2:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">6</a></sup><br>
+3. Usa il color picker per selezionare un’area neutra: verranno mostrati i coefficienti corrispondenti<sup id="fnref2:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">6</a></sup><br>
 4. Clicca su <code>+</code> per creare un nuovo preset, rinominalo con il modello (es. <code>GFX100s</code>) e abilita <code>only show this preset for matching images</code><sup id="fnref3:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">6</a></sup><br>
-5. Applica il preset a tutte le immagini dello stesso modello: verrà caricato automaticamente in <code>white balance</code> <em>dopo</em> <code>input color profile</code>, garantendo coerenza<sup id="fnref4:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">6</a></sup></p>
+5. Applica il preset a tutte le immagini dello stesso modello: verrà caricato automaticamente in <code>white balance</code>, garantendo coerenza<sup id="fnref4:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">6</a></sup></p>
 <h3 id="esempio-gestione-di-immagini-jpeg-con-profilo-incorporato">Esempio: Gestione di immagini JPEG con profilo incorporato<a class="headerlink" href="#esempio-gestione-di-immagini-jpeg-con-profilo-incorporato" title="Permanent link">¶</a></h3>
 <p><em>Da [ENG] Lowlight photos in darktable (timestamp 00:30–01:40)</em><sup id="fnref:lowlight-video"><a class="footnote-ref" href="#fn:lowlight-video">8</a></sup><br>
 1. Apri un file JPEG con profilo ICC incorporato (es. <code>sRGB IEC61966-2.1</code>)<br>
-2. Verifica che <code>input profile</code> mostri <code>embedded icc profile</code>: il tooltip confermerà <code>sRGB</code>, <code>intent = perceptual</code><sup id="fnref2:lowlight-video"><a class="footnote-ref" href="#fn:lowlight-video">8</a></sup><br>
+2. Verifica che <code>input profile</code> mostri <code>embedded icc profile</code>: il tooltip mostrerà i dettagli del profilo incorporato<sup id="fnref2:lowlight-video"><a class="footnote-ref" href="#fn:lowlight-video">8</a></sup><br>
 3. Imposta <code>working profile</code> su <code>linear Rec. 2020 RGB</code> — <strong>non</strong> su <code>sRGB</code> — per preservare la dinamica cromatica durante l’editing<sup id="fnref3:lowlight-video"><a class="footnote-ref" href="#fn:lowlight-video">8</a></sup><br>
 4. Regola <code>exposure</code> e <code>AGX</code> in modo lineare: l’output rimarrà coerente anche se il JPEG originale era compresso<sup id="fnref4:lowlight-video"><a class="footnote-ref" href="#fn:lowlight-video">8</a></sup></p>
 <h3 id="esempio-ripristino-di-un-raw-con-matrice-errata">Esempio: Ripristino di un RAW con matrice errata<a class="headerlink" href="#esempio-ripristino-di-un-raw-con-matrice-errata" title="Permanent link">¶</a></h3>
 <p><em>Da [ENG] Full b&amp;w edits in darktable for street photography (timestamp 02:05–04:50)</em><sup id="fnref:bw-video"><a class="footnote-ref" href="#fn:bw-video">9</a></sup><br>
-1. Se un’immagine RAW mostra dominanti cromatiche irrecuperabili (es. verde oliva su pelle), controlla <code>input profile</code>: se è <code>generic matrix</code>, sostituiscilo con <code>enhanced matrix</code> (disponibile per Olympus E-M5)<sup id="fnref2:bw-video"><a class="footnote-ref" href="#fn:bw-video">9</a></sup><br>
-2. Dopo il cambio, <code>white balance</code> e <code>color calibration</code> riprenderanno a funzionare correttamente: i valori <code>temperature = 4346 K</code>, <code>tint = 1.000</code> diventeranno stabili<sup id="fnref3:bw-video"><a class="footnote-ref" href="#fn:bw-video">9</a></sup><br>
-3. La correzione non richiede reset dei moduli successivi: i valori di <code>color calibration → adaptation = CAT16</code> e <code>gamut compression = 1.00</code> restano validi<sup id="fnref4:bw-video"><a class="footnote-ref" href="#fn:bw-video">9</a></sup></p>
+1. Se un’immagine RAW mostra dominanti cromatiche irrecuperabili (es. verde oliva su pelle), controlla <code>input profile</code>: se non è già la matrice <em>enhanced</em> (disponibile solo per alcuni modelli), prova a selezionarla<sup id="fnref2:bw-video"><a class="footnote-ref" href="#fn:bw-video">9</a></sup><br>
+2. Dopo il cambio, controlla <code>white balance</code> e <code>color calibration</code><sup id="fnref3:bw-video"><a class="footnote-ref" href="#fn:bw-video">9</a></sup><br>
+3. La correzione non richiede il reset dei moduli successivi<sup id="fnref4:bw-video"><a class="footnote-ref" href="#fn:bw-video">9</a></sup></p>
 <h2 id="domande-frequenti">Domande frequenti<a class="headerlink" href="#domande-frequenti" title="Permanent link">¶</a></h2>
 <h3 id="problema-il-modulo-input-color-profile-e-disabilitato-e-non-posso-cambiarlo">Problema: “Il modulo input color profile è disabilitato e non posso cambiarlo”<a class="headerlink" href="#problema-il-modulo-input-color-profile-e-disabilitato-e-non-posso-cambiarlo" title="Permanent link">¶</a></h3>
-<p>Questo comportamento è normale per file RAW: darktable impone una matrice specifica per garantire coerenza fisica. Il modulo è bloccato per prevenire errori irreversibili nella pipeline scene-referred<sup id="fnref6:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
+<p>Il modulo è obbligatorio e non va disattivato. Il profilo però si può cambiare dal menù <code>input profile</code>: per i RAW darktable propone di default una matrice specifica per la fotocamera<sup id="fnref7:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
 <h3 id="problema-ho-importato-un-profilo-icc-personalizzato-ma-non-appare-nel-menu">Problema: “Ho importato un profilo ICC personalizzato ma non appare nel menù”<a class="headerlink" href="#problema-ho-importato-un-profilo-icc-personalizzato-ma-non-appare-nel-menu" title="Permanent link">¶</a></h3>
-<p>Verifica che il file <code>.icc</code> sia stato copiato in <code>$HOME/.config/darktable/color/in/</code> (non in <code>/usr/share/darktable/color/in/</code>) e che il modulo <code>unbreak input profile</code> sia attivo e posizionato <em>prima</em> di <code>input color profile</code> nella pipeline<sup id="fnref7:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
+<p>Verifica che il file <code>.icc</code> sia stato copiato in <code>color/in</code> nella cartella di configurazione di darktable (oppure in <code>share/darktable/color/in</code> nella cartella di installazione): queste cartelle non vengono create dall’installazione, vanno create a mano. Potrebbe inoltre essere necessario attivare il modulo <code>unbreak input profile</code><sup id="fnref8:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>.</p>
 <h3 id="problema-limmagine-raw-sembra-piatta-dopo-lapertura">Problema: “L’immagine RAW sembra ‘piatta’ dopo l’apertura”<a class="headerlink" href="#problema-limmagine-raw-sembra-piatta-dopo-lapertura" title="Permanent link">¶</a></h3>
 <p>È atteso: <code>input color profile</code> converte i dati in uno spazio lineare (<code>linear Rec. 2020 RGB</code>) senza correzione tonale. Il contrasto e la saturazione verranno aggiunti successivamente da <code>filmic rgb</code>, <code>AGX</code> o <code>tone curve</code><sup id="fnref:pixls-rgb-lab"><a class="footnote-ref" href="#fn:pixls-rgb-lab">7</a></sup>.</p>
 <h2 id="tabella-preset-built-in">Tabella preset built-in<a class="headerlink" href="#tabella-preset-built-in" title="Permanent link">¶</a></h2>
@@ -4785,24 +4773,24 @@
 </thead>
 <tbody>
 <tr>
-<td><code>camera default</code></td>
-<td>Tutti i RAW — valore predefinito per ogni modello</td>
-<td>Usa la matrice più recente disponibile per il sensore<sup id="fnref28:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
+<td>Matrice standard</td>
+<td>Tutti i RAW — valore predefinito</td>
+<td>Matrice colore specifica per il modello di fotocamera<sup id="fnref33:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
 </tr>
 <tr>
-<td><code>enhanced matrix</code></td>
-<td>RAW di fotocamere con supporto esplicito (Fujifilm X-T2/X-H2, Sony A7 IV, Canon R5)</td>
-<td>Migliora la resa dei primari rispetto a <code>camera default</code>; richiede firmware aggiornato<sup id="fnref4:dt38-new"><a class="footnote-ref" href="#fn:dt38-new">3</a></sup></td>
+<td>Matrice <em>enhanced</em></td>
+<td>RAW di alcuni modelli di fotocamera</td>
+<td>Pensata per un look più vicino a quello del produttore<sup id="fnref34:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
 </tr>
 <tr>
 <td><code>linear Rec. 2020 RGB</code></td>
 <td>Workflow scene-referred avanzato (es. HDR, color grading)</td>
-<td>Gamut più ampio; richiede <code>filmic rgb</code> o <code>AGX</code> per la conversione finale<sup id="fnref29:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
+<td>Spazio di lavoro predefinito di darktable, adatto alla maggior parte dei casi<sup id="fnref35:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
 </tr>
 <tr>
 <td><code>embedded icc profile</code></td>
-<td>JPEG/TIFF/DNG con profilo incorporato</td>
-<td>Il tooltip mostra <code>intent = perceptual</code> o <code>relative colorimetric</code><sup id="fnref30:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
+<td>JPEG/DNG con profilo incorporato</td>
+<td>Il tooltip mostra i dettagli del profilo incorporato<sup id="fnref36:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -4811,8 +4799,8 @@
 <em>Il modulo «input color profile» (Profilo colore di ingresso) nell'interfaccia di darktable (vista darkroom).</em></p>
 <h2 id="risorse-aggiuntive">Risorse aggiuntive<a class="headerlink" href="#risorse-aggiuntive" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>Manuale ufficiale darktable — Input Color Profile</strong><sup id="fnref16:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>  </li>
-<li><strong>Video tutorial: “The darktable pipeline for beginners”</strong> — spiegazione visiva della posizione del modulo nella pipeline<sup id="fnref4:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">2</a></sup>  </li>
+<li><strong>Manuale ufficiale darktable — Input Color Profile</strong><sup id="fnref18:manual-48-input"><a class="footnote-ref" href="#fn:manual-48-input">1</a></sup>  </li>
+<li><strong>Video tutorial: “The darktable pipeline for beginners”</strong> — spiegazione visiva della posizione del modulo nella pipeline<sup id="fnref:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">2</a></sup>  </li>
 <li><strong>Video tutorial: “darktable 3.8 What is new?”</strong> — introduzione al supporto CR3 e alle enhanced matrices<sup id="fnref:dt38-new"><a class="footnote-ref" href="#fn:dt38-new">3</a></sup>  </li>
 <li><strong>Video tutorial: “Some Color calibration ideas”</strong> — dimostrazione pratica dell’effetto di una matrice errata sul verde dello sfondo<sup id="fnref:color-calibration-ideas"><a class="footnote-ref" href="#fn:color-calibration-ideas">5</a></sup>  </li>
 </ul>
@@ -4821,22 +4809,22 @@
 <hr>
 <ol>
 <li id="fn:manual-48-input">
-<p>darktable user manual — input color profile, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/input-color-profile/&nbsp;<a class="footnote-backref" href="#fnref:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref16:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref17:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref18:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref19:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref20:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref21:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref22:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref23:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref24:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref25:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref26:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref27:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref28:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref29:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref30:manual-48-input" title="Jump back to footnote 1 in the text">↩</a></p>
+<p>darktable user manual — input color profile, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/input-color-profile/&nbsp;<a class="footnote-backref" href="#fnref:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref16:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref17:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref18:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref19:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref20:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref21:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref22:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref23:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref24:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref25:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref26:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref27:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref28:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref29:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref30:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref31:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref32:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref33:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref34:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref35:manual-48-input" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref36:manual-48-input" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:pipeline-beginner">
-<p>[ENG] The darktable pipeline for beginners, https://www.youtube.com/watch?v=1nPW6WPhhTo&nbsp;<a class="footnote-backref" href="#fnref:pipeline-beginner" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:pipeline-beginner" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:pipeline-beginner" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:pipeline-beginner" title="Jump back to footnote 2 in the text">↩</a></p>
+<p>[ENG] The darktable pipeline for beginners, https://www.youtube.com/watch?v=1nPW6WPhhTo&nbsp;<a class="footnote-backref" href="#fnref:pipeline-beginner" title="Jump back to footnote 2 in the text">↩</a></p>
 </li>
 <li id="fn:dt38-new">
-<p>[ENG] darktable 3.8 What is new?, https://www.youtube.com/watch?v=5smugZ5pXN0&nbsp;<a class="footnote-backref" href="#fnref:dt38-new" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt38-new" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt38-new" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref4:dt38-new" title="Jump back to footnote 3 in the text">↩</a></p>
+<p>[ENG] darktable 3.8 What is new?, https://www.youtube.com/watch?v=5smugZ5pXN0&nbsp;<a class="footnote-backref" href="#fnref:dt38-new" title="Jump back to footnote 3 in the text">↩</a></p>
 </li>
 <li id="fn:dt54-update">
-<p>[ENG] New Release: darktable 5.2, https://www.youtube.com/watch?v=YcLJMaDbfRA&nbsp;<a class="footnote-backref" href="#fnref:dt54-update" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt54-update" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt54-update" title="Jump back to footnote 4 in the text">↩</a></p>
+<p>[ENG] New Release: darktable 5.2, https://www.youtube.com/watch?v=YcLJMaDbfRA&nbsp;<a class="footnote-backref" href="#fnref:dt54-update" title="Jump back to footnote 4 in the text">↩</a></p>
 </li>
 <li id="fn:color-calibration-ideas">
 <p>[ENG] Some Color calibration ideas, https://www.youtube.com/watch?v=MJJR8DJ3rr8&nbsp;<a class="footnote-backref" href="#fnref:color-calibration-ideas" title="Jump back to footnote 5 in the text">↩</a></p>
 </li>
 <li id="fn:agx-guide">
-<p>[ENG] darktable Full edit #1, https://www.youtube.com/watch?v=DzdGL30lYjU&nbsp;<a class="footnote-backref" href="#fnref:agx-guide" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref2:agx-guide" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref3:agx-guide" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref4:agx-guide" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref5:agx-guide" title="Jump back to footnote 6 in the text">↩</a></p>
+<p>[ENG] darktable Full edit #1, https://www.youtube.com/watch?v=DzdGL30lYjU&nbsp;<a class="footnote-backref" href="#fnref:agx-guide" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref2:agx-guide" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref3:agx-guide" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref4:agx-guide" title="Jump back to footnote 6 in the text">↩</a></p>
 </li>
 <li id="fn:pixls-rgb-lab">
 <p>PIXLS.US — Darktable 3:RGB or Lab? Which Modules? Help!, https://pixls.us/articles/darktable-3-rgb-or-lab-which-modules-help/&nbsp;<a class="footnote-backref" href="#fnref:pixls-rgb-lab" title="Jump back to footnote 7 in the text">↩</a></p>
@@ -4869,7 +4857,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

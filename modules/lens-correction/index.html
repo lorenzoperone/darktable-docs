@@ -4767,27 +4767,27 @@
 <tbody>
 <tr>
 <td><strong>Focal length</strong></td>
-<td>8–2000 mm</td>
+<td>—</td>
 <td>Auto (da EXIF)</td>
-<td>Determina intensità di distorsione e TCA; fondamentale per zoom<sup id="fnref24:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup></td>
+<td>Usata per distorsione, TCA e vignettatura; fondamentale per zoom<sup id="fnref24:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>Aperture</strong></td>
-<td>f/1.2–f/32</td>
+<td>—</td>
 <td>Auto (da EXIF)</td>
 <td>Influenza forza della vignettatura e TCA; molti obiettivi non registrano aperture variabili<sup id="fnref25:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>Focal distance</strong></td>
-<td>0.2 m – ∞</td>
+<td>—</td>
 <td><em>Non registrato</em> (spesso vuoto)</td>
 <td>Critico per la vignettatura: impostalo manualmente se il valore è zero o errato<sup id="fnref26:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup></td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>✅ <strong>Valore tipico per paesaggio</strong>: <code>focal distance = ∞</code><br>
-✅ <strong>Valore tipico per ritratto</strong>: <code>focal distance = 1.5–3.0 m</code><br>
+<p>✅ <strong>Paesaggio</strong>: <code>focal distance</code> all'infinito<br>
+✅ <strong>Ritratto</strong>: distanza reale approssimata del soggetto<br>
 ❌ <strong>Non lasciare vuoto</strong>: se manca, la vignettatura sarà inaccurata<sup id="fnref11:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup>.</p>
 </blockquote>
 <h2 id="parametri-principali">Parametri principali<a class="headerlink" href="#parametri-principali" title="Permanent link">¶</a></h2>
@@ -4821,7 +4821,7 @@
 <td>In <code>distort</code>, inverte gli effetti: simula distorsione di un obiettivo specifico (utile per test o effetti)<sup id="fnref29:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup></td>
 </tr>
 <tr>
-<td><strong>TCA overwrite</strong></td>
+<td><strong>TCA override</strong></td>
 <td>checkbox</td>
 <td>disattivato</td>
 <td>Abilita i controlli manuali <code>TCA red</code> / <code>TCA blue</code><sup id="fnref30:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup></td>
@@ -4858,8 +4858,8 @@
 <tr>
 <td><strong>Use latest algorithm</strong></td>
 <td>checkbox</td>
-<td>disattivato</td>
-<td>Abilita l’algoritmo di correzione più recente (richiede ricarica immagine)<sup id="fnref33:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup></td>
+<td>—</td>
+<td>Compare solo per immagini con una versione precedente dell’algoritmo <em>embedded metadata</em>: attivandola si passa in modo irreversibile al nuovo algoritmo<sup id="fnref33:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>Fine-tuning button</strong></td>
@@ -4914,7 +4914,7 @@
 <li>Se il profilo è assente, verifica la lista ufficiale: <a href="https://lensfun.github.io/lenslist/">lenslist.lensfun.github.io</a>, quindi esegui <code>lensfun-update-data</code><sup id="fnref15:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup></li>
 </ol>
 <h3 id="correzione-per-obiettivi-anamorfici">Correzione per obiettivi anamorfici<a class="headerlink" href="#correzione-per-obiettivi-anamorfici" title="Permanent link">¶</a></h3>
-<p>Per obiettivi anamorfici, <strong>non usare</strong> <code>target geometry</code>. Usa invece il modulo <em>rotate and perspective</em> per correggere il rapporto d’aspetto e la distorsione verticale/horizontale separatamente<sup id="fnref4:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup>.</p>
+<p>Per obiettivi anamorfici, <strong>non usare</strong> <code>target geometry</code>. Usa invece il modulo <em>rotate and perspective</em> per correggere il rapporto d’aspetto<sup id="fnref4:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup>.</p>
 <h3 id="performance-e-artefatti">Performance e artefatti<a class="headerlink" href="#performance-e-artefatti" title="Permanent link">¶</a></h3>
 <ul>
 <li>Le correzioni forti (distorsione &gt; ±30%, TCA &gt; ±50) possono causare aliasing o <em>ringing</em> ai bordi</li>
@@ -4924,7 +4924,7 @@
 <h3 id="esempio-correzione-tca-su-immagine-urbana-con-skyline-nitido">Esempio: Correzione TCA su immagine urbana con skyline nitido<a class="headerlink" href="#esempio-correzione-tca-su-immagine-urbana-con-skyline-nitido" title="Permanent link">¶</a></h3>
 <p><em>Da <a href="https://www.youtube.com/watch?v=TahuhILulgY&amp;t=240">A Dabble in Photography — Lens Correction Workflow</a> (timestamp 2:40)</em><br>
 1. Attiva <code>lens correction</code> e seleziona <code>correction method = Lensfun database</code><br>
-2. Imposta <code>TCA overwrite = on</code> per sbloccare i controlli manuali<br>
+2. Imposta <code>TCA override = on</code> per sbloccare i controlli manuali<br>
 3. Zooma al 100% su un edificio con contorno netto contro il cielo<br>
 4. Regola <code>TCA red = +12.3</code> e <code>TCA blue = -18.7</code> finché le frange cromatiche ai bordi verticali scompaiono<br>
 5. Verifica che <code>mode = correct</code> e <code>scale = auto</code> sia attivo<sup id="fnref:dt-yt-comparison"><a class="footnote-ref" href="#fn:dt-yt-comparison">2</a></sup></p>
@@ -4939,9 +4939,9 @@
 <h3 id="problema-messaggio-rosso-camera-lens-not-found">Problema: messaggio rosso “camera lens not found”<a class="headerlink" href="#problema-messaggio-rosso-camera-lens-not-found" title="Permanent link">¶</a></h3>
 <p>Questo errore compare quando darktable non trova un profilo Lensfun corrispondente alla combinazione esatta di <code>camera</code> + <code>lens</code> nei metadati EXIF. La soluzione non è modificare i metadati, ma selezionare manualmente un profilo compatibile: apri il menu a tendina <code>lens</code>, espandi la voce <em>“other lenses”</em>, e scegli il modello più vicino (es. <code>Canon EF-S 10-22mm f/3.5-4.5 USM</code> anziché <code>Canon EF-S 10-22mm f/3.5-4.5 USM II</code>, se assente). Se nessun profilo funziona, esegui <code>lensfun-update-data</code> e verifica la presenza del tuo obiettivo su <a href="https://lensfun.github.io/lenslist/">lensfun.github.io/lenslist</a><sup id="fnref6:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup>.</p>
 <h3 id="problema-vignettatura-corretta-male-nonostante-exif-corretti">Problema: vignettatura corretta male nonostante EXIF corretti<a class="headerlink" href="#problema-vignettatura-corretta-male-nonostante-exif-corretti" title="Permanent link">¶</a></h3>
-<p>La vignettatura dipende criticamente da <code>focal distance</code>, parametro raramente registrato dai sensori. Se il valore è zero o assente, la correzione sarà sistematicamente errata. Imposta manualmente <code>focal distance = ∞</code> per paesaggi, <code>1.5–3.0m</code> per ritratti, <code>0.5–1.2m</code> per macro. Verifica l’effetto attivando la maschera (<code>mask</code> accanto a <code>strength</code>) e confrontando con l’anteprima senza correzione<sup id="fnref7:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup>.</p>
+<p>La vignettatura dipende criticamente da <code>focal distance</code>, parametro raramente registrato dai sensori. Se il valore è zero o assente, la correzione sarà sistematicamente errata. Imposta manualmente <code>focal distance</code> alla distanza reale del soggetto (infinito per i paesaggi). Verifica l’effetto attivando la maschera (<code>mask</code> accanto a <code>strength</code>) e confrontando con l’anteprima senza correzione<sup id="fnref7:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup>.</p>
 <h3 id="problema-distorsione-residua-dopo-correzione-automatica">Problema: distorsione residua dopo correzione automatica<a class="headerlink" href="#problema-distorsione-residua-dopo-correzione-automatica" title="Permanent link">¶</a></h3>
-<p>Alcuni obiettivi zoom (es. Tamron 28-75mm f/2.8 G2) mostrano errori residui di distorsione radiale oltre il ±5% a determinate focali. In questi casi, abilita <code>TCA overwrite</code> e usa i cursori <code>distortion</code> (nella sezione <em>fine-tuning</em> per <code>embedded metadata</code>) o <code>distortion</code> (nel modulo <em>rotate and perspective</em> se <code>lens correction</code> è disattivato) per affinamenti sub-pixel: valori tipici sono <code>distortion = +2.1</code> per under-corrected barrel o <code>-3.8</code> per over-corrected pincushion<sup id="fnref8:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup>.</p>
+<p>Alcuni obiettivi zoom possono mostrare errori residui di distorsione radiale a determinate focali. In questi casi, con il metodo <code>embedded metadata</code> usa i cursori di <em>fine-tuning</em> (<code>distortion</code>), oppure correggi con il modulo <em>rotate and perspective</em>; il controllo <code>TCA override</code> riguarda solo la TCA con il metodo Lensfun<sup id="fnref8:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup>.</p>
 <h2 id="preset-built-in">Preset built-in<a class="headerlink" href="#preset-built-in" title="Permanent link">¶</a></h2>
 <p>Il modulo non include preset integrati: le correzioni vengono caricate automaticamente dai profili Lensfun (o dai metadati incorporati) in base ai dati EXIF.</p>
 <h2 id="riferimenti-visuali">Riferimenti visuali<a class="headerlink" href="#riferimenti-visuali" title="Permanent link">¶</a></h2>
@@ -4989,7 +4989,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

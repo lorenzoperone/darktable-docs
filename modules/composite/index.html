@@ -4674,20 +4674,20 @@
 
 
 <h1 id="fusione-composite">Fusione (composite)<a class="headerlink" href="#fusione-composite" title="Permanent link">¶</a></h1>
-<p>Il modulo <strong>composite</strong> è uno strumento avanzato per la fusione di livelli in darktable, introdotto ufficialmente come funzionalità stabile a partire dalla versione 5.0.0<sup id="fnref:dt50-update"><a class="footnote-ref" href="#fn:dt50-update">1</a></sup>. Non è un semplice “livello di sfocatura”, ma un sistema completo per combinare due versioni della stessa immagine (originale + modificata) con modalità di fusione, maschere e controlli di opacità finemente granulari<sup id="fnref:orton-tutorial"><a class="footnote-ref" href="#fn:orton-tutorial">2</a></sup>. È il cuore tecnico per replicare effetti classici come <strong>Orton</strong>, <strong>Dragan</strong>, <strong>glow</strong> o <strong>double exposure</strong>, senza uscire dall’ecosistema scene-referred di darktable<sup id="fnref:dabble-orton"><a class="footnote-ref" href="#fn:dabble-orton">3</a></sup><sup id="fnref:dabble-dragon"><a class="footnote-ref" href="#fn:dabble-dragon">4</a></sup>.</p>
+<p>Il modulo <strong>composite</strong> è un modulo che sovrappone all'immagine corrente un'altra immagine già elaborata, trascinata dalla filmstrip, con controlli di opacità, rotazione, scala, allineamento e offset<sup id="fnref:orton-tutorial"><a class="footnote-ref" href="#fn:orton-tutorial">2</a></sup>. È il cuore tecnico per replicare effetti classici come <strong>Orton</strong>, <strong>Dragan</strong>, <strong>glow</strong> o <strong>double exposure</strong>, senza uscire dall’ecosistema scene-referred di darktable<sup id="fnref:dabble-orton"><a class="footnote-ref" href="#fn:dabble-orton">3</a></sup><sup id="fnref:dabble-dragon"><a class="footnote-ref" href="#fn:dabble-dragon">4</a></sup>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Composite ≠ Soften</p>
-<p>Il modulo <strong>soften</strong> offre un'alternativa rapida per effetti glow, ma opera su un singolo livello con sfocatura interna. <strong>Composite</strong>, invece, richiede esplicitamente una <em>duplicata</em> dell’immagine ed è progettato per fusioni precise tra due stati distinti della pipeline — ideale per workflow non distruttivi e per effetti che richiedono controllo fine sulla luminanza e sul colore<sup id="fnref2:orton-tutorial"><a class="footnote-ref" href="#fn:orton-tutorial">2</a></sup>.</p>
+<p>Il modulo <strong>soften</strong> offre un'alternativa rapida per effetti glow, ma opera su un singolo livello con sfocatura interna. <strong>Composite</strong>, invece, sovrappone un'altra immagine già elaborata (trascinata dalla filmstrip) e permette fusioni precise tra due stati distinti — ideale per workflow non distruttivi e per effetti che richiedono controllo fine sulla luminanza e sul colore<sup id="fnref2:orton-tutorial"><a class="footnote-ref" href="#fn:orton-tutorial">2</a></sup>.</p>
 </div>
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
-<p>Composite opera <em>dopo</em> tutti i moduli di sviluppo (es. <code>exposure</code>, <code>AgX</code>, <code>color balance rgb</code>) e prima del profilo di output. La sua architettura prevede due flussi paralleli:</p>
+<p>Composite lavora in spazio lineare RGB scene-referred. L'immagine sovrapposta viene importata a soli 8 bit per pixel e include solo la parte della sua pixelpipe fino al modulo composite stesso. La sua architettura prevede due flussi:</p>
 <ol>
 <li><strong>Livello base</strong> (background): l’immagine originale, non modificata o leggermente corretta  </li>
 <li><strong>Livello composito</strong> (foreground): una copia duplicata, elaborata con effetti specifici (es. forte sfocatura, conversione in bianco e nero, inversione)  </li>
 </ol>
 <p>Il modulo combina questi due flussi tramite:
 - Una <strong>modalità di fusione</strong> (blend mode), simile a Photoshop (Multiply, Screen, Overlay, etc.)
-- Un <strong>controllo di opacità globale</strong> (opacity)
+- Un controllo di <strong>opacità</strong> dell'immagine sovrapposta (opacity)
 - Una <strong>maschera di fusione</strong> (blend mask) opzionale, per applicare l’effetto solo su aree selezionate<sup id="fnref2:dabble-orton"><a class="footnote-ref" href="#fn:dabble-orton">3</a></sup></p>
 <p>Questo approccio consente di costruire effetti complessi mantenendo la separazione logica tra correzione globale e trattamento creativo — un vantaggio fondamentale rispetto ai workflow esterni o ai moduli monolitici<sup id="fnref2:dabble-dragon"><a class="footnote-ref" href="#fn:dabble-dragon">4</a></sup>.</p>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
@@ -4696,7 +4696,7 @@
     A["1. Correzione globale&lt;br/&gt;(esposizione, AGX,&lt;br/&gt;bilanciamento colore)"] --&gt; B["2. Duplica immagine&lt;br/&gt;(Ctrl+D)"] --&gt; C["3. Elabora duplicato&lt;br/&gt;(blur, B/N, inversioni)"] --&gt; D["4. Composito&lt;br/&gt;(Multiply/Screen&lt;br/&gt;+ maschera)"]</code></pre>
 <div class="admonition info">
 <p class="admonition-title">Posizionamento critico nella pipeline</p>
-<p>Composite deve essere inserito <strong>dopo</strong> tutti i moduli di tonalità e colore, ma <strong>prima</strong> di <code>output color profile</code> e <code>watermark</code>. Se posizionato troppo presto, interferisce con la compressione tonale; se troppo tardi, viene ignorato nel rendering finale<sup id="fnref2:dt50-update"><a class="footnote-ref" href="#fn:dt50-update">1</a></sup>.</p>
+<p>Poiché l'immagine sovrapposta è importata a 8 bit, eventuali modifiche importanti applicate dopo composite possono introdurre banding: il manuale consiglia di fare il più possibile prima del modulo composite e di spostarlo di conseguenza nella pixelpipe (se compare banding, spostarlo dopo <code>output color profile</code>)<sup id="fnref:dt50-update"><a class="footnote-ref" href="#fn:dt50-update">1</a></sup>.</p>
 </div>
 <h3 id="passo-1-creazione-e-configurazione-del-duplicato">Passo 1: Creazione e configurazione del duplicato<a class="headerlink" href="#passo-1-creazione-e-configurazione-del-duplicato" title="Permanent link">¶</a></h3>
 <p>Prima di attivare Composite, crea una copia identica dell’immagine:</p>
@@ -4726,18 +4726,8 @@
 </tr>
 <tr>
 <td><strong>Opacity</strong></td>
-<td>30–60%</td>
-<td>Controlla l’intensità dell’effetto. Valori &gt;70% tendono a oscurare eccessivamente<sup id="fnref8:dabble-orton"><a class="footnote-ref" href="#fn:dabble-orton">3</a></sup></td>
-</tr>
-<tr>
-<td><strong>Foreground opacity</strong></td>
-<td>100%</td>
-<td>Lascia invariata l’opacità del livello composito (duplicato)</td>
-</tr>
-<tr>
-<td><strong>Background opacity</strong></td>
-<td>100%</td>
-<td>Lascia invariata l’opacità del livello base (originale)</td>
+<td>a gusto</td>
+<td>Controlla l’intensità dell’effetto (percentuale di trasparenza dell'immagine sovrapposta)<sup id="fnref8:dabble-orton"><a class="footnote-ref" href="#fn:dabble-orton">3</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -4776,39 +4766,33 @@ Non confondere con <code>overlay</code>, che altera il contrasto in modo non lin
 </tr>
 <tr>
 <td><strong>Opacity</strong></td>
-<td>0% – 100%</td>
-<td>50%</td>
-<td>Opacità globale dell’intera operazione composite. Valori bassi (20–35%) per effetti sottili<sup id="fnref7:dabble-dragon"><a class="footnote-ref" href="#fn:dabble-dragon">4</a></sup></td>
+<td>percentuale</td>
+<td>n.d.</td>
+<td>Percentuale di trasparenza applicata all'immagine sovrapposta<sup id="fnref7:dabble-dragon"><a class="footnote-ref" href="#fn:dabble-dragon">4</a></sup></td>
 </tr>
 <tr>
-<td><strong>Foreground opacity</strong></td>
-<td>0% – 100%</td>
-<td>100%</td>
-<td>Opacità del livello composito (duplicato). Riduci per attenuare l’effetto senza toccare la fusione<sup id="fnref4:dt50-update"><a class="footnote-ref" href="#fn:dt50-update">1</a></sup></td>
-</tr>
-<tr>
-<td><strong>Background opacity</strong></td>
-<td>0% – 100%</td>
-<td>100%</td>
-<td>Opacità del livello base (originale). Utile per bilanciare esposizione quando il duplicato è molto luminoso<sup id="fnref8:dabble-dragon"><a class="footnote-ref" href="#fn:dabble-dragon">4</a></sup></td>
-</tr>
-<tr>
-<td><strong>Blend mask</strong></td>
+<td><strong>rotation</strong></td>
 <td>—</td>
-<td><code>none</code></td>
-<td>Maschera parametrica o disegnata da applicare alla fusione. Richiede una maschera già creata nel <em>mask manager</em><sup id="fnref10:dabble-orton"><a class="footnote-ref" href="#fn:dabble-orton">3</a></sup></td>
+<td>—</td>
+<td>Rotazione dell'immagine sovrapposta attorno al punto di allineamento<sup id="fnref3:dt50-update"><a class="footnote-ref" href="#fn:dt50-update">1</a></sup></td>
 </tr>
 <tr>
-<td><strong>Mask opacity</strong></td>
-<td>0% – 100%</td>
-<td>100%</td>
-<td>Opacità della maschera stessa (non del livello) — utile per soft transition<sup id="fnref9:dabble-dragon"><a class="footnote-ref" href="#fn:dabble-dragon">4</a></sup></td>
+<td><strong>scale</strong> / <strong>scale on</strong></td>
+<td>—</td>
+<td>—</td>
+<td>Riduzione dell'immagine sovrapposta e criterio su cui basare la scala<sup id="fnref4:dt50-update"><a class="footnote-ref" href="#fn:dt50-update">1</a></sup></td>
 </tr>
 <tr>
-<td><strong>Mask contrast</strong></td>
-<td>-100% – +100%</td>
-<td>0%</td>
-<td>Aumenta o riduce il contrasto della maschera, affinando i bordi dell’effetto<sup id="fnref5:dt50-update"><a class="footnote-ref" href="#fn:dt50-update">1</a></sup></td>
+<td><strong>alignment</strong></td>
+<td>—</td>
+<td>—</td>
+<td>Area su cui allineare l'immagine sovrapposta<sup id="fnref5:dt50-update"><a class="footnote-ref" href="#fn:dt50-update">1</a></sup></td>
+</tr>
+<tr>
+<td><strong>x offset</strong> / <strong>y offset</strong></td>
+<td>—</td>
+<td>—</td>
+<td>Spostamento orizzontale/verticale dell'immagine sovrapposta<sup id="fnref6:dt50-update"><a class="footnote-ref" href="#fn:dt50-update">1</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -4866,14 +4850,14 @@ Non confondere con <code>overlay</code>, che altera il contrasto in modo non lin
 <h3 id="problema-leffetto-composite-non-appare-dopo-aver-attivato-una-maschera-disegnata">Problema: L’effetto composite non appare dopo aver attivato una maschera disegnata<a class="headerlink" href="#problema-leffetto-composite-non-appare-dopo-aver-attivato-una-maschera-disegnata" title="Permanent link">¶</a></h3>
 <p>La maschera è stata creata nel <code>mask manager</code>, ma non è visibile nell’anteprima né influisce sul risultato. Questo accade perché il modulo <code>composite</code> non ha accesso diretto alle forme disegnate: queste devono essere esplicitamente <em>assegnate</em> tramite il pulsante <code>+</code> sotto <code>Blend mask</code>, non semplicemente create. Inoltre, verificare che la maschera non sia stata accidentalmente disattivata con <code>Invert mask</code><sup id="fnref:mask-manager-assign"><a class="footnote-ref" href="#fn:mask-manager-assign">8</a></sup>.</p>
 <h3 id="problema-composite-genera-artefatti-cromatici-fringing-su-bordi-netti">Problema: Composite genera artefatti cromatici (fringing) su bordi netti<a class="headerlink" href="#problema-composite-genera-artefatti-cromatici-fringing-su-bordi-netti" title="Permanent link">¶</a></h3>
-<p>Si osservano bordi violacei o verdi lungo i contorni del soggetto dopo fusione con <code>multiply</code> o <code>screen</code>. Ciò è causato da una discrepanza tra spazio colore del livello base (es. <code>Rec.2020</code>) e quello del livello composito (es. <code>sRGB</code>). La soluzione è forzare la stessa gamma: applicare <code>input color profile → Rec.2020</code> a entrambi i livelli prima di <code>composite</code>, oppure usare <code>output color profile → Rec.2020</code> come ultimo modulo<sup id="fnref:color-space-fringing"><a class="footnote-ref" href="#fn:color-space-fringing">9</a></sup>.</p>
+<p>Si osservano bordi violacei o verdi lungo i contorni del soggetto dopo fusione con <code>multiply</code> o <code>screen</code>. Il manuale segnala invece che l'immagine sovrapposta è importata a soli 8 bit per pixel: modifiche importanti dopo composite possono introdurre banding. Fai il più possibile prima del modulo composite e spostalo nella pixelpipe di conseguenza (se compare banding, dopo <code>output color profile</code>)<sup id="fnref:color-space-fringing"><a class="footnote-ref" href="#fn:color-space-fringing">9</a></sup>.</p>
 <h3 id="problema-performance-estremamente-lenta-durante-lediting-con-composite-attivo">Problema: Performance estremamente lenta durante l’editing con composite attivo<a class="headerlink" href="#problema-performance-estremamente-lenta-durante-lediting-con-composite-attivo" title="Permanent link">¶</a></h3>
 <p>Il modulo rallenta notevolmente il refresh dell’anteprima anche su hardware moderno. Ciò è dovuto al fatto che <code>composite</code> richiede il rendering completo di <em>entrambi</em> i flussi (base + foreground) ad ogni aggiornamento. La soluzione ottimale è disattivare temporaneamente <code>composite</code> con il pulsante <code>enable</code> durante l’editing di altri moduli, riattivandolo solo per valutazioni finali<sup id="fnref:dt50-update-perf"><a class="footnote-ref" href="#fn:dt50-update-perf">10</a></sup>.</p>
 <h2 id="consigli-avanzati">Consigli avanzati<a class="headerlink" href="#consigli-avanzati" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Usa snapshot</strong>: salva uno snapshot <em>prima</em> di attivare Composite per confronti rapidi (<code>S</code> per creare, <code>Tab</code> per navigare)  </li>
 <li><strong>Evita sovrapposizioni multiple</strong>: non usare Composite più di una volta per immagine — preferisci maschere complesse o moduli dedicati (<code>soften</code>, <code>grain</code>, <code>vignetting</code>)  </li>
-<li><strong>Calibrazione del monitor</strong>: gli effetti composite sono fortemente influenzati dal gamma del display. Verifica con <code>tools → preferences → color management → soft proofing</code><sup id="fnref3:dt50-update"><a class="footnote-ref" href="#fn:dt50-update">1</a></sup>  </li>
+<li><strong>Calibrazione del monitor</strong>: gli effetti composite sono fortemente influenzati dal gamma del display. Verifica con <code>tools → preferences → color management → soft proofing</code><sup id="fnref2:dt50-update"><a class="footnote-ref" href="#fn:dt50-update">1</a></sup>  </li>
 <li><strong>Performance</strong>: Composite è computazionalmente costoso. Disattivalo (<code>disable</code>) durante l’editing rapido, riattivalo solo per valutazioni finali<sup id="fnref5:dabble-orton"><a class="footnote-ref" href="#fn:dabble-orton">3</a></sup></li>
 </ul>
 <div class="admonition tip">
@@ -4899,16 +4883,16 @@ Non confondere con <code>overlay</code>, che altera il contrasto in modo non lin
 <hr>
 <ol>
 <li id="fn:dt50-update">
-<p>darktable.fr, “Version 5.0.0”, 2024-12-20 — conferma introduzione stabile di composite e posizionamento nella pipeline&nbsp;<a class="footnote-backref" href="#fnref:dt50-update" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt50-update" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt50-update" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:dt50-update" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:dt50-update" title="Jump back to footnote 1 in the text">↩</a></p>
+<p>darktable.fr, “Version 5.0.0”, 2024-12-20 — conferma introduzione stabile di composite e posizionamento nella pipeline&nbsp;<a class="footnote-backref" href="#fnref:dt50-update" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt50-update" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt50-update" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:dt50-update" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:dt50-update" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:dt50-update" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:orton-tutorial">
 <p>darktable.fr, “l'effet Orton et le module composite”, 2025-10-13 — descrizione pratica, workflow e confronto con soften&nbsp;<a class="footnote-backref" href="#fnref:orton-tutorial" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:orton-tutorial" title="Jump back to footnote 2 in the text">↩</a></p>
 </li>
 <li id="fn:dabble-orton">
-<p>YouTube, “The Orton effect in darktable”, A Dabble in Photography, 2026-04-12 — dimostrazione passo-passo con parametri reali (blur radius 20–25 px, multiply, opacity 45%)&nbsp;<a class="footnote-backref" href="#fnref:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref3:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref4:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref5:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref6:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref7:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref8:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref9:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref10:dabble-orton" title="Jump back to footnote 3 in the text">↩</a></p>
+<p>YouTube, “The Orton effect in darktable”, A Dabble in Photography, 2026-04-12 — dimostrazione passo-passo con parametri reali (blur radius 20–25 px, multiply, opacity 45%)&nbsp;<a class="footnote-backref" href="#fnref:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref3:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref4:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref5:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref6:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref7:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref8:dabble-orton" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref9:dabble-orton" title="Jump back to footnote 3 in the text">↩</a></p>
 </li>
 <li id="fn:dabble-dragon">
-<p>YouTube, “The Dragan effect in darktable”, A Dabble in Photography, 2026-04-12 — uso di invert + screen, foreground opacity 100%, blending globale&nbsp;<a class="footnote-backref" href="#fnref:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref3:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref4:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref5:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref6:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref7:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref8:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref9:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a></p>
+<p>YouTube, “The Dragan effect in darktable”, A Dabble in Photography, 2026-04-12 — uso di invert + screen, foreground opacity 100%, blending globale&nbsp;<a class="footnote-backref" href="#fnref:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref3:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref4:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref5:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref6:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref7:dabble-dragon" title="Jump back to footnote 4 in the text">↩</a></p>
 </li>
 <li id="fn:dabble-orton-420">
 <p>YouTube, “The Orton effect in darktable”, timestamp 00:04:20 — configurazione maschera ellittica con feathering 42 px e invert&nbsp;<a class="footnote-backref" href="#fnref:dabble-orton-420" title="Jump back to footnote 5 in the text">↩</a></p>
@@ -4950,7 +4934,7 @@ Non confondere con <code>overlay</code>, che altera il contrasto in modo non lin
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

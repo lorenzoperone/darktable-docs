@@ -4596,13 +4596,13 @@
 
 
 <h1 id="contrasto-locale-local-contrast">Contrasto locale (local contrast)<a class="headerlink" href="#contrasto-locale-local-contrast" title="Permanent link">¶</a></h1>
-<p>Il modulo <strong>local contrast</strong> è uno strumento di <em>enhancement</em> mirato al miglioramento del contrasto locale — ovvero il contrasto tra dettagli vicini — senza alterare il contrasto globale dell’immagine. Non è un modulo di <em>tone mapping</em>, né un sostituto di <strong>AGX</strong>, <strong>Filmic RGB</strong> o <strong>Sigmoid</strong>: opera esclusivamente sul canale <strong>L</strong> dello spazio colore <strong>Lab</strong>, in modo indipendente dall’esposizione globale e dalla compressione tonale<sup id="fnref:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup>. È particolarmente efficace per enfatizzare texture, contorni morbidi e micro-dettagli (es. peli, tessuti, granulato, superfici ruvide), ma richiede attenzione per evitare artefatti come <em>halo</em> o <em>banding</em><sup id="fnref2:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup>.</p>
+<p>Il modulo <strong>local contrast</strong> è uno strumento di <em>enhancement</em> mirato al miglioramento del contrasto locale — ovvero il contrasto tra dettagli vicini — gestendo contrasto locale e globale separatamente. Non sostituisce <strong>AGX</strong>, <strong>Filmic RGB</strong> o <strong>Sigmoid</strong>, ma i controlli <code>highlights</code> e <code>shadows</code> agiscono anche sulla tonalità globale (la modalità <em>local laplacian</em> supporta il recupero delle ombre e la compressione delle alte luci, in modo simile a <em>shadows and highlights</em>). Opera sul canale <strong>L</strong> dello spazio colore <strong>Lab</strong><sup id="fnref:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup>. È particolarmente efficace per enfatizzare texture, contorni morbidi e micro-dettagli (es. peli, tessuti, granulato, superfici ruvide), ma richiede attenzione per evitare artefatti come <em>halo</em> o <em>banding</em><sup id="fnref2:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup>.</p>
 <div class="admonition info">
 <p class="admonition-title">Due modalità fondamentali</p>
 <p>Il modulo offre due algoritmi distinti: <strong>local laplacian</strong> (predefinito e raccomandato) e <strong>bilateral grid</strong>. Il primo è progettato per essere robusto contro halo e inversioni di gradiente; il secondo è più semplice ma meno preciso nelle transizioni tonali<sup id="fnref5:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup>.</p>
 </div>
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
-<p>Il modulo <strong>local contrast</strong> non modifica i valori assoluti di luminanza (come fa <strong>exposure</strong>) né comprime la gamma dinamica (come fa <strong>AGX</strong>). Invece, applica una curva S <em>localmente</em>: aumenta il contrasto nelle zone dove sono presenti variazioni di luminanza su piccola scala, lasciando intatte le transizioni ampie (es. cielo uniforme vs. prima piana)<sup id="fnref3:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup>.</p>
+<p>Il modulo <strong>local contrast</strong> applica una curva S <em>localmente</em> e, con <code>highlights</code>, <code>shadows</code> e <code>mid-tone range</code>, può anche sollevare le ombre, abbassare le alte luci e comprimere la gamma dinamica (abbassando il contrasto in luci e ombre)<sup id="fnref3:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup>.</p>
 <p>La sua azione è simile a quella del modulo <strong>shadows and highlights</strong>, ma con differenze critiche:</p>
 <ul>
 <li><strong>shadows and highlights</strong> opera con filtri gaussiani o bilaterali su Lab → rischio di <em>halo</em> e <em>hue shift</em> nelle ombre<sup id="fnref:manual-shadows-highlights"><a class="footnote-ref" href="#fn:manual-shadows-highlights">2</a></sup>  </li>
@@ -4654,14 +4654,14 @@
 <tbody>
 <tr>
 <td><strong>highlights</strong></td>
-<td><code>0%</code> to <code>100%</code></td>
+<td><code>0%</code> to <code>200%</code></td>
 <td><code>50%</code></td>
 <td>Controlla il contrasto nelle <strong>alte luci</strong>. Valori bassi (sotto il 50%) <em>comprimono</em> i dettagli luminosi (es. nuvole, riflessi); valori alti li <em>accentuano</em><sup id="fnref17:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup></td>
 <td>Per recuperare dettagli in cieli sovraesposti (senza clipping), o per dare “pop” ai riflessi su capelli/metalli</td>
 </tr>
 <tr>
 <td><strong>shadows</strong></td>
-<td><code>0%</code> to <code>100%</code></td>
+<td><code>0%</code> to <code>200%</code></td>
 <td><code>50%</code></td>
 <td>Controlla il contrasto nelle <strong>ombre</strong>. Valori alti <em>aumentano il contrasto</em> nelle zone scure; valori bassi <em>sollevano le ombre</em> (simula una “fill light” locale)<sup id="fnref18:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup></td>
 <td>Per rendere più vividi i dettagli in ombra (es. pieghe di un abito, rametti in penombra), senza appiattire le zone nere</td>
@@ -4670,7 +4670,7 @@
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Attenzione al banding</p>
-<p>Valori estremi di <code>highlights</code> o <code>shadows</code> (vicini a <code>0%</code> o <code>100%</code>) possono causare <strong>banding</strong> (strisce di tono) nell’immagine, specialmente in aree con gradazioni continue (cieli, pareti lisce). Se noti artefatti, riduci il valore e compensa con <code>detail</code><sup id="fnref14:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup>.</p>
+<p>Valori estremi di <code>mid-tone range</code> possono causare <strong>banding</strong> (strisce di tono) nell’immagine, a causa di come darktable calcola l'approssimazione veloce del filtro laplaciano locale. Se noti artefatti, riporta <code>mid-tone range</code> verso il valore predefinito<sup id="fnref14:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup>.</p>
 </div>
 <h2 id="parametri-principali-modalita-local-laplacian">Parametri principali (modalità <em>local laplacian</em>)<a class="headerlink" href="#parametri-principali-modalita-local-laplacian" title="Permanent link">¶</a></h2>
 <table>
@@ -4691,13 +4691,13 @@
 </tr>
 <tr>
 <td><strong>highlights</strong></td>
-<td>percentuale</td>
+<td><code>0%</code> – <code>200%</code></td>
 <td><code>50%</code></td>
 <td>Contrasto locale nelle alte luci<sup id="fnref20:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>shadows</strong></td>
-<td>percentuale</td>
+<td><code>0%</code> – <code>200%</code></td>
 <td><code>50%</code></td>
 <td>Contrasto locale nelle ombre<sup id="fnref21:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup></td>
 </tr>
@@ -4705,7 +4705,7 @@
 <td><strong>mid-tone range</strong></td>
 <td><code>0.001</code> – <code>1.0</code></td>
 <td><code>0.50</code></td>
-<td>Cosa conta come “mezzi toni”. Valori bassi comprimono meglio la gamma dinamica (meno contrasto in ombre e luci); valori alti danno un contrasto locale più forte<sup id="fnref22:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup></td>
+<td>Cosa conta come “mezzi toni”. Valori bassi comprimono meglio la gamma dinamica (meno contrasto in ombre e luci); valori alti danno un contrasto locale più forte. Valori estremi possono causare banding<sup id="fnref22:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -4855,7 +4855,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

@@ -2409,10 +2409,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#markesteijn-1-pass-per-iso-elevati-e-dettaglio-estremo" class="md-nav__link">
+  <a href="#markesteijn-lalgoritmo-per-sensori-x-trans" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Markesteijn 1-pass: per ISO elevati e dettaglio estremo
+        Markesteijn: l’algoritmo per sensori X-Trans
       
     </span>
   </a>
@@ -2420,10 +2420,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#amaze-per-massima-fedelta-cromatica-basso-iso" class="md-nav__link">
+  <a href="#amaze-massimo-dettaglio-piu-lento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        AMaZE: per massima fedeltà cromatica (basso ISO)
+        AMaZE: massimo dettaglio, più lento
       
     </span>
   </a>
@@ -2481,10 +2481,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#esempio-markesteijn-1-pass-per-macro-notturna" class="md-nav__link">
+  <a href="#esempio-markesteijn-1-pass-per-macro-notturna-sensori-x-trans" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Esempio: Markesteijn 1-pass per macro notturna
+        Esempio: Markesteijn 1-pass per macro notturna (sensori X-Trans)
       
     </span>
   </a>
@@ -4500,10 +4500,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#markesteijn-1-pass-per-iso-elevati-e-dettaglio-estremo" class="md-nav__link">
+  <a href="#markesteijn-lalgoritmo-per-sensori-x-trans" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Markesteijn 1-pass: per ISO elevati e dettaglio estremo
+        Markesteijn: l’algoritmo per sensori X-Trans
       
     </span>
   </a>
@@ -4511,10 +4511,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#amaze-per-massima-fedelta-cromatica-basso-iso" class="md-nav__link">
+  <a href="#amaze-massimo-dettaglio-piu-lento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        AMaZE: per massima fedeltà cromatica (basso ISO)
+        AMaZE: massimo dettaglio, più lento
       
     </span>
   </a>
@@ -4572,10 +4572,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#esempio-markesteijn-1-pass-per-macro-notturna" class="md-nav__link">
+  <a href="#esempio-markesteijn-1-pass-per-macro-notturna-sensori-x-trans" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Esempio: Markesteijn 1-pass per macro notturna
+        Esempio: Markesteijn 1-pass per macro notturna (sensori X-Trans)
       
     </span>
   </a>
@@ -4730,82 +4730,87 @@
 
 
 <h1 id="demosaicizzazione-demosaic">Demosaicizzazione (demosaic)<a class="headerlink" href="#demosaicizzazione-demosaic" title="Permanent link">¶</a></h1>
-<p>Il modulo <strong>demosaicing</strong> è il primo modulo tecnico obbligatorio nella pipeline di elaborazione RAW di darktable. Ricostruisce l’intero spazio colore RGB da un singolo canale per pixel (disposto secondo il pattern del filtro Bayer o X-Trans), trasformando i dati grezzi del sensore in un’immagine visualizzabile con informazioni complete su rosso, verde e blu per ogni punto. È fondamentale per la qualità finale della nitidezza, della risoluzione cromatica e della gestione del rumore, specialmente a ISO elevati<sup id="fnref:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup><sup id="fnref:dt38-demosaic"><a class="footnote-ref" href="#fn:dt38-demosaic">2</a></sup>.</p>
+<p>Il modulo <strong>demosaicing</strong> è un modulo tecnico obbligatorio, tra i primi, nella pipeline di elaborazione RAW di darktable. Ricostruisce l’intero spazio colore RGB da un singolo canale per pixel (disposto secondo il pattern del filtro Bayer o X-Trans), trasformando i dati grezzi del sensore in un’immagine visualizzabile con informazioni complete su rosso, verde e blu per ogni punto. È fondamentale per la qualità finale della nitidezza, della risoluzione cromatica e della gestione del rumore: la scelta dell’algoritmo incide soprattutto sui dettagli più fini e sui bordi colorati<sup id="fnref:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup><sup id="fnref:dt38-demosaic"><a class="footnote-ref" href="#fn:dt38-demosaic">2</a></sup>.</p>
 <div class="admonition info">
 <p class="admonition-title">Demosaicing è obbligatorio e non disabilitabile</p>
-<p>Il modulo <code>demosaic</code> appare grigio e bloccato nella pipeline (non modificabile) in modalità <em>darkroom</em> perché è un passaggio tecnico indispensabile: senza di esso, i dati RAW rimangono una matrice di intensità monocromatiche e non possono essere interpretati come immagine RGB. Non è possibile saltarlo né bypassarlo<sup id="fnref2:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">3</a></sup>.</p>
+<p>Il modulo <code>demosaic</code> è marcato come obbligatorio (<em>mandatory</em>): non può essere disattivato, ma i suoi controlli (algoritmo, capture sharpen, ecc.) restano modificabili. Senza di esso, i dati RAW rimangono una matrice di intensità monocromatiche e non possono essere interpretati come immagine RGB. Non è possibile saltarlo né bypassarlo<sup id="fnref2:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">3</a></sup>.</p>
 </div>
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
-<p>Il demosaicing opera dopo <code>raw black/white point</code>, <code>white balance</code> e <code>highlight reconstruction</code>, e prima di <code>input color profile</code> e di tutti i moduli creativi. La sua posizione è fissa nella <em>pixelpipe</em>, poiché lavora sui dati lineari più grezzi disponibili<sup id="fnref2:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>. Il suo compito primario è:</p>
+<p>Il demosaicing opera dopo <code>raw black/white point</code>, <code>white balance</code> e <code>highlight reconstruction</code>, e prima di <code>input color profile</code> e di tutti i moduli creativi. Nella <em>pixelpipe</em> lavora sui dati lineari più grezzi disponibili<sup id="fnref2:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>. Il suo compito primario è:</p>
 <ol>
 <li><strong>Interpolare i valori mancanti</strong> per ogni pixel (es. un pixel verde deve stimare i valori di rosso e blu adiacenti);</li>
-<li><strong>Ridurre artefatti cromatici</strong>, come false colori (fringing) e moiré;</li>
+<li><strong>Limitare gli artefatti tipici dell’interpolazione</strong> (pattern «maze», moiré, bordi colorati): quanto bene ci riesce dipende dall’algoritmo scelto;</li>
 <li><strong>Preservare la nitidezza fine</strong> senza introdurre aliasing o bordi frastagliati;</li>
-<li><strong>Fornire una base stabile</strong> per i moduli successivi, in particolare per il <code>capture sharpen</code> integrato<sup id="fnref6:dt38-demosaic"><a class="footnote-ref" href="#fn:dt38-demosaic">2</a></sup>.</li>
+<li><strong>Fornire una base stabile</strong> per i moduli successivi, in particolare per il <code>capture sharpen</code> integrato<sup id="fnref2:dt38-demosaic"><a class="footnote-ref" href="#fn:dt38-demosaic">2</a></sup>.</li>
 </ol>
 <p>A differenza di Lightroom — dove il demosaicing è completamente opaco — darktable espone tre livelli di controllo:<br>
 - <strong>Algoritmo principale</strong> (scelta tra RCD, AMaZE, Markesteijn, ecc.);<br>
 - <strong>Smoothing cromatico</strong> (per ridurre il rumore cromatico senza appiattire i dettagli);<br>
-- <strong>Capture sharpen</strong> (nitidezza applicata <em>durante</em> la ricostruzione, non dopo)<sup id="fnref:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</p>
+- <strong>Capture sharpen</strong> (nitidezza eseguita dentro il modulo <code>demosaic</code>, perché parte dell’algoritmo richiede i dati CFA grezzi; la nitidezza vera e propria agisce sui dati RGB già demosaicizzati)<sup id="fnref3:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
 <p>Il flusso ottimale per il demosaicing segue rigorosamente l’ordine fisico della pipeline scene-referred<sup id="fnref:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">3</a></sup>:</p>
 <pre class="mermaid"><code>flowchart TD
     A["1. Punto nero/bianco&lt;br/&gt;RAW (fisso)"] --&gt; B["2. Bilanciamento&lt;br/&gt;del bianco"] --&gt; C["3. Demosaicizzazione&lt;br/&gt;(algoritmo + capture&lt;br/&gt;sharpen)"] --&gt; D["4. Esposizione&lt;br/&gt;(grigio medio)"] --&gt; E["5. Profilo input"]</code></pre>
 <div class="admonition tip">
-<p class="admonition-title">Capture sharpen va attivato <em>prima</em> del denoise</p>
-<p>Il <code>capture sharpen</code> integrato nel modulo <code>demosaic</code> agisce sui dati lineari <em>prima</em> che il rumore venga amplificato dai moduli successivi. Attivarlo qui è molto più efficace (e meno rumoroso) che usare il modulo <code>sharpen</code> o <code>diffuse or sharpen</code> in seguito<sup id="fnref5:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</p>
+<p class="admonition-title">Capture sharpen non è una nitidezza generica</p>
+<p>Il <code>capture sharpen</code> integrato nel modulo <code>demosaic</code> serve a recuperare il micro-contrasto perso per sfocatura gaussiana (diffrazione, filtro anti-aliasing, obiettivo) e dà una base migliore ai moduli successivi. Il rumore del sensore tende comunque ad essere amplificato: il controllo <code>contrast sensitivity</code> serve proprio a escludere le zone piatte o rumorose<sup id="fnref16:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
 </div>
 <h3 id="passo-1-scelta-dellalgoritmo">Passo 1: Scelta dell’algoritmo<a class="headerlink" href="#passo-1-scelta-dellalgoritmo" title="Permanent link">¶</a></h3>
-<p>Per la maggior parte degli utenti, <strong>RCD (Raw Color Demosaicing)</strong> è il default bilanciato: veloce, robusto, con buona gestione del rumore e dei bordi<sup id="fnref3:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.<br>
-Per immagini ad alto ISO o con dettagli finissimi (macro, paesaggi), <strong>Markesteijn 1-pass</strong> offre maggiore precisione ma richiede più tempo di elaborazione<sup id="fnref2:dt38-demosaic"><a class="footnote-ref" href="#fn:dt38-demosaic">2</a></sup>.</p>
+<p>Sui sensori Bayer <strong>RCD</strong> è l’algoritmo predefinito: offre prestazioni simili a PPG (l’ex default) con risultati migliori<sup id="fnref4:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.<br>
+Sui sensori X-Trans il default è <strong>Markesteijn 1-pass</strong>; <strong>Markesteijn 3-pass</strong> dà una qualità leggermente migliore a costo di un’elaborazione molto più lenta<sup id="fnref5:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
 <table>
 <thead>
 <tr>
 <th>Algoritmo</th>
-<th>Velocità</th>
-<th>Qualità</th>
+<th>Sensore</th>
 <th>Raccomandato per</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>RCD</strong></td>
-<td>⚡⚡⚡⚡</td>
-<td>⚡⚡⚡</td>
-<td>Uso generale, editing batch, ISO fino a 3200</td>
+<td>Bayer</td>
+<td>Uso generale: default, buona ricostruzione delle alte frequenze</td>
 </tr>
 <tr>
 <td><strong>AMaZE</strong></td>
-<td>⚡⚡⚡</td>
-<td>⚡⚡⚡⚡</td>
-<td>RAW con basso rumore, ISO &lt; 800, massima fedeltà cromatica</td>
+<td>Bayer</td>
+<td>Massimo dettaglio ad alta frequenza, ma più incline a overshoot cromatici di RCD e di gran lunga il più lento</td>
 </tr>
 <tr>
-<td><strong>Markesteijn 1-pass</strong></td>
-<td>⚡⚡</td>
-<td>⚡⚡⚡⚡⚡</td>
-<td>Macro, architettura, immagini ad alta risoluzione, ISO elevati<sup id="fnref8:dt38-demosaic"><a class="footnote-ref" href="#fn:dt38-demosaic">2</a></sup></td>
+<td><strong>LMMSE</strong></td>
+<td>Bayer</td>
+<td>Immagini ad alto ISO e rumorose, o con moiré presente con altri algoritmi</td>
+</tr>
+<tr>
+<td><strong>Markesteijn 1-pass</strong> / <strong>3-pass</strong></td>
+<td>X-Trans</td>
+<td>Default X-Trans (1-pass); 3-pass leggermente migliore ma molto più lento</td>
 </tr>
 <tr>
 <td><strong>PPG</strong></td>
-<td>⚡⚡⚡⚡⚡</td>
-<td>⚡⚡</td>
-<td>Solo se necessario per compatibilità con vecchi preset</td>
+<td>Bayer</td>
+<td>Ex default, veloce ma generalmente superato dagli altri; utile per compatibilità con vecchi preset</td>
+</tr>
+<tr>
+<td><strong>VNG4</strong></td>
+<td>Bayer</td>
+<td>Contenuti a bassa frequenza (cielo, neve), stabile sui pattern «maze»; non più raccomandato per la maggior parte delle immagini</td>
 </tr>
 </tbody>
 </table>
 <h3 id="passo-2-attivazione-del-capture-sharpen">Passo 2: Attivazione del Capture Sharpen<a class="headerlink" href="#passo-2-attivazione-del-capture-sharpen" title="Permanent link">¶</a></h3>
-<p>Il <code>capture sharpen</code> è un’ottimizzazione critica per la nitidezza intrinseca, applicata direttamente sulle bande di colore interpolate. I suoi parametri sono accessibili solo quando l’algoritmo scelto lo supporta (RCD, Markesteijn, AMaZE)<sup id="fnref2:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</p>
+<p>Il <code>capture sharpen</code> è un’ottimizzazione critica per la nitidezza intrinseca, applicata direttamente sulle bande di colore interpolate. È disponibile per sensori Bayer, X-Trans e monocromatici<sup id="fnref6:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
 <ul>
 <li><strong>Abilita</strong>: checkbox <code>capture_sharpen</code> (default: disabilitato)  </li>
-<li><strong>Iterations</strong>: numero di passaggi iterativi per affinare il kernel (range: <strong>1–16</strong>, default: <strong>8</strong>)  </li>
-<li><strong>Radius</strong>: raggio di azione del kernel in pixel (range: <strong>0.2–2.0 px</strong>, default: <strong>0.6 px</strong>)  </li>
-<li><strong>Contrast sensitivity</strong>: soglia minima di contrasto per attivare il sharpen (range: <strong>0.0–1.0</strong>, default: <strong>0.3</strong>)  </li>
-<li><strong>Corner boost</strong>: rinforzo dei dettagli agli angoli (range: <strong>0.0–1.0</strong>, default: <strong>0.0</strong>)  </li>
+<li><strong>Iterations</strong>: l’effetto cresce con le iterazioni (range: <strong>1–25</strong>, default: <strong>8</strong>; per la maggior parte delle immagini 8 basta)  </li>
+<li><strong>Radius</strong>: sigma dei kernel gaussiani (range: <strong>0.0–1.5 px</strong>; default 0, cioè calcolato automaticamente dai dati del sensore; su sensori moderni, buon obiettivo e buon demosaicer il valore tipico è tra 0.5 e 0.8)  </li>
+<li><strong>Contrast sensitivity</strong>: limita la nitidezza alle zone ritenute sicure rispetto al rumore (range: <strong>0.0–1.0</strong>, default: <strong>0.40</strong>)  </li>
+<li><strong>Corner boost</strong>: raggio maggiore negli angoli, dove gli obiettivi sono meno nitidi (range: <strong>0.0–1.5 px</strong>, default: <strong>0.0</strong>; compare lo slider aggiuntivo <code>sharp center</code>)  </li>
 </ul>
 <div class="admonition warning">
-<p class="admonition-title">Non esagerare con radius e iterations</p>
-<p>Un <code>radius &gt; 0.8 px</code> o <code>iterations &gt; 12</code> introduce artefatti di overshoot (alone bianchi/neri ai bordi) e aumenta visibilmente il rumore cromatico. Valori oltre questi limiti sono raramente utili e quasi sempre dannosi<sup id="fnref6:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</p>
+<p class="admonition-title">Non esagerare con il radius</p>
+<p>Non aumentare manualmente il <code>radius</code> molto oltre il valore calcolato automaticamente: si arriva presto ad artefatti da alone (<em>halo</em>), soprattutto con molte iterazioni<sup id="fnref17:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
 </div>
 <h2 id="parametri-principali">Parametri principali<a class="headerlink" href="#parametri-principali" title="Permanent link">¶</a></h2>
 <table>
@@ -4820,161 +4825,117 @@ Per immagini ad alto ISO o con dettagli finissimi (macro, paesaggi), <strong>Mar
 <tbody>
 <tr>
 <td><strong>Method</strong></td>
-<td>RCD, AMaZE, Markesteijn 1-pass, PPG, VNG4</td>
-<td>RCD</td>
-<td>Algoritmo di interpolazione principale. RCD è il più equilibrato<sup id="fnref17:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</td>
+<td>Bayer: PPG, AMaZE, VNG4, RCD, LMMSE (e varianti dual); X-Trans: VNG, Markesteijn 1-pass/3-pass, frequency domain chroma</td>
+<td>RCD (Bayer) / Markesteijn 1-pass (X-Trans)</td>
+<td>Algoritmo di interpolazione principale<sup id="fnref23:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Color smoothing</strong></td>
-<td>disabled, enabled</td>
+<td>disabled, once, twice, three/four/five times</td>
 <td>disabled</td>
-<td>Riduce il rumore cromatico nei piani omogenei (es. cielo). Abilitare solo se si osservano false colori<sup id="fnref18:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</td>
+<td>Passaggi aggiuntivi di smoothing del colore. Abilitare solo se si osservano false colori<sup id="fnref24:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Capture sharpen</strong></td>
 <td>on/off</td>
 <td>off</td>
-<td>Abilita la nitidezza integrata durante la demosaicing<sup id="fnref9:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</td>
+<td>Abilita la nitidezza integrata durante la demosaicing<sup id="fnref4:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Iterations</strong></td>
-<td>1–16</td>
+<td>1–25</td>
 <td>8</td>
-<td>Numero di passaggi per affinare il kernel. Più alto = più preciso ma più lento<sup id="fnref10:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</td>
+<td>Più iterazioni = effetto più forte<sup id="fnref25:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Radius</strong></td>
-<td>0.2–2.0 px</td>
-<td>0.6 px</td>
-<td>Estensione spaziale del kernel. Valori alti causano overshoot<sup id="fnref11:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</td>
+<td>0.0–1.5 px</td>
+<td>0 (auto)</td>
+<td>Sigma dei kernel gaussiani. Valori troppo alti causano aloni<sup id="fnref26:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Contrast sensitivity</strong></td>
 <td>0.0–1.0</td>
-<td>0.3</td>
-<td>Soglia minima di contrasto per attivare il sharpen. Valori bassi → più aggressivo<sup id="fnref12:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</td>
+<td>0.40</td>
+<td>Immagini molto rumorose richiedono valori maggiori; con poco rumore si può abbassare<sup id="fnref27:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Corner boost</strong></td>
-<td>0.0–1.0</td>
+<td>0.0–1.5 px</td>
 <td>0.0</td>
-<td>Rinforzo specifico per gli angoli. Usare solo per dettagli strutturali marcati<sup id="fnref13:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</td>
+<td>Raggio extra negli angoli dell’immagine<sup id="fnref28:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="algoritmi-avanzati-e-casi-duso">Algoritmi avanzati e casi d’uso<a class="headerlink" href="#algoritmi-avanzati-e-casi-duso" title="Permanent link">¶</a></h2>
-<h3 id="markesteijn-1-pass-per-iso-elevati-e-dettaglio-estremo">Markesteijn 1-pass: per ISO elevati e dettaglio estremo<a class="headerlink" href="#markesteijn-1-pass-per-iso-elevati-e-dettaglio-estremo" title="Permanent link">¶</a></h3>
-<p>Introdotto in darktable 3.8, questo algoritmo è ottimizzato per immagini rumorose e per sensori Sony ARW, grazie a una stima statistica migliorata dei valori mancanti<sup id="fnref3:dt38-demosaic"><a class="footnote-ref" href="#fn:dt38-demosaic">2</a></sup>. È l’unico algoritmo che supporta nativamente il <code>capture_sharpen</code> con <strong>controllo indipendente su luci/ombre</strong>, rendendolo ideale per:</p>
-<ul>
-<li>Fotografia notturna (ISO ≥ 6400);  </li>
-<li>Macro con profondità di campo ridotta;  </li>
-<li>Architettura con linee nette e texture complesse.</li>
-</ul>
-<p>Valori tipici per Markesteijn + capture sharpen:
-- <code>Iterations</code>: <strong>10–12</strong><br>
-- <code>Radius</code>: <strong>0.5–0.7 px</strong><br>
-- <code>Contrast sensitivity</code>: <strong>0.25–0.35</strong><br>
-- <code>Corner boost</code>: <strong>0.1–0.2</strong> (solo se necessario)<sup id="fnref4:dt38-demosaic"><a class="footnote-ref" href="#fn:dt38-demosaic">2</a></sup></p>
-<h3 id="amaze-per-massima-fedelta-cromatica-basso-iso">AMaZE: per massima fedeltà cromatica (basso ISO)<a class="headerlink" href="#amaze-per-massima-fedelta-cromatica-basso-iso" title="Permanent link">¶</a></h3>
-<p>L’algoritmo AMaZE (Adaptive Multi-Scale Averaging) è il più conservativo: minimizza le interpolazioni aggressive e preserva la purezza cromatica originale del sensore. È ideale per:</p>
-<ul>
-<li>Studio fotografico con illuminazione controllata;  </li>
-<li>Scatti a ISO 100–400 su fotocamere Fujifilm X-Trans o Canon;  </li>
-<li>Quando si pianifica un’elaborazione molto aggressiva in seguito (es. filmic rgb con alta latitude).</li>
-</ul>
-<p>⚠️ Nota: AMaZE è più lento di RCD e non include <code>corner boost</code>. Il <code>capture_sharpen</code> è supportato, ma richiede valori più cauti (<code>radius ≤ 0.5 px</code>) per evitare artefatti<sup id="fnref4:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
+<h3 id="markesteijn-lalgoritmo-per-sensori-x-trans">Markesteijn: l’algoritmo per sensori X-Trans<a class="headerlink" href="#markesteijn-lalgoritmo-per-sensori-x-trans" title="Permanent link">¶</a></h3>
+<p>Markesteijn 1-pass è l’algoritmo predefinito per i sensori X-Trans (Fujifilm) e produce risultati abbastanza buoni; la variante 3-pass dà una qualità leggermente migliore a costo di un’elaborazione molto più lenta. VNG è talvolta più veloce di Markesteijn 1-pass, ma è soggetto ad artefatti<sup id="fnref7:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>. Sui sensori Bayer questi algoritmi non sono disponibili: lì si usano RCD, AMaZE, LMMSE e gli altri.</p>
+<h3 id="amaze-massimo-dettaglio-piu-lento">AMaZE: massimo dettaglio, più lento<a class="headerlink" href="#amaze-massimo-dettaglio-piu-lento" title="Permanent link">¶</a></h3>
+<p>AMaZE e RCD ricostruiscono meglio le alte frequenze (dettagli fini, bordi, stelle) ma possono avere overshoot cromatici o rumore aggiunto nelle zone a basso contrasto. AMaZE mantiene spesso più dettaglio ad alta frequenza, ma è anche più incline di RCD agli overshoot cromatici, e di gran lunga il più lento fra gli algoritmi<sup id="fnref8:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
 <h3 id="dual-demosaic-combinazione-intelligente-per-zone-eterogenee">Dual demosaic: combinazione intelligente per zone eterogenee<a class="headerlink" href="#dual-demosaic-combinazione-intelligente-per-zone-eterogenee" title="Permanent link">¶</a></h3>
-<p>darktable supporta algoritmi duali come <strong>RCD + VNG4</strong>, che applicano due metodi distinti e li fondono in base alla struttura locale dell’immagine<sup id="fnref5:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>. Questo approccio è particolarmente utile per immagini con aree ad alta frequenza (es. dettagli di tessuto, foglie) e aree a bassa frequenza (cielo uniforme, pareti lisce).</p>
+<p>darktable supporta algoritmi duali come <strong>RCD + VNG4</strong>, che applicano due metodi distinti e li fondono in base alla struttura locale dell’immagine<sup id="fnref9:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>. Questo approccio è particolarmente utile per immagini con aree ad alta frequenza (es. dettagli di tessuto, foglie) e aree a bassa frequenza (cielo uniforme, pareti lisce).</p>
 <ul>
 <li>Il primo algoritmo (es. <code>RCD</code>) elabora i dettagli fini;  </li>
 <li>Il secondo (es. <code>VNG4</code>) gestisce le zone omogenee con minor rumore cromatico;  </li>
-<li>La fusione avviene tramite una <strong>maschera di blending</strong> calcolata dalla varianza locale (gaussian-blurred luminance mask)<sup id="fnref11:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>;  </li>
-<li>Il parametro <code>switch dual threshold</code> regola la sensibilità: valori <strong>bassi (&lt; 0.3)</strong> favoriscono RCD nelle zone più strutturate; valori <strong>alti (&gt; 0.7)</strong> estendono VNG4 anche in zone leggermente strutturate<sup id="fnref12:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</li>
+<li>La fusione avviene tramite una <strong>maschera di blending</strong> calcolata dalla varianza locale (gaussian-blurred luminance mask)<sup id="fnref18:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>;  </li>
+<li>Il parametro <code>dual threshold</code> (range 0.0–1.0, default 0.2) regola la sensibilità: valori più bassi favoriscono l’algoritmo ad alta frequenza, valori più alti quello a bassa frequenza (VNG4). Il pulsante <code>display blending mask</code> mostra la maschera: più un pixel è luminoso, più l’output viene dall’algoritmo ad alta frequenza<sup id="fnref19:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</li>
 </ul>
 <h3 id="lmmse-per-immagini-ad-alto-iso-con-moire-preesistente">LMMSE: per immagini ad alto ISO con moiré preesistente<a class="headerlink" href="#lmmse-per-immagini-ad-alto-iso-con-moire-preesistente" title="Permanent link">¶</a></h3>
-<p>L’algoritmo <strong>LMMSE (Linear Minimum Mean Square Error)</strong> è progettato per immagini ad alto ISO caratterizzate da rumore strutturato o moiré già presente nei dati RAW<sup id="fnref6:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>. Rispetto a RCD e AMaZE, LMMSE genera meno overshoot cromatico e gestisce meglio i pattern ripetitivi, ma richiede più tempo di elaborazione.</p>
+<p>L’algoritmo <strong>LMMSE (Linear Minimum Mean Square Error)</strong> è progettato per immagini ad alto ISO caratterizzate da rumore strutturato o moiré già presente nei dati RAW<sup id="fnref10:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>. Rispetto a RCD e AMaZE, LMMSE è più adatto alle immagini rumorose, dove quei due tendono a produrre overshoot, e può aiutare con le immagini che mostrano moiré con altri algoritmi.</p>
 <ul>
-<li>Supporta il parametro <code>LMMSE refine</code> (range: <strong>0–16</strong>, default: <strong>4</strong>), che aggiunge passaggi di ricombinazione dei canali rosso/blu per migliorare la stima dei valori mancanti<sup id="fnref13:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>;  </li>
-<li>Non supporta <code>capture_sharpen</code>;  </li>
-<li>È particolarmente efficace su sensori Canon e Nikon con ISO ≥ 3200 e su scatti con forti riflessi metallici o trame artificiali (tessuti, griglie)<sup id="fnref14:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</li>
+<li>Ha il controllo <code>LMMSE refine</code>, un menu con cinque opzioni (<em>basic</em>, <em>median</em> [default], <em>3x median</em>, <em>refine &amp; medians</em>, <em>2x refine + medians</em>): i passaggi <em>median</em> mediano l’output, quelli <em>refine</em> ricalcolano i canali rosso e blu. Funzionano bene sul rumore di luminanza, ma possono peggiorare la qualità su immagini con forte rumore cromatico<sup id="fnref20:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</li>
 </ul>
 <h2 id="walkthrough-da-video-tutorial">Walkthrough da video tutorial<a class="headerlink" href="#walkthrough-da-video-tutorial" title="Permanent link">¶</a></h2>
 <h3 id="esempio-setup-rcd-capture_sharpen-per-ritratto-in-studio">Esempio: Setup RCD + capture_sharpen per ritratto in studio<a class="headerlink" href="#esempio-setup-rcd-capture_sharpen-per-ritratto-in-studio" title="Permanent link">¶</a></h3>
 <p><em>Da <a href="https://www.youtube.com/watch?v=EuvG0lh8OB8&amp;t=110">The Dragan effect in darktable</a> (min 1:50)</em><br>
 1. Seleziona <code>Method = RCD</code> nel modulo <code>demosaic</code>;<br>
 2. Abilita <code>capture_sharpen</code>;<br>
-3. Imposta <code>Iterations = 8</code>, <code>Radius = 0.6 px</code>, <code>Contrast sensitivity = 0.3</code>;<br>
+3. Lascia <code>Iterations = 8</code> (default) e usa il <code>Radius</code> calcolato automaticamente (pulsante accanto allo slider), regolando <code>Contrast sensitivity</code> solo se serve;<br>
 4. Disattiva <code>color_smoothing</code> (non necessario su ISO 200–400);<br>
-5. Verifica il risultato zoomando al 100% su occhi e capelli: nessun fringing rosso/ciano, dettagli dei peli ben definiti<sup id="fnref3:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</p>
-<h3 id="esempio-markesteijn-1-pass-per-macro-notturna">Esempio: Markesteijn 1-pass per macro notturna<a class="headerlink" href="#esempio-markesteijn-1-pass-per-macro-notturna" title="Permanent link">¶</a></h3>
+5. Verifica il risultato zoomando al 100% su occhi e capelli: nessun fringing rosso/ciano, dettagli dei peli ben definiti<sup id="fnref:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</p>
+<h3 id="esempio-markesteijn-1-pass-per-macro-notturna-sensori-x-trans">Esempio: Markesteijn 1-pass per macro notturna (sensori X-Trans)<a class="headerlink" href="#esempio-markesteijn-1-pass-per-macro-notturna-sensori-x-trans" title="Permanent link">¶</a></h3>
 <p><em>Da <a href="https://www.youtube.com/watch?v=5smugZ5pXN0&amp;t=240">darktable 3.8 What is new?</a> (min 4:00)</em><br>
 1. Imposta <code>Method = Markesteijn 1-pass</code>;<br>
 2. Abilita <code>capture_sharpen</code>;<br>
-3. Regola <code>Iterations = 12</code>, <code>Radius = 0.55 px</code>, <code>Contrast sensitivity = 0.28</code>;<br>
+3. Parti da <code>Iterations = 8</code> e dal <code>Radius</code> automatico, aumentando <code>Contrast sensitivity</code> se l’immagine è molto rumorosa;<br>
 4. Attiva <code>color_smoothing</code> solo se si osservano falsi colori sul bordo di petali o ali d’insetto;<br>
-5. Usa <code>display blending mask</code> per verificare che la maschera copra uniformemente i dettagli fini senza lasciare buchi<sup id="fnref5:dt38-demosaic"><a class="footnote-ref" href="#fn:dt38-demosaic">2</a></sup>.</p>
+5. Usa il pulsante di visualizzazione accanto a <code>Contrast sensitivity</code> per vedere in quali zone viene applicata la nitidezza<sup id="fnref11:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
 <h2 id="domande-frequenti">Domande frequenti<a class="headerlink" href="#domande-frequenti" title="Permanent link">¶</a></h2>
 <h3 id="problema-comparsa-di-false-colori-fringing-rossociano-su-bordi-contrastati">Problema: Comparsa di false colori (fringing rosso/ciano) su bordi contrastati<a class="headerlink" href="#problema-comparsa-di-false-colori-fringing-rossociano-su-bordi-contrastati" title="Permanent link">¶</a></h3>
-<p>Attiva <code>color_smoothing</code> e verifica che <code>match greens</code> sia impostato su <code>full and local average</code> (per sensori Bayer). Se persiste, passa a <code>Markesteijn 1-pass</code> o <code>LMMSE</code><sup id="fnref7:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
+<p>Attiva <code>color_smoothing</code> e prova un altro algoritmo (su sensori Bayer, ad esempio <code>LMMSE</code> o <code>VNG4</code>, più stabili sui pattern problematici; su X-Trans, <code>Markesteijn 3-pass</code>). <code>match greens</code> riguarda solo alcuni sensori datati<sup id="fnref12:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
 <h3 id="problema-immagine-troppo-morbida-nonostante-capture_sharpen-abilitato">Problema: Immagine “troppo morbida” nonostante capture_sharpen abilitato<a class="headerlink" href="#problema-immagine-troppo-morbida-nonostante-capture_sharpen-abilitato" title="Permanent link">¶</a></h3>
-<p>Controlla che <code>capture_sharpen</code> sia effettivamente supportato dall’algoritmo selezionato: <code>PPG</code> e <code>VNG4</code> <strong>non lo supportano</strong><sup id="fnref8:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>. Inoltre, assicurati che <code>Iterations ≥ 6</code> e <code>Radius ≥ 0.4 px</code><sup id="fnref4:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</p>
+<p>Verifica che <code>capture_sharpen</code> sia attivo e che il <code>Radius</code> non sia troppo basso rispetto al valore calcolato automaticamente (pulsante accanto allo slider; il calcolo funziona meglio con l’immagine intera e non ritagliata)<sup id="fnref13:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
 <h3 id="problema-alto-consumo-cpu-e-rallentamenti-durante-lanteprima">Problema: Alto consumo CPU e rallentamenti durante l’anteprima<a class="headerlink" href="#problema-alto-consumo-cpu-e-rallentamenti-durante-lanteprima" title="Permanent link">¶</a></h3>
-<p>Disabilita <code>color_smoothing</code>, riduci <code>Iterations</code> a <strong>6</strong> per <code>Markesteijn</code>, e usa <code>PPG</code> solo per anteprime rapide. Su hardware limitato, evita <code>AMaZE</code> (il più lento)<sup id="fnref9:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
+<p>Disabilita <code>color_smoothing</code> e, se necessario, passa a un algoritmo più veloce (PPG è veloce ma generalmente peggiore). Su hardware limitato, evita <code>AMaZE</code> (il più lento)<sup id="fnref14:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
 <h2 id="consigli-operativi">Consigli operativi<a class="headerlink" href="#consigli-operativi" title="Permanent link">¶</a></h2>
 <div class="admonition tip">
 <p class="admonition-title">Verifica il risultato con zoom 100%</p>
-<p>Per valutare la qualità del demosaicing, zooma al 100% (<code>Alt+1</code> o il menu di zoom del modulo <em>navigation</em>) e osserva i bordi: cerca falsi colori (fringing rosso/ciano) e bordi instabili. Se compaiono alone cromatici, prova a abilitare <code>color_smoothing</code> o passa a Markesteijn<sup id="fnref15:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
+<p>Per valutare la qualità del demosaicing, zooma al 100% (<code>Alt+1</code> o il menu di zoom del modulo <em>navigation</em>) e osserva i bordi: cerca falsi colori (fringing rosso/ciano) e bordi instabili. Se compaiono alone cromatici, prova a abilitare <code>color_smoothing</code> o passa a un altro algoritmo (su X-Trans, Markesteijn 3-pass)<sup id="fnref21:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Non combinare capture_sharpen con altri moduli di nitidezza</p>
-<p>Evita di usare contemporaneamente <code>capture_sharpen</code>, <code>sharpen</code>, <code>diffuse or sharpen</code> e <code>local contrast</code>. Questo crea una cascata di effetti cumulativi che distruggono la struttura naturale dell’immagine. Usa <code>capture_sharpen</code> <em>una sola volta</em>, all’inizio della pipeline<sup id="fnref7:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</p>
+<p>Evita di usare contemporaneamente <code>capture_sharpen</code>, <code>sharpen</code>, <code>diffuse or sharpen</code> e <code>local contrast</code>. Questo crea una cascata di effetti cumulativi che distruggono la struttura naturale dell’immagine. Usa <code>capture_sharpen</code> <em>una sola volta</em>, all’inizio della pipeline<sup id="fnref2:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>.</p>
 </div>
 <h3 id="ottimizzazione-per-prestazioni">Ottimizzazione per prestazioni<a class="headerlink" href="#ottimizzazione-per-prestazioni" title="Permanent link">¶</a></h3>
 <p>Su hardware limitato (es. Mac Mini M4 Pro con GPU integrata), RCD garantisce il miglior rapporto velocità/qualità. Se l’elaborazione è lenta:
 - Disabilita <code>color_smoothing</code> (è costoso);
-- Riduci <code>iterations</code> a <strong>6</strong> per Markesteijn;
 - Usa <code>PPG</code> solo per test rapidi o anteprime<sup id="fnref:mac-mini-m4-pro"><a class="footnote-ref" href="#fn:mac-mini-m4-pro">5</a></sup>.</p>
 <h3 id="preset-built-in-del-modulo-demosaic">Preset built-in del modulo demosaic<a class="headerlink" href="#preset-built-in-del-modulo-demosaic" title="Permanent link">¶</a></h3>
-<p>darktable include preset preconfigurati per casi comuni, accessibili dal menu hamburger del modulo<sup id="fnref10:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>:</p>
-<table>
-<thead>
-<tr>
-<th>Preset</th>
-<th>Quando usarlo</th>
-<th>Note</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>RCD default</code></td>
-<td>Uso generale, editing rapido</td>
-<td>Basato su RCD con <code>capture_sharpen</code> disabilitato</td>
-</tr>
-<tr>
-<td><code>Markesteijn high-res</code></td>
-<td>Immagini ad alta risoluzione (≥ 45 MP), macro</td>
-<td><code>Iterations = 12</code>, <code>Radius = 0.5 px</code>, <code>Contrast sensitivity = 0.25</code></td>
-</tr>
-<tr>
-<td><code>AMaZE low-noise</code></td>
-<td>Studio, ISO ≤ 400, massima purezza cromatica</td>
-<td><code>Radius = 0.45 px</code>, <code>Contrast sensitivity = 0.35</code>, <code>color_smoothing = disabled</code></td>
-</tr>
-<tr>
-<td><code>LMMSE noisy</code></td>
-<td>ISO ≥ 6400, immagini con moiré</td>
-<td><code>LMMSE refine = 8</code>, <code>color_smoothing = enabled</code></td>
-</tr>
-</tbody>
-</table>
+<p>Il modulo <code>demosaic</code> non ha preset di fabbrica. Il manuale suggerisce di creare preset propri, tenendo presenti queste regole<sup id="fnref15:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>:</p>
+<ul>
+<li>un preset ad applicazione automatica limitato a una specifica fotocamera è sempre sicuro;</li>
+<li>se un preset creato su un sensore diverso viene applicato a un’immagine con un altro sensore, l’algoritmo viene tradotto: i sensori Bayer ricadono su RCD, gli X-Trans su Markesteijn;</li>
+<li>per il capture sharpen, imposta <code>radius</code> (o <code>contrast sensitivity</code>) a zero prima di salvare il preset: sulle altre immagini i valori verranno ricalcolati automaticamente;</li>
+<li>il capture sharpen non è attivo di default; conviene lasciare <code>iterations</code> a 8, e di norma è sicuro applicarlo automaticamente a immagini sotto ISO 1000 (fino a ISO 3200 con un buon sensore a basso rumore).</li>
+</ul>
 <h2 id="riferimenti-visuali">Riferimenti visuali<a class="headerlink" href="#riferimenti-visuali" title="Permanent link">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/ui-demosaicing.png" data-desc-position="bottom"><img alt="Interfaccia del modulo demosaic (Demosaicizzazione) in darktable" src="../../images/ui-demosaicing.png"></a>
 <em>Il modulo «demosaic» (Demosaicizzazione) nell'interfaccia di darktable (vista darkroom).</em></p>
 <h2 id="risorse-aggiuntive">Risorse aggiuntive<a class="headerlink" href="#risorse-aggiuntive" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/demosaic/">darktable User Manual — Demosaic</a> — Documentazione ufficiale completa<sup id="fnref16:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>  </li>
-<li><a href="https://www.youtube.com/watch?v=5smugZ5pXN0&amp;t=240">darktable 3.8 What is new? — Video tutorial (min 4:00)</a> — Introduzione a LMMSE e Markesteijn<sup id="fnref7:dt38-demosaic"><a class="footnote-ref" href="#fn:dt38-demosaic">2</a></sup>  </li>
-<li><a href="https://www.youtube.com/watch?v=EuvG0lh8OB8&amp;t=110">The Dragan effect in darktable — Video tutorial (min 1:50)</a> — Dimostrazione pratica di <code>capture_sharpen</code> con parametri reali<sup id="fnref8:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>  </li>
+<li><a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/demosaic/">darktable User Manual — Demosaic</a> — Documentazione ufficiale completa<sup id="fnref22:manual-demosaic"><a class="footnote-ref" href="#fn:manual-demosaic">1</a></sup>  </li>
+<li><a href="https://www.youtube.com/watch?v=5smugZ5pXN0&amp;t=240">darktable 3.8 What is new? — Video tutorial (min 4:00)</a> — Introduzione a LMMSE e Markesteijn<sup id="fnref3:dt38-demosaic"><a class="footnote-ref" href="#fn:dt38-demosaic">2</a></sup>  </li>
+<li><a href="https://www.youtube.com/watch?v=EuvG0lh8OB8&amp;t=110">The Dragan effect in darktable — Video tutorial (min 1:50)</a> — Dimostrazione pratica di <code>capture_sharpen</code> con parametri reali<sup id="fnref3:dragan-effect"><a class="footnote-ref" href="#fn:dragan-effect">4</a></sup>  </li>
 <li><a href="https://www.youtube.com/watch?v=Qu_rTTd0mgQ&amp;t=120">Darktable Scene referred recap — Video tutorial (min 2:00)</a> — Posizionamento del modulo nella pixelpipe<sup id="fnref3:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">3</a></sup></li>
 </ul>
 <h2 id="fonti">Fonti<a class="headerlink" href="#fonti" title="Permanent link">¶</a></h2>
@@ -4982,16 +4943,16 @@ Per immagini ad alto ISO o con dettagli finissimi (macro, paesaggi), <strong>Mar
 <hr>
 <ol>
 <li id="fn:manual-demosaic">
-<p>darktable user manual - demosaic, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/demosaic/&nbsp;<a class="footnote-backref" href="#fnref:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref16:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref17:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref18:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a></p>
+<p>darktable user manual - demosaic, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/demosaic/&nbsp;<a class="footnote-backref" href="#fnref:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref16:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref17:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref18:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref19:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref20:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref21:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref22:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref23:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref24:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref25:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref26:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref27:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref28:manual-demosaic" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:dt38-demosaic">
-<p>[ENG] darktable 3.8 What is new?, https://www.youtube.com/watch?v=5smugZ5pXN0&amp;t=240&nbsp;<a class="footnote-backref" href="#fnref:dt38-demosaic" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt38-demosaic" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt38-demosaic" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:dt38-demosaic" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:dt38-demosaic" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:dt38-demosaic" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref7:dt38-demosaic" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref8:dt38-demosaic" title="Jump back to footnote 2 in the text">↩</a></p>
+<p>[ENG] darktable 3.8 What is new?, https://www.youtube.com/watch?v=5smugZ5pXN0&amp;t=240&nbsp;<a class="footnote-backref" href="#fnref:dt38-demosaic" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt38-demosaic" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt38-demosaic" title="Jump back to footnote 2 in the text">↩</a></p>
 </li>
 <li id="fn:pipeline-beginner">
 <p>[ENG] The darktable pipeline for beginners, https://www.youtube.com/watch?v=1nPW6WPhhTo&amp;t=90&nbsp;<a class="footnote-backref" href="#fnref:pipeline-beginner" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:pipeline-beginner" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref3:pipeline-beginner" title="Jump back to footnote 3 in the text">↩</a></p>
 </li>
 <li id="fn:dragan-effect">
-<p>[ENG] The Dragan effect in darktable, https://www.youtube.com/watch?v=EuvG0lh8OB8&amp;t=110&nbsp;<a class="footnote-backref" href="#fnref:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref3:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref4:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref5:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref6:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref7:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref8:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref9:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref10:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref11:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref12:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref13:dragan-effect" title="Jump back to footnote 4 in the text">↩</a></p>
+<p>[ENG] The Dragan effect in darktable, https://www.youtube.com/watch?v=EuvG0lh8OB8&amp;t=110&nbsp;<a class="footnote-backref" href="#fnref:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref3:dragan-effect" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref4:dragan-effect" title="Jump back to footnote 4 in the text">↩</a></p>
 </li>
 <li id="fn:mac-mini-m4-pro">
 <p>[ENG] darktable with the new Mac mini m4 pro, https://www.youtube.com/watch?v=Aqu3ULnYugw&nbsp;<a class="footnote-backref" href="#fnref:mac-mini-m4-pro" title="Jump back to footnote 5 in the text">↩</a></p>
@@ -5018,7 +4979,7 @@ Per immagini ad alto ISO o con dettagli finissimi (macro, paesaggi), <strong>Mar
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

@@ -4302,12 +4302,12 @@
 <p>Il manuale utente di darktable segnala che questo modulo provoca <strong>shift di tonalità (hue) e luminosità</strong> che possono risultare difficili da gestire e prevedere. Per le modifiche del colore, si consiglia vivamente di utilizzare il modulo <strong>color balance rgb</strong> invece di Velvia.<sup id="fnref4:manual-velvia"><a class="footnote-ref" href="#fn:manual-velvia">1</a></sup></p>
 </div>
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
-<p>Velvia agisce come un booster di saturazione selettivo. A differenza di un semplice controllo di saturazione globale, l'algoritmo tenta di proteggere le aree già molto saturate concentrandosi su quelle che hanno meno "peso" cromatico (come le ombre o i toni spenti), oltre a spingere i neri e i bianchi.<sup id="fnref2:manual-velvia"><a class="footnote-ref" href="#fn:manual-velvia">1</a></sup></p>
-<p>Tuttavia, a causa della sua natura non lineare e dei side-effect sulla luminosità, è considerato un modulo "legacy" nei flussi di lavoro moderni scene-referred. L'evoluzione di darktable verso pipeline RGB lineari ha reso strumenti come <code>color balance rgb</code> o <code>color zones</code> molto più precisi e controllabili per ottenere effetti simili senza alterare la percezione della luminanza.<sup id="fnref3:manual-velvia"><a class="footnote-ref" href="#fn:manual-velvia">1</a></sup><sup id="fnref:pixls-lab"><a class="footnote-ref" href="#fn:pixls-lab">2</a></sup></p>
+<p>Velvia agisce come un booster di saturazione selettivo. A differenza di un semplice controllo di saturazione globale, l'algoritmo dà più peso ai neri, ai bianchi e ai pixel meno saturi.<sup id="fnref2:manual-velvia"><a class="footnote-ref" href="#fn:manual-velvia">1</a></sup></p>
+<p>Tuttavia, a causa dei side-effect su tonalità e luminosità, il manuale ne sconsiglia l'uso per le modifiche del colore a favore di <code>color balance rgb</code>, più preciso e controllabile.<sup id="fnref3:manual-velvia"><a class="footnote-ref" href="#fn:manual-velvia">1</a></sup><sup id="fnref:pixls-lab"><a class="footnote-ref" href="#fn:pixls-lab">2</a></sup></p>
 <h2 id="flusso-di-lavoro">Flusso di lavoro<a class="headerlink" href="#flusso-di-lavoro" title="Permanent link">¶</a></h2>
 <p>Data la natura distruttiva e poco prevedibile di questo modulo, il suo utilizzo è sconsigliato nei flussi di lavoro moderni che puntano alla fedeltà cromatica.</p>
 <ol>
-<li><strong>Posizionamento nella pipeline</strong>: Se decidi di utilizzarlo, posizionalo verso la fine della pipeline, <strong>dopo</strong> i moduli di mappatura dei toni (come AGX o Filmic RGB) e <strong>dopo</strong> il bilanciamento del colore.</li>
+<li><strong>Posizionamento nella pipeline</strong>: il modulo lavora in RGB lineare, scene-referred (ingresso, elaborazione e uscita).</li>
 <li><strong>Alternativa moderna</strong>: Invece di Velvia, prova a utilizzare il modulo <strong>color balance rgb</strong>. Agendo sui canali di brillantezza (brilliance) e saturazione, puoi ottenere un "pop" cromatico simile ma con un controllo molto maggiore sulla luminosità e senza shift di tonalità indesiderati.<sup id="fnref5:manual-velvia"><a class="footnote-ref" href="#fn:manual-velvia">1</a></sup></li>
 </ol>
 <h2 id="parametri">Parametri<a class="headerlink" href="#parametri" title="Permanent link">¶</a></h2>
@@ -4322,11 +4322,11 @@
 <tbody>
 <tr>
 <td><strong>strength</strong></td>
-<td>Controlla l'intensità dell'effetto di saturazione. Aumentando questo valore, l'immagine diventa più vivace, ma aumenta anche il rischio di shift di tonalità e perdita di dettaglio nelle alte luci.<sup id="fnref7:manual-velvia"><a class="footnote-ref" href="#fn:manual-velvia">1</a></sup></td>
+<td>0% – 100% (default 25%). Controlla l'intensità dell'effetto di saturazione. Aumentando questo valore, l'immagine diventa più vivace, ma aumenta anche il rischio di shift di tonalità e perdita di dettaglio nelle alte luci.<sup id="fnref7:manual-velvia"><a class="footnote-ref" href="#fn:manual-velvia">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>mid-tones bias</strong></td>
-<td>Riduce l'effetto sui toni medi per evitare colori innaturali sulla pelle. Ridurre questo parametro diminuisce la protezione dei toni medi e rende l'effetto Velvia più forte e visibile su tutto l'immagine (incluso il viso dei soggetti). Aumentarlo protegge le carnagioni ma rende l'effetto meno evidente nel resto della foto.<sup id="fnref8:manual-velvia"><a class="footnote-ref" href="#fn:manual-velvia">1</a></sup></td>
+<td>0 – 1 (default 1). Riduce l'effetto sui toni medi per evitare colori innaturali sulla pelle. Ridurre questo parametro diminuisce la protezione dei toni medi e rende l'effetto Velvia più forte e visibile su tutto l'immagine (incluso il viso dei soggetti). Aumentarlo protegge le carnagioni ma rende l'effetto meno evidente nel resto della foto.<sup id="fnref8:manual-velvia"><a class="footnote-ref" href="#fn:manual-velvia">1</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -4339,12 +4339,12 @@
 <ul>
 <li><strong>Prestazioni OpenCL</strong>: Il modulo Velvia beneficia enormemente dell'accelerazione hardware. Con OpenCL attivo, il tempo di elaborazione di questo modulo passa da "misurabile" a "quasi istantaneo" (qualche millisecondo per immagini da 36 Mpix). Se trovi la lentezza insopportabile, assicurati che OpenCL sia abilitato nelle preferenze.<sup id="fnref:opencl-article"><a class="footnote-ref" href="#fn:opencl-article">4</a></sup></li>
 <li><strong>Ottimizzazioni recenti</strong>: Nella versione 4.4.0 di darktable, il codice specifico SSE2 del modulo Velvia è stato rimosso in favore di codice parallelo ottimizzato dal compilatore, portando a miglioramenti di velocità generali nella pipeline.<sup id="fnref:dt44-release"><a class="footnote-ref" href="#fn:dt44-release">3</a></sup></li>
-<li><strong>Evitare su HDR</strong>: Poiché Velvia lavora in spazi colorimetrici derivati (storicamente legati a Lab o manipolazioni RGB non lineari), può produrre artefatti visivi fastidiosi su immagini ad alta gamma dinamica se non gestito con cura dopo un corretto tone mapping.<sup id="fnref2:pixls-lab"><a class="footnote-ref" href="#fn:pixls-lab">2</a></sup></li>
+<li><strong>Evitare su HDR</strong>: Può produrre artefatti visivi fastidiosi su immagini ad alta gamma dinamica se non gestito con cura dopo un corretto tone mapping.<sup id="fnref2:pixls-lab"><a class="footnote-ref" href="#fn:pixls-lab">2</a></sup></li>
 </ul>
 <h2 id="risorse-aggiuntive">Risorse aggiuntive<a class="headerlink" href="#risorse-aggiuntive" title="Permanent link">¶</a></h2>
-<p>Sebbene il modulo sia semplice, la comprensione dello spazio colore Lab (spesso associato a vecchi moduli come questo) può aiutare a capire perché shift di tonalità avvengono.</p>
+<p>Sebbene il modulo sia semplice, la comprensione di RGB lineare e Lab può aiutare a capire perché shift di tonalità avvengono.</p>
 <ul>
-<li><strong>Articolo su RGB vs Lab</strong>: Per capire perché i moduli moderni preferiscono lavorare in RGB lineare rispetto a spazi come Lab (dove Velvia e simili operavano storicamente), consulta l'articolo di Aurélien Pierre su darktable.fr.<sup id="fnref3:pixls-lab"><a class="footnote-ref" href="#fn:pixls-lab">2</a></sup></li>
+<li><strong>Articolo su RGB vs Lab</strong>: Per capire perché i moduli moderni preferiscono lavorare in RGB lineare rispetto a spazi come Lab, consulta l'articolo di Aurélien Pierre su darktable.fr.<sup id="fnref3:pixls-lab"><a class="footnote-ref" href="#fn:pixls-lab">2</a></sup></li>
 </ul>
 <h2 id="fonti">Fonti<a class="headerlink" href="#fonti" title="Permanent link">¶</a></h2>
 <div class="footnote">
@@ -4384,7 +4384,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    27 giugno 2026
+    29 novembre 2026
   </span>
 
     

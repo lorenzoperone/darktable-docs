@@ -1870,10 +1870,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#problema-preserve-hue-100-non-impedisce-shift-nei-rossi-saturi" class="md-nav__link">
+  <a href="#problema-voglio-cambiare-il-percorso-dei-colori-saturi-verso-il-bianco" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Problema: Preserve hue = 100% non impedisce shift nei rossi saturi
+        Problema: Voglio cambiare il percorso dei colori saturi verso il bianco
       
     </span>
   </a>
@@ -4616,10 +4616,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#problema-preserve-hue-100-non-impedisce-shift-nei-rossi-saturi" class="md-nav__link">
+  <a href="#problema-voglio-cambiare-il-percorso-dei-colori-saturi-verso-il-bianco" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Problema: Preserve hue = 100% non impedisce shift nei rossi saturi
+        Problema: Voglio cambiare il percorso dei colori saturi verso il bianco
       
     </span>
   </a>
@@ -4696,47 +4696,40 @@
 
 
 <h1 id="sigmoideo-sigmoid">Sigmoideo (sigmoid)<a class="headerlink" href="#sigmoideo-sigmoid" title="Permanent link">¶</a></h1>
-<p>Il modulo <strong>sigmoid</strong> è un tone mapper basato su una curva log-logistica generalizzata, progettato per mappare la gamma dinamica <em>scene-referred</em> (illimitata) nel range limitato del display (0–100%) senza introdurre shift cromatici indesiderati<sup id="fnref:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>. È uno dei tre moduli principali di compressione tonale in darktable — insieme a <code>filmic rgb</code> e <code>agx</code> — e rimane particolarmente apprezzato per la sua semplicità, prevedibilità e controllo fine sulle transizioni tonali, specialmente in ritratti e immagini con ampie zone di pelle o cielo uniforme<sup id="fnref:filmic-sigmoid-p4"><a class="footnote-ref" href="#fn:filmic-sigmoid-p4">3</a></sup><sup id="fnref:sigmoid-fr"><a class="footnote-ref" href="#fn:sigmoid-fr">4</a></sup>.</p>
+<p>Il modulo <strong>sigmoid</strong> è un tone mapper basato su una curva log-logistica generalizzata, progettato per mappare la gamma dinamica <em>scene-referred</em> (illimitata) nel range limitato del display (0–100%), con metodi opzionali di preservazione del colore<sup id="fnref:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>. È uno dei tre moduli principali di compressione tonale in darktable — insieme a <code>filmic rgb</code> e <code>agx</code> — e rimane particolarmente apprezzato per la sua semplicità, prevedibilità e controllo fine sulle transizioni tonali, specialmente in ritratti e immagini con ampie zone di pelle o cielo uniforme<sup id="fnref:filmic-sigmoid-p4"><a class="footnote-ref" href="#fn:filmic-sigmoid-p4">3</a></sup><sup id="fnref:sigmoid-fr"><a class="footnote-ref" href="#fn:sigmoid-fr">4</a></sup>.</p>
 <div class="admonition info">
 <p class="admonition-title">Sigmoid è un modulo <em>display transform</em></p>
-<p>Sigmoid opera nella fase <em>display-referred</em> della pipeline: tutti i moduli posti <strong>prima</strong> di sigmoid lavorano in spazio scene-referred (dati RAW non compressi); tutti quelli <strong>dopo</strong> operano su dati già mappati al display. Non va mai usato insieme a <code>filmic rgb</code> o <code>base curve</code><sup id="fnref11:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
+<p>Sigmoid opera nella fase <em>display-referred</em> della pipeline: tutti i moduli posti <strong>prima</strong> di sigmoid lavorano in spazio scene-referred (RGB lineare); tutti quelli <strong>dopo</strong> operano su dati già mappati al display. Di norma si abilita un solo tone mapper per immagine (sigmoid, <code>filmic rgb</code> o AgX)<sup id="fnref13:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
 </div>
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
-<p>Sigmoid applica una curva S modificata (sigmoidale) per comprimere la luminanza, con due parametri fondamentali che ne definiscono il comportamento:</p>
+<p>Sigmoid applica una curva S modificata (sigmoidale) per comprimere i valori RGB, con due parametri fondamentali che ne definiscono il comportamento:</p>
 <ol>
-<li><strong>Contrast</strong>: regola la pendenza centrale della curva, determinando l’impatto visivo del contrasto globale senza spostare i punti di nero/bianco.</li>
-<li><strong>Skew</strong>: sposta il baricentro della curva verso le luci (valori positivi) o le ombre (valori negativi), consentendo di trasferire contrasto da una zona all’altra <em>senza alterare il contrasto al grigio medio</em><sup id="fnref12:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup><sup id="fnref6:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.</li>
+<li><strong>Contrast</strong>: regola la pendenza centrale della curva, lasciando invariato il grigio medio: valori più alti richiedono meno esposizione per raggiungere il bianco del display e rendono le ombre più scure.</li>
+<li><strong>Skew</strong>: sposta il baricentro della curva verso le luci (valori positivi) o le ombre (valori negativi), consentendo di trasferire contrasto da una zona all’altra <em>senza alterare il contrasto al grigio medio</em><sup id="fnref14:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup><sup id="fnref6:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.</li>
 </ol>
-<p>A differenza di <code>filmic rgb</code>, sigmoid non include controlli nativi per la gestione della saturazione o del gamut: la conservazione del colore avviene principalmente attraverso la scelta della modalità di elaborazione (<code>per channel</code> vs <code>rgb ratio</code>) e l’opzione <code>preserve hue</code><sup id="fnref2:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>. Questo lo rende più “puro” come strumento di mappatura tonale, ma richiede un’integrazione consapevole con moduli successivi come <code>color balance rgb</code> o <code>color calibration</code> per la gestione cromatica.</p>
+<p>In sigmoid la conservazione del colore avviene principalmente attraverso la scelta della modalità di elaborazione (<code>per channel</code> vs <code>rgb ratio</code>) e l’opzione <code>preserve hue</code>; in modalità <code>per channel</code> una sezione <em>primaries</em> permette inoltre di attenuare e ruotare le primarie prima della curva<sup id="fnref2:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>. Questo lo rende più “puro” come strumento di mappatura tonale, ma richiede un’integrazione consapevole con moduli successivi come <code>color balance rgb</code> o <code>color calibration</code> per la gestione cromatica.</p>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
 <p>Il flusso ottimale con sigmoid segue rigorosamente la gerarchia della pipeline scene-referred<sup id="fnref3:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>:</p>
 <pre class="mermaid"><code>flowchart TD
     A["1. Esposizione"] --&gt; B["2. Bilanciamento colore&lt;br/&gt;(CB RGB / calibrazione)"] --&gt; C["3. Sigmoideo&lt;br/&gt;(compressione tonale)"] --&gt; D["4. Regolazioni finali&lt;br/&gt;(nitidezza, contrasto&lt;br/&gt;locale)"]</code></pre>
 <div class="admonition tip">
 <p class="admonition-title">Regola d'oro: esponi prima, mappa dopo</p>
-<p>Sigmoid non recupera informazioni perse. L’esposizione deve essere corretta <em>prima</em> di attivare sigmoid: il modulo presuppone che i dati in ingresso siano già bilanciati e correttamente esposti<sup id="fnref13:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup><sup id="fnref7:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.</p>
+<p>Sigmoid non recupera informazioni perse. L’esposizione deve essere corretta <em>prima</em> di attivare sigmoid: il modulo presuppone che i dati in ingresso siano già bilanciati e correttamente esposti<sup id="fnref15:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup><sup id="fnref7:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.</p>
 </div>
 <h3 id="passo-1-impostazione-del-grigio-medio">Passo 1: Impostazione del grigio medio<a class="headerlink" href="#passo-1-impostazione-del-grigio-medio" title="Permanent link">¶</a></h3>
-<p>Prima di toccare sigmoid, usa il modulo <code>exposure</code> per portare un’area neutra dell’immagine (es. una superficie grigia al 18%) al valore di luminanza corrispondente. Il metodo più affidabile è:</p>
-<ul>
-<li>Attiva lo strumento <code>area picker</code> (icona del rettangolo nel modulo <code>exposure</code>)</li>
-<li>Seleziona un’area rappresentativa del grigio medio (non troppo chiara né troppo scura)</li>
-<li>Clicca su “set middle gray” → darktable regolerà automaticamente <code>exposure</code> per portare quel punto a ~50% L (LCh) o 18% riflettanza<sup id="fnref8:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.</li>
-</ul>
+<p>La curva sigmoidale ruota attorno al grigio medio: prima di usare sigmoid, regola i mezzitoni a piacere con il modulo <code>exposure</code><sup id="fnref4:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>. Come per gli altri tone mapper, la maggior parte del lavoro va fatta con i moduli scene-referred, senza affidare tutto al display transform<sup id="fnref5:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
 <h3 id="passo-2-contrasto">Passo 2: Contrasto<a class="headerlink" href="#passo-2-contrasto" title="Permanent link">¶</a></h3>
-<p>Il parametro <strong>Contrast</strong> agisce sulla pendenza della regione lineare centrale della curva sigmoidale<sup id="fnref4:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>:</p>
+<p>Il parametro <strong>Contrast</strong> agisce sulla pendenza della regione lineare centrale della curva sigmoidale<sup id="fnref6:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>:</p>
 <ul>
-<li><strong>Default</strong>: <code>1.00</code></li>
-<li><strong>Range tipico</strong>: <code>0.70 – 2.00</code></li>
-<li><strong>Valore comune per paesaggi</strong>: <code>1.30 – 1.60</code></li>
-<li><strong>Valore comune per ritratti</strong>: <code>0.90 – 1.20</code> (evita transizioni troppo marcate sulla pelle)<sup id="fnref14:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup></li>
+<li><strong>Default</strong>: <code>1.50</code> (range dello slider <code>0.70 – 3.00</code>, valori ammessi <code>0.10 – 10.00</code>)</li>
+<li>Valori più alti: compressione più aggressiva, ombre più scure, serve meno esposizione per raggiungere il bianco; valori più bassi permettono di mostrare un range dinamico più ampio<sup id="fnref16:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</li>
 </ul>
 <div class="admonition warning">
-<p class="admonition-title">Contrasto &gt; 1.80 richiede attenzione</p>
-<p>Valori superiori a <code>1.80</code> possono causare posterizzazione nelle ombre e perdita di dettaglio nelle luci, specialmente se combinati con skew elevato<sup id="fnref15:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
+<p class="admonition-title">Attenzione al contrasto sulla pelle</p>
+<p>Nei ritratti un contrasto alto accentua le transizioni tonali sulla pelle: controlla sempre il risultato al 100%<sup id="fnref17:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
 </div>
 <h3 id="passo-3-skew">Passo 3: Skew<a class="headerlink" href="#passo-3-skew" title="Permanent link">¶</a></h3>
-<p>Il parametro <strong>Skew</strong> controlla l’asimmetria della curva: sposta il punto di massimo contrasto lungo l’asse delle esposizioni<sup id="fnref5:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup><sup id="fnref:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.</p>
+<p>Il parametro <strong>Skew</strong> controlla l’asimmetria della curva: sposta il punto di massimo contrasto lungo l’asse delle esposizioni<sup id="fnref7:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup><sup id="fnref:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.</p>
 <table>
 <thead>
 <tr>
@@ -4753,19 +4746,19 @@
 </tr>
 <tr>
 <td><code>+0.30</code></td>
-<td>Contrasto spostato verso le luci; ombre più morbide, luci più incisive</td>
+<td>Compressione inclinata verso le luci; ombre più piatte (<em>positive skew flattens shadows and compresses highlights</em>)</td>
 <td>Paesaggi con cieli brillanti o soggetti retroilluminati</td>
 </tr>
 <tr>
 <td><code>-0.25</code></td>
-<td>Contrasto spostato verso le ombre; luci più dolci, ombre più definite</td>
+<td>Ombre più scure e luci più spente (<em>negative skew creates darker shadows and duller highlights</em>)</td>
 <td>Ritratti in luce soffusa, interni con dettagli nelle ombre</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
-<p class="admonition-title">Skew &gt; +0.50 o &lt; -0.40 è sconsigliato per ritratti</p>
-<p>Valori estremi creano transizioni dure nella pelle e possono generare artefatti cromatici (es. viraggio giallo-arancio nei rossi saturi) quando <code>preserve hue</code> è disattivato<sup id="fnref16:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
+<p class="admonition-title">Skew nei ritratti</p>
+<p>Per immagini come i ritratti è meglio evitare valori di skew sopra zero, per non avere transizioni dure nei toni della pelle. È particolarmente importante quando <code>preserve hue</code> non è al 100%, perché lo skew influenza anche il percorso di tonalità della pelle<sup id="fnref18:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
 </div>
 <h2 id="parametri-principali">Parametri principali<a class="headerlink" href="#parametri-principali" title="Permanent link">¶</a></h2>
 <table>
@@ -4782,42 +4775,42 @@
 <td><strong>Contrast</strong></td>
 <td><code>0.10 – 10.00</code></td>
 <td><code>1.50</code></td>
-<td>Pendenza della curva nella regione centrale. Aumenta il contrasto globale senza spostare i punti di nero/bianco<sup id="fnref26:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
+<td>Pendenza della curva nella regione centrale. Aumenta il contrasto globale lasciando invariato il grigio medio<sup id="fnref28:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Skew</strong></td>
 <td><code>-1.00 – +1.00</code></td>
 <td><code>0.00</code></td>
-<td>Asimmetria della curva. Valori positivi accentuano le luci; valori negativi enfatizzano le ombre<sup id="fnref27:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
+<td>Asimmetria della curva. Valori positivi appiattiscono le ombre e comprimono le luci; valori negativi scuriscono le ombre e spengono le luci<sup id="fnref29:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Color processing</strong></td>
 <td><code>per channel</code>, <code>rgb ratio</code></td>
 <td><code>per channel</code></td>
-<td>Modalità di applicazione della curva: <code>per channel</code> agisce su RGB separatamente (più potente, ma può alterare l’Hue); <code>rgb ratio</code> mantiene i rapporti RGB (preserva meglio il colore, ma meno flessibile)<sup id="fnref28:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
+<td>Modalità di applicazione della curva: <code>per channel</code> agisce su RGB separatamente (più potente, ma può alterare l’Hue); <code>rgb ratio</code> mantiene i rapporti RGB (preserva meglio il colore, ma meno flessibile)<sup id="fnref30:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Preserve hue</strong> <em>(solo in <code>per channel</code>)</em></td>
 <td><code>0% – 100%</code></td>
 <td><code>100%</code></td>
-<td>Livello di conservazione della tonalità spettrale. <code>100%</code> ≈ comportamento di <code>rgb ratio</code>; <code>0%</code> = massima distorsione cromatica (utile per effetti “caldi” in tramonti)<sup id="fnref29:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
+<td>Livello di conservazione della tonalità spettrale. <code>100%</code> = identico alla modalità <code>rgb ratio</code>; <code>0%</code> = massima distorsione cromatica (utile per effetti “caldi” in tramonti)<sup id="fnref31:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Target black</strong></td>
 <td><code>0% – 15%</code></td>
 <td><code>0.0152%</code></td>
-<td>Valore minimo di output (nero). Di solito lasciato al default. Valori più alti producono un effetto “faded”<sup id="fnref30:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
+<td>Valore minimo di output (nero). Di solito lasciato al default. Valori più alti producono un effetto “faded” (meglio usare il <em>global offset</em> di color balance rgb)<sup id="fnref32:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Target white</strong></td>
 <td><code>20% – 1600%</code></td>
 <td><code>100%</code></td>
-<td>Valore massimo di output (bianco). <code>100%</code> = bianco puro. Valori di poco inferiori evitano clipping cromatico in luci intense<sup id="fnref31:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
+<td>Valore massimo di output (bianco). Di norma da lasciare invariato; serve a clippare il bianco a un’intensità di scena definita<sup id="fnref33:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="parametri-avanzati-primaries">Parametri avanzati: Primaries<a class="headerlink" href="#parametri-avanzati-primaries" title="Permanent link">¶</a></h2>
-<p>Espandendo la sezione <em>Primaries</em>, si accede a controlli specifici per la gestione cromatica <em>prima</em> della mappatura tonale — analoghi a quelli presenti in <code>filmic rgb</code> e <code>agx</code>, ma con finalità più tecniche<sup id="fnref6:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
+<p>Espandendo la sezione <em>Primaries</em>, si accede a controlli per la gestione cromatica <em>prima</em> della mappatura tonale. Valgono <strong>solo per la modalità <code>per channel</code></strong>. Non sono uno strumento di color grading creativo (a differenza del modulo <em>rgb primaries</em>, pur con interfaccia simile) ma un punto di partenza ragionevole: si consiglia il preset <em>smooth</em> come base<sup id="fnref8:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
 <table>
 <thead>
 <tr>
@@ -4830,82 +4823,81 @@
 <tbody>
 <tr>
 <td><strong>Red/Green/Blue attenuation</strong></td>
-<td>Riduce la purezza dei canali primari <em>prima</em> della curva sigmoidale. Evita clipping cromatico e posterizzazione in aree molto luminose (es. LED blu, luci al neon)<sup id="fnref32:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
-<td>Red: <code>10–30%</code>, Green: <code>0–10%</code>, Blue: <code>20–60%</code></td>
-<td><sup id="fnref33:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup></td>
-</tr>
-<tr>
-<td><strong>Red/Green/Blue rotation</strong></td>
-<td>Ruota leggermente la tonalità del canale prima della compressione. Utile per correggere dominanti residue o per affinare il look finale<sup id="fnref34:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
-<td><code>±0.5° – ±2.0°</code></td>
+<td>Riduce la purezza dei canali primari <em>prima</em> della curva sigmoidale. Fa degradare gradualmente ad acromatico anche gli ingressi più puri e luminosi, evitando posterizzazione e chiazze piatte (tipiche ad esempio dei LED blu)<sup id="fnref34:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
+<td>Preset <em>smooth</em>: 10% / 10% / 15%</td>
 <td><sup id="fnref35:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup></td>
 </tr>
 <tr>
-<td><strong>Recover purity</strong></td>
-<td>Ripristina parzialmente la purezza persa dall’attenuazione. <code>100%</code> = ripristino completo; <code>0%</code> = nessun ripristino (output garantito entro il gamut delle primaries scelte)<sup id="fnref36:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
-<td><code>40% – 80%</code></td>
+<td><strong>Red/Green/Blue rotation</strong></td>
+<td>Ruota le primarie su cui agiscono le curve per canale, influenzando i percorsi di tonalità verso il bianco nelle luci; di norma non servono grandi variazioni rispetto al preset <em>smooth</em><sup id="fnref36:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
+<td>Preset <em>smooth</em>: +2° / −1° / −3°</td>
 <td><sup id="fnref37:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup></td>
+</tr>
+<tr>
+<td><strong>Recover purity</strong></td>
+<td>Ripristina parzialmente la purezza persa dall’attenuazione. <code>100%</code> = tutte le attenuazioni ripristinate; <code>0%</code> = nessun ripristino (output garantito entro il gamut delle primarie base). Le rotazioni vengono sempre ripristinate, qualunque sia il valore<sup id="fnref38:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
+<td>Preset <em>smooth</em>: 0%</td>
+<td><sup id="fnref39:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition tip">
 <p class="admonition-title">Perché attenuare <em>prima</em> della curva?</p>
-<p>I colori puri e luminosi tendono a uscire dal gamut del display durante la compressione. Attenuandoli <em>prima</em>, li si porta in uno spazio sicuro dove sigmoid può gestirli senza clipping o rotazioni indesiderate dell’Hue<sup id="fnref17:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
+<p>I colori puri e luminosi tendono a uscire dal gamut del display durante la compressione. Attenuandoli <em>prima</em>, anche gli ingressi più puri e luminosi degradano gradualmente ad acromatico nelle luci, evitando posterizzazione e chiazze piatte<sup id="fnref19:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
 </div>
 <h2 id="gestione-del-colore-con-sigmoid">Gestione del colore con Sigmoid<a class="headerlink" href="#gestione-del-colore-con-sigmoid" title="Permanent link">¶</a></h2>
 <p>Sigmoid offre due approcci distinti alla conservazione cromatica, selezionabili tramite <code>Color processing</code>:</p>
 <h3 id="modalita-rgb-ratio">Modalità <code>rgb ratio</code><a class="headerlink" href="#modalita-rgb-ratio" title="Permanent link">¶</a></h3>
 <ul>
 <li>Applica la stessa curva sigmoidale a tutti e tre i canali RGB <em>in proporzione</em>, mantenendo costanti i rapporti tra R, G e B.</li>
-<li>Risultato: i colori spettrali (es. un rosso puro) rimangono sulla stessa linea cromatica fino al bianco — desaturazione prevedibile e coerente<sup id="fnref18:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</li>
+<li>Risultato: i colori spettrali (es. un rosso puro) rimangono sulla stessa linea cromatica fino al bianco — desaturazione prevedibile e coerente<sup id="fnref20:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</li>
 <li>Vantaggio: zero hue shift, ideale per immagini tecniche o con colori critici (es. prodotti, architettura).</li>
 <li>Svantaggio: minore flessibilità creativa; luci molto intense possono apparire “lavate”.</li>
 </ul>
 <h3 id="modalita-per-channel-preserve-hue">Modalità <code>per channel</code> + <code>preserve hue</code><a class="headerlink" href="#modalita-per-channel-preserve-hue" title="Permanent link">¶</a></h3>
 <ul>
 <li>Applica curve sigmoidali <em>indipendenti</em> a ciascun canale RGB.</li>
-<li>Con <code>preserve hue</code> a <code>100%</code>: simula <code>rgb ratio</code> ma con maggiore stabilità numerica.</li>
-<li>Con <code>preserve hue</code> a <code>0–50%</code>: introduce una distorsione controllata dell’Hue — i rossi diventano arancioni, i blu diventano ciano, i verdi diventano gialli<sup id="fnref19:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.  </li>
+<li>Con <code>preserve hue</code> a <code>100%</code>: la tonalità spettrale è preservata (identico alla modalità <code>rgb ratio</code>).</li>
+<li>Con <code>preserve hue</code> a <code>0–50%</code>: introduce una distorsione dell’Hue: i colori intermedi convergono verso i secondari più vicini (tramonti e fuochi gialli, luci blu tendenti al magenta, cieli ciano), in misura maggiore per pixel più luminosi e saturi<sup id="fnref21:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.  </li>
 <li>Uso tipico: effetti “cinematografici”, tramonti caldi, luci notturne con dominanti artistiche<sup id="fnref2:sigmoid-fr"><a class="footnote-ref" href="#fn:sigmoid-fr">4</a></sup>.</li>
 </ul>
 <h2 id="consigli-operativi">Consigli operativi<a class="headerlink" href="#consigli-operativi" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>Non usare sigmoid insieme ad altri display transforms</strong>: disattiva <code>filmic rgb</code> o <code>base curve</code> prima di abilitare sigmoid<sup id="fnref20:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</li>
-<li><strong>Per immagini con alta frequenza cromatica (es. LED, vetrine)</strong>: usa <code>per channel</code> + <code>red/blue attenuation</code> (20–40%) + <code>recover purity</code> (50–70%) per evitare banding e posterizzazione<sup id="fnref21:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</li>
-<li><strong>Per ritratti</strong>: preferisci <code>skew = -0.10</code> a <code>-0.25</code> e <code>contrast = 0.95–1.15</code>. Evita <code>skew &gt; +0.15</code> per non accentuare pori o venature<sup id="fnref22:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</li>
-<li><strong>Per paesaggi con cieli intensi</strong>: usa <code>skew = +0.25–+0.40</code> e un <code>target white</code> leggermente sotto il <code>100%</code> (circa <code>97–99%</code>) per preservare dettagli senza clipping<sup id="fnref3:sigmoid-fr"><a class="footnote-ref" href="#fn:sigmoid-fr">4</a></sup>.</li>
-<li><strong>Calibrazione monitor</strong>: sigmoid è sensibile alla gamma del display. Assicurati di usare un profilo ICC corretto e una gamma di riferimento 2.2<sup id="fnref23:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</li>
+<li><strong>Un solo tone mapper</strong>: di norma si abilita un solo tone mapper per immagine; disattiva <code>filmic rgb</code>, AgX o <code>base curve</code> prima di abilitare sigmoid<sup id="fnref22:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</li>
+<li><strong>Per immagini con alta frequenza cromatica (es. LED, vetrine)</strong>: usa <code>per channel</code> con attenuazione delle primarie (ad esempio del blu) per evitare posterizzazione e chiazze piatte, regolando <code>recover purity</code> a vista<sup id="fnref23:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</li>
+<li><strong>Per ritratti</strong>: evita valori di <code>skew</code> sopra zero, per non avere transizioni dure nei toni della pelle<sup id="fnref24:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</li>
+<li><strong>Per paesaggi con cieli intensi</strong>: <code>skew</code> positivo comprime le luci e appiattisce le ombre; <code>target white</code> di norma va lasciato invariato<sup id="fnref25:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</li>
 </ul>
 <h3 id="esempio-calibrazione-del-grigio-medio-con-area-picker">Esempio: Calibrazione del grigio medio con area picker<a class="headerlink" href="#esempio-calibrazione-del-grigio-medio-con-area-picker" title="Permanent link">¶</a></h3>
 <p><em>Da <a href="https://www.youtube.com/watch?v=LQHFOLAN028">Filmic and Sigmoid (Part 3)</a> (00:52)</em><br>
 1. Apri un’immagine con una superficie neutra ben illuminata (es. carta grigia 18%).<br>
 2. Nel modulo <code>exposure</code>, clicca sull’icona del rettangolo (<code>area picker</code>).<br>
-3. Disegna un rettangolo di ~100×100 pixel su un’area omogenea e neutra.<br>
-4. Clicca su <strong>“set middle gray”</strong>: darktable imposta automaticamente <code>exposure</code> per portare la media LCh a <code>L ≈ 49.5–50.5</code><sup id="fnref2:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.<br>
-5. Verifica con il <code>color picker</code> in modalità LCh: il valore <code>L</code> dovrebbe essere compreso tra <code>49.0</code> e <code>51.0</code><sup id="fnref3:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.</p>
+3. Disegna un rettangolo su un’area omogenea e neutra.<br>
+4. Clicca su <strong>“set middle gray”</strong>: darktable imposta automaticamente <code>exposure</code> per portare la media dell’area sul grigio medio (procedura mostrata nel video)<sup id="fnref2:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.<br>
+5. Verifica con il <code>color picker</code> che il valore di luminosità sia quello atteso<sup id="fnref3:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.</p>
 <h3 id="esempio-correzione-di-luci-led-con-attenuazione-primaria">Esempio: Correzione di luci LED con attenuazione primaria<a class="headerlink" href="#esempio-correzione-di-luci-led-con-attenuazione-primaria" title="Permanent link">¶</a></h3>
 <p><em>Da <a href="https://www.youtube.com/watch?v=4KV9Ic-mPj0">Filmic &amp; Sigmoid Part 4</a> (13:15)</em><br>
 1. Attiva la sezione <em>Primaries</em> in sigmoid e seleziona <code>per channel</code>.<br>
-2. Imposta <code>blue attenuation = 42%</code>, <code>red attenuation = 27%</code>, <code>green attenuation = 5%</code>.<br>
-3. Regola <code>recover purity = 63%</code> per bilanciare saturazione e gamut.<br>
-4. Usa <code>blue rotation = +0.8°</code> per compensare un leggero viraggio ciano nelle luci al neon<sup id="fnref2:filmic-sigmoid-p4"><a class="footnote-ref" href="#fn:filmic-sigmoid-p4">3</a></sup>.<br>
+2. Imposta <code>blue attenuation</code>, <code>red attenuation</code> e <code>green attenuation</code> a vista (i valori puntuali del video non sono verificabili nel manuale).<br>
+3. Regola <code>recover purity</code> per bilanciare saturazione e gamut.<br>
+4. Usa <code>blue rotation</code> per compensare un leggero viraggio nelle luci al neon<sup id="fnref2:filmic-sigmoid-p4"><a class="footnote-ref" href="#fn:filmic-sigmoid-p4">3</a></sup>.<br>
 5. Conferma con l’istogramma RGB: i picchi nei canali primari devono essere smorzati, senza tagli netti a destra<sup id="fnref3:filmic-sigmoid-p4"><a class="footnote-ref" href="#fn:filmic-sigmoid-p4">3</a></sup>.</p>
 <h3 id="esempio-workflow-per-ritratto-in-luce-soffusa">Esempio: Workflow per ritratto in luce soffusa<a class="headerlink" href="#esempio-workflow-per-ritratto-in-luce-soffusa" title="Permanent link">¶</a></h3>
 <p><em>Da <a href="https://www.youtube.com/watch?v=LQHFOLAN028">Filmic and Sigmoid (Part 3)</a> (10:45)</em><br>
-1. Usa <code>exposure</code> per impostare il grigio medio della pelle a <code>L = 52.3</code> (leggermente chiaro per un look “luminoso”).<br>
-2. Imposta <code>sigmoid → Contrast = 0.98</code>, <code>Skew = -0.18</code> per preservare i dettagli nelle ombre del viso.<br>
-3. Seleziona <code>Color processing = per channel</code> e <code>Preserve hue = 92%</code> per minimizzare shift cromatici.<br>
-4. Nella sezione <em>Primaries</em>, imposta <code>red attenuation = 18%</code>, <code>blue attenuation = 31%</code>, <code>recover purity = 58%</code> per gestire luci da finestra bluastre<sup id="fnref4:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.<br>
-5. Verifica con il <code>color picker</code>: la tonalità della pelle (H in HSL) deve rimanere stabile tra <code>25°</code> e <code>32°</code> anche nelle zone più illuminate<sup id="fnref5:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.</p>
+1. Usa <code>exposure</code> per impostare il grigio medio della pelle (leggermente chiaro per un look “luminoso”).<br>
+2. In sigmoid imposta un <code>Contrast</code> moderato e uno <code>Skew</code> non positivo per evitare transizioni dure sulla pelle.<br>
+3. Seleziona <code>Color processing = per channel</code> e un <code>Preserve hue</code> alto per minimizzare shift cromatici.<br>
+4. Nella sezione <em>Primaries</em>, regola le attenuazioni e <code>recover purity</code> per gestire luci da finestra bluastre<sup id="fnref4:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.<br>
+5. Verifica con il <code>color picker</code> che la tonalità della pelle resti stabile anche nelle zone più illuminate<sup id="fnref5:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.</p>
 <h2 id="domande-frequenti">Domande frequenti<a class="headerlink" href="#domande-frequenti" title="Permanent link">¶</a></h2>
 <h3 id="problema-sigmoid-produce-banding-su-cieli-uniformi">Problema: Sigmoid produce banding su cieli uniformi<a class="headerlink" href="#problema-sigmoid-produce-banding-su-cieli-uniformi" title="Permanent link">¶</a></h3>
-<p>Questo fenomeno è tipico quando <code>Contrast &gt; 1.70</code> e <code>Skew &gt; +0.35</code> sono combinati senza attenuazione. La soluzione è ridurre la pendenza centrale (<code>Contrast ≤ 1.45</code>) e applicare <code>blue attenuation = 35–45%</code> prima della curva, seguita da <code>recover purity = 50–60%</code><sup id="fnref7:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
+<p>Il manuale non documenta un banding specifico di sigmoid, ma segnala che senza attenuazione delle primarie i colori molto puri e luminosi possono dare posterizzazione e chiazze piatte. Prova ad attivare la sezione <em>primaries</em> (in modalità <code>per channel</code>, partendo dal preset <em>smooth</em>) e riduci il contrasto se la compressione è troppo aggressiva<sup id="fnref9:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
 <h3 id="problema-le-alte-luci-appaiono-lavate-in-modalita-rgb-ratio">Problema: Le alte luci appaiono “lavate” in modalità <code>rgb ratio</code><a class="headerlink" href="#problema-le-alte-luci-appaiono-lavate-in-modalita-rgb-ratio" title="Permanent link">¶</a></h3>
-<p>In <code>rgb ratio</code>, la desaturazione è forzata lungo linee spettrali, il che può causare una perdita percettiva di “brillantezza”. Per recuperare vivacità, valuta la modalità <code>per channel</code> oppure aggiungi un po' di contrasto locale (<code>local contrast</code>) con una maschera parametrica sulle luci<sup id="fnref8:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
-<h3 id="problema-preserve-hue-100-non-impedisce-shift-nei-rossi-saturi">Problema: <code>Preserve hue = 100%</code> non impedisce shift nei rossi saturi<a class="headerlink" href="#problema-preserve-hue-100-non-impedisce-shift-nei-rossi-saturi" title="Permanent link">¶</a></h3>
-<p>Ciò accade perché <code>preserve hue</code> opera solo in spazio RGB e non compensa le interazioni cromatiche non lineari alle alte luminanze. La soluzione è attivare <code>red attenuation = 25%</code> + <code>red rotation = -0.6°</code> nella sezione <em>Primaries</em> per stabilizzare la traiettoria cromatica<sup id="fnref9:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
+<p>In <code>rgb ratio</code>, la desaturazione è forzata lungo linee spettrali, il che può causare una perdita percettiva di “brillantezza”. Per recuperare vivacità, valuta la modalità <code>per channel</code> oppure aggiungi un po' di contrasto locale (<code>local contrast</code>) con una maschera parametrica sulle luci<sup id="fnref10:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
+<h3 id="problema-voglio-cambiare-il-percorso-dei-colori-saturi-verso-il-bianco">Problema: Voglio cambiare il percorso dei colori saturi verso il bianco<a class="headerlink" href="#problema-voglio-cambiare-il-percorso-dei-colori-saturi-verso-il-bianco" title="Permanent link">¶</a></h3>
+<p>Con <code>preserve hue = 100%</code> la tonalità spettrale è preservata (identico a <code>rgb ratio</code>) e i colori luminosi si desaturano lungo linee spettrali. Per modificare il percorso di tonalità verso il bianco, abbassa <code>preserve hue</code> oppure regola attenuazione e rotazione delle primarie (solo in modalità <code>per channel</code>)<sup id="fnref11:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
 <h2 id="preset-integrati">Preset integrati<a class="headerlink" href="#preset-integrati" title="Permanent link">¶</a></h2>
-<p>darktable 5.4 include preset preconfigurati per sigmoid, accessibili dal menu a tendina in alto a destra del modulo. I preset sono progettati per workflow specifici e funzionano indipendentemente dalla scelta di <code>Color processing</code><sup id="fnref10:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
+<p>darktable 5.4 include preset preconfigurati per sigmoid, accessibili dal menu a tendina in alto a destra del modulo. I preset sono progettati per workflow specifici e funzionano indipendentemente dalla scelta di <code>Color processing</code><sup id="fnref12:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
 <table>
 <thead>
 <tr>
@@ -4918,7 +4910,7 @@
 <tr>
 <td><strong>smooth</strong></td>
 <td>Base per la maggior parte delle immagini (ritratti, paesaggi neutri)</td>
-<td><code>Contrast = 1.50</code>, <code>Skew = -0.20</code>, primarie Rec2020 con attenuazione R/G/B <code>10% / 10% / 15%</code> e rotazione <code>+2° / -1° / -3°</code><sup id="fnref38:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
+<td><code>Contrast = 1.50</code>, <code>Skew = -0.20</code>, <code>preserve hue = 0%</code>, primarie Rec2020 con attenuazione R/G/B <code>10% / 10% / 15%</code> e rotazione <code>+2° / -1° / -3°</code><sup id="fnref40:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>neutral gray</strong></td>
@@ -4939,7 +4931,7 @@
 </table>
 <div class="admonition info">
 <p class="admonition-title">Come applicare un preset</p>
-<p>Clicca sull'icona a forma di freccia verso il basso (▼) nell’angolo in alto a destra del modulo <code>sigmoid</code>. Seleziona il preset desiderato: i parametri verranno caricati immediatamente e applicati in tempo reale<sup id="fnref24:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
+<p>Clicca sull'icona a forma di freccia verso il basso (▼) nell’angolo in alto a destra del modulo <code>sigmoid</code>. Seleziona il preset desiderato: i parametri verranno caricati immediatamente e applicati in tempo reale<sup id="fnref26:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
 </div>
 <h2 id="riferimenti-visuali">Riferimenti visuali<a class="headerlink" href="#riferimenti-visuali" title="Permanent link">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/ui-sigmoid.png" data-desc-position="bottom"><img alt="Interfaccia del modulo sigmoid (Sigmoideo) in darktable" src="../../images/ui-sigmoid.png"></a>
@@ -4949,7 +4941,7 @@
 <li>
 <p>📘 <strong>Manuale ufficiale darktable — Sigmoid</strong><br>
 <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/">https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/</a><br>
-  Documentazione tecnica completa, con descrizioni precise dei parametri e note sulla pipeline<sup id="fnref25:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
+  Documentazione tecnica completa, con descrizioni precise dei parametri e note sulla pipeline<sup id="fnref27:sigmoid-manual"><a class="footnote-ref" href="#fn:sigmoid-manual">1</a></sup>.</p>
 </li>
 <li>
 <p>▶️ <strong>Filmic &amp; Sigmoid Part 4 — Video tutorial (A Dabble in Photography)</strong><br>
@@ -4959,12 +4951,12 @@
 <li>
 <p>▶️ <strong>Filmic and Sigmoid (Part 3) — Video tutorial (A Dabble in Photography)</strong><br>
 <a href="https://www.youtube.com/watch?v=LQHFOLAN028">https://www.youtube.com/watch?v=LQHFOLAN028</a><br>
-  Spiegazione teorica di <code>contrast</code> e <code>skew</code>, con dimostrazioni pratiche su ritratti e paesaggi<sup id="fnref9:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.</p>
+  Spiegazione teorica di <code>contrast</code> e <code>skew</code>, con dimostrazioni pratiche su ritratti e paesaggi<sup id="fnref8:filmic-sigmoid-p3"><a class="footnote-ref" href="#fn:filmic-sigmoid-p3">2</a></sup>.</p>
 </li>
 <li>
 <p>🌐 <strong>Comparaison du traitement avec filmique et sigmoid — darktable.fr</strong><br>
 <a href="https://darktable.fr/posts/2023/01/comparaison-filmique-v5-sigmoid/">https://darktable.fr/posts/2023/01/comparaison-filmique-v5-sigmoid/</a><br>
-  Analisi comparativa in francese, con esempi su 4 immagini RAW diverse<sup id="fnref4:sigmoid-fr"><a class="footnote-ref" href="#fn:sigmoid-fr">4</a></sup>.</p>
+  Analisi comparativa in francese, con esempi su 4 immagini RAW diverse<sup id="fnref3:sigmoid-fr"><a class="footnote-ref" href="#fn:sigmoid-fr">4</a></sup>.</p>
 </li>
 </ul>
 <h2 id="fonti">Fonti<a class="headerlink" href="#fonti" title="Permanent link">¶</a></h2>
@@ -4972,16 +4964,16 @@
 <hr>
 <ol>
 <li id="fn:sigmoid-manual">
-<p>darktable user manual - sigmoid, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/&nbsp;<a class="footnote-backref" href="#fnref:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref16:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref17:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref18:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref19:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref20:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref21:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref22:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref23:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref24:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref25:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref26:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref27:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref28:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref29:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref30:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref31:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref32:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref33:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref34:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref35:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref36:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref37:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref38:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a></p>
+<p>darktable user manual - sigmoid, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/&nbsp;<a class="footnote-backref" href="#fnref:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref16:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref17:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref18:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref19:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref20:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref21:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref22:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref23:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref24:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref25:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref26:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref27:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref28:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref29:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref30:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref31:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref32:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref33:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref34:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref35:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref36:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref37:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref38:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref39:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref40:sigmoid-manual" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:filmic-sigmoid-p3">
-<p>[ENG] Filmic and Sigmoid (Part 3), https://www.youtube.com/watch?v=LQHFOLAN028&nbsp;<a class="footnote-backref" href="#fnref:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref7:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref8:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref9:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a></p>
+<p>[ENG] Filmic and Sigmoid (Part 3), https://www.youtube.com/watch?v=LQHFOLAN028&nbsp;<a class="footnote-backref" href="#fnref:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref7:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref8:filmic-sigmoid-p3" title="Jump back to footnote 2 in the text">↩</a></p>
 </li>
 <li id="fn:filmic-sigmoid-p4">
 <p>[ENG] Filmic &amp; Sigmoid Part 4, https://www.youtube.com/watch?v=4KV9Ic-mPj0&nbsp;<a class="footnote-backref" href="#fnref:filmic-sigmoid-p4" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:filmic-sigmoid-p4" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref3:filmic-sigmoid-p4" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref4:filmic-sigmoid-p4" title="Jump back to footnote 3 in the text">↩</a></p>
 </li>
 <li id="fn:sigmoid-fr">
-<p>[EN] Comparaison du traitement avec filmique V5 et sigmoid, https://darktable.fr/posts/2023/01/comparaison-filmique-v5-sigmoid/&nbsp;<a class="footnote-backref" href="#fnref:sigmoid-fr" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:sigmoid-fr" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref3:sigmoid-fr" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref4:sigmoid-fr" title="Jump back to footnote 4 in the text">↩</a></p>
+<p>[EN] Comparaison du traitement avec filmique V5 et sigmoid, https://darktable.fr/posts/2023/01/comparaison-filmique-v5-sigmoid/&nbsp;<a class="footnote-backref" href="#fnref:sigmoid-fr" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:sigmoid-fr" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref3:sigmoid-fr" title="Jump back to footnote 4 in the text">↩</a></p>
 </li>
 </ol>
 </div>
@@ -5005,7 +4997,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

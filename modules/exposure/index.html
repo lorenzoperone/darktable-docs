@@ -4692,12 +4692,6 @@
 <td>Off</td>
 <td>Rimuove automaticamente la compensazione espositiva registrata nei metadati EXIF (es. se la fotocamera era impostata su +0.7 EV). Utile per uniformare serie di immagini scattate con diverse impostazioni di esposizione manuale<sup id="fnref14:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</td>
 </tr>
-<tr>
-<td><strong>Clipping threshold</strong></td>
-<td>0.001% ... 10.0%</td>
-<td>0.010%</td>
-<td>Soglia di rilevamento del clipping per i canali RGB. Determina quali pixel vengono considerati «clippati» durante le operazioni automatiche (es. auto-exposure). Valori più bassi sono più sensibili al clipping<sup id="fnref15:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</td>
-</tr>
 </tbody>
 </table>
 <h3 id="area-exposure-mapping-nuovo-in-darktable-40">Area exposure mapping (nuovo in darktable 4.0+)<a class="headerlink" href="#area-exposure-mapping-nuovo-in-darktable-40" title="Permanent link">¶</a></h3>
@@ -4717,17 +4711,17 @@
 <tr>
 <td><strong>Area mode</strong></td>
 <td>Measure / Correction</td>
-<td>In <em>Measure</em>, si seleziona un’area (es. grigio medio, carta da parati, logo) e si registra la sua luminosità L* (CIE Lab). In <em>Correction</em>, si applica la stessa misura a un’altra immagine per calcolare automaticamente l’esposizione necessaria<sup id="fnref16:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</td>
+<td>In <em>Measure</em>, si seleziona un’area (es. grigio medio, carta da parati, logo) e si registra la sua luminosità L* (CIE Lab). In <em>Correction</em>, si applica la stessa misura a un’altra immagine per calcolare automaticamente l’esposizione necessaria<sup id="fnref15:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Lightness (L*)</strong></td>
 <td>0.0 ... 100.0 %</td>
-<td>Valore di luminosità CIE Lab misurato nell’area selezionata. Il valore predefinito è 50.0% (grigio medio)<sup id="fnref17:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</td>
+<td>Valore di luminosità CIE Lab misurato nell’area selezionata. Il valore predefinito è 50.0% (grigio medio)<sup id="fnref16:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Target lightness</strong></td>
 <td>0.0 ... 100.0 %</td>
-<td>Luminosità obiettivo per l’area. darktable calcola l’esposizione richiesta per far sì che l’area raggiunga questo valore<sup id="fnref18:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</td>
+<td>Luminosità obiettivo per l’area. darktable calcola l’esposizione richiesta per far sì che l’area raggiunga questo valore<sup id="fnref17:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</td>
 </tr>
 </tbody>
 </table>
@@ -4843,7 +4837,7 @@ Per preparare un ritratto destinato alla stampa su carta FSC-certificata con rif
 <hr>
 <ol>
 <li id="fn:manual">
-<p><em>darktable User Manual -- Exposure</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/exposure/">docs.darktable.org</a> | <code>processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-exposure.md</code>&nbsp;<a class="footnote-backref" href="#fnref:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref16:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref17:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref18:manual" title="Jump back to footnote 1 in the text">↩</a></p>
+<p><em>darktable User Manual -- Exposure</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/exposure/">docs.darktable.org</a> | <code>processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-exposure.md</code>&nbsp;<a class="footnote-backref" href="#fnref:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref16:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref17:manual" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:firststeps">
 <p><em><a href="https://www.youtube.com/watch?v=P4cL61ZHqFw">darktable first steps ep01</a></em> — A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:firststeps" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:firststeps" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:firststeps" title="Jump back to footnote 2 in the text">↩</a></p>
@@ -4900,7 +4894,7 @@ Per preparare un ritratto destinato alla stampa su carta FSC-certificata con rif
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

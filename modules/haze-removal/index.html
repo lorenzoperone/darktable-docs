@@ -4356,11 +4356,11 @@
 <p>Il funzionamento si basa su una stima locale della quantità di nebbia presente. Il modulo rimuove la luce diffusa di fondo in base alla sua forza locale e recupera la luce originale degli oggetti nella scena.<sup id="fnref2:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></p>
 <div class="admonition info">
 <p class="admonition-title">Non è un sostituto del contrasto</p>
-<p>Sebbene questo modulo aumenti il contrasto, non è destinato a questo scopo e potrebbe fallire o produrre risultati innaturali su immagini che non contengono nebbia reale. Per aumentare il contrasto su immagini non nebbiose, si consiglia di utilizzare i moduli <strong>local contrast</strong>, <strong>diffuse or sharpen</strong> o la tab <strong>4-ways</strong> nel modulo <strong>color balance rgb</strong>.<sup id="fnref6:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></p>
+<p>Sebbene questo modulo aumenti il contrasto, non è destinato a questo scopo e fallisce su molte immagini che non contengono nebbia reale. Per aumentare il contrasto su immagini non nebbiose, si consiglia di utilizzare i moduli <strong>local contrast</strong>, <strong>diffuse or sharpen</strong> o la tab <strong>4-ways</strong> nel modulo <strong>color balance rgb</strong>.<sup id="fnref6:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></p>
 </div>
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
-<p>Il modulo agisce analizzando l'immagine regione per regione per stimare la componente di nebbia. Una volta stimata, procede rimuovendo la luce diffusa atmosferica e recuperando i dettagli e i colori originali degli oggetti che erano stati oscurati o desaturati dalla foschia.<sup id="fnref3:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></p>
-<p>Questo approccio è particolarmente utile per i paesaggi con distanze significative, dove la nebbia tende a desaturare e schiarire i dettagli in profondità, o per recuperare vivacità in scene con contrasto intrinsecamente basso.<sup id="fnref4:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></p>
+<p>Il modulo agisce analizzando l'immagine regione per regione per stimare la componente di nebbia. Una volta stimata, procede rimuovendo la luce diffusa atmosferica e recuperando la luce originale degli oggetti (la foschia assorbe la luce degli oggetti ma è anche una sorgente di luce diffusa di fondo).<sup id="fnref3:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></p>
+<p>Il modulo serve a ridurre polvere e foschia atmosferica e, più in generale, può dare una spinta di colore specificamente nelle regioni a basso contrasto dell'immagine.<sup id="fnref4:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></p>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
 <p>L'utilizzo di <strong>haze removal</strong> dovrebbe essere mirato a situazioni specifiche, evitando il suo impiego come strumento generico di contrasto.<sup id="fnref5:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></p>
 <ol>
@@ -4372,13 +4372,13 @@
 <p>Il primo parametro da regolare è <strong>strength</strong>.</p>
 <ul>
 <li>Aumentalo gradualmente finché non vedi una riduzione della nebbia.</li>
-<li>Evita di portarlo al massimo (unity) a meno che non sia strettamente necessario, poiché massimizzare la rimozione della nebbia aumenta la probabilità di artefatti.<sup id="fnref8:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></li>
+<li>Evita di portare entrambi i controlli (strength e distance) al massimo (unity) a meno che non sia strettamente necessario: la rimozione massima della nebbia è probabilmente fonte di alcuni artefatti.<sup id="fnref8:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></li>
 <li>Valori tipici efficaci si trovano "sotto unity" (below unity), ovvero non al massimo della potenza disponibile.<sup id="fnref9:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></li>
 </ul>
 <h3 id="passo-2-gestione-della-distanza">Passo 2: Gestione della Distanza<a class="headerlink" href="#passo-2-gestione-della-distanza" title="Permanent link">¶</a></h3>
-<p>Il parametro <strong>distance</strong> permette di controllare la profondità dell'effetto.</p>
+<p>Il parametro <strong>distance</strong> limita la distanza fino a cui la nebbia viene rimossa.</p>
 <ul>
-<li>Usa valori bassi se vuoi limitare la rimozione della nebbia solo al primo piano (foreground), lasciando lo sfondo naturale o atmosferico.</li>
+<li>Usa valori bassi se vuoi limitare la rimozione della nebbia solo al primo piano (foreground).</li>
 <li>Aumenta il valore se desideri rimuovere la nebbia dall'intera immagine (il valore "unity" applica l'effetto ovunque).<sup id="fnref10:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></li>
 </ul>
 <div class="admonition warning">
@@ -4397,21 +4397,21 @@
 <tbody>
 <tr>
 <td><strong>strength</strong></td>
-<td>Valori negativi a Unity</td>
-<td>Controlla la quantità di rimozione della nebbia. Al valore "unity", il modulo rimuove il 100% della nebbia rilevata. Valori negativi aumentano la nebbia nell'immagine.<sup id="fnref15:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></td>
+<td>da −1 a +1 (unity = 1); default 0.2</td>
+<td>Controlla la quantità di rimozione della nebbia. Al valore "unity", il modulo rimuove il 100% della nebbia rilevata fino alla distanza specificata. Valori negativi aumentano la nebbia nell'immagine.<sup id="fnref15:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>distance</strong></td>
-<td>Valori bassi a Unity</td>
+<td>da 0 a 1 (unity = 1); default 0.2</td>
 <td>Limita la distanza fino a cui la nebbia viene rimossa. Valori piccoli limitano l'effetto al primo piano. Il valore "unity" applica la rimozione a tutta l'immagine. Non ha effetto se la strength è negativa.<sup id="fnref16:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></td>
 </tr>
 </tbody>
 </table>
 <h2 id="consigli">Consigli<a class="headerlink" href="#consigli" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>Evita il massimo</strong>: Impostare entrambi i controlli (<strong>strength</strong> e <strong>distance</strong>) al valore "unity" massimizza la rimozione della nebbia, ma è molto probabile che produca artefatti visivi nell'immagine.<sup id="fnref12:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></li>
+<li><strong>Evita il massimo</strong>: Impostare entrambi i controlli (<strong>strength</strong> e <strong>distance</strong>) al valore "unity" massimizza la rimozione della nebbia, ma è probabile che produca alcuni artefatti.<sup id="fnref12:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></li>
 <li><strong>Sottigliezza</strong>: I valori ottimali sono tipicamente inferiori all'unità (below unity) e dipendono dall'immagine specifica, oltre che dalle preferenze estetiche personali. Una rimozione eccessiva può rendere l'immagine piatta e innaturale.<sup id="fnref13:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></li>
-<li><strong>Non usarlo per il contrasto</strong>: Se la tua immagine non ha nebbia, non usare questo modulo per "tirare su" i colori. Rischi di introdurre alonature o colori falsi. Usa invece <strong>local contrast</strong> per la definizione o <strong>color balance rgb</strong> per la saturazione e il contrasto tonale.<sup id="fnref14:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></li>
+<li><strong>Non usarlo per il contrasto</strong>: Se la tua immagine non ha nebbia, non usare questo modulo per "tirare su" i colori. Il modulo fallisce su molte immagini senza nebbia reale. Per aumentare il contrasto usa invece <strong>local contrast</strong>, <strong>diffuse or sharpen</strong> o la tab 4-ways di <strong>color balance rgb</strong> (riducendo le ombre e alzando la luminanza).<sup id="fnref14:manual-haze"><a class="footnote-ref" href="#fn:manual-haze">1</a></sup></li>
 </ul>
 <h2 id="risorse-aggiuntive">Risorse aggiuntive<a class="headerlink" href="#risorse-aggiuntive" title="Permanent link">¶</a></h2>
 <p>Per un approfondimento sul flusso di lavoro scene-referred e sui moduli consigliati per la gestione del contrasto e del colore (alternativi a haze removal), consulta la documentazione ufficiale sul processo di sviluppo.<sup id="fnref:manual-process"><a class="footnote-ref" href="#fn:manual-process">2</a></sup></p>
@@ -4447,7 +4447,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

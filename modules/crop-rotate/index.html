@@ -4640,7 +4640,7 @@
 
 
 <h1 id="ritaglio-crop">Ritaglio (crop)<a class="headerlink" href="#ritaglio-crop" title="Permanent link">¶</a></h1>
-<p>Il modulo <strong>crop</strong> è il modulo dedicato al ritaglio geometrico in darktable 5.4+, progettato per sostituire definitivamente il modulo obsoleto <em>crop and rotate</em> a partire dalla versione 3.8<sup id="fnref:crop-rotate-deprecated"><a class="footnote-ref" href="#fn:crop-rotate-deprecated">2</a></sup>. È posizionato <em>dopo</em> i moduli di correzione geometrica (<em>rotate and perspective</em>) e <em>prima</em> di quelli di ritocco (<em>retouch</em>), garantendo che l’intera immagine originale rimanga disponibile per la creazione di sorgenti (<em>source spots</em>) nel modulo <em>retouch</em><sup id="fnref:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup><sup id="fnref:pipeline-order"><a class="footnote-ref" href="#fn:pipeline-order">7</a></sup>.</p>
+<p>Il modulo <strong>crop</strong> è il modulo dedicato al ritaglio geometrico in darktable 5.4+, progettato per sostituire definitivamente il modulo obsoleto <em>crop and rotate</em> a partire dalla versione 3.8<sup id="fnref:crop-rotate-deprecated"><a class="footnote-ref" href="#fn:crop-rotate-deprecated">2</a></sup>. È posizionato nella pixelpipe <em>dopo</em> il modulo <em>retouch</em> (e più avanti del vecchio <em>crop and rotate</em>), garantendo che l’intera immagine originale rimanga disponibile per la creazione di sorgenti (<em>source spots</em>) nel modulo <em>retouch</em><sup id="fnref:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup><sup id="fnref:pipeline-order"><a class="footnote-ref" href="#fn:pipeline-order">7</a></sup>.</p>
 <div class="admonition info">
 <p class="admonition-title">Posizione strategica nella pipeline</p>
 <p>Il modulo <code>crop</code> è collocato nella fase finale della pipeline tecnica, subito prima dei moduli creativi (es. <code>color balance rgb</code>, <code>AGX</code>). Questo ordine permette di eseguire ritagli artistici <em>dopo</em> aver corretto rotazione, prospettiva e orientamento, preservando la massima flessibilità per interventi locali successivi<sup id="fnref12:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup><sup id="fnref2:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">5</a></sup>.</p>
@@ -4654,11 +4654,11 @@
 <p>Il modulo fornisce due modalità di controllo:
 - <strong>Interattiva</strong>: trascinamento diretto dei maniglioni sullo schermo
 - <strong>Numerica</strong>: impostazione precisa tramite slider <em>Margins</em> o input testuale del rapporto d’aspetto<sup id="fnref2:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup></p>
-<p>A differenza del vecchio <code>crop and rotate</code>, non offre controlli per l’angolo né per la prospettiva: tentativi di utilizzo per tali scopi genereranno risultati imprecisi o artefatti di interpolazione<sup id="fnref2:crop-rotate-deprecated"><a class="footnote-ref" href="#fn:crop-rotate-deprecated">2</a></sup>.</p>
+<p>A differenza del vecchio <code>crop and rotate</code>, non offre controlli per l’angolo né per la prospettiva: per queste operazioni usa i moduli <em>rotate and perspective</em> e <em>orientation</em><sup id="fnref2:crop-rotate-deprecated"><a class="footnote-ref" href="#fn:crop-rotate-deprecated">2</a></sup>.</p>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
 <p>Il flusso di lavoro ottimale per il ritaglio in darktable segue una sequenza rigorosa di tre passaggi, rispettando l’ordine della pipeline<sup id="fnref:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">5</a></sup><sup id="fnref:dt38-what-new"><a class="footnote-ref" href="#fn:dt38-what-new">3</a></sup>:</p>
 <pre class="mermaid"><code>flowchart TD
-    A["1. Ruota e prospettiva&lt;br/&gt;(angolo e prospettiva)"] --&gt; B["2. Orientamento&lt;br/&gt;(flip H/V)"] --&gt; C["3. Ritaglia e ruota&lt;br/&gt;(ritaglio artistico)"]</code></pre>
+    A["1. Ruota e prospettiva&lt;br/&gt;(angolo e prospettiva)"] --&gt; B["2. Orientamento&lt;br/&gt;(flip H/V)"] --&gt; C["3. Crop&lt;br/&gt;(ritaglio artistico)"]</code></pre>
 <div class="admonition tip">
 <p class="admonition-title">Regola d’oro: ritaglia sempre per ultimo</p>
 <p>Applica sempre <code>crop</code> <em>dopo</em> aver completato tutte le correzioni geometriche e tecniche. Ritagliare prima comporta la perdita di dati necessari per operazioni come <code>retouch</code> (che richiede aree esterne al crop per le sorgenti) o <code>diffuse or sharpen</code> (che beneficia di un contesto più ampio)<sup id="fnref14:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup><sup id="fnref3:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">5</a></sup>.</p>
@@ -4728,11 +4728,11 @@
 </tbody>
 </table>
 <h2 id="guide-e-sovrapposizioni">Guide e sovrapposizioni<a class="headerlink" href="#guide-e-sovrapposizioni" title="Permanent link">¶</a></h2>
-<p>Il modulo supporta guide visive per il composizione, attivabili con la casella <em>show guides</em><sup id="fnref6:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup>:</p>
+<p>Il modulo supporta guide visive per il composizione, attivabili con la casella <em>guides</em><sup id="fnref6:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup>:</p>
 <ul>
 <li><strong>Tipi disponibili</strong>: <code>rule of thirds</code>, <code>golden spiral</code>, <code>diagonal</code>, <code>harmonious triangle</code>, <code>grid</code>, <code>centerline</code><sup id="fnref5:dt38-what-new"><a class="footnote-ref" href="#fn:dt38-what-new">3</a></sup></li>
 <li><strong>Attivazione rapida</strong>: premi <code>G</code> per mostrare/nascondere le guide globalmente<sup id="fnref6:dt38-what-new"><a class="footnote-ref" href="#fn:dt38-what-new">3</a></sup></li>
-<li><strong>Personalizzazione</strong>: clicca sull’icona a destra di <em>show guides</em> per modificare colore, opacità e tipo<sup id="fnref18:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup></li>
+<li><strong>Personalizzazione</strong>: clicca sull’icona a destra di <em>guides</em> per modificare colore, opacità e tipo<sup id="fnref18:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup></li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Guide per la stampa fisica</p>
@@ -4764,7 +4764,7 @@
 <h3 id="esempio-crop-con-guida-golden-spiral-per-ritratto">Esempio: Crop con guida golden spiral per ritratto<a class="headerlink" href="#esempio-crop-con-guida-golden-spiral-per-ritratto" title="Permanent link">¶</a></h3>
 <p><em>Da <a href="https://www.youtube.com/watch?v=WRIzHRTA_N4">The secrets of cropping</a> (timestamp 195s)</em><br>
 1. Imposta <em>aspect</em> su <code>freehand</code><br>
-2. Attiva <em>show guides</em> e seleziona <code>golden spiral</code><br>
+2. Attiva <em>guides</em> e seleziona <code>golden spiral</code><br>
 3. Allinea l’occhio destro del soggetto con il centro della spirale (posizione approssimativa: 62% dall’alto, 38% da sinistra)<br>
 4. Ridimensiona il crop finché il volto occupa circa il 65% dell’altezza totale<br>
 5. Usa i margini numerici per confermare: <code>top = 18.2%</code>, <code>bottom = 16.8%</code>, <code>left = 22.1%</code>, <code>right = 22.9%</code><br>
@@ -4775,7 +4775,7 @@
 <h3 id="problema-rapporto-daspetto-personalizzato-non-compare-nel-menu-aspect">Problema: Rapporto d’aspetto personalizzato non compare nel menu <em>aspect</em><a class="headerlink" href="#problema-rapporto-daspetto-personalizzato-non-compare-nel-menu-aspect" title="Permanent link">¶</a></h3>
 <p>I rapporti personalizzati devono essere definiti nel file <code>$HOME/.config/darktable/darktablerc</code> con sintassi esatta: <code>plugins/darkroom/clipping/extra_aspect_ratios/NOME=x:y</code>, dove <code>x</code> e <code>y</code> sono interi positivi (es. <code>191:100</code>, non <code>1.91:1</code>). Dopo la modifica, riavvia darktable. Se il nome contiene caratteri speciali o spazi, potrebbe non caricarsi<sup id="fnref9:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup>.</p>
 <h3 id="problema-il-crop-interattivo-salta-durante-il-trascinamento">Problema: Il crop interattivo "salta" durante il trascinamento<a class="headerlink" href="#problema-il-crop-interattivo-salta-durante-il-trascinamento" title="Permanent link">¶</a></h3>
-<p>Questo comportamento si verifica quando il cursore si muove troppo velocemente sopra i maniglioni, causando un "effetto slittamento". Soluzione: riduci la sensibilità del mouse nel sistema operativo o usa <code>Shift</code> durante il trascinamento per attivare il <em>fine adjustment mode</em>, che limita il movimento a incrementi di 0.1% per margine<sup id="fnref10:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup>.</p>
+<p>Questo comportamento si verifica quando il cursore si muove troppo velocemente sopra i maniglioni, causando un "effetto slittamento". Soluzione: riduci la sensibilità del mouse nel sistema operativo oppure regola i valori numerici dei margini con i cursori<sup id="fnref10:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup>.</p>
 <h2 id="preset-built-in-del-modulo-crop">Preset built-in del modulo crop<a class="headerlink" href="#preset-built-in-del-modulo-crop" title="Permanent link">¶</a></h2>
 <p>Il modulo <code>crop</code> include preset preconfigurati per casi d’uso comuni. Sono accessibili dal menu <em>presets</em> nell’intestazione del modulo<sup id="fnref11:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup>:</p>
 <table>
@@ -4868,7 +4868,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

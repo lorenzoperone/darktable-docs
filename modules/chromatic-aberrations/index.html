@@ -2677,10 +2677,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#problema-i-bordi-rimangono-visibili-anche-con-radius-120-e-strength-130" class="md-nav__link">
+  <a href="#problema-i-bordi-rimangono-visibili-anche-con-radius-e-strength-elevati" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Problema: I bordi rimangono visibili anche con radius = 1.20 e strength = 1.30
+        Problema: I bordi rimangono visibili anche con radius e strength elevati
       
     </span>
   </a>
@@ -4561,10 +4561,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#problema-i-bordi-rimangono-visibili-anche-con-radius-120-e-strength-130" class="md-nav__link">
+  <a href="#problema-i-bordi-rimangono-visibili-anche-con-radius-e-strength-elevati" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Problema: I bordi rimangono visibili anche con radius = 1.20 e strength = 1.30
+        Problema: I bordi rimangono visibili anche con radius e strength elevati
       
     </span>
   </a>
@@ -4652,7 +4652,7 @@
 
 
 <h1 id="aberrazioni-cromatiche-chromatic-aberrations">Aberrazioni cromatiche (chromatic aberrations)<a class="headerlink" href="#aberrazioni-cromatiche-chromatic-aberrations" title="Permanent link">¶</a></h1>
-<p>Il modulo <strong>chromatic aberrations</strong> corregge le aberrazioni cromatiche trasversali (TCA) <em>dopo</em> la demosaicizzazione, quindi funziona su immagini già convertite in RGB — a differenza del modulo <code>raw chromatic aberrations</code>, che opera direttamente sui dati RAW Bayer<sup id="fnref:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>. È il modulo principale da utilizzare per la correzione TCA su immagini non-RAW (JPEG, TIFF, PNG) o quando il modulo <code>lens correction</code> non riesce a risolvere completamente i bordi colorati<sup id="fnref2:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>.</p>
+<p>Il modulo <strong>chromatic aberrations</strong> corregge le aberrazioni cromatiche trasversali (TCA) <em>dopo</em> la demosaicizzazione, quindi funziona su immagini già convertite in RGB — a differenza del modulo <code>raw chromatic aberrations</code>, che opera direttamente sui dati RAW Bayer<sup id="fnref:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>. A differenza di <code>raw chromatic aberrations</code>, non richiede dati RAW in ingresso, quindi è adatto anche a immagini non-RAW e a sensori non Bayer<sup id="fnref2:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>.</p>
 <div class="admonition info">
 <p class="admonition-title">TCA ≠ LCA: due fenomeni distinti</p>
 <p>Le <strong>aberrazioni cromatiche trasversali (TCA)</strong> compaiono come bordi colorati (rosso/ciano o blu/giallo) lungo i contorni ad alto contrasto, specialmente ai bordi dell’immagine. Sono causate da una dispersione angolare delle lunghezze d’onda diverse e sono <em>correggibili</em>. Le <strong>aberrazioni cromatiche longitudinali (LCA)</strong>, invece, appaiono come frange di colore su tutta l’area di un oggetto fuori fuoco (es. bokeh verde/rossastro) e richiedono approcci diversi (come il modulo deprecato <code>defringe</code><sup id="fnref:defringe-manual"><a class="footnote-ref" href="#fn:defringe-manual">4</a></sup>). Il modulo <code>chromatic aberrations</code> <strong>non corregge LCA</strong><sup id="fnref10:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>.</p>
@@ -4660,40 +4660,36 @@
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
 <p>Le aberrazioni cromatiche si manifestano principalmente come:</p>
 <ul>
-<li><strong>Bordi rossi/ciani</strong> sul lato destro/sinistro dei contorni (spostamento del canale rosso rispetto al verde)</li>
-<li><strong>Bordi blu/gialli</strong> sul lato superiore/inferiore dei contorni (spostamento del canale blu rispetto al verde)</li>
+<li><strong>Bordi rossi/ciani</strong> lungo i contorni ad alto contrasto</li>
+<li><strong>Bordi blu/gialli</strong> lungo i contorni ad alto contrasto</li>
 </ul>
-<p>Il modulo <code>chromatic aberrations</code> applica una correzione basata su un modello geometrico radiale: sposta i pixel dei canali R e B rispetto al canale G (considerato di riferimento) in modo proporzionale alla distanza dal centro dell’immagine<sup id="fnref3:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>.</p>
-<p>A differenza del modulo <code>lens correction</code>, che corregge TCA usando profili Lensfun o metadati incorporati (e agisce <em>prima</em> della demosaicizzazione), <code>chromatic aberrations</code> opera in uno spazio RGB già elaborato e offre un controllo più fine e visivo<sup id="fnref4:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup><sup id="fnref:lens-correction-manual"><a class="footnote-ref" href="#fn:lens-correction-manual">2</a></sup>.</p>
+<p>Il modulo <code>chromatic aberrations</code> usa un canale colore scelto dall’utente (<em>guide</em>) come riferimento per correggere gli altri canali<sup id="fnref3:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>.</p>
+<p>A differenza del modulo <code>lens correction</code>, che corregge TCA usando profili Lensfun o metadati incorporati, <code>chromatic aberrations</code> opera in uno spazio RGB già elaborato e offre un controllo più fine e visivo<sup id="fnref4:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup><sup id="fnref:lens-correction-manual"><a class="footnote-ref" href="#fn:lens-correction-manual">2</a></sup>.</p>
 <h3 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h3>
 <p>Il flusso ottimale per la correzione TCA è gerarchico e sequenziale<sup id="fnref5:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>:</p>
 <pre class="mermaid"><code>flowchart TD
     A["1. Correzione primaria&lt;br/&gt;(correzione obiettivo,&lt;br/&gt;slider TCA)"] --&gt; B["2. Affinamento con&lt;br/&gt;aberrazioni cromatiche"] --&gt; C["3. Correzione locale&lt;br/&gt;con maschere"]</code></pre>
 <div class="admonition tip">
 <p class="admonition-title">Correggi prima nel modulo lens correction</p>
-<p>La correzione TCA nel modulo <a href="../lens-correction/"><code>lens correction</code></a> è più precisa perché opera su dati lineari e non ancora interpolati. Usa <code>chromatic aberrations</code> solo <em>dopo</em> aver esaurito le possibilità di <code>lens correction</code><sup id="fnref11:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>.</p>
+<p>La correzione TCA nel modulo <a href="../lens-correction/"><code>lens correction</code></a> è il primo passo consigliato dal manuale: attenua la TCA il più possibile con i cursori TCA di <code>lens correction</code>, poi passa a <code>chromatic aberrations</code><sup id="fnref11:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>.</p>
 </div>
 <h3 id="passo-1-preparazione-con-lens-correction">Passo 1: Preparazione con lens correction<a class="headerlink" href="#passo-1-preparazione-con-lens-correction" title="Permanent link">¶</a></h3>
 <p>Prima di attivare <code>chromatic aberrations</code>, assicurati che:</p>
 <ul>
 <li>Il modulo <code>lens correction</code> sia abilitato e configurato con un profilo Lensfun valido o metadati incorporati<sup id="fnref2:lens-correction-manual"><a class="footnote-ref" href="#fn:lens-correction-manual">2</a></sup></li>
-<li>La casella <strong>TCA overwrite</strong> sia deselezionata (per usare i parametri automatici) o, se selezionata, che i valori <code>TCA red</code> e <code>TCA blue</code> siano regolati finemente<sup id="fnref3:lens-correction-manual"><a class="footnote-ref" href="#fn:lens-correction-manual">2</a></sup></li>
-<li>Il modulo <code>raw chromatic aberrations</code> sia <strong>disabilitato</strong>, altrimenti si verificherà un conflitto di correzione<sup id="fnref:raw-chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:raw-chromatic-aberrations-manual">3</a></sup></li>
+<li>La casella <strong>TCA override</strong> sia deselezionata (per usare i parametri automatici) o, se selezionata, che i valori <code>TCA red</code> e <code>TCA blue</code> siano regolati finemente<sup id="fnref3:lens-correction-manual"><a class="footnote-ref" href="#fn:lens-correction-manual">2</a></sup></li>
+<li>Non usare insieme la correzione TCA di <code>lens correction</code> e il modulo <code>raw chromatic aberrations</code>: i due moduli entrano in conflitto<sup id="fnref:raw-chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:raw-chromatic-aberrations-manual">3</a></sup></li>
 </ul>
 <h3 id="passo-2-attivazione-e-impostazione-base">Passo 2: Attivazione e impostazione base<a class="headerlink" href="#passo-2-attivazione-e-impostazione-base" title="Permanent link">¶</a></h3>
 <ol>
 <li>Attiva il modulo <code>chromatic aberrations</code></li>
-<li>Imposta innanzitutto il parametro <strong>radius</strong>:</li>
-<li>Inizia con <code>radius = 0.50</code> (valore medio)</li>
-<li>Aumenta progressivamente fino a quando i bordi colorati scompaiono</li>
-<li>Valori tipici: <code>0.30 – 0.90</code>. Oltre <code>1.00</code> è raro e può introdurre artefatti<sup id="fnref12:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></li>
-<li>Regola <strong>strength</strong>:</li>
-<li>Default: <code>1.00</code></li>
-<li>Riduci (<code>0.60–0.85</code>) se la correzione “lava” i colori o crea bordi invertiti</li>
-<li>Aumenta (<code>1.10–1.30</code>) solo se necessario dopo aver massimizzato <code>radius</code><sup id="fnref13:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></li>
+<li>Aumenta temporaneamente <strong>strength</strong> per vedere meglio l’effetto<sup id="fnref12:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></li>
+<li>Aumenta <strong>radius</strong> (il cursore più importante del modulo; default <code>5</code>, range <code>1</code>–<code>500</code>) fino a quando i bordi colorati scompaiono; se non basta, prova <code>very large chromatic aberrations</code><sup id="fnref13:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></li>
+<li>Scegli la <strong>guide</strong> che dà il miglior risultato in termini di nitidezza e artefatti</li>
+<li>Riduci <strong>strength</strong> (default <code>0.50</code>, range <code>0</code>–<code>4</code>) per non desaturare troppo i colori<sup id="fnref14:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></li>
 </ol>
 <h3 id="passo-3-selezione-del-canale-guida">Passo 3: Selezione del canale guida<a class="headerlink" href="#passo-3-selezione-del-canale-guida" title="Permanent link">¶</a></h3>
-<p>Il parametro <strong>guide</strong> determina quale canale RGB viene usato come riferimento fisso per lo spostamento degli altri due<sup id="fnref6:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>:</p>
+<p>Il parametro <strong>guide</strong> determina quale canale RGB viene usato come riferimento per correggere gli altri<sup id="fnref6:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>. Se alcuni canali sono sfocati, usa il canale più nitido; se compaiono artefatti, prova a cambiare guida:</p>
 <table>
 <thead>
 <tr>
@@ -4705,24 +4701,24 @@
 <tbody>
 <tr>
 <td><strong>Red</strong></td>
-<td>Canale R fisso; sposta G e B</td>
-<td>Se i bordi dominanti sono <em>ciano</em> (R troppo esterno)</td>
+<td>Canale R come riferimento</td>
+<td>Se è il canale più nitido o se la guida verde dà artefatti</td>
 </tr>
 <tr>
 <td><strong>Green</strong></td>
-<td>Canale G fisso; sposta R e B</td>
-<td><strong>Default e raccomandato</strong> — G è il canale più affidabile nei sensori Bayer<sup id="fnref17:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
+<td>Canale G come riferimento</td>
+<td><strong>Default</strong><sup id="fnref18:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>Blue</strong></td>
-<td>Canale B fisso; sposta R e G</td>
-<td>Se i bordi dominanti sono <em>gialli</em> (B troppo esterno)</td>
+<td>Canale B come riferimento</td>
+<td>Se è il canale più nitido o se la guida verde dà artefatti</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Evita guide errate</p>
-<p>Usare una guida sbagliata (es. <code>Red</code> su un'immagine con bordi ciano) può <em>peggiorare</em> la TCA. Se non sei sicuro, mantieni <code>Green</code><sup id="fnref14:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>.</p>
+<p>Scegli la guida che dà il miglior risultato in termini di nitidezza e artefatti; se non sei sicuro, mantieni <code>Green</code><sup id="fnref15:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>.</p>
 </div>
 <h2 id="parametri-principali">Parametri principali<a class="headerlink" href="#parametri-principali" title="Permanent link">¶</a></h2>
 <table>
@@ -4739,31 +4735,31 @@
 <td><strong>guide</strong></td>
 <td><code>Red</code>, <code>Green</code>, <code>Blue</code></td>
 <td><code>Green</code></td>
-<td>Canale di riferimento per lo spostamento radiale<sup id="fnref18:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
+<td>Canale di riferimento per la correzione degli altri canali<sup id="fnref19:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>radius</strong></td>
-<td><code>0.00 – 2.00</code></td>
-<td><code>0.50</code></td>
-<td>Raggio di influenza della correzione. Aumenta fino a eliminare i bordi. Valori &gt;1.00 richiedono attenzione<sup id="fnref19:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
+<td><code>1 – 500</code> (cursore consigliato 1–20)</td>
+<td><code>5</code></td>
+<td>Raggio dell’effetto. Aumenta fino a eliminare i bordi: è il cursore più importante del modulo<sup id="fnref20:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>strength</strong></td>
-<td><code>0.00 – 2.00</code></td>
-<td><code>1.00</code></td>
-<td>Intensità della correzione. Riduci per preservare saturazione e dettaglio<sup id="fnref20:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
+<td><code>0 – 4</code></td>
+<td><code>0.50</code></td>
+<td>Funziona da salvaguardia: bilancia la correzione e la conservazione dei colori. Valori alti possono causare overshooting e bleeding ai bordi<sup id="fnref21:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>correction mode</strong></td>
-<td><code>all</code>, <code>brighten only</code>, <code>darken only</code></td>
-<td><code>all</code></td>
-<td>Limita la correzione alle zone chiare o scure. Utile per evitare artefatti su ombre profonde o luci intense<sup id="fnref21:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
+<td><code>standard</code>, <code>brighten only</code>, <code>darken only</code></td>
+<td><code>standard</code></td>
+<td>Limita la correzione ai pixel da schiarire o da scurire; da combinare con blend mode R/G/B e istanze multiple<sup id="fnref22:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>very large chromatic aberrations</strong></td>
 <td><code>off</code> / <code>on</code></td>
 <td><code>off</code></td>
-<td>Abilita un algoritmo iterativo per aberrazioni estreme (es. obiettivi ultra-grandangolari). Aumenta il tempo di elaborazione<sup id="fnref22:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
+<td>Rende l’algoritmo iterativo per ridurre aberrazioni cromatiche molto grandi<sup id="fnref23:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -4772,25 +4768,22 @@
 <h3 id="multi-istanza-con-modalita-distinte">Multi-istanza con modalità distinte<a class="headerlink" href="#multi-istanza-con-modalita-distinte" title="Permanent link">¶</a></h3>
 <p>Crea due istanze separate del modulo:</p>
 <ul>
-<li><strong>Istanza 1</strong>: <code>correction mode = brighten only</code>, <code>strength = 0.70</code>, <code>radius = 0.60</code><br>
-  → Corregge bordi ciano su zone luminose (es. cielo contro edifici)</li>
-<li><strong>Istanza 2</strong>: <code>correction mode = darken only</code>, <code>strength = 0.50</code>, <code>radius = 0.45</code><br>
-  → Corregge bordi gialli su zone scure (es. ombre di alberi)</li>
+<li><strong>Istanza 1</strong>: <code>correction mode = brighten only</code></li>
+<li><strong>Istanza 2</strong>: <code>correction mode = darken only</code></li>
 </ul>
-<p>Questo evita di sovracorreggere aree neutre<sup id="fnref8:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>.</p>
+<p>È anche possibile usare più istanze a bassa <code>strength</code> per correggere poco alla volta senza degradare i colori<sup id="fnref8:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>.</p>
 <h3 id="maschere-parametriche">Maschere parametriche<a class="headerlink" href="#maschere-parametriche" title="Permanent link">¶</a></h3>
 <p>Usa maschere per applicare la correzione solo dove serve:</p>
 <ul>
-<li>Crea una maschera parametrica su <code>LCh</code> → <code>Chroma</code> (basso) + <code>Lightness</code> (alto) per isolare i bordi colorati</li>
-<li>Applica la maschera al modulo <code>chromatic aberrations</code> con <code>opacity = 100%</code></li>
-<li>Questo preserva la saturazione nelle aree pure (es. cielo blu senza bordi)<sup id="fnref15:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></li>
+<li>Usa una maschera parametrica o disegnata per limitare la correzione alle zone con bordi colorati</li>
+<li>Questo preserva la saturazione nelle aree prive di aberrazioni<sup id="fnref16:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></li>
 </ul>
 <h3 id="blend-mode-rgb">Blend mode RGB<a class="headerlink" href="#blend-mode-rgb" title="Permanent link">¶</a></h3>
 <p>Combina il modulo con blend mode specifici:</p>
 <ul>
 <li><code>RGB Red</code>: applica la correzione <em>solo</em> al canale rosso → utile se solo il rosso è sfasato</li>
-<li><code>RGB Green</code>: disattiva la correzione sul verde (canale di riferimento) → mai necessario</li>
-<li><code>RGB Blue</code>: applica la correzione <em>solo</em> al canale blu → utile per frange gialli isolate<sup id="fnref16:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></li>
+<li><code>RGB Green</code>: applica la correzione <em>solo</em> al canale verde</li>
+<li><code>RGB Blue</code>: applica la correzione <em>solo</em> al canale blu → utile per frange gialli isolate<sup id="fnref17:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></li>
 </ul>
 <h2 id="confronto-con-moduli-correlati">Confronto con moduli correlati<a class="headerlink" href="#confronto-con-moduli-correlati" title="Permanent link">¶</a></h2>
 <table>
@@ -4805,7 +4798,7 @@
 <tbody>
 <tr>
 <td><strong><code>lens correction</code></strong></td>
-<td>RAW o RGB</td>
+<td>RGB</td>
 <td>Dopo la demosaicizzazione, prima di <code>input color profile</code></td>
 <td>Usa profili Lensfun/metadati; migliore precisione; <strong>primo passo obbligatorio</strong><sup id="fnref5:lens-correction-manual"><a class="footnote-ref" href="#fn:lens-correction-manual">2</a></sup></td>
 </tr>
@@ -4813,41 +4806,41 @@
 <td><strong><code>raw chromatic aberrations</code></strong></td>
 <td>Solo RAW Bayer</td>
 <td>Prima di <code>demosaic</code></td>
-<td>Più aggressivo; richiede bilanciamento del bianco accurato; <strong>disabilitare se usi <code>lens correction</code></strong><sup id="fnref3:raw-chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:raw-chromatic-aberrations-manual">3</a></sup></td>
+<td>Corregge le aberrazioni sui dati RAW; <strong>non usarlo insieme alla correzione TCA di <code>lens correction</code></strong> (rischio di sovracorrezione)<sup id="fnref3:raw-chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:raw-chromatic-aberrations-manual">3</a></sup></td>
 </tr>
 <tr>
 <td><strong><code>chromatic aberrations</code></strong></td>
 <td>RGB (qualsiasi formato)</td>
 <td>Subito dopo <code>lens correction</code>, prima di <code>input color profile</code></td>
-<td>Controllo visivo diretto; ideale per affinamento; <strong>secondo passo</strong><sup id="fnref23:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
+<td>Controllo visivo diretto; ideale per affinamento; <strong>secondo passo</strong><sup id="fnref24:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup></td>
 </tr>
 <tr>
 <td><strong><code>(deprecated) defringe</code></strong></td>
-<td>RGB</td>
-<td>Qualsiasi posizione</td>
-<td>Obsoleto da darktable 3.6; progettato per LCA, non TCA; <strong>non usare</strong><sup id="fnref2:defringe-manual"><a class="footnote-ref" href="#fn:defringe-manual">4</a></sup></td>
+<td>Lab</td>
+<td>Modulo deprecato</td>
+<td>Obsoleto da darktable 3.6; <strong>non usare</strong><sup id="fnref2:defringe-manual"><a class="footnote-ref" href="#fn:defringe-manual">4</a></sup></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Non combinare raw chromatic aberrations e lens correction</p>
-<p>L’uso simultaneo causa sovracorrezione e artefatti visibili (es. bordi “doppi” o frange invertite). Scegli <em>uno solo</em> dei due moduli principali<sup id="fnref2:raw-chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:raw-chromatic-aberrations-manual">3</a></sup><sup id="fnref4:lens-correction-manual"><a class="footnote-ref" href="#fn:lens-correction-manual">2</a></sup>.</p>
+<p>L’uso simultaneo causa sovracorrezione e artefatti visibili (es. bordi “doppi” o frange invertite). Se usi <code>raw chromatic aberrations</code>, disattiva la correzione TCA di <code>lens correction</code><sup id="fnref2:raw-chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:raw-chromatic-aberrations-manual">3</a></sup><sup id="fnref4:lens-correction-manual"><a class="footnote-ref" href="#fn:lens-correction-manual">2</a></sup>.</p>
 </div>
 <h3 id="esempio-workflow-video-tutorial-a-dabble-in-photography">Esempio: Workflow video tutorial (A Dabble in Photography)<a class="headerlink" href="#esempio-workflow-video-tutorial-a-dabble-in-photography" title="Permanent link">¶</a></h3>
 <p><em>Da [ENG] darktable 3.8 What is new? (timestamp 1:45–3:20)</em><sup id="fnref:video-dabble-38"><a class="footnote-ref" href="#fn:video-dabble-38">5</a></sup>
 1. Apri l’immagine con evidenti bordi ciano lungo i contorni laterali (es. silhouette di un edificio contro il cielo).
-2. Attiva <code>lens correction</code>, verifica che <code>TCA overwrite</code> sia <strong>deselezionato</strong>, e conferma che il profilo Lensfun per il tuo obiettivo (es. <code>Sigma 14mm f/1.8 DG HSM Art</code>) sia caricato correttamente.
-3. Passa a <code>chromatic aberrations</code>, imposta <code>guide = Green</code>, <code>radius = 0.62</code>, <code>strength = 0.87</code>.
+2. Attiva <code>lens correction</code>, verifica che <code>TCA override</code> sia <strong>deselezionato</strong>, e conferma che il profilo Lensfun per il tuo obiettivo (es. <code>Sigma 14mm f/1.8 DG HSM Art</code>) sia caricato correttamente.
+3. Passa a <code>chromatic aberrations</code>, imposta <code>guide = Green</code> e regola <code>radius</code> e <code>strength</code>.
 4. Attiva <code>correction mode = brighten only</code> e osserva la scomparsa dei bordi ciano sulle zone chiare.
-5. Aggiungi una seconda istanza del modulo con <code>correction mode = darken only</code>, <code>radius = 0.48</code>, <code>strength = 0.63</code> per correggere frange gialle in ombra.
+5. Aggiungi una seconda istanza del modulo con <code>correction mode = darken only</code> per correggere le frange nelle zone scure.
 6. Usa la vista <code>zoom 1:1</code> per verificare che non siano presenti artefatti di sovracorrezione (es. bordi blu invertiti).</p>
 <h2 id="domande-frequenti">Domande frequenti<a class="headerlink" href="#domande-frequenti" title="Permanent link">¶</a></h2>
 <h3 id="problema-la-correzione-introduce-bordi-colorati-inversi-es-ciano-diventa-rosso">Problema: La correzione introduce bordi colorati "inversi" (es. ciano diventa rosso)<a class="headerlink" href="#problema-la-correzione-introduce-bordi-colorati-inversi-es-ciano-diventa-rosso" title="Permanent link">¶</a></h3>
-<p>Questo indica una sovracorrezione o una guida errata. Riduci <code>strength</code> sotto <code>0.75</code> e reimposta <code>guide = Green</code>. Se persiste, diminuisci <code>radius</code> di <code>0.05</code> alla volta fino a stabilizzare i bordi<sup id="fnref:discussion-pixls-2023-05"><a class="footnote-ref" href="#fn:discussion-pixls-2023-05">6</a></sup>.</p>
-<h3 id="problema-i-bordi-rimangono-visibili-anche-con-radius-120-e-strength-130">Problema: I bordi rimangono visibili anche con <code>radius = 1.20</code> e <code>strength = 1.30</code><a class="headerlink" href="#problema-i-bordi-rimangono-visibili-anche-con-radius-120-e-strength-130" title="Permanent link">¶</a></h3>
-<p>Ciò suggerisce che la TCA è troppo estrema per il modello radiale standard. Abilita <code>very large chromatic aberrations = on</code> e ripeti la regolazione partendo da <code>radius = 0.40</code>. Nota che questo aumenta il tempo di rendering del 30–50%<sup id="fnref9:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>.</p>
+<p>Questo indica una sovracorrezione o una guida errata. Riduci <code>strength</code> e prova a cambiare <code>guide</code>. Se persiste, diminuisci <code>radius</code> gradualmente fino a stabilizzare i bordi<sup id="fnref:discussion-pixls-2023-05"><a class="footnote-ref" href="#fn:discussion-pixls-2023-05">6</a></sup>.</p>
+<h3 id="problema-i-bordi-rimangono-visibili-anche-con-radius-e-strength-elevati">Problema: I bordi rimangono visibili anche con <code>radius</code> e <code>strength</code> elevati<a class="headerlink" href="#problema-i-bordi-rimangono-visibili-anche-con-radius-e-strength-elevati" title="Permanent link">¶</a></h3>
+<p>Ciò suggerisce che la TCA è molto estrema. Abilita <code>very large chromatic aberrations</code> (rende l’algoritmo iterativo) e ripeti la regolazione<sup id="fnref9:chromatic-aberrations-manual"><a class="footnote-ref" href="#fn:chromatic-aberrations-manual">1</a></sup>.</p>
 <h3 id="problema-la-correzione-sembra-sciolta-o-genera-artefatti-di-sfocatura">Problema: La correzione sembra "sciolta" o genera artefatti di sfocatura<a class="headerlink" href="#problema-la-correzione-sembra-sciolta-o-genera-artefatti-di-sfocatura" title="Permanent link">¶</a></h3>
-<p>Verifica che il modulo <code>chromatic aberrations</code> sia posizionato <strong>dopo</strong> <code>input color profile</code> e <strong>prima</strong> di <code>sharpen</code> o <code>local contrast</code>. Una posizione errata nella pipeline può amplificare gli artefatti<sup id="fnref:discussion-darktable-org-2024-02"><a class="footnote-ref" href="#fn:discussion-darktable-org-2024-02">7</a></sup>.</p>
+<p>Verifica che il modulo <code>chromatic aberrations</code> sia posizionato <strong>dopo</strong> <code>lens correction</code> e <strong>prima</strong> di <code>input color profile</code> (ordine predefinito della pipeline). Una posizione errata nella pipeline può amplificare gli artefatti<sup id="fnref:discussion-darktable-org-2024-02"><a class="footnote-ref" href="#fn:discussion-darktable-org-2024-02">7</a></sup>.</p>
 <h2 id="preset-integrati">Preset integrati<a class="headerlink" href="#preset-integrati" title="Permanent link">¶</a></h2>
 <p>Il modulo <code>chromatic aberrations</code> non include preset integrati: i parametri si regolano a mano (o si salvano come preset personali).</p>
 <h2 id="riferimenti-visuali">Riferimenti visuali<a class="headerlink" href="#riferimenti-visuali" title="Permanent link">¶</a></h2>
@@ -4866,7 +4859,7 @@
 <hr>
 <ol>
 <li id="fn:chromatic-aberrations-manual">
-<p>darktable user manual - chromatic aberrations, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/chromatic-aberrations/#&nbsp;<a class="footnote-backref" href="#fnref:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref16:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref17:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref18:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref19:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref20:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref21:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref22:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref23:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a></p>
+<p>darktable user manual - chromatic aberrations, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/chromatic-aberrations/#&nbsp;<a class="footnote-backref" href="#fnref:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref16:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref17:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref18:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref19:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref20:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref21:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref22:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref23:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref24:chromatic-aberrations-manual" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:lens-correction-manual">
 <p>darktable user manual - lens correction, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/lens-correction/#&nbsp;<a class="footnote-backref" href="#fnref:lens-correction-manual" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:lens-correction-manual" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:lens-correction-manual" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:lens-correction-manual" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:lens-correction-manual" title="Jump back to footnote 2 in the text">↩</a></p>
@@ -4908,7 +4901,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

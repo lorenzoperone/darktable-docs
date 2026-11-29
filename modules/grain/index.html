@@ -4643,13 +4643,14 @@
 <p>Il modulo <strong>grain</strong> simula la grana tipica delle pellicole analogiche, aggiungendo una texture sottile e organica all’immagine. A differenza di filtri di rumore o di sfocatura, il grain opera in modo fisicamente plausibile: è calcolato esclusivamente sul canale <strong>L</strong> dello spazio colore <strong>Lab</strong>, preservando la struttura cromatica e la nitidezza dei dettagli<sup id="fnref:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>. Questo approccio lo rende particolarmente adatto per applicazioni artistiche (ritratti, street, b/n) dove si desidera un aspetto “cinematografico” senza compromettere la definizione o introdurre artefatti cromatici<sup id="fnref:darktable-fr-grain-2016"><a class="footnote-ref" href="#fn:darktable-fr-grain-2016">2</a></sup>.</p>
 <div class="admonition info">
 <p class="admonition-title">Grain lavora solo sul canale L di Lab</p>
-<p>Il modulo non modifica i canali a/b di Lab, né i canali RGB. Questo significa che il grain è <em>luminoso</em>, non cromatico: non altera la saturazione, la tonalità o la bilancia dei colori. È quindi sicuro da usare prima o dopo il tone mapping, purché non venga applicato in combinazione con moduli che degradano la precisione del canale L (es. compressione JPEG lossy pre-elaborazione)<sup id="fnref4:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</p>
+<p>Il modulo non modifica i canali a/b di Lab, né i canali RGB. Questo significa che il grain è <em>luminoso</em>, non cromatico: non altera la saturazione, la tonalità o la bilancia dei colori. Secondo la scheda tecnica il modulo lavora con ingresso non-lineare, Lab, display-referred<sup id="fnref4:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</p>
 </div>
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
-<p>Il modulo grain è intenzionalmente minimalista: offre solo due controlli principali, entrambi scalati per emulare comportamenti realistici della pellicola:</p>
+<p>Il modulo grain è intenzionalmente minimalista: offre tre controlli, scalati per emulare comportamenti realistici della pellicola:</p>
 <ol>
-<li><strong>Coarseness</strong> (dimensione della grana): controlla la scala spaziale del pattern, mappata approssimativamente su una scala ISO equivalente. Valori più alti simulano pellicole ad alta sensibilità (ISO 800–3200), con grana visibile e irregolare<sup id="fnref5:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</li>
+<li><strong>Coarseness</strong> (dimensione della grana): controlla la scala spaziale del pattern, mappata approssimativamente su una scala ISO equivalente. Il cursore è espresso in ISO equivalenti (da 20 a 6400 ISO, default 1600 ISO): valori più alti simulano pellicole ad alta sensibilità, con grana più grossa<sup id="fnref5:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</li>
 <li><strong>Strength</strong> (intensità della grana): regola l’ampiezza della variazione di luminanza introdotta dal pattern. Non è un semplice “opacità”: agisce come un guadagno sul segnale di grana, influenzando sia il contrasto locale che la percezione della profondità tonale<sup id="fnref6:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</li>
+<li><strong>Mid-tones bias</strong> (0%–100%, default 100%): all'aumentare del bias la grana diventa meno visibile nelle ombre e nelle alte luci<sup id="fnref7:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</li>
 </ol>
 <p>A differenza di altri software (es. Lightroom), darktable <strong>non genera grana parametrica in tempo reale tramite shader GPU</strong>, ma utilizza un algoritmo deterministico basato su noise Perlin semplificato, calcolato in CPU durante la pipeline di elaborazione. Ciò garantisce riproducibilità perfetta tra sessioni e dispositivi, ma richiede un leggero overhead computazionale<sup id="fnref:dt44-performance"><a class="footnote-ref" href="#fn:dt44-performance">3</a></sup>.</p>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
@@ -4663,20 +4664,20 @@
 <h3 id="passo-1-coarseness-scegli-la-pellicola">Passo 1: Coarseness — scegli la “pellicola”<a class="headerlink" href="#passo-1-coarseness-scegli-la-pellicola" title="Permanent link">¶</a></h3>
 <p>Il primo passo è impostare la dimensione della grana in base all’effetto desiderato:</p>
 <ul>
-<li><strong>Basso (0.1–0.5)</strong>: grana fine, simile a Kodak Portra 160 o Fuji Acros II. Ideale per ritratti in studio o paesaggi ad alta definizione<sup id="fnref7:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</li>
-<li><strong>Medio (0.6–1.2)</strong>: grana media, simile a Kodak Tri-X 400 o Ilford HP5+. Usato comunemente per street photography e reportage<sup id="fnref6:darktable-fr-grain-2016"><a class="footnote-ref" href="#fn:darktable-fr-grain-2016">2</a></sup>.</li>
-<li><strong>Alto (1.3–2.0)</strong>: grana marcata, simile a Kodak P3200 o Cinestill 800T. Richiede immagini ben esposte e con buon contrasto, altrimenti rischia di apparire artificiale<sup id="fnref8:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</li>
+<li><strong>Basso</strong>: grana fine. Ideale per ritratti in studio o paesaggi ad alta definizione<sup id="fnref8:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</li>
+<li><strong>Medio</strong>: grana media, usata comunemente per street photography e reportage<sup id="fnref6:darktable-fr-grain-2016"><a class="footnote-ref" href="#fn:darktable-fr-grain-2016">2</a></sup>.</li>
+<li><strong>Alto</strong>: grana marcata; richiede immagini ben esposte e con buon contrasto, altrimenti rischia di apparire artificiale<sup id="fnref9:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</li>
 </ul>
 <div class="admonition warning">
-<p class="admonition-title">Evita valori &gt;2.0</p>
-<p>Coarseness oltre 2.0 produce pattern troppo grandi e regolari, perdendo l’aspetto organico della pellicola. Può causare aliasing visibile su schermi ad alta densità pixel (Retina, 4K+). Non è mai necessario superare questo limite<sup id="fnref9:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</p>
+<p class="admonition-title">Evita valori eccessivi</p>
+<p>Valori molto alti di coarseness producono pattern grandi e regolari, perdendo l’aspetto organico della pellicola<sup id="fnref10:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</p>
 </div>
 <h3 id="passo-2-strength-regola-la-presenza">Passo 2: Strength — regola la “presenza”<a class="headerlink" href="#passo-2-strength-regola-la-presenza" title="Permanent link">¶</a></h3>
 <p>La forza controlla quanto la grana influenzi la percezione visiva:</p>
 <ul>
-<li><strong>Basso (5–20%)</strong>: grana quasi impercettibile, utile per dare “calore” a immagini digitali troppo lisce.</li>
-<li><strong>Medio (25–50%)</strong>: intensità standard, sufficiente per creare profondità e coesione visiva senza dominare la scena<sup id="fnref7:darktable-fr-grain-2016"><a class="footnote-ref" href="#fn:darktable-fr-grain-2016">2</a></sup>.</li>
-<li><strong>Alto (55–85%)</strong>: effetto marcato, adatto a stili vintage o b/n ad alto impatto. Oltre l’85% tende a appiattire le transizioni tonali<sup id="fnref10:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</li>
+<li><strong>Basso</strong>: grana quasi impercettibile, utile per dare “calore” a immagini digitali troppo lisce (il default è 25%).</li>
+<li><strong>Medio</strong>: intensità sufficiente per creare profondità e coesione visiva senza dominare la scena<sup id="fnref7:darktable-fr-grain-2016"><a class="footnote-ref" href="#fn:darktable-fr-grain-2016">2</a></sup>.</li>
+<li><strong>Alto</strong>: effetto marcato, adatto a stili vintage o b/n ad alto impatto<sup id="fnref11:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</li>
 </ul>
 <h2 id="parametri-principali">Parametri principali<a class="headerlink" href="#parametri-principali" title="Permanent link">¶</a></h2>
 <table>
@@ -4691,56 +4692,57 @@
 <tbody>
 <tr>
 <td><strong>Coarseness</strong></td>
-<td>0.01 – 2.00</td>
-<td>1.00</td>
-<td>Scala della grana. Valori &gt;1.0 simulano pellicole ISO ≥400. È mappato su una scala logaritmica per maggiore controllo nei bassi valori<sup id="fnref12:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</td>
+<td>20 – 6400 ISO</td>
+<td>1600 ISO</td>
+<td>Scala della grana, espressa in ISO equivalenti<sup id="fnref12:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Strength</strong></td>
 <td>0% – 100%</td>
-<td>50%</td>
-<td>Intensità del pattern di grana. Non è un’opacità: modula l’escursione di luminanza del noise. Valori &gt;70% possono ridurre la percezione del microcontrasto<sup id="fnref13:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</td>
+<td>25%</td>
+<td>Intensità del pattern di grana. Non è un’opacità: modula l’escursione di luminanza del noise<sup id="fnref13:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</td>
+</tr>
+<tr>
+<td><strong>Mid-tones bias</strong></td>
+<td>0% – 100%</td>
+<td>100%</td>
+<td>Più alto = grana meno visibile in ombre e alte luci<sup id="fnref14:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition tip">
-<p class="admonition-title">Usa i preset per partire rapidamente</p>
-<p>darktable include preset preconfigurati per pellicole iconiche (es. <code>Kodak Tri-X</code>, <code>Ilford Delta 3200</code>). Sono accessibili dal menu a tendina in alto nel modulo grain. I preset sono ottimizzati per un uso immediato e possono essere modificati successivamente<sup id="fnref8:darktable-fr-grain-2016"><a class="footnote-ref" href="#fn:darktable-fr-grain-2016">2</a></sup>.</p>
-</div>
 <h2 id="consigli-avanzati">Consigli avanzati<a class="headerlink" href="#consigli-avanzati" title="Permanent link">¶</a></h2>
 <h3 id="combinazione-con-il-modulo-blurs">Combinazione con il modulo <code>blurs</code><a class="headerlink" href="#combinazione-con-il-modulo-blurs" title="Permanent link">¶</a></h3>
 <p>Il grain può essere potenziato da una leggera sfocatura selettiva dello sfondo, per simulare l’effetto “bokeh granuloso” delle pellicole cinematografiche. Procedi così:</p>
 <ol>
-<li>Applica <code>blurs</code> con tipo <code>lens</code>, raggio 2–5 px, 5–7 lamelle, concavity 0.8–1.0  </li>
+<li>Applica <code>blurs</code> con tipo <code>lens</code>, con raggio contenuto  </li>
 <li>Usa una maschera disegnata per isolare solo lo sfondo  </li>
-<li>Applica <code>grain</code> globalmente con <code>coarseness = 0.8–1.2</code>, <code>strength = 30–40%</code>  </li>
+<li>Applica <code>grain</code> globalmente con <code>coarseness</code> e <code>strength</code> moderati  </li>
 <li>Verifica che la grana sul soggetto rimanga più definita rispetto allo sfondo  </li>
 </ol>
 <h3 id="grano-per-immagini-in-bianco-e-nero">Grano per immagini in bianco e nero<a class="headerlink" href="#grano-per-immagini-in-bianco-e-nero" title="Permanent link">¶</a></h3>
-<p>Nel workflow b/n, il grain è fondamentale per sostituire la “struttura” persa con la rimozione del colore. Usa questi valori tipici:</p>
+<p>Nel workflow b/n, il grain è fondamentale per sostituire la “struttura” persa con la rimozione del colore. Come orientamento:</p>
 <ul>
-<li><code>Coarseness</code>: 0.9–1.4 (per enfatizzare la trama della pelle o del tessuto)  </li>
-<li><code>Strength</code>: 45–65% (più alto rispetto al colore, perché la grana diventa l’unica fonte di texture)  </li>
+<li><code>Coarseness</code>: medio-alta (per enfatizzare la trama della pelle o del tessuto)  </li>
+<li><code>Strength</code>: più alta rispetto al colore, perché la grana diventa l’unica fonte di texture  </li>
 <li><strong>Attenzione</strong>: evita di applicare <code>grain</code> dopo <code>monochrome</code>, poiché quest’ultimo opera in RGB e potrebbe alterare la distribuzione del noise. Preferisci <code>grain</code> prima di <code>monochrome</code> o in un flusso scene-referred<sup id="fnref:pixls-bw-conversion"><a class="footnote-ref" href="#fn:pixls-bw-conversion">4</a></sup>.</li>
 </ul>
 <h3 id="performance-e-compatibilita">Performance e compatibilità<a class="headerlink" href="#performance-e-compatibilita" title="Permanent link">¶</a></h3>
 <ul>
 <li>Il modulo <code>grain</code> è stato ottimizzato per prestazioni in darktable 4.4+: il codice SSE2 è stato rimosso e sostituito con implementazioni parallele più efficienti<sup id="fnref3:dt44-performance"><a class="footnote-ref" href="#fn:dt44-performance">3</a></sup>.  </li>
 <li>Funziona in tutti i flussi di lavoro (scene-referred e display-referred), ma dà risultati più coerenti nel primo<sup id="fnref4:dt44-performance"><a class="footnote-ref" href="#fn:dt44-performance">3</a></sup>.  </li>
-<li>Non supporta maschere parametriche o disegnate: è sempre applicato globalmente<sup id="fnref11:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</li>
+<li>Supporta il blending, quindi si possono usare maschere (disegnate o parametriche) per applicarlo selettivamente.</li>
 </ul>
 <h3 id="esempio-simulazione-kodak-tri-x-400-da-weekly-edit-20">Esempio: Simulazione Kodak Tri-X 400 da Weekly Edit 20<a class="headerlink" href="#esempio-simulazione-kodak-tri-x-400-da-weekly-edit-20" title="Permanent link">¶</a></h3>
 <p><em>Da <a href="https://darktable.fr/posts/2016/12/traitement-par-darktable-20-rajoutons-du-grain/">Weekly Edit 20: Rajoutons du grain — darktable FR</a> (timestamp 870s)</em><br>
 1. Carica l’immagine RAW (es. <code>Welder RAW</code>) e applica <code>exposure</code> per correggere l’esposizione a +0.7 EV<br>
 2. Imposta <code>white balance</code> su <code>Flash</code> (corrispondente alla illuminazione di scatto)<br>
-3. Nella sezione <code>grain</code>, seleziona il preset <code>Kodak Tri-X</code> dal menu a tendina<br>
-4. Regola <code>coarseness = 1.12</code> e <code>strength = 48%</code> per adattare la grana al tono del volto<br>
-5. Confronta con lo screenshot a 870s: il grano appare uniforme sulle zone chiare, con minima accentuazione sui bordi oculari<sup id="fnref3:darktable-fr-grain-2016"><a class="footnote-ref" href="#fn:darktable-fr-grain-2016">2</a></sup>  </p>
+3. Nel modulo <code>grain</code>, regola <code>coarseness</code> e <code>strength = 48%</code> per adattare la grana al tono del volto<br>
+4. Confronta con lo screenshot a 870s: il grano appare uniforme sulle zone chiare, con minima accentuazione sui bordi oculari<sup id="fnref3:darktable-fr-grain-2016"><a class="footnote-ref" href="#fn:darktable-fr-grain-2016">2</a></sup>  </p>
 <h3 id="esempio-maschera-manuale-per-grana-selettiva">Esempio: Maschera manuale per grana selettiva<a class="headerlink" href="#esempio-maschera-manuale-per-grana-selettiva" title="Permanent link">¶</a></h3>
 <p><em>Da <a href="https://darktable.fr/posts/2016/12/traitement-par-darktable-20-rajoutons-du-grain/">Weekly Edit 20 — darktable FR</a> (timestamp 1198s)</em><br>
 1. Attiva la maschera disegnata (<code>drawn mask</code>) e traccia un path preciso intorno al soggetto (es. insetto su foglia)<br>
 2. Nel modulo <code>grain</code>, clicca sull’icona della maschera (icona a forma di cerchio con punto centrale) per abilitare l’applicazione selettiva<br>
-3. Imposta <code>coarseness = 0.85</code>, <code>strength = 32%</code> per ottenere una grana fine ma presente sul soggetto<br>
+3. Imposta <code>strength = 32%</code> e una <code>coarseness</code> bassa per ottenere una grana fine ma presente sul soggetto<br>
 4. Disattiva la maschera per verificare che lo sfondo rimanga privo di grana: la transizione deve essere netta senza frange<sup id="fnref4:darktable-fr-grain-2016"><a class="footnote-ref" href="#fn:darktable-fr-grain-2016">2</a></sup>  </p>
 <h2 id="tabella-preset-built-in">Tabella preset built-in<a class="headerlink" href="#tabella-preset-built-in" title="Permanent link">¶</a></h2>
 <p>Il modulo <code>grain</code> non include preset integrati: le simulazioni di pellicola si ottengono regolando a mano <code>coarseness</code>, <code>strength</code> e <code>midtones bias</code>.</p>
@@ -4750,9 +4752,9 @@
 <h3 id="problema-effetto-plastico-o-digitale-anche-con-bassi-valori-di-strength">Problema: Effetto “plastico” o “digitale” anche con bassi valori di strength<a class="headerlink" href="#problema-effetto-plastico-o-digitale-anche-con-bassi-valori-di-strength" title="Permanent link">¶</a></h3>
 <p>Questo accade quando <code>grain</code> è applicato <em>prima</em> di <code>filmic rgb</code> o <code>base curve</code>. Il modulo <code>grain</code> richiede un segnale già mappato in uno spazio tonale stabile: se applicato su dati lineari non compressi, la sua variazione di luminanza viene amplificata artificialmente. Soluzione: posizionare <code>grain</code> <em>dopo</em> <code>filmic rgb</code> e <em>prima</em> di <code>output color profile</code><sup id="fnref2:dt44-performance"><a class="footnote-ref" href="#fn:dt44-performance">3</a></sup>.</p>
 <h3 id="problema-grana-visibile-solo-su-monitor-4k-invisibile-su-schermo-standard">Problema: Grana visibile solo su monitor 4K, invisibile su schermo standard<a class="headerlink" href="#problema-grana-visibile-solo-su-monitor-4k-invisibile-su-schermo-standard" title="Permanent link">¶</a></h3>
-<p>Dipende dalla densità di pixel e dalla distanza di visione. Il pattern di grana è fisso in pixel, non scalato. Su monitor ad alta densità (≥220 PPI), la grana è percepibile a 50 cm; su schermi standard (≤110 PPI), serve avvicinarsi a ≤30 cm. Soluzione: aumentare <code>coarseness</code> di +0.15–0.25 per schermi Retina/4K, mantenendo <code>strength</code> invariato<sup id="fnref3:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</p>
+<p>Dipende dalla densità di pixel e dalla distanza di visione. Il pattern di grana è fisso in pixel, non scalato. Su monitor ad alta densità (≥220 PPI), la grana è percepibile a 50 cm; su schermi standard (≤110 PPI), serve avvicinarsi a ≤30 cm. Soluzione: aumentare leggermente <code>coarseness</code> per schermi Retina/4K, mantenendo <code>strength</code> invariato<sup id="fnref3:dt48-grain"><a class="footnote-ref" href="#fn:dt48-grain">1</a></sup>.</p>
 <h3 id="problema-grana-scompare-dopo-aver-applicato-censorize-su-parte-dellimmagine">Problema: Grana scompare dopo aver applicato <code>censorize</code> su parte dell’immagine<a class="headerlink" href="#problema-grana-scompare-dopo-aver-applicato-censorize-su-parte-dellimmagine" title="Permanent link">¶</a></h3>
-<p>Il modulo <code>censorize</code> applica un blur gaussiano seguito da rumore luminoso, che sovrascrive il pattern di <code>grain</code>. Poiché <code>grain</code> non supporta maschere, non può essere riapplicato selettivamente. Soluzione: applicare <code>censorize</code> <em>prima</em> di <code>grain</code>, oppure usare <code>blurs</code> + <code>grain</code> per simulare un effetto di bokeh granuloso senza perdere il controllo globale<sup id="fnref:blurs-ref"><a class="footnote-ref" href="#fn:blurs-ref">5</a></sup>.</p>
+<p>Il modulo <code>censorize</code> applica un blur gaussiano seguito da rumore luminoso, che sovrascrive il pattern di <code>grain</code>. Soluzione: applicare <code>censorize</code> <em>prima</em> di <code>grain</code>, oppure usare <code>blurs</code> + <code>grain</code> per simulare un effetto di bokeh granuloso senza perdere il controllo globale<sup id="fnref:blurs-ref"><a class="footnote-ref" href="#fn:blurs-ref">5</a></sup>.</p>
 <h2 id="riferimenti-visuali">Riferimenti visuali<a class="headerlink" href="#riferimenti-visuali" title="Permanent link">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/ui-grain.png" data-desc-position="bottom"><img alt="Interfaccia del modulo grain (Grana) in darktable" src="../../images/ui-grain.png"></a>
 <em>Il modulo «grain» (Grana) nell'interfaccia di darktable (vista darkroom).</em></p>
@@ -4770,10 +4772,10 @@
 <hr>
 <ol>
 <li id="fn:dt48-grain">
-<p>darktable user manual - grain, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/grain/&nbsp;<a class="footnote-backref" href="#fnref:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:dt48-grain" title="Jump back to footnote 1 in the text">↩</a></p>
+<p>darktable user manual - grain, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/grain/&nbsp;<a class="footnote-backref" href="#fnref:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:dt48-grain" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:dt48-grain" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:darktable-fr-grain-2016">
-<p>Weekly Edit 20: Rajoutons du grain - darktable FR, https://darktable.fr/posts/2016/12/traitement-par-darktable-20-rajoutons-du-grain/&nbsp;<a class="footnote-backref" href="#fnref:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref7:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref8:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a></p>
+<p>Weekly Edit 20: Rajoutons du grain - darktable FR, https://darktable.fr/posts/2016/12/traitement-par-darktable-20-rajoutons-du-grain/&nbsp;<a class="footnote-backref" href="#fnref:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref7:darktable-fr-grain-2016" title="Jump back to footnote 2 in the text">↩</a></p>
 </li>
 <li id="fn:dt44-performance">
 <p>Version 4.4.0 - darktable FR, https://darktable.fr/posts/2023/06/notes-version-4.4/#am%C3%A9lioration-des-performances&nbsp;<a class="footnote-backref" href="#fnref:dt44-performance" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt44-performance" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt44-performance" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref4:dt44-performance" title="Jump back to footnote 3 in the text">↩</a></p>
@@ -4806,7 +4808,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

@@ -4352,10 +4352,10 @@
 
 
 <h1 id="mappatura-dei-colori-color-mapping">Mappatura dei colori (color mapping)<a class="headerlink" href="#mappatura-dei-colori-color-mapping" title="Permanent link">¶</a></h1>
-<p>Il modulo <strong>Color Mapping</strong> è uno strumento avanzato per trasferire il "look and feel" cromatica di un'immagine (sorgente) a un'altra (target). A differenza delle semplici curve o dei livelli di regolazione, questo modulo esegue un'analisi statistica delle caratteristiche del colore di entrambe le immagini, creando una mappatura basata su cluster di colori dominanti<sup id="fnref:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</p>
+<p>Il modulo <strong>Color Mapping</strong> è uno strumento creativo per trasferire il "look and feel" cromatica di un'immagine (sorgente) a un'altra (target). Il modulo esegue un'analisi statistica delle caratteristiche del colore di entrambe le immagini, creando una mappatura basata su cluster di colori dominanti<sup id="fnref:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</p>
 <div class="admonition info">
 <p class="admonition-title">Posizione nella pipeline</p>
-<p>Questo modulo si trova nella prima parte della pixelpipe di elaborazione. Ciò significa che puoi sempre rifinire i colori in un secondo momento utilizzando moduli successivi nella pipeline<sup id="fnref3:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</p>
+<p>Questo modulo si trova nella prima parte della pixelpipe di elaborazione. Ciò significa che puoi rifinire i colori in un secondo momento utilizzando moduli successivi nella pipeline<sup id="fnref3:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</p>
 </div>
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
 <p>Il funzionamento di <strong>Color Mapping</strong> si basa sull'analisi e l'accoppiamento di gruppi di colori (cluster):</p>
@@ -4366,23 +4366,22 @@
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Effetto predefinito</p>
-<p>Con le impostazioni predefinite, l'effetto applicato è spesso molto esagerato rispetto all'aspetto naturale dell'immagine sorgente<sup id="fnref7:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</p>
+<p>Con le impostazioni predefinite, l'effetto complessivo è piuttosto esagerato<sup id="fnref7:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</p>
 </div>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
 <p>L'utilizzo di questo modulo richiede un passaggio tra due immagini diverse nella vista Darkroom. Il processo si articola in due fasi principali<sup id="fnref2:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>:</p>
 <h3 id="passo-1-acquisizione-della-sorgente">Passo 1: Acquisizione della Sorgente<a class="headerlink" href="#passo-1-acquisizione-della-sorgente" title="Permanent link">¶</a></h3>
 <ol>
 <li>Apri l'immagine di riferimento (quella con i colori che vuoi copiare) nella vista <strong>Darkroom</strong>.</li>
-<li>Assicurati che il modulo <strong>Color Mapping</strong> sia attivo e ripristinato (reset).</li>
 <li>Clicca sul pulsante <strong>acquire as source</strong>.</li>
-<li>Attendi alcuni secondi: l'interfaccia grafica potrebbe non rispondere durante l'elaborazione statistica<sup id="fnref8:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</li>
+<li>Attendi alcuni secondi: l'elaborazione richiede qualche secondo, durante il quale l'interfaccia grafica non risponde<sup id="fnref8:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</li>
 <li>I cluster generati appariranno nell'area <em>source clusters</em>.</li>
 </ol>
 <h3 id="passo-2-acquisizione-del-target-e-regolazione">Passo 2: Acquisizione del Target e Regolazione<a class="headerlink" href="#passo-2-acquisizione-del-target-e-regolazione" title="Permanent link">¶</a></h3>
 <ol>
 <li>Apri l'immagine su cui vuoi applicare il look.</li>
-<li>Se i cluster sorgente non sono più visibili, clicca il pulsante <strong>reset</strong> del modulo (i dati sorgente vengono mantenuti in memoria finché non vengono sovrascritti o resettati)<sup id="fnref9:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</li>
-<li>Clicca il pulsante <strong>acquire as target</strong>. Verrà generato l'insieme di cluster per l'immagine corrente e la mappatura verrà applicata istantaneamente<sup id="fnref10:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</li>
+<li>I cluster sorgente raccolti in precedenza dovrebbero essere memorizzati; se non sono ancora visibili, clicca il pulsante <strong>reset</strong> del modulo<sup id="fnref9:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</li>
+<li>Clicca il pulsante <strong>acquire as target</strong>. Verrà generato l'insieme di cluster per l'immagine corrente; quando entrambi gli insiemi sono disponibili, la mappatura viene applicata automaticamente all'immagine target<sup id="fnref10:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</li>
 <li>Regola l'intensità dell'effetto usando i parametri descritti sotto o le modalità di fusione.</li>
 </ol>
 <h2 id="parametri-principali">Parametri principali<a class="headerlink" href="#parametri-principali" title="Permanent link">¶</a></h2>
@@ -4398,7 +4397,7 @@
 <tr>
 <td><strong>acquire as source</strong></td>
 <td>Pulsante per analizzare l'immagine di riferimento</td>
-<td>Genera i cluster sorgente. L'interfaccia potrebbe bloccarsi per alcuni secondi durante il calcolo<sup id="fnref13:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</td>
+<td>Genera i cluster sorgente. L'elaborazione richiede qualche secondo, durante il quale l'interfaccia non risponde<sup id="fnref13:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>acquire as target</strong></td>
@@ -4408,7 +4407,7 @@
 <tr>
 <td><strong>number of clusters</strong></td>
 <td>Numero di gruppi cromatici da calcolare</td>
-<td>Dovrebbe corrispondere approssimativamente al numero di colori dominanti nell'immagine. La natura casuale del campionamento statistico può produrre risultati diversi a ogni acquisizione, specialmente con un numero elevato di cluster o palette complesse. Modificare questo valore resetta i cluster acquisiti<sup id="fnref15:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</td>
+<td>Dovrebbe corrispondere approssimativamente al numero di colori dominanti nell'immagine. La natura casuale del campionamento statistico può produrre risultati diversi a ogni acquisizione, specialmente con un numero elevato di cluster o palette complesse. Se modifichi questo valore, tutti i cluster acquisiti vengono resettati e vanno acquisiti di nuovo<sup id="fnref15:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>color dominance</strong></td>
@@ -4425,7 +4424,7 @@
 <h2 id="consigli">Consigli<a class="headerlink" href="#consigli" title="Permanent link">¶</a></h2>
 <div class="admonition tip">
 <p class="admonition-title">Addolcire l'effetto</p>
-<p>Poiché l'effetto di default è spesso troppo forte, puoi utilizzare la modalità di fusione <strong>normal</strong> in combinazione con lo slider <strong>opacity</strong> per attenuare l'impatto della mappatura cromatica<sup id="fnref11:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</p>
+<p>Poiché l'effetto di default è piuttosto esagerato, puoi utilizzare la modalità di fusione <strong>normal</strong> in combinazione con lo slider <strong>opacity</strong> per attenuare l'impatto della mappatura cromatica<sup id="fnref11:manual-color-mapping"><a class="footnote-ref" href="#fn:manual-color-mapping">1</a></sup>.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Costanza dei risultati</p>
@@ -4464,7 +4463,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

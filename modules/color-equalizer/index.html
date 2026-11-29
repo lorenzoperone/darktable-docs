@@ -1788,10 +1788,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#spazio-hsl-e-mascheramento-cromatico" class="md-nav__link">
+  <a href="#guided-filter-e-mascheramento-cromatico" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Spazio HSL e mascheramento cromatico
+        Guided filter e mascheramento cromatico
       
     </span>
   </a>
@@ -4522,10 +4522,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#spazio-hsl-e-mascheramento-cromatico" class="md-nav__link">
+  <a href="#guided-filter-e-mascheramento-cromatico" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Spazio HSL e mascheramento cromatico
+        Guided filter e mascheramento cromatico
       
     </span>
   </a>
@@ -4896,11 +4896,11 @@
 
 
 <h1 id="equalizzatore-colore-color-equalizer">Equalizzatore colore (color equalizer)<a class="headerlink" href="#equalizzatore-colore-color-equalizer" title="Permanent link">¶</a></h1>
-<p>Il modulo <strong>Color Equalizer</strong> e' uno strumento di manipolazione cromatica avanzata che opera nello spazio colore <strong>HSL</strong> (Hue, Saturation, Lightness). Permette di regolare selettivamente tonalita', saturazione e luminosita' per specifiche gamme di colore tramite curve interattive e un sistema di mascheramento cromatico integrato.<sup id="fnref:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
+<p>Il modulo <strong>Color Equalizer</strong> e' uno strumento di manipolazione cromatica avanzata che modifica tonalita', saturazione e luminosita' dei pixel in base alla loro tonalita' corrente, nella parte scene-referred della pipeline. Permette di regolare selettivamente tonalita', saturazione e luminosita' per specifiche gamme di colore tramite curve interattive e un sistema di mascheramento cromatico integrato.<sup id="fnref:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
 <h2 id="come-funziona">Come funziona<a class="headerlink" href="#come-funziona" title="Permanent link">¶</a></h2>
-<p>Il Color Equalizer analizza l'immagine e costruisce una maschera basata sulle proprieta' cromatiche dei pixel. A differenza di <strong>Color Balance RGB</strong> -- che lavora nello spazio RGB lineare con bilanciamento per ombre/mezzetinte/luci -- il Color Equalizer opera su una rappresentazione HSL, consentendo selezioni basate sulla <strong>tonalita'</strong> (hue) del colore.</p>
-<h3 id="spazio-hsl-e-mascheramento-cromatico">Spazio HSL e mascheramento cromatico<a class="headerlink" href="#spazio-hsl-e-mascheramento-cromatico" title="Permanent link">¶</a></h3>
-<p>Il modulo utilizza tre parametri fondamentali per costruire la maschera di selezione:</p>
+<p>Il Color Equalizer analizza l'immagine e costruisce una maschera basata sulle proprieta' cromatiche dei pixel. A differenza di <strong>Color Balance RGB</strong> -- che lavora nello spazio RGB lineare con bilanciamento per ombre/mezzetinte/luci -- il Color Equalizer seleziona i pixel in base alla <strong>tonalita'</strong> (hue) del colore, tramite un numero fisso di nodi equidistanti.</p>
+<h3 id="guided-filter-e-mascheramento-cromatico">Guided filter e mascheramento cromatico<a class="headerlink" href="#guided-filter-e-mascheramento-cromatico" title="Permanent link">¶</a></h3>
+<p>Per limitare rumore e artefatti il modulo usa un guided filter (attivo di default) le cui opzioni principali sono:</p>
 <table>
 <thead>
 <tr>
@@ -4911,7 +4911,7 @@
 <tbody>
 <tr>
 <td><strong>Hue analysis radius</strong></td>
-<td>Raggio di analisi della tonalita' (in pixel). Media i colori circostanti per evitare selezioni erratiche causate da rumore o texture. Valori tipici: 1.5-10 px.<sup id="fnref41:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></td>
+<td>Raggio di analisi della tonalita' (in pixel). Media i colori circostanti per evitare selezioni erratiche causate da rumore o texture. Da 1 a 10 px, default 1.5 px.<sup id="fnref41:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>Saturation threshold</strong></td>
@@ -4919,20 +4919,20 @@
 </tr>
 <tr>
 <td><strong>Effect radius</strong></td>
-<td>Raggio dell'effetto (in pixel). Controlla la morbidezza della transizione ai bordi della maschera. Aumentarlo riduce lo "spill" (traboccamento) dell'effetto su zone adiacenti.<sup id="fnref43:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></td>
+<td>Raggio dell'effetto (in pixel). Controlla la morbidezza della transizione ai bordi della maschera. Valori piu' grandi ammorbidiscono gli effetti e preservano meglio il dettaglio, ma possono causare "bleeding" (traboccamento) ai bordi.<sup id="fnref43:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition info">
 <p class="admonition-title">Guided filter</p>
-<p>L'opzione <strong>Use guided filter</strong> applica un filtro guidato che fonde le correzioni con i toni circostanti, producendo transizioni piu' naturali. Particolarmente utile per i toni della pelle.<sup id="fnref6:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
+<p>L'opzione <strong>Use guided filter</strong> (attiva di default) applica un filtro guidato che tiene conto della tonalita' dei pixel vicini e della loro saturazione, riducendo rumore e artefatti a scapito della precisione della selezione.<sup id="fnref6:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
 </div>
 <h3 id="le-tre-schede">Le tre schede<a class="headerlink" href="#le-tre-schede" title="Permanent link">¶</a></h3>
 <p>Il modulo e' organizzato in tre tab principali:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Hue (Tonalita')</label><label for="__tabbed_1_2">Saturation (Saturazione)</label><label for="__tabbed_1_3">Brightness (Luminosita')</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Permette di ruotare i colori lungo il cerchio cromatico. Ogni nodo sulla curva rappresenta una tonalita' e puo' essere spostato in gradi (+/- 180 gradi). A differenza di saturazione e luminosita', la curva hue permette di regolare l'<strong>ampiezza dell'effetto</strong> per ogni nodo.<sup id="fnref44:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
+<p>Permette di ruotare i colori lungo il cerchio cromatico. I nodi sono in numero fisso ed equidistanti; ciascuno ruota la tonalita' dei pixel vicini in gradi (+/- 180 gradi). Solo per la scheda hue esiste il cursore <strong>hue curve</strong>, che controlla come la curva viene interpolata tra i nodi: valori maggiori di 1 rendono le transizioni piu' graduali, valori minori le rendono piu' nette (con maggior rischio di rumore e artefatti).<sup id="fnref44:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
 <p><strong>Uso tipico:</strong> Correggere dominanti cromatiche selettive, trasformare colori specifici (es. rendere un cielo piu' caldo), isolare colori per conversioni creative.</p>
 </div>
 <div class="tabbed-block">
@@ -4960,13 +4960,13 @@
 </tr>
 <tr>
 <td><strong>Contrast</strong></td>
-<td>Indurisce o ammorbidisce la transizione della maschera cromatica. Valori negativi rendono la transizione piu' graduale, valori positivi piu' netta.<sup id="fnref48:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></td>
+<td>Regola la ripidita' della curva di ponderazione in base alla saturazione (usata insieme a <em>saturation threshold</em>). Valori negativi rendono la transizione piu' graduale, valori positivi piu' netta.<sup id="fnref48:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition tip">
-<p class="admonition-title">Ctrl+clic per slider HSL</p>
-<p>Premendo <strong>Ctrl+clic</strong> sulla griglia cromatica si accede a slider individuali stile Lightroom per ogni canale, offrendo un controllo piu' preciso sulla posizione dei nodi.<sup id="fnref7:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
+<p class="admonition-title">Slider dei nodi</p>
+<p>Con il <strong>clic centrale</strong> sulla curva (o con il pulsante <em>control sliders</em>) si mostrano/nascondono gli slider dei singoli nodi, utili per regolazioni di precisione.<sup id="fnref7:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
 </div>
 <h2 id="quando-usare-color-equalizer-vs-color-balance-rgb">Quando usare Color Equalizer vs Color Balance RGB<a class="headerlink" href="#quando-usare-color-equalizer-vs-color-balance-rgb" title="Permanent link">¶</a></h2>
 <p>I due moduli hanno scopi complementari ma distinti:</p>
@@ -4981,7 +4981,7 @@
 <tbody>
 <tr>
 <td><strong>Spazio colore</strong></td>
-<td>HSL (Hue, Saturation, Lightness)</td>
+<td>RGB quasi-lineare, selezione per tonalita'</td>
 <td>RGB lineare (JzCzHz)</td>
 </tr>
 <tr>
@@ -4996,7 +4996,7 @@
 </tr>
 <tr>
 <td><strong>Curva interattiva</strong></td>
-<td>Si, con nodi posizionabili</td>
+<td>Si, con nodi fissi equidistanti (spostabili tutti insieme con <em>node placement</em>)</td>
 <td>No, controlli globali per zona</td>
 </tr>
 <tr>
@@ -5042,25 +5042,21 @@
 <thead>
 <tr>
 <th>Situazione</th>
-<th>Valore consigliato</th>
+<th>Indicazione</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Immagini pulite (ISO bassi)</td>
-<td>1.5 px</td>
+<td>Immagini pulite</td>
+<td>Mantenere il default (1.5 px)</td>
 </tr>
 <tr>
-<td>ISO medi (800-3200)</td>
-<td>3-6 px</td>
+<td>Rumore o moire' nella selezione</td>
+<td>Aumentare il valore (il range arriva a 10 px)</td>
 </tr>
 <tr>
-<td>ISO alti (&gt; 3200)</td>
-<td>6-10 px</td>
-</tr>
-<tr>
-<td>Texture fini (tessuti, pelle)</td>
-<td>2-4 px</td>
+<td>Valori molto alti</td>
+<td>Possono causare aloni e artefatti ai bordi</td>
 </tr>
 </tbody>
 </table>
@@ -5071,20 +5067,18 @@
 <h3 id="saturation-threshold">Saturation threshold<a class="headerlink" href="#saturation-threshold" title="Permanent link">¶</a></h3>
 <p>La soglia di saturazione funziona come un filtro: solo i pixel con saturazione superiore al valore specificato verranno influenzati dalle regolazioni.</p>
 <ul>
-<li><strong>10%</strong> (default): include quasi tutti i colori visibili</li>
-<li><strong>20-30%</strong>: esclude i toni della pelle poco saturi, utile per proteggere la pelle quando si regolano colori vivaci<sup id="fnref12:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
-<li><strong>50%+</strong>: agisce solo sui colori piu' intensi</li>
+<li><strong>10%</strong> (default): include anche colori poco saturi</li>
+<li>Valori piu' alti (il cursore arriva a 30%): limitano le modifiche ai pixel piu' saturi, utile per proteggere la pelle quando si regolano colori vivaci<sup id="fnref12:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Proteggere la pelle</p>
-<p>Per modificare colori vivaci (es. vesti arancioni, fiori) senza alterare i toni della pelle, aumentare la saturation threshold al 20-30%. La pelle, essendo meno satura, verra' esclusa automaticamente dalla maschera.<sup id="fnref13:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
+<p>Per modificare colori vivaci (es. vesti arancioni, fiori) senza alterare i toni della pelle, aumentare la saturation threshold. La pelle, essendo meno satura, verra' esclusa automaticamente dalla maschera.<sup id="fnref13:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
 </div>
 <h3 id="effect-radius">Effect radius<a class="headerlink" href="#effect-radius" title="Permanent link">¶</a></h3>
 <p>Controlla la diffusione dell'effetto oltre i confini della maschera cromatica.</p>
 <ul>
-<li><strong>1.0 px</strong> (default): effetto preciso, bordi netti</li>
-<li><strong>10-50 px</strong>: transizione piu' morbida, riduce artefatti ai bordi</li>
-<li><strong>100+ px</strong>: effetto molto diffuso, utile per correzioni globali all'interno di un'area mascherata<sup id="fnref14:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
+<li><strong>1.0 px</strong> (default, range 1-128 px)</li>
+<li>Valori piu' grandi: effetti piu' morbidi che preservano meglio il dettaglio, ma con possibile bleeding ai bordi<sup id="fnref14:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Effetto spill</p>
@@ -5099,7 +5093,7 @@
 <li>Applicare la prima istanza di <strong>Color Calibration</strong> (tab CAT) per il bilanciamento cromatico di base</li>
 <li>Aggiungere un'istanza di <strong>Color Equalizer</strong>, rinominarla "black and white"</li>
 <li>Nella tab <strong>Brightness</strong>, creare una curva a <strong>U</strong> per i toni della pelle:</li>
-<li>Aumentare la luminosita' di rosso e arancione (+40-50%)</li>
+<li>Aumentare la luminosita' di rosso e arancione</li>
 <li>Ridurre leggermente il giallo centrale per evitare appiattimento<sup id="fnref4:b-and-w"><a class="footnote-ref" href="#fn:b-and-w">2</a></sup></li>
 <li>In alternativa, applicare il preset <strong>skin</strong> come punto di partenza<sup id="fnref5:b-and-w"><a class="footnote-ref" href="#fn:b-and-w">2</a></sup></li>
 <li>Aggiungere una seconda istanza di <strong>Color Calibration</strong> e desaturare completamente per la conversione in B/N<sup id="fnref6:b-and-w"><a class="footnote-ref" href="#fn:b-and-w">2</a></sup></li>
@@ -5120,26 +5114,26 @@
 <ol>
 <li>Aprire il Color Equalizer, selezionare la tab <strong>Brightness</strong></li>
 <li>Cliccare sull'arancione delle vesti con il selettore colore per posizionare un nodo</li>
-<li>Aumentare la luminosita' del nodo arancione (+1.00 EV)<sup id="fnref16:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
+<li>Aumentare la luminosita' del nodo arancione<sup id="fnref16:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
 <li>Passare alla tab <strong>Saturation</strong> e aumentare leggermente la saturazione per lo stesso nodo<sup id="fnref17:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
-<li><strong>Aumentare la saturation threshold</strong> al 20-30% per escludere la pelle meno satura dalla modifica<sup id="fnref18:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
-<li>Attivare <strong>Use guided filter</strong> per transizioni naturali<sup id="fnref19:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
-<li>Se necessario, ridurre il <strong>Contrast</strong> (-0.7 a -1.0) per ammorbidire la transizione della maschera<sup id="fnref20:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
+<li><strong>Aumentare la saturation threshold</strong> per escludere la pelle meno satura dalla modifica<sup id="fnref18:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
+<li>Lasciare attivo <strong>Use guided filter</strong> per transizioni naturali<sup id="fnref19:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
+<li>Se necessario, ridurre il <strong>Contrast</strong> per ammorbidire la transizione basata sulla saturazione<sup id="fnref20:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Attenzione ai bordi</p>
-<p>Con curve molto aggressive, i bordi tra pelle e colore modificato possono mostrare un alone (<em>spill</em>). Per correggere: aumentare l'effect radius o combinare con una maschera parametrica basata su hue per delimitare precisamente l'area.<sup id="fnref21:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
+<p>Con curve molto aggressive, i bordi tra pelle e colore modificato possono mostrare un alone (<em>spill</em>). Per correggere: ridurre l'effect radius o combinare con una maschera parametrica basata su hue per delimitare precisamente l'area.<sup id="fnref21:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
 </div>
 <h3 id="workflow-3-illuminare-i-toni-della-pelle">Workflow 3: Illuminare i toni della pelle<a class="headerlink" href="#workflow-3-illuminare-i-toni-della-pelle" title="Permanent link">¶</a></h3>
 <p>Per ritratti dove si vuole dare luminosita' ai toni cutanei senza influenzare il resto dell'immagine.<sup id="fnref3:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
 <p><strong>Passaggi:</strong></p>
 <ol>
 <li>Aprire il Color Equalizer, selezionare la tab <strong>Brightness</strong></li>
-<li>Usare il selettore colore per campionare un tono medio della pelle<sup id="fnref22:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
-<li>Posizionare un nodo sulla curva e aumentare la luminosita'<sup id="fnref23:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
+<li>Usare il selettore colore per visualizzare sulla curva la tonalita' di un tono medio della pelle<sup id="fnref22:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
+<li>Regolare il nodo piu' vicino sulla curva aumentando la luminosita'<sup id="fnref23:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
 <li>Regolare l'<strong>hue analysis radius</strong> in base all'ISO: valori piu' alti per ISO elevati riducono le macchie<sup id="fnref24:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
-<li>Attivare <strong>Use guided filter</strong> per una fusione naturale con i toni circostanti<sup id="fnref25:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
-<li>Se la pelle appare granulosa, aumentare il raggio di analisi della tonalita' (6-10 px)<sup id="fnref26:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
+<li>Lasciare attivo <strong>Use guided filter</strong> per una fusione naturale con i toni circostanti<sup id="fnref25:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
+<li>Se la pelle appare granulosa, aumentare il raggio di analisi della tonalita'<sup id="fnref26:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></li>
 </ol>
 <h3 id="workflow-4-rendere-le-immagini-piu-vivaci-pop">Workflow 4: Rendere le immagini piu' vivaci (POP)<a class="headerlink" href="#workflow-4-rendere-le-immagini-piu-vivaci-pop" title="Permanent link">¶</a></h3>
 <p>Dal tutorial <em>How to Make Your Images POP</em>, il Color Equalizer puo' essere combinato con altri moduli per un impatto visivo maggiore.<sup id="fnref:pop"><a class="footnote-ref" href="#fn:pop">3</a></sup></p>
@@ -5192,40 +5186,40 @@
 2. Applicare una seconda istanza di <strong>Color Equalizer</strong>, rinominata <code>sky</code>, e collegarla alla maschera<br>
 3. Nella tab <strong>Brightness</strong>, abbassare la luminosita' del blu e del cyan (i cursori sono in percentuale: 0% = invariato, valori negativi scuriscono)<br>
 4. Nella tab <strong>Saturation</strong>, aumentare la saturazione del blu e ridurre quella del lavender (anche qui in percentuale, 0% = invariato)<br>
-5. Impostare <strong>Effect radius = 32 px</strong>, <strong>Contrast = -0.4</strong>, e attivare <strong>Use guided filter</strong>  </p>
+5. Impostare <strong>Effect radius = 32 px</strong>, <strong>Contrast = -0.4</strong>, e lasciare attivo <strong>Use guided filter</strong>  </p>
 <h3 id="esempio-smoothing-dei-toni-della-pelle-da-how-to-smooth-up-colors">Esempio: Smoothing dei toni della pelle (da <em>How to smooth up colors?</em>)<a class="headerlink" href="#esempio-smoothing-dei-toni-della-pelle-da-how-to-smooth-up-colors" title="Permanent link">¶</a></h3>
 <p><em>Da <a href="https://discuss.pixls.us/t/how-to-smooth-up-colors/56946">How to smooth up colors? - discuss.pixls.us</a> (post #7)</em><br>
 1. Aprire <strong>Color Equalizer</strong>, selezionare la tab <strong>Hue</strong><br>
-2. Campionare un’area di pelle con il selettore colore<br>
-3. Creare un nodo e impostare <strong>Hue shift = +2°</strong> per uniformare leggermente la tonalità<br>
-4. Nella tab <strong>Saturation</strong>, aggiungere un secondo nodo sulla stessa tonalità e impostare <strong>Saturation = -5%</strong> per attenuare piccole variazioni cromatiche<br>
+2. Visualizzare con il selettore colore la tonalità della pelle sulla curva<br>
+3. Regolare il nodo più vicino con un piccolo <strong>hue shift</strong> (pochi gradi) per uniformare leggermente la tonalità<br>
+4. Nella tab <strong>Saturation</strong>, regolare lo stesso nodo con una leggera riduzione per attenuare piccole variazioni cromatiche<br>
 5. Impostare <strong>Saturation threshold = 25%</strong>, <strong>Effect radius = 18 px</strong>, <strong>Contrast = -0.6</strong><br>
-6. Attivare <strong>Use guided filter</strong> per una fusione naturale<sup id="fnref:pixls-smooth"><a class="footnote-ref" href="#fn:pixls-smooth">7</a></sup></p>
+6. Lasciare attivo <strong>Use guided filter</strong> per una fusione naturale<sup id="fnref:pixls-smooth"><a class="footnote-ref" href="#fn:pixls-smooth">7</a></sup></p>
 <h2 id="domande-frequenti">Domande frequenti<a class="headerlink" href="#domande-frequenti" title="Permanent link">¶</a></h2>
 <h3 id="problema-vorrei-uniformare-le-tonalita-irregolari-della-pelle-macchie-marronirosse-come-in-capture-one-uniformity">Problema: "Vorrei uniformare le tonalità irregolari della pelle (macchie marroni/rosse), come in Capture One 'Uniformity'"<a class="headerlink" href="#problema-vorrei-uniformare-le-tonalita-irregolari-della-pelle-macchie-marronirosse-come-in-capture-one-uniformity" title="Permanent link">¶</a></h3>
-<p>La soluzione più efficace è combinare <strong>Color Equalizer</strong> con <strong>Retouch</strong> in modalità <em>chroma blending</em>: prima uniformare la tonalità con Color Equalizer (Hue shift ±2°), poi applicare un retouch locale con chroma blending e raggio di 3–5 px per livellare la crominanza<sup id="fnref2:pixls-smooth"><a class="footnote-ref" href="#fn:pixls-smooth">7</a></sup>.</p>
+<p>La soluzione più efficace è combinare <strong>Color Equalizer</strong> con <strong>Retouch</strong> in modalità <em>chroma blending</em>: prima uniformare la tonalità con Color Equalizer (piccolo hue shift), poi applicare un retouch locale con chroma blending per livellare la crominanza<sup id="fnref2:pixls-smooth"><a class="footnote-ref" href="#fn:pixls-smooth">7</a></sup>.</p>
 <h3 id="problema-il-modulo-produce-artefatti-a-chiazze-anche-su-immagini-ben-denoisate">Problema: "Il modulo produce artefatti a chiazze anche su immagini ben denoisate"<a class="headerlink" href="#problema-il-modulo-produce-artefatti-a-chiazze-anche-su-immagini-ben-denoisate" title="Permanent link">¶</a></h3>
-<p>Verificare che <strong>Color Equalizer</strong> sia posizionato <strong>dopo</strong> <code>denoise (profiled)</code> e <strong>prima</strong> di <code>filmic rgb</code>. Se gli artefatti persistono, ridurre <strong>Hue analysis radius</strong> a 1.0–2.5 px e aumentare <strong>Saturation threshold</strong> a 15–20% per restringere la maschera<sup id="fnref3:pixls-smooth"><a class="footnote-ref" href="#fn:pixls-smooth">7</a></sup>.</p>
+<p>Verificare che la riduzione del rumore sia stata applicata prima del <strong>Color Equalizer</strong>. Se gli artefatti persistono, ridurre <strong>Hue analysis radius</strong> a 1.0–2.5 px e aumentare <strong>Saturation threshold</strong> a 15–20% per restringere la maschera<sup id="fnref3:pixls-smooth"><a class="footnote-ref" href="#fn:pixls-smooth">7</a></sup>.</p>
 <h3 id="problema-non-riesco-a-isolare-il-verde-della-vegetazione-senza-influenzare-la-pelle">Problema: "Non riesco a isolare il verde della vegetazione senza influenzare la pelle"<a class="headerlink" href="#problema-non-riesco-a-isolare-il-verde-della-vegetazione-senza-influenzare-la-pelle" title="Permanent link">¶</a></h3>
 <p>Usare una <strong>maschera parametrica</strong> basata su <code>Cz</code> (crominanza) &gt; 30% e <code>hz</code> (tonalità) tra 120°–180°, quindi applicare il Color Equalizer su quella maschera. Evitare di dipendere esclusivamente dal <code>saturation threshold</code>, poiché pelle e foglie possono avere sovrapposizioni di saturazione<sup id="fnref4:pixls-smooth"><a class="footnote-ref" href="#fn:pixls-smooth">7</a></sup>.</p>
 <h2 id="posizione-nel-pixelpipe">Posizione nel pixelpipe<a class="headerlink" href="#posizione-nel-pixelpipe" title="Permanent link">¶</a></h2>
-<p>L'ordine dei moduli nel pixelpipe è fisso: il color equalizer si trova dopo <em>color calibration</em> e prima del tone mapper (AgX, sigmoid, filmic), insieme a <em>color balance rgb</em><sup id="fnref:pipeline"><a class="footnote-ref" href="#fn:pipeline">6</a></sup>. Opera quindi su colori ancora lineari, dove ha il massimo controllo, e non può essere spostato dopo il tone mapper. Per la conversione in bianco e nero ricorda che la conversione di <em>color calibration</em> (scheda <em>gray</em>) avviene prima del color equalizer: per controllare la luminanza dei singoli colori nel B/N usa il mixer <em>gray</em> di <em>color calibration</em> stessa.</p>
+<p>Nell'ordine predefinito della pipeline il color equalizer si trova dopo <em>color calibration</em> e prima del tone mapper (AgX, sigmoid, filmic), insieme a <em>color balance rgb</em><sup id="fnref:pipeline"><a class="footnote-ref" href="#fn:pipeline">6</a></sup>: opera su colori scene-referred ancora lineari. L'ordine dei moduli può essere cambiato solo in casi d'uso molto specifici. Per la conversione in bianco e nero ricorda che la conversione di <em>color calibration</em> (scheda <em>gray</em>) avviene prima del color equalizer: per controllare la luminanza dei singoli colori nel B/N usa il mixer <em>gray</em> di <em>color calibration</em> stessa.</p>
 <h2 id="consigli-per-colori-accurati">Consigli per colori accurati<a class="headerlink" href="#consigli-per-colori-accurati" title="Permanent link">¶</a></h2>
 <ol>
 <li>
 <p><strong>Denoise prima di tutto:</strong> Il rumore viene interpretato come variazione cromatica. Applicare sempre la riduzione rumore prima del Color Equalizer.<sup id="fnref35:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
 </li>
 <li>
-<p><strong>Usare il selettore colore:</strong> Invece di posizionare nodi manualmente, cliccare direttamente sull'immagine con il selettore colore per campionare la tonalita' esatta da modificare.<sup id="fnref36:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
+<p><strong>Usare il selettore colore:</strong> Cliccare direttamente sull'immagine con il selettore colore per visualizzare sulla curva la tonalita' esatta da modificare.<sup id="fnref36:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
 </li>
 <li>
-<p><strong>Monitorare la maschera:</strong> Visualizzare la maschera cromatica generata (le aree rosse/blu indicano zone selezionate/escluse) per verificare che la selezione corrisponda all'area desiderata.<sup id="fnref37:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
+<p><strong>Monitorare la maschera:</strong> Usare i due pulsanti di visualizzazione: <em>visualize weighting function</em> mostra in rosso i pixel che possono essere modificati (in base alla saturazione) e in blu quelli che non lo saranno; <em>visualize changed output</em> mostra in rosso dove il valore e' aumentato e in blu dove e' diminuito.<sup id="fnref37:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
 </li>
 <li>
-<p><strong>Combinare con maschere parametriche:</strong> Per un controllo ancora piu' preciso, applicare una maschera parametrica basata su hue (Cz) o luminanza (Jz) al modulo.<sup id="fnref38:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
+<p><strong>Combinare con maschere parametriche:</strong> Per un controllo ancora piu' preciso, applicare una maschera parametrica basata su tonalita' (hz) o luminanza (Jz) al modulo.<sup id="fnref38:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
 </li>
 <li>
-<p><strong>Attenzione all'ISO:</strong> Per immagini sopra ISO 1600, aumentare significativamente l'hue analysis radius (6-10 px) per evitare artefatti.<sup id="fnref39:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
+<p><strong>Attenzione al rumore:</strong> Con immagini rumorose, aumentare l'hue analysis radius (il range arriva a 10 px) per evitare artefatti, tenendo presente che valori molto alti possono causare aloni ai bordi.<sup id="fnref39:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
 </li>
 <li>
 <p><strong>Preservare i neutri:</strong> Usare la saturation threshold per proteggere le aree vicine al grigio dalle modifiche cromatiche.<sup id="fnref40:ce-in-depth"><a class="footnote-ref" href="#fn:ce-in-depth">1</a></sup></p>
@@ -5247,7 +5241,7 @@
 <tr>
 <td>Spostare un colore</td>
 <td>Hue</td>
-<td>Cliccare sul colore, spostare il nodo in gradi</td>
+<td>Usare il selettore per vedere il colore sulla curva, regolare il nodo in gradi</td>
 </tr>
 <tr>
 <td>Rendere un colore piu' vivido</td>
@@ -5262,12 +5256,12 @@
 <tr>
 <td>Proteggere la pelle</td>
 <td>--</td>
-<td>Aumentare saturation threshold al 20-30%</td>
+<td>Aumentare saturation threshold</td>
 </tr>
 <tr>
 <td>Transizioni morbide</td>
 <td>--</td>
-<td>Attivare guided filter, aumentare effect radius</td>
+<td>Lasciare attivo il guided filter, aumentare effect radius</td>
 </tr>
 <tr>
 <td>Ridurre artefatti da rumore</td>
@@ -5331,7 +5325,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

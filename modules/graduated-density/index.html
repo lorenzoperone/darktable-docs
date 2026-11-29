@@ -4300,14 +4300,14 @@
 <p>Una linea interattiva viene mostrata sullo schermo, permettendo di modificare la posizione e la rotazione del gradiente direttamente con il mouse.<sup id="fnref2:manual-gd"><a class="footnote-ref" href="#fn:manual-gd">1</a></sup></p>
 <div class="admonition warning">
 <p class="admonition-title">Artefatti di Banding</p>
-<p>Questo modulo è noto per provocare artefatti di banding (sfasature o bande di colore) sotto certe condizioni, specialmente in aree uniformi come i cieli. Si consiglia vivamente di attivare il modulo <strong>dither or posterize</strong> per alleviare questi problemi.<sup id="fnref5:manual-gd"><a class="footnote-ref" href="#fn:manual-gd">1</a></sup></p>
+<p>Questo modulo è noto per provocare artefatti di banding (sfasature o bande di colore) sotto certe condizioni, specialmente in aree uniformi come i cieli. Il manuale suggerisce di considerare l'attivazione del modulo <strong>dither or posterize</strong> per alleviare questi problemi.<sup id="fnref5:manual-gd"><a class="footnote-ref" href="#fn:manual-gd">1</a></sup></p>
 </div>
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
 <p><strong>Graduated Density</strong> agisce applicando una transizione lineare tra un'area modificata e una non modificata. È particolarmente utile per:</p>
 <ol>
 <li><strong>Bilanciare l'esposizione</strong>: Scurendo un cielo sovraesposto (simulando un filtro ND fisico).</li>
 <li><strong>Correzioni coloristiche</strong>: Applicare viraggi selettivi (es. scaldare il cielo).</li>
-<li><strong>Controllo locale</strong>: Modificare contrasto o saturazione in una zona specifica se combinato con altri moduli o maschere (anche se questo modulo opera principalmente sulla densità e colore base).<sup id="fnref6:manual-gd"><a class="footnote-ref" href="#fn:manual-gd">1</a></sup></li>
+<li><strong>Dominante colorata</strong>: aggiungere una dominante cromatica al gradiente con i controlli <em>hue</em> e <em>saturation</em> (il modulo non regola il contrasto).<sup id="fnref6:manual-gd"><a class="footnote-ref" href="#fn:manual-gd">1</a></sup></li>
 </ol>
 <p>A differenza di Lightroom, dove lo strumento è una pennellata, qui l'interazione avviene tramite una linea guida che definisce la direzione e la durezza della transizione.</p>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
@@ -4336,32 +4336,32 @@
 <tbody>
 <tr>
 <td><strong>density</strong></td>
-<td>Non specificato (EV)</td>
-<td>N/A</td>
+<td>da -8 a +8 EV</td>
+<td>1 EV</td>
 <td>Imposta la densità del filtro. Un valore basso sottoespone leggermente l'area, mentre un valore alto crea un filtro forte e scuro.<sup id="fnref11:manual-gd"><a class="footnote-ref" href="#fn:manual-gd">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>hardness</strong></td>
-<td>Non specificato</td>
-<td>N/A</td>
+<td>0% – 100%</td>
+<td>0%</td>
 <td>Controlla la progressività del gradiente. Un valore basso crea una transizione morbida e sfumata, mentre un valore alto rende la transizione più brusca e definita.<sup id="fnref12:manual-gd"><a class="footnote-ref" href="#fn:manual-gd">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>rotation</strong></td>
-<td>Non specificato (gradi)</td>
-<td>N/A</td>
+<td>-180° – +180°</td>
+<td>0°</td>
 <td>Angolo di rotazione del filtro. I valori negativi ruotano in senso orario. Può essere impostato anche trascinando l'estremità della linea con il mouse.<sup id="fnref13:manual-gd"><a class="footnote-ref" href="#fn:manual-gd">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>hue</strong></td>
-<td>Spettro colori</td>
-<td>N/A</td>
+<td>0° – 360°</td>
+<td>0°</td>
 <td>Sceglie una tonalità per aggiungere una dominante cromatica al gradiente (utile per effetti creativi o correzioni colore).<sup id="fnref14:manual-gd"><a class="footnote-ref" href="#fn:manual-gd">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>saturation</strong></td>
-<td>Non specificato (%)</td>
-<td>0</td>
+<td>0% – 100%</td>
+<td>0%</td>
 <td>La saturazione della dominante cromatica. Il valore predefinito è 0, che corrisponde a un filtro neutro (senza colore). Aumentalo per applicare il colore selezionato in <em>hue</em>.<sup id="fnref15:manual-gd"><a class="footnote-ref" href="#fn:manual-gd">1</a></sup></td>
 </tr>
 </tbody>
@@ -4373,7 +4373,7 @@
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Limiti dei valori numerici</p>
-<p>La documentazione fornita non specifica range numerici esatti (es. -100 a +100) per tutti i parametri. Fai affidamento sull'anteprima visiva e sul feedback dell'istogramma per valutare l'intensità di <strong>density</strong> e <strong>hardness</strong>.<sup id="fnref9:manual-gd"><a class="footnote-ref" href="#fn:manual-gd">1</a></sup></p>
+<p>Il manuale ufficiale non riporta i range numerici dei parametri (quelli in tabella provengono dal codice sorgente di darktable 5.6.2). Fai affidamento sull'anteprima visiva e sul feedback dell'istogramma per valutare l'intensità di <strong>density</strong> e <strong>hardness</strong>.<sup id="fnref9:manual-gd"><a class="footnote-ref" href="#fn:manual-gd">1</a></sup></p>
 </div>
 <h2 id="risorse">Risorse<a class="headerlink" href="#risorse" title="Permanent link">¶</a></h2>
 <p>Per approfondire l'uso e l'integrazione nella pipeline, consulta la documentazione ufficiale di darktable.</p>
@@ -4406,7 +4406,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

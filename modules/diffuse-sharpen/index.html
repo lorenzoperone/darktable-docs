@@ -5262,11 +5262,11 @@
 <td>Tutte le direzioni hanno lo stesso peso, come la diffusione del calore</td>
 </tr>
 <tr>
-<td><strong>Parallela al gradiente</strong> (anisotropia positiva)</td>
-<td>Diffusione attraverso i bordi degli oggetti, crea bordi fantasma</td>
+<td><strong>Parallela al gradiente</strong> (anisotropia negativa)</td>
+<td>La diffusione segue i gradienti, attraverso i bordi degli oggetti: può creare bordi fantasma</td>
 </tr>
 <tr>
-<td><strong>Perpendicolare al gradiente / isofota</strong> (anisotropia negativa)</td>
+<td><strong>Perpendicolare al gradiente / isofota</strong> (anisotropia positiva)</td>
 <td>Diffusione contenuta dentro i bordi, come una goccia d'acquerello</td>
 </tr>
 </tbody>
@@ -5436,27 +5436,27 @@
 - <code>central_radius</code> non-zero (definisce la scala del contrasto locale)
 - <code>radius_span</code> = 3/4 del raggio centrale massimo
 - Velocita' negative per accentuare i dettagli
-- Anisotropia elevata (es. +200% al 1° e 3° ordine) per guidare la diffusione lungo le direzioni legittime dei bordi reali</p>
+- Anisotropia: nel preset nativo <code>local contrast | normal</code> il 1° e il 4° ordine hanno anisotropia negativa (-250%)</p>
 <div class="admonition tip">
 <p class="admonition-title">Preservare i neri</p>
 <p>Quando il contrasto locale "mangia" i neri, usare <code>edge_threshold</code> positivo e una <strong>maschera parametrica</strong> per escludere le zone molto scure. Nel workflow B/N di street photography, il narratore usa una maschera parametrica su Jz con <code>emphasize mask</code> per proteggere le ombre profonde.<sup id="fnref3:street-bw"><a class="footnote-ref" href="#fn:street-bw">2</a></sup></p>
 </div>
 <h3 id="dehaze">Dehaze<a class="headerlink" href="#dehaze" title="Permanent link">¶</a></h3>
 <p><strong>Scopo:</strong> Rimuovere foschia e nebbia atmosferica.<sup id="fnref17:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup></p>
-<p><strong>Parametri tipici dal workflow reale:</strong>
-- <code>iterations</code> = 1 (minimo sufficiente)
+<p><strong>Parametri del preset nativo <code>dehaze | default</code> (darktable 5.6.2):</strong>
+- <code>iterations</code> = 10
 - <code>central_radius</code> = 0 px
-- <code>radius_span</code> = 4 px (ridotto, agisce sui dettagli fini)
-- Velocita' = -25% su tutti gli ordini
-- Anisotropia = +100% su tutti gli ordini (diffusione contenuta nei bordi)
-- <code>edge_sensitivity</code> = 1.0</p>
+- <code>radius_span</code> = 512 px
+- Velocita' = -20% / +10% / -20% / +10% (1°/2°/3°/4° ordine)
+- Anisotropia = +200% al 1° e 3° ordine
+- <code>edge_sensitivity</code> = 2.5, <code>edge_threshold</code> = 0.25</p>
 <div class="admonition tip">
 <p class="admonition-title">Dehaze al posto dell'high-pass</p>
 <p>Usare il preset <em>dehaze</em> in Diffuse or Sharpen invece del tradizionale filtro high-pass. Offre nitidezza piu' pulita ed evita i bordi neri indesiderati tipici dell'approccio high-pass.<sup id="fnref:dragan"><a class="footnote-ref" href="#fn:dragan">6</a></sup></p>
 </div>
 <h3 id="bloom">Bloom<a class="headerlink" href="#bloom" title="Permanent link">¶</a></h3>
 <p><strong>Scopo:</strong> Creare un bagliore morbido sulle alte luci, simile all'effetto Orton.<sup id="fnref18:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup></p>
-<p><strong>Parametri tipici dal workflow reale:</strong>
+<p><strong>Parametri del preset nativo <code>artistic effects | bloom</code> (darktable 5.6.2):</strong>
 - <code>iterations</code> = 1
 - <code>central_radius</code> = 0 px
 - <code>radius_span</code> = 32 px
@@ -5499,12 +5499,12 @@
 <tr>
 <td>Nitidezza fisica multiscala / Dehaze / Bloom</td>
 <td><strong>Diffuse or Sharpen</strong></td>
-<td>Unico con modello fisico, adatto a tutti questi usi<sup id="fnref36:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup></td>
+<td>Modello fisico di diffusione, adatto a tutti questi usi (esistono anche <code>haze removal</code> e <code>bloom</code> dedicati)<sup id="fnref36:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup></td>
 </tr>
 <tr>
 <td>Nitidezza semplice e veloce</td>
 <td><strong>Sharpen</strong> (modulo base)</td>
-<td>Leggero, ma senza controllo multiscala o edge-aware<sup id="fnref37:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup></td>
+<td>Sconsigliato dal manuale (blur in Lab, può dare effetti indesiderati): preferire i preset di contrast equalizer o local contrast<sup id="fnref37:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -5601,74 +5601,74 @@
 <thead>
 <tr>
 <th>Parametro</th>
-<th style="text-align: center;">Sharpen demosaic</th>
-<th style="text-align: center;">Lens deblur</th>
-<th style="text-align: center;">Local contrast</th>
-<th style="text-align: center;">Dehaze</th>
+<th style="text-align: center;">Sharpen demosaic (no AA filter)</th>
+<th style="text-align: center;">Lens deblur (medium)</th>
+<th style="text-align: center;">Local contrast (normal)</th>
+<th style="text-align: center;">Dehaze (default)</th>
 <th style="text-align: center;">Bloom</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>iterations</strong></td>
-<td style="text-align: center;">variabili</td>
-<td style="text-align: center;">medio-alte</td>
-<td style="text-align: center;">10-15</td>
 <td style="text-align: center;">1</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">10</td>
 <td style="text-align: center;">1</td>
 </tr>
 <tr>
 <td><strong>central_radius</strong></td>
 <td style="text-align: center;">0 px</td>
 <td style="text-align: center;">0 px</td>
-<td style="text-align: center;">0 px</td>
+<td style="text-align: center;">512 px</td>
 <td style="text-align: center;">0 px</td>
 <td style="text-align: center;">0 px</td>
 </tr>
 <tr>
 <td><strong>radius_span</strong></td>
-<td style="text-align: center;">ridotto</td>
-<td style="text-align: center;">≈ blur lente</td>
-<td style="text-align: center;">512 px</td>
 <td style="text-align: center;">4 px</td>
+<td style="text-align: center;">10 px</td>
+<td style="text-align: center;">384 px</td>
+<td style="text-align: center;">512 px</td>
 <td style="text-align: center;">32 px</td>
 </tr>
 <tr>
 <td><strong>1st/2nd/3rd/4th speed</strong></td>
-<td style="text-align: center;">negativi</td>
-<td style="text-align: center;">negativi</td>
-<td style="text-align: center;">-20%/+10%/-20%/+20%</td>
-<td style="text-align: center;">-25% tutti</td>
+<td style="text-align: center;">-25%/-25%/-25%/-25%</td>
+<td style="text-align: center;">-25%/+12,5%/-50%/+25%</td>
+<td style="text-align: center;">-50%/0%/0%/-50%</td>
+<td style="text-align: center;">-20%/+10%/-20%/+10%</td>
 <td style="text-align: center;">+50% tutti</td>
 </tr>
 <tr>
 <td><strong>1st/3rd anisotropy</strong></td>
-<td style="text-align: center;">elevata</td>
-<td style="text-align: center;">elevata</td>
-<td style="text-align: center;">+210%/+250%</td>
-<td style="text-align: center;">+100% tutti</td>
+<td style="text-align: center;">+100%/+100%</td>
+<td style="text-align: center;">+100%/+100%</td>
+<td style="text-align: center;">-250%/0%</td>
+<td style="text-align: center;">+200%/+200%</td>
 <td style="text-align: center;">0% (isotropo)</td>
 </tr>
 <tr>
 <td><strong>edge_sensitivity</strong></td>
-<td style="text-align: center;">medio-alta</td>
-<td style="text-align: center;">medio-alta</td>
-<td style="text-align: center;">1.0-2.5</td>
 <td style="text-align: center;">1.0</td>
+<td style="text-align: center;">3.0</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">2.5</td>
 <td style="text-align: center;">0.0</td>
 </tr>
 <tr>
 <td><strong>edge_threshold</strong></td>
-<td style="text-align: center;">leggero positivo</td>
-<td style="text-align: center;">positivo</td>
-<td style="text-align: center;">+0.30</td>
 <td style="text-align: center;">0.0</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">0.25</td>
 <td style="text-align: center;">0.0</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>I valori sono indicativi e variano in base all'immagine. Partire sempre dai preset inclusi e regolare di conseguenza.<sup id="fnref34:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup></p>
+<p>Valori dei preset nativi (darktable 5.6.2). Partire sempre dai preset inclusi e regolare di conseguenza.<sup id="fnref34:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup></p>
 </blockquote>
 <hr>
 <h2 id="walkthrough-da-video-tutorial">Walkthrough da video tutorial<a class="headerlink" href="#walkthrough-da-video-tutorial" title="Permanent link">¶</a></h2>
@@ -5683,11 +5683,11 @@
 <h3 id="esempio-controllo-del-rumore-combinato-a-nitidezza">Esempio: Controllo del rumore combinato a nitidezza<a class="headerlink" href="#esempio-controllo-del-rumore-combinato-a-nitidezza" title="Permanent link">¶</a></h3>
 <p><em>Da [ENG] darktable diffuse and sharpen (shorter version) (05:50–10:00)</em><br>
 1. Usare <code>2nd order speed = +100%</code> mentre gli altri ordini sono a <code>0%</code><br>
-2. Questo attiva una diffusione <em>lungo i gradienti</em>, utile per smorzare il rumore senza appiattire i bordi<br>
+2. La direzione della diffusione dipende dall'anisotropia di 2° ordine (a zero è isotropa)<br>
 3. Combinare con <code>1st order speed = −15%</code> per un affilamento conservativo<br>
 4. Regolare <code>edge_threshold = +0.15</code> per proteggere le ombre profonde<br>
 5. Confermare con l’istogramma: la distribuzione dei pixel deve mostrare un picco più stretto nelle medie tonalità<br>
-6. Evitare valori superiori a <code>+120%</code> sulla somma <code>1st + 2nd order</code> per prevenire artefact<sup id="fnref2:DV8eey79ukc"><a class="footnote-ref" href="#fn:DV8eey79ukc">8</a></sup></p>
+6. Evitare che la somma <code>1st + 2nd order</code> superi ±100% per prevenire artefatti<sup id="fnref2:DV8eey79ukc"><a class="footnote-ref" href="#fn:DV8eey79ukc">8</a></sup></p>
 <h3 id="esempio-mascheratura-per-bloom-sul-cielo">Esempio: Mascheratura per bloom sul cielo<a class="headerlink" href="#esempio-mascheratura-per-bloom-sul-cielo" title="Permanent link">¶</a></h3>
 <p><em>Da [ENG] Full b&amp;w edits in darktable for street photography (13:00–15:20)</em><br>
 1. Creare una <strong>maschera disegnata a mano</strong> (drawn mask) che copra esclusivamente il cielo<br>
@@ -5701,7 +5701,7 @@
 <h3 id="problema-prestazioni-estreme-con-opencl-disabilitato">Problema: Prestazioni estreme con OpenCL disabilitato<a class="headerlink" href="#problema-prestazioni-estreme-con-opencl-disabilitato" title="Permanent link">¶</a></h3>
 <p>Alcuni utenti riportano tempi di elaborazione &gt;30 secondi su immagini 24MP con OpenCL disabilitato. La causa è l’uso forzato della CPU per l’intero calcolo PDE. La soluzione è abilitare OpenCL nelle preferenze (<code>Processing → OpenCL</code>) e selezionare il dispositivo GPU corretto. Se la GPU ha &lt;2GB VRAM, impostare <code>OpenCL memory fraction = 700</code> nel file <code>darktablerc</code> per evitare fallback a CPU<sup id="fnref:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">12</a></sup>.</p>
 <h3 id="problema-artefact-ghost-edges-con-anisotropia-positiva">Problema: Artefact “ghost edges” con anisotropia positiva<a class="headerlink" href="#problema-artefact-ghost-edges-con-anisotropia-positiva" title="Permanent link">¶</a></h3>
-<p>Questo comportamento si verifica quando <code>1st order anisotropy &gt; +200%</code> in combinazione con <code>iterations &gt; 10</code>. La soluzione è ridurre l’anisotropia a <code>+150%</code> e aumentare <code>edge_sensitivity</code> a <code>2.0</code>. In alternativa, sostituire <code>1st order speed</code> con <code>3rd order speed</code> per gestire i bordi a scala più fine<sup id="fnref:jHlPh7gt3Y0"><a class="footnote-ref" href="#fn:jHlPh7gt3Y0">9</a></sup>.</p>
+<p>I ghost edges compaiono quando la diffusione è forzata parallelamente ai gradienti (anisotropia negativa), cioè attraverso i bordi degli oggetti. La soluzione è riportare l’anisotropia verso valori positivi o zero e controllare <code>edge_sensitivity</code>. In alternativa, sostituire <code>1st order speed</code> con <code>3rd order speed</code> per gestire i bordi a scala più fine<sup id="fnref:jHlPh7gt3Y0"><a class="footnote-ref" href="#fn:jHlPh7gt3Y0">9</a></sup>.</p>
 <h3 id="problema-clipping-nero-dopo-deblur">Problema: Clipping nero dopo deblur<a class="headerlink" href="#problema-clipping-nero-dopo-deblur" title="Permanent link">¶</a></h3>
 <p>Il deblur può amplificare il clipping nei neri se il livello nero non è stato corretto. Prima di applicare <code>Lens deblur</code>, verificare che il modulo <code>Exposure</code> abbia <code>black level correction</code> impostato a un valore negativo (es. <code>−0.0002</code>) per ripristinare i dettagli nelle ombre. Se persiste, usare <code>edge_threshold = +0.20</code> per limitare la diffusione nelle aree scure<sup id="fnref:DzdGL30lYjU"><a class="footnote-ref" href="#fn:DzdGL30lYjU">11</a></sup>.</p>
 <hr>
@@ -5770,7 +5770,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

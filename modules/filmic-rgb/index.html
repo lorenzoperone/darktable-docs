@@ -4859,36 +4859,18 @@
 <td>Alta</td>
 </tr>
 <tr>
-<td><strong>Notorious 6</strong></td>
-<td>Risolto</td>
-<td>Parziale</td>
-<td>Parziale</td>
-</tr>
-<tr>
-<td><strong>Toni pelle</strong></td>
-<td>Buoni</td>
-<td>Ottimi</td>
-<td>Buoni con tuning</td>
-</tr>
-<tr>
 <td><strong>Controllo</strong></td>
 <td>Buono</td>
 <td>Minimo</td>
-<td>Massimo</td>
-</tr>
-<tr>
-<td><strong>Default dt 5.4</strong></td>
-<td>Si' (agx)</td>
-<td>No</td>
-<td>No</td>
+<td>Massimo (controllo diretto su punti nero e bianco della scena)<sup id="fnref32:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup></td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>Per un confronto approfondito: <em>discuss.pixls.us — Filmic vs Sigmoid vs AgX: some thoughts</em><sup id="fnref:pixls-compare"><a class="footnote-ref" href="#fn:pixls-compare">7</a></sup> | Copie locali in <code>processed/discuss-pixls/</code></p>
+<p>Per un confronto approfondito: <em>discuss.pixls.us — Filmic vs Sigmoid vs AgX: some thoughts</em><sup id="fnref:pixls-compare"><a class="footnote-ref" href="#fn:pixls-compare">6</a></sup> | Copie locali in <code>processed/discuss-pixls/</code></p>
 </blockquote>
 <h2 id="agx">AgX<a class="headerlink" href="#agx" title="Permanent link">¶</a></h2>
-<p>Il tone mapper consigliato per dt 5.4+. Gestisce la saturazione seguendo il comportamento della pellicola analogica.<sup id="fnref2:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p>Tone mapper con gestione del colore avanzata (le <em>primarie</em>), per un aspetto naturale simile alla pellicola.<sup id="fnref2:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <h3 id="parametri-chiave">Parametri chiave<a class="headerlink" href="#parametri-chiave" title="Permanent link">¶</a></h3>
 <table>
 <thead>
@@ -4901,8 +4883,8 @@
 <tbody>
 <tr>
 <td><strong>Contrast</strong></td>
-<td>Contrasto curva S globale</td>
-<td>~1.3</td>
+<td>Pendenza della curva al pivot</td>
+<td>3.00</td>
 </tr>
 <tr>
 <td><strong>Pivot exposure</strong></td>
@@ -4920,20 +4902,20 @@
 <td></td>
 </tr>
 <tr>
-<td><strong>Preserve Hue</strong></td>
-<td>Fedelta' cromatica</td>
-<td>On (disabilitare per tramonti)<sup id="fnref3:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">4</a></sup></td>
+<td><strong>Preserve hue</strong></td>
+<td>Ripristino parziale delle tonalita' di input</td>
+<td>60%<sup id="fnref3:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Primaries</strong></td>
 <td>Gestione gamut</td>
-<td>Solo per problemi di gamut<sup id="fnref4:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">4</a></sup></td>
+<td>Solo per problemi di gamut<sup id="fnref3:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">4</a></sup></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Da non toccare</p>
-<p><strong>Dynamic range scaling</strong> (rischio clipping), <strong>white/black target</strong> (effetto sbiadito), <strong>parametri curva avanzati</strong> (se shoulder/toe bastano).<sup id="fnref:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">4</a></sup></p>
+<p><strong>Dynamic range scaling</strong> (solo margine di sicurezza per i picker), <strong>white/black target</strong> (effetto sbiadito), <strong>parametri curva avanzati</strong> (se shoulder/toe bastano).<sup id="fnref:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">4</a></sup></p>
 </div>
 <h2 id="sigmoid">Sigmoid<a class="headerlink" href="#sigmoid" title="Permanent link">¶</a></h2>
 <p>Pochi parametri, transizione fluida verso il bianco. Toni pelle naturali «out of the box».<sup id="fnref2:manual-sigmoid"><a class="footnote-ref" href="#fn:manual-sigmoid">3</a></sup></p>
@@ -4961,10 +4943,10 @@
 </table>
 <div class="admonition tip">
 <p class="admonition-title">Per i tramonti</p>
-<p>Ridurre <strong>'preserve hue'</strong> in Sigmoid per prevenire falsi colori nelle scene di tramonto.<sup id="fnref:landscape"><a class="footnote-ref" href="#fn:landscape">6</a></sup></p>
+<p>Ridurre <strong>'preserve hue'</strong> in Sigmoid per prevenire falsi colori nelle scene di tramonto.<sup id="fnref:landscape"><a class="footnote-ref" href="#fn:landscape">5</a></sup></p>
 </div>
 <h2 id="filmic-rgb_1">Filmic RGB<a class="headerlink" href="#filmic-rgb_1" title="Permanent link">¶</a></h2>
-<p>Tre pannelli (Scene, Look, Display) per controllo granulare.<sup id="fnref2:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup></p>
+<p>Cinque schede (Scene, Reconstruct, Look, Display, Options) per controllo granulare.<sup id="fnref2:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup></p>
 <table>
 <thead>
 <tr>
@@ -4978,22 +4960,26 @@
 <td>White/black relative exposure (usare pipetta)</td>
 </tr>
 <tr>
+<td><strong>Reconstruct</strong></td>
+<td>Ricostruzione delle alte luci (piccole sorgenti di luce)</td>
+</tr>
+<tr>
 <td><strong>Look</strong></td>
-<td>Curva S (contrasto), latitudine (zona toni medi)</td>
+<td>Curva S (contrast), linear region (zona dei toni medi, ex <em>latitude</em>)</td>
 </tr>
 <tr>
 <td><strong>Display</strong></td>
-<td>Luminanza target bianco/nero</td>
+<td>Target black/white luminance</td>
 </tr>
 <tr>
 <td><strong>Options</strong></td>
-<td>Preserve chrominance: «No» o «Max RGB»<sup id="fnref6:firststeps"><a class="footnote-ref" href="#fn:firststeps">5</a></sup></td>
+<td>Color science (v3-v7), contrast in highlights/shadows, ricostruzione di qualita', rumore</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition danger">
 <p class="admonition-title">Curva negativa</p>
-<p>La curva non deve mai scendere sotto 0% -- l'avviso arancione indica negativita' che causa artefatti.<sup id="fnref2:firststeps"><a class="footnote-ref" href="#fn:firststeps">5</a></sup></p>
+<p>Nel grafico <em>look only</em> una sezione arancione in basso o in alto significa che la spline supera i limiti del display; un punto rosso, che la regione lineare e' spinta troppo verso l'alto o il basso; un punto a semicerchio, che il contrasto e' troppo basso per il range dinamico. In ogni caso filmic rgb corregge internamente i parametri, ma il risultato non corrisponde piu' a cio' che suggeriscono gli slider.<sup id="fnref13:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup></p>
 </div>
 <hr>
 <h2 id="filmic-rgb-panoramica-tecnica-e-workflow-completo">Filmic RGB: Panoramica tecnica e workflow completo<a class="headerlink" href="#filmic-rgb-panoramica-tecnica-e-workflow-completo" title="Permanent link">¶</a></h2>
@@ -5004,45 +4990,44 @@
 - <code>Reconstruct</code> → recupera le aree sovraesposte (clipped) con algoritmi avanzati;<br>
 - <code>Look</code> → applica la curva artistica (S-shaped) e controlla contrasto/latitudine/saturazione;<br>
 - <code>Display</code> → imposta i livelli di output per il display (bianco/nero finali);<br>
-- <code>Options</code> → gestisce modalità avanzate (preservazione crominanza, versioni, sicurezza curva)<sup id="fnref6:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</p>
+- <code>Options</code> → gestisce modalità avanzate (color science, contrast in highlights/shadows, ricostruzione di qualità, rumore)<sup id="fnref6:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</p>
 <p>La sua attivazione richiede un flusso di lavoro ben definito: prima si prepara l’immagine (ETTR, white balance, denoise), poi si regola <em>exposure</em> per centrare i mezzi toni, infine si applica Filmic per mappare la gamma dinamica<sup id="fnref7:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>. Non è un sostituto dell’esposizione: è il passo successivo, dove la “traduzione” da scena a schermo avviene con precisione scientifica.</p>
 <h3 id="prerequisiti-obbligatori-per-risultati-ottimali">Prerequisiti obbligatori per risultati ottimali<a class="headerlink" href="#prerequisiti-obbligatori-per-risultati-ottimali" title="Permanent link">¶</a></h3>
 <p>Prima di usare Filmic RGB, è essenziale soddisfare questi prerequisiti tecnici<sup id="fnref8:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>:</p>
 <ul>
-<li><strong>Expose To The Right (ETTR)</strong>: esporre il più possibile a destra sull’istogramma in-camera, senza clipping nei canali. Questo massimizza l’SNR e riduce il rumore nelle ombre<sup id="fnref13:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
-<li><strong>White balance corretto</strong>: Filmic usa misure di luminanza RGB per calcolare il grigio medio; un bilanciamento errato genera errori sistematici nella mappatura tonale<sup id="fnref14:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
-<li><strong>Denoising preliminare</strong>: se l’immagine è molto rumorosa, applicare <em>denoise (profiled)</em> prima di Filmic, perché il rumore può falsare le letture del nero e compromettere la stima della gamma dinamica<sup id="fnref15:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
-<li><strong>Nessun altro tone mapper attivo</strong>: disattivare <em>base curve</em>, <em>tone curve</em>, <em>sigmoid</em>, <em>AgX</em> e <em>filmic</em> (vecchio modulo). L’uso simultaneo causa shift cromatici imprevedibili e perdita di controllo<sup id="fnref16:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</li>
+<li><strong>Expose To The Right (ETTR)</strong>: esporre il più possibile a destra sull’istogramma in-camera, senza clipping nei canali. Questo massimizza l’SNR e riduce il rumore nelle ombre<sup id="fnref14:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
+<li><strong>White balance corretto</strong>: Filmic usa misure di luminanza RGB per calcolare il grigio medio; un bilanciamento errato genera errori sistematici nella mappatura tonale<sup id="fnref15:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
+<li><strong>Denoising preliminare</strong>: se l’immagine è molto rumorosa, applicare <em>denoise (profiled)</em> prima di Filmic, perché il rumore può falsare le letture del nero e compromettere la stima della gamma dinamica<sup id="fnref16:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
+<li><strong>Un solo tone mapper</strong>: di norma si abilita un solo tone mapper per immagine (filmic rgb, sigmoid o AgX)<sup id="fnref17:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</li>
 </ul>
 <div class="admonition info">
 <p class="admonition-title">Perché ETTR è cruciale?</p>
-<p>Un sensore RAW ha circa 12–14 stop di gamma dinamica, ma i bit disponibili sono distribuiti in modo logaritmico: il 50% dei dati è nei primi 1–2 stop sopra il nero. ETTR sposta i dati verso i bit più significativi, migliorando drasticamente la qualità della ricostruzione delle ombre e la precisione della curva Filmic<sup id="fnref17:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</p>
+<p>Il modulo funziona al meglio su immagini che usano tutta la gamma dinamica del sensore: in camera, esponi il più chiaro che le alte luci permettono (<em>expose to the right</em>). Qualche clipping è accettabile (ad esempio sui riflessi speculari), ma i dati clippati sono persi e si possono solo approssimare con la scheda <em>reconstruct</em>. Nota: la gamma dinamica mostrata in filmic rgb (EV bianco meno EV nero) non è la gamma dinamica misurata del sensore, ma descrive solo la codifica dei pixel<sup id="fnref18:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</p>
 </div>
 <hr>
 <h2 id="flusso-di-lavoro-operativo-consigliato">Flusso di lavoro operativo consigliato<a class="headerlink" href="#flusso-di-lavoro-operativo-consigliato" title="Permanent link">¶</a></h2>
 <p>Un workflow efficace con Filmic RGB segue questa sequenza rigorosa, in ordine di esecuzione:</p>
 <ol>
 <li><strong>Modalità Lighttable</strong>: selezionare l’immagine RAW e verificare che sia stata scattata in condizioni ETTR (istogramma in-camera spinto a destra, senza picchi sul bordo destro).  </li>
-<li><strong>Darkroom → Esposizione</strong>: regolare <code>exposure</code> fino a far apparire i mezzi toni chiari e definiti. Ignorare momentaneamente i clipping: saranno gestiti da Filmic. Se necessario, correggere il <code>black level correction</code> per evitare valori negativi nei neri (comune su Canon)<sup id="fnref18:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
+<li><strong>Darkroom → Esposizione</strong>: regolare <code>exposure</code> fino a far apparire i mezzi toni chiari e definiti. Ignorare momentaneamente i clipping: saranno gestiti da Filmic. Se necessario, correggere il <code>black level correction</code> per evitare valori negativi nei neri (comune su Canon)<sup id="fnref19:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
 <li><strong>Darkroom → Bilanciamento del bianco</strong>: usare la pipetta su una zona neutra (grigio, cemento, pietra) o caricare un preset calibrato.  </li>
-<li><strong>Darkroom → Denoise (se necessario)</strong>: applicare <em>denoise (profiled)</em> con <code>spatial</code> 15–25 e <code>range</code> 0.8–1.2 per stabilizzare le stime di nero.  </li>
+<li><strong>Darkroom → Denoise (se necessario)</strong>: applicare <em>denoise (profiled)</em> se l’immagine è rumorosa, perché la misura del nero con la pipetta è molto sensibile al rumore.  </li>
 <li><strong>Darkroom → Filmic RGB</strong>:  </li>
 <li>Attivare la scheda <code>Scene</code>, usare la pipetta su una zona bianca pura (nuvola, carta, cielo chiaro) per impostare <code>white relative exposure</code>;  </li>
 <li>Usare la pipetta su una zona nera pura (ombra profonda, tessuto scuro) per impostare <code>black relative exposure</code>;  </li>
-<li>Passare a <code>Reconstruct</code>: abilitare <code>reconstruct highlights</code> e regolare <code>threshold</code> e <code>transition</code> per fondere le zone clipate senza artefatti;  </li>
-<li>Passare a <code>Look</code>: regolare <code>contrast</code> (1.0–1.8), <code>latitude</code> (70–95%), <code>shadows ↔ highlights balance</code> (−0.3–+0.3) per modellare la curva;  </li>
-<li>Verificare <code>Display</code>: lasciare <code>white point</code> a 100% e <code>black point</code> a 0% (valori standard per sRGB/Web)<sup id="fnref19:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>;  </li>
+<li>Passare a <code>Reconstruct</code>: abilitare <code>enable highlight reconstruction</code> (se serve: è pensata per piccole sorgenti di luce) e regolare <code>threshold</code> e <code>transition</code>;  </li>
+<li>Passare a <code>Look</code>: regolare <code>contrast</code>, <code>linear region</code> (ex <code>latitude</code>: allargala finché il grafico avvisa, poi riduci) e <code>shadows ↔ highlights balance</code> per modellare la curva;  </li>
+<li>Verificare <code>Display</code>: di norma <code>target white luminance</code> (default 100%) e <code>target black luminance</code> (default: il valore non nullo più basso codificabile dallo spazio di uscita) non vanno cambiati<sup id="fnref20:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>;  </li>
 <li>
-<p>In <code>Options</code>: impostare <code>preserve chrominance</code> su <code>Max RGB</code> per scene con alto contrasto cromatico (paesaggi, tramonti), oppure <code>No</code> per massimo controllo artistico<sup id="fnref5:firststeps"><a class="footnote-ref" href="#fn:firststeps">5</a></sup>.  </p>
+<p>In <code>Options</code>: di norma lasciare i default (color science v7, <code>contrast in highlights</code> e <code>contrast in shadows</code> su <em>hard</em>); <code>preserve chrominance</code> esiste solo nelle versioni v3–v6<sup id="fnref30:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </p>
 </li>
 <li>
-<p><strong>Post-Filmic</strong>: aggiungere <em>local contrast</em> (+20–40%) per compensare la compressione locale della curva, e <em>color balance rgb</em> per regolare la saturazione finale<sup id="fnref26:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</p>
+<p><strong>Post-Filmic</strong>: aggiungere <em>local contrast</em> per compensare la compressione locale della curva, e <em>color balance rgb</em> per regolare la saturazione finale<sup id="fnref31:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</p>
 </li>
 </ol>
-<p>Questo flusso è stato validato su centinaia di immagini RAW in contesti professionali: garantisce coerenza, riproducibilità e massima qualità tonale<sup id="fnref9:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</p>
 <hr>
 <h2 id="parametri-dettagliati-per-filmic-rgb-darktable-54">Parametri dettagliati per Filmic RGB (darktable 5.4+)<a class="headerlink" href="#parametri-dettagliati-per-filmic-rgb-darktable-54" title="Permanent link">¶</a></h2>
-<p>Ogni parametro ha un campo di azione definito, valori di default e implicazioni tecniche precise. I valori numerici qui riportati sono quelli effettivi presenti nell’interfaccia di darktable 5.4.1<sup id="fnref10:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup><sup id="fnref:filmic-541"><a class="footnote-ref" href="#fn:filmic-541">8</a></sup>.</p>
+<p>Ogni parametro ha un campo di azione definito, valori di default e implicazioni tecniche precise. I valori numerici qui riportati derivano dal codice sorgente di darktable 5.6.2 (range: valori ammessi dall’interfaccia con click destro; gli slider mostrano solitamente un intervallo «soft» più ristretto)<sup id="fnref9:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup><sup id="fnref:filmic-541"><a class="footnote-ref" href="#fn:filmic-541">7</a></sup>.</p>
 <h3 id="scheda-scene">Scheda <code>Scene</code><a class="headerlink" href="#scheda-scene" title="Permanent link">¶</a></h3>
 <table>
 <thead>
@@ -5057,31 +5042,31 @@
 <tbody>
 <tr>
 <td><strong>White relative exposure</strong></td>
-<td>Numero di stop EV tra il grigio medio e il punto più luminoso da mappare a 100% display. Letto con pipetta su area bianca pura.</td>
-<td>−10.0 a +15.0 EV</td>
-<td>auto (da pipetta)</td>
-<td>Valori &gt; +6.0 EV indicano scene ad altissima dinamica (tramonti, neve al sole). Valori &lt; +3.0 EV indicano scene basse (interni, nuvoloso)<sup id="fnref27:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td>Numero di stop EV tra il grigio medio della scena e la luminanza da mappare al bianco del display; tutto ciò che è più luminoso viene clippato. Letto con pipetta (massimo RGB nell'area).</td>
+<td>0.1 a 16 EV (slider: 2 a 8 EV)</td>
+<td>+4.00 EV</td>
+<td>Con il flusso scene-referred il default viene adattato all'esposizione dell'immagine<sup id="fnref33:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Black relative exposure</strong></td>
-<td>Numero di stop EV tra il grigio medio e il punto più scuro da mappare a 0% display. Letto con pipetta su area nera pura.</td>
-<td>−20.0 a +5.0 EV</td>
-<td>auto (da pipetta)</td>
-<td>Valori &lt; −7.0 EV indicano ombre profonde (foresta, interni bui). Valori &gt; −4.0 EV indicano ombre aperte (giorno nuvoloso)<sup id="fnref28:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td>Numero di stop EV tra il grigio medio e la luminanza da mappare al nero del display. Letto con pipetta (minimo RGB nell'area).</td>
+<td>−16 a −0.1 EV (slider: −14 a −3 EV)</td>
+<td>−8.00 EV</td>
+<td>Un valore di −16 EV dalla pipetta significa che la misura è fallita e va impostato a mano<sup id="fnref34:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Dynamic range scaling</strong></td>
-<td>Scala percentuale della gamma dinamica mappata. Utile per espandere o comprimere artificialmente la DR.</td>
-<td>−50% a +50%</td>
+<td>Riduce o allarga simmetricamente il range dinamico rilevato e i parametri correnti.</td>
+<td>−50% a +200%</td>
 <td>0%</td>
-<td><strong>Non modificare</strong> se non per effetti artistici estremi: +10% già causa leggero clipping, −10% appiattisce i mezzi toni<sup id="fnref29:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td>Serve quando nella scena non ci sono veri bianchi e neri: con i picker di bianco e nero, regola i valori correnti di white e black relative exposure<sup id="fnref35:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Auto tune levels</strong></td>
-<td>Abilita la stima automatica di bianco/nero basata sull’istogramma.</td>
-<td>on/off</td>
-<td>off</td>
-<td>Utile per prime bozze, ma <strong>sempre sovrascrivere con pipetta</strong> per precisione. L’algoritmo tende a sovrastimare il bianco in scene con riflessi<sup id="fnref30:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td>Picker che imposta insieme white e black relative exposure, usando massimo e minimo della regione disegnata.</td>
+<td>picker</td>
+<td>--</td>
+<td>Dà buoni risultati nei paesaggi ma di solito fallisce per ritratti e interni<sup id="fnref36:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 </tbody>
 </table>
@@ -5098,32 +5083,46 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Reconstruct highlights</strong></td>
-<td>Abilita la ricostruzione software dei pixel sovraesposti (clipped).</td>
+<td><strong>Enable highlight reconstruction</strong></td>
+<td>Abilita la ricostruzione delle alte luci.</td>
 <td>on/off</td>
 <td>off</td>
-<td><strong>Obbligatorio</strong> per immagini con clipping visibile (aree rosse/bianche lampeggianti)<sup id="fnref31:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td>Disattivata di default per prestazioni; si attiva automaticamente quando si regolano threshold o transition. Pensata per piccole sorgenti di luce (una lampadina, il sole nell'inquadratura), non per recuperare ampie aree clippate<sup id="fnref37:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Threshold</strong></td>
-<td>Livello EV oltre il quale inizia la ricostruzione. Corrisponde al punto di clipping.</td>
-<td>−10.0 a +10.0 EV</td>
-<td>+0.00 EV</td>
-<td>Valore tipico: +0.3 a +1.0 EV per recuperare dettagli nelle nuvole illuminate<sup id="fnref32:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td>I pixel più luminosi di questa soglia vengono trattati dalla ricostruzione. Unità: EV relativi al punto bianco impostato nella scheda <em>scene</em>.</td>
+<td>−6.0 a +6.0 EV</td>
+<td>0.00 EV</td>
+<td>Attiva <em>display highlight reconstruction mask</em> e regola finché le aree da ricostruire appaiono bianche<sup id="fnref38:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Transition</strong></td>
-<td>Ampiezza EV della zona di transizione tra ricostruito e non ricostruito. Controlla la morbidezza del bordo.</td>
-<td>0.1 a 10.0 EV</td>
+<td>Ammorbidisce la transizione tra pixel clippati e validi: verso destra la maschera è più sfocata, verso sinistra più netta.</td>
+<td>0.25 a 6.0 EV</td>
 <td>3.00 EV</td>
-<td>Valore tipico: 2.0–4.0 EV. Valori &lt; 1.5 causano bordi duri, &gt; 5.0 generano "halo" sfocati<sup id="fnref33:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td>--</td>
 </tr>
 <tr>
-<td><strong>Mode</strong></td>
-<td>Algoritmo di ricostruzione: <code>reconstruct color</code> (conserva colore), <code>reconstruct luminance</code> (priorità dettaglio), <code>reconstruct average</code> (bilanciato).</td>
-<td>dropdown</td>
-<td>reconstruct color</td>
-<td>Per ritratti e paesaggi: <code>reconstruct color</code>. Per architettura: <code>reconstruct luminance</code><sup id="fnref34:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td><strong>Structure ↔ texture</strong></td>
+<td>Decide se l'algoritmo ricostruisce un gradiente di colore liscio (structure) o texture dal dettaglio nei pixel non clippati (texture).</td>
+<td>−100% a +100%</td>
+<td>0%</td>
+<td>Dove tutti e tre i canali sono clippati muovi a sinistra; dove ne mancano solo uno o due, a destra<sup id="fnref39:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+</tr>
+<tr>
+<td><strong>Bloom ↔ reconstruct</strong></td>
+<td>Ricostruisce dettaglio nitido (reconstruct) oppure applica una sfocatura che approssima il bloom della pellicola (bloom).</td>
+<td>−100% a +100%</td>
+<td>100% (massima nitidezza)</td>
+<td>Verso sinistra aggiunge sfocatura, tende a scurire le luci e può renderle più colorate<sup id="fnref40:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+</tr>
+<tr>
+<td><strong>Gray ↔ colorful details</strong></td>
+<td>Recupera alte luci monocromatiche (gray) o colorate.</td>
+<td>−100% a +100%</td>
+<td>100%</td>
+<td>Desaturare aiuta se compaiono magenta o colori fuori gamut<sup id="fnref41:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 </tbody>
 </table>
@@ -5141,31 +5140,31 @@
 <tbody>
 <tr>
 <td><strong>Contrast</strong></td>
-<td>Pendenza della regione lineare centrale della curva S. Controlla il contrasto dei mezzi toni.</td>
-<td>0.1 a 3.0</td>
+<td>Pendenza della parte lineare centrale della curva S; influenza soprattutto i mezzi toni.</td>
+<td>0 a 5 (slider: 0.5 a 3.0)</td>
 <td>1.0</td>
-<td>Valore tipico: 1.2–1.6. Valori &gt; 1.8 causano perdita di dettaglio nei mezzi toni<sup id="fnref35:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td>Più è ampio il range dinamico della scena, più contrasto serve. Un valore di 1 disattiva quasi del tutto la curva a S<sup id="fnref42:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 <tr>
-<td><strong>Latitude</strong></td>
-<td>Larghezza della regione lineare centrale (in % della curva). Più alta = più spazio per i mezzi toni, meno compressione.</td>
-<td>0% a 100%</td>
-<td>90%</td>
-<td>Valore tipico: 75–95%. Valori &lt; 60% appiattiscono i mezzi toni, &gt; 98% causano clipping ai bordi<sup id="fnref36:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td><strong>Linear region</strong> (ex <em>latitude</em>)</td>
+<td>Intervallo attorno al grigio medio mappato con la pendenza impostata da <em>contrast</em>, in % del range dinamico definito nella scheda <em>scene</em>.</td>
+<td>0.01% a 99% (slider: 0.1% a 90%)</td>
+<td>0.01%</td>
+<td>Regola pratica: allargala il più possibile finché il grafico avvisa, poi riduci; allargandola troppo le estremità della curva vanno in overshoot<sup id="fnref43:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Shadows ↔ highlights balance</strong></td>
-<td>Bilancia la posizione della regione lineare: a sinistra favorisce le ombre, a destra le luci.</td>
-<td>−1.0 a +1.0</td>
-<td>0.0</td>
-<td>Valore tipico: −0.2 per scene con ombre dominate, +0.2 per scene con luci dominate<sup id="fnref37:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td>Sposta la regione lineare verso le ombre o verso le luci (di default è centrata sul range dinamico).</td>
+<td>−50% a +50%</td>
+<td>0%</td>
+<td>Utile se serve più spazio a un solo estremo<sup id="fnref44:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 <tr>
-<td><strong>Highlights saturation mix</strong></td>
-<td>Miscela di saturazione originale e saturazione mappata: 0% = originale, 100% = mappata.</td>
-<td>0% a 100%</td>
+<td><strong>Highlights saturation mix</strong> (ex <em>extreme luminance saturation</em>)</td>
+<td>Come avviene la transizione verso bianco/nero puri: valori positivi mantengono sature le luci (adatto ai cieli, con cautela sulla pelle), valori negativi le sbiancano.</td>
+<td>−200% a +200% (slider: −50% a +50%)</td>
 <td>0%</td>
-<td>Valore tipico: 20–40% per aumentare vivacità delle luci senza falsi colori<sup id="fnref38:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td>In v7 è di fatto un controllo di sbiancamento delle luci, non una saturazione creativa<sup id="fnref45:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 </tbody>
 </table>
@@ -5182,18 +5181,18 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>White point</strong></td>
-<td>Luminanza del bianco di output (in %). Standard sRGB = 100%.</td>
-<td>50% a 120%</td>
+<td><strong>Target white luminance</strong></td>
+<td>Livello di bianco del mezzo di destinazione.</td>
+<td>0% a 1600%</td>
 <td>100%</td>
-<td>Modificare solo per output HDR o display calibrati (es. 95% per monitor D65)<sup id="fnref39:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td>Valori sotto 100% danno bianchi spenti, look «retro»<sup id="fnref46:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 <tr>
-<td><strong>Black point</strong></td>
-<td>Luminanza del nero di output (in %). Standard sRGB = 0%.</td>
+<td><strong>Target black luminance</strong></td>
+<td>Livello di nero del mezzo di destinazione.</td>
 <td>0% a 20%</td>
-<td>0%</td>
-<td>Valore &gt; 2% causa “grigio” invece di nero puro: <strong>mai superare 1%</strong><sup id="fnref40:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+<td>circa 0.015% (il valore non nullo più basso codificabile dallo spazio di uscita)</td>
+<td>Azzerarlo può far perdere dettaglio nelle ombre più profonde; alzarlo dà neri sbiaditi («retro») e rende più difficile trovare una spline liscia<sup id="fnref47:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 </tbody>
 </table>
@@ -5210,82 +5209,81 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Preserve chrominance</strong></td>
-<td>Strategia di gestione della saturazione durante la compressione: <code>No</code> (massimo controllo), <code>Max RGB</code> (protezione cromatica), <code>Luma</code> (equilibrata).</td>
+<td><strong>Color science</strong></td>
+<td>Versione degli algoritmi: v3 (2019), v4 (2020), v5 (2021), v6 (2022), v7 (2023).</td>
+<td>v3 – v7</td>
+<td>v7 per le nuove modifiche</td>
+<td>Le immagini modificate con una versione precedente conservano quella versione<sup id="fnref48:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
+</tr>
+<tr>
+<td><strong>Preserve chrominance</strong> (solo v3–v6)</td>
+<td>Norma con cui si dividono i canali RGB prima della curva: <code>no</code>, <code>max RGB</code>, <code>luminance Y</code>, <code>RGB power norm</code>, <code>RGB euclidean norm</code>.</td>
 <td>dropdown</td>
-<td>Max RGB</td>
-<td>Per tramonti: <code>Max RGB</code>. Per controllo totale: <code>No</code><sup id="fnref7:firststeps"><a class="footnote-ref" href="#fn:firststeps">5</a></sup>.</td>
+<td>RGB power norm</td>
+<td>In v7 è sostituito dallo slider <em>highlights saturation mix</em><sup id="fnref49:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 <tr>
-<td><strong>Version</strong></td>
-<td>Selezione della versione dell’algoritmo Filmic. v5 (2021) ha migliori toni caldi, v7 (2023) è più precisa ma meno “pellicolosa”.</td>
-<td>v5, v6, v7</td>
-<td>v7</td>
-<td>Per tramonti e albe: <strong>v5</strong>. Per paesaggi neutri: <strong>v7</strong><sup id="fnref4:filmic-v5-tramonti"><a class="footnote-ref" href="#fn:filmic-v5-tramonti">9</a></sup>.</td>
-</tr>
-<tr>
-<td><strong>Safe mode</strong></td>
-<td>Limita automaticamente i parametri per evitare curve non valide (punti &lt; 0% o &gt; 100%).</td>
-<td>on/off</td>
-<td>on</td>
-<td><strong>Mantenere sempre attivo</strong> per prevenire artefatti irreversibili<sup id="fnref:filmic-safe-mode"><a class="footnote-ref" href="#fn:filmic-safe-mode">10</a></sup>.</td>
+<td><strong>Contrast in highlights / in shadows</strong></td>
+<td>Curvatura dell'estremo della spline: <code>safe</code> non fa mai over/undershoot ma ha contrasto attenuato; <code>hard</code> comprime di più; <code>soft</code> comprime meno.</td>
+<td>safe / soft / hard</td>
+<td>hard</td>
+<td>Tieni <em>hard</em> finché il grafico non mostra un problema; passa a <em>soft</em> se un estremo è troppo compresso, a <em>safe</em> se la spline continua a fare overshoot<sup id="fnref50:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</td>
 </tr>
 </tbody>
 </table>
 <hr>
 <h2 id="consigli-operativi-avanzati">Consigli operativi avanzati<a class="headerlink" href="#consigli-operativi-avanzati" title="Permanent link">¶</a></h2>
 <h3 id="per-i-tramonti-e-le-albe">✅ Per i tramonti e le albe<a class="headerlink" href="#per-i-tramonti-e-le-albe" title="Permanent link">¶</a></h3>
-<p>Le scene con forti gradienti di luce (sole basso, riflessi sull’acqua) sono le più impegnative per Filmic. Il problema principale è l’effetto <em>Bezold-Brücke</em>: i toni arancioni/gialli appaiono rossastri dopo la compressione tonale<sup id="fnref:bezold-brucke"><a class="footnote-ref" href="#fn:bezold-brucke">11</a></sup>. La soluzione è multi-livello:</p>
+<p>Le scene con forti gradienti di luce (sole basso, riflessi sull’acqua) sono le più impegnative per Filmic. Il manuale segnala che i colori fuori gamut, se clippati nella conversione verso lo spazio di uscita, non conservano né tonalità né luminanza: le alte luci tendono a spostarsi verso il giallo e a sembrare più scure dell’intorno. La soluzione è multi-livello:</p>
 <ul>
-<li>Usare <strong>versione v5</strong> del modulo (menu <code>Options → Version</code>) — conserva meglio la componente gialla rispetto a v6/v7<sup id="fnref:filmic-v5-tramonti"><a class="footnote-ref" href="#fn:filmic-v5-tramonti">9</a></sup>.  </li>
-<li>Impostare <code>preserve chrominance</code> su <code>Max RGB</code> per proteggere la saturazione nei canali RGB<sup id="fnref3:firststeps"><a class="footnote-ref" href="#fn:firststeps">5</a></sup>.  </li>
-<li>Nella scheda <code>Look</code>, ridurre <code>highlights saturation mix</code> a 10–20% per evitare sovrassaturazione dei riflessi<sup id="fnref2:filmic-v5-tramonti"><a class="footnote-ref" href="#fn:filmic-v5-tramonti">9</a></sup>.  </li>
-<li>Nella scheda <code>Reconstruct</code>, usare <code>mode = reconstruct color</code> e <code>transition = 2.5 EV</code> per una fusione naturale del sole<sup id="fnref3:filmic-v5-tramonti"><a class="footnote-ref" href="#fn:filmic-v5-tramonti">9</a></sup>.  </li>
+<li>Da un tutorial: provare la <strong>color science v5</strong> (menu <code>Options → color science</code>), che secondo l’autore conserva meglio la componente gialla rispetto a v6/v7<sup id="fnref:filmic-v5-tramonti"><a class="footnote-ref" href="#fn:filmic-v5-tramonti">8</a></sup>. Nota: <code>preserve chrominance</code> esiste solo nelle versioni v3–v6 (con <code>max RGB</code> che tende a scurire i blu, cieli compresi).  </li>
+<li>Nella scheda <code>Look</code>, regolare <code>highlights saturation mix</code>: valori positivi mantengono sature le luci (adatti ai cieli), negativi le sbiancano<sup id="fnref21:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
+<li>Nella scheda <code>Reconstruct</code>, regolare <code>transition</code> per una fusione naturale del sole<sup id="fnref2:filmic-v5-tramonti"><a class="footnote-ref" href="#fn:filmic-v5-tramonti">8</a></sup>.  </li>
 </ul>
 <h3 id="per-i-ritratti-con-pelle-chiara">✅ Per i ritratti con pelle chiara<a class="headerlink" href="#per-i-ritratti-con-pelle-chiara" title="Permanent link">¶</a></h3>
 <p>Le zone di pelle illuminata (guance, fronte) sono soggette a clipping e desaturazione. Per mantenerle naturali:</p>
 <ul>
-<li>Nella scheda <code>Scene</code>, usare la pipetta su una zona di pelle chiara (non illuminata direttamente) per impostare il <code>white relative exposure</code>, non sul bianco degli occhi o dei denti<sup id="fnref:filmic-portrait"><a class="footnote-ref" href="#fn:filmic-portrait">12</a></sup>.  </li>
-<li>Nella scheda <code>Look</code>, impostare <code>latitude = 85–90%</code> e <code>shadows ↔ highlights balance = −0.15</code> per dare peso alle ombre sottili della pelle<sup id="fnref2:filmic-portrait"><a class="footnote-ref" href="#fn:filmic-portrait">12</a></sup>.  </li>
-<li>Evitare <code>highlight saturation mix &gt; 30%</code>: la pelle non è mai altamente saturo nelle luci — un valore alto genera “porcellana artificiale”<sup id="fnref3:filmic-portrait"><a class="footnote-ref" href="#fn:filmic-portrait">12</a></sup>.  </li>
+<li>Nella scheda <code>Scene</code>, usare la pipetta su una zona di pelle chiara (non illuminata direttamente) per impostare il <code>white relative exposure</code>, non sul bianco degli occhi o dei denti<sup id="fnref:filmic-portrait"><a class="footnote-ref" href="#fn:filmic-portrait">9</a></sup>.  </li>
+<li>Nella scheda <code>Look</code>, impostare <code>latitude = 85–90%</code> e <code>shadows ↔ highlights balance = −0.15</code> per dare peso alle ombre sottili della pelle<sup id="fnref2:filmic-portrait"><a class="footnote-ref" href="#fn:filmic-portrait">9</a></sup>.  </li>
+<li>Usare con cautela valori positivi di <code>highlights saturation mix</code> sui toni della pelle<sup id="fnref22:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
 </ul>
 <h3 id="per-le-immagini-notturne-stelle-citta-illuminate">✅ Per le immagini notturne (stelle, città illuminate)<a class="headerlink" href="#per-le-immagini-notturne-stelle-citta-illuminate" title="Permanent link">¶</a></h3>
 <p>Richiedono massima estensione della gamma dinamica e controllo del rumore:</p>
 <ul>
-<li>Nella scheda <code>Scene</code>, impostare <code>black relative exposure = −12.0 a −15.0 EV</code> per preservare i neri profondi del cielo<sup id="fnref2:filmic-night"><a class="footnote-ref" href="#fn:filmic-night">13</a></sup>.  </li>
-<li>Nella scheda <code>Reconstruct</code>, disattivare <code>reconstruct highlights</code>: le stelle sono punti di luce pura, non richiedono ricostruzione.  </li>
-<li>Nella scheda <code>Look</code>, usare <code>contrast = 1.4–1.6</code> e <code>latitude = 70–75%</code> per accentuare il contrasto tra stelle e cielo nero<sup id="fnref3:filmic-night"><a class="footnote-ref" href="#fn:filmic-night">13</a></sup>.  </li>
-<li>Applicare <em>denoise (profiled)</em> <strong>prima</strong> di Filmic: il rumore del cielo notturno confonde la stima della gamma dinamica<sup id="fnref20:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
+<li>Nella scheda <code>Scene</code>, spingere <code>black relative exposure</code> verso valori molto negativi (lo slider arriva a −14 EV, con click destro fino a −16 EV) per preservare i neri profondi del cielo<sup id="fnref2:filmic-night"><a class="footnote-ref" href="#fn:filmic-night">10</a></sup>.  </li>
+<li>Nella scheda <code>Reconstruct</code>, la ricostruzione serve per piccole sorgenti di luce (lampadine, sole): valuta se attivarla per le luci della città.  </li>
+<li>Nella scheda <code>Look</code>, aumentare <code>contrast</code> e restringere <code>linear region</code> per accentuare il contrasto tra stelle e cielo nero<sup id="fnref3:filmic-night"><a class="footnote-ref" href="#fn:filmic-night">10</a></sup>.  </li>
+<li>Applicare <em>denoise (profiled)</em> <strong>prima</strong> di Filmic: il rumore del cielo notturno confonde la stima della gamma dinamica<sup id="fnref23:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
 </ul>
 <h3 id="errori-comuni-da-evitare">⚠️ Errori comuni da evitare<a class="headerlink" href="#errori-comuni-da-evitare" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>Usare Filmic come sostituto dell’esposizione</strong>: Filmic non recupera informazioni perse. Se il sensore ha clipato, la ricostruzione è un’approssimazione. Regolare <code>exposure</code> prima<sup id="fnref21:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
-<li><strong>Modificare <code>white/black point</code> in <code>Display</code></strong>: altera la destinazione finale e rompe la mappatura. Lasciarli a 100%/0%<sup id="fnref22:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
-<li><strong>Attivare <code>auto tune levels</code> e poi modificare manualmente bianco/nero</strong>: l’auto-tuning sovrascrive i valori manuali in tempo reale. Disattivarlo prima di intervenire con la pipetta<sup id="fnref23:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
-<li><strong>Usare <code>preserve chrominance = No</code> senza capire le conseguenze</strong>: causa desaturazione estrema in ombre e luci. Riservarlo a interventi mirati con maschere<sup id="fnref4:firststeps"><a class="footnote-ref" href="#fn:firststeps">5</a></sup>.  </li>
+<li><strong>Usare Filmic come sostituto dell’esposizione</strong>: Filmic non recupera informazioni perse. Se il sensore ha clipato, la ricostruzione è un’approssimazione. Regolare <code>exposure</code> prima<sup id="fnref24:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
+<li><strong>Modificare <code>target white/black luminance</code> in <code>Display</code></strong>: sono parametri che raramente vanno cambiati; i default sono corretti per quasi tutti gli usi<sup id="fnref25:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
+<li><strong>Fidarsi ciecamente di <code>auto tune levels</code></strong>: dà buoni risultati nei paesaggi ma di solito fallisce per ritratti e interni; correggi poi a mano white e black relative exposure<sup id="fnref26:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
+<li><strong>Usare <code>preserve chrominance = no</code> (v3–v6) senza capire le conseguenze</strong>: applica la curva a ogni canale indipendentemente, saturando le ombre e desaturando le luci; può aiutare con blu o rossi fuori gamut<sup id="fnref27:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
 </ul>
 <hr>
 <h3 id="esempio-ricostruzione-luci-in-paesaggio-notturno">Esempio: Ricostruzione luci in paesaggio notturno<a class="headerlink" href="#esempio-ricostruzione-luci-in-paesaggio-notturno" title="Permanent link">¶</a></h3>
 <p><em>Da [ENG] Filmic &amp; Sigmoid Part 4 (4KV9Ic-mPj0) (03:10–05:20)</em><br>
 1. Aprire immagine notturna di giostra con luci al neon (ISO 125, f/2.6, 1/2s)<br>
-2. Nella scheda <code>Scene</code>, impostare <code>white relative exposure = +7.32 EV</code> (su luci più brillanti) e <code>black relative exposure = −7.10 EV</code> (su cielo scuro)<br>
-3. Nella scheda <code>Reconstruct</code>, abilitare <code>reconstruct highlights</code>, impostare <code>threshold = +0.5 EV</code>, <code>transition = 3.0 EV</code>, <code>mode = reconstruct color</code><br>
-4. Nella scheda <code>Look</code>, regolare <code>contrast = 1.4</code>, <code>latitude = 75%</code>, <code>shadows ↔ highlights balance = +0.1</code><br>
-5. Verificare <code>Options → preserve chrominance = Max RGB</code> e <code>safe mode = on</code><sup id="fnref:filmic-night"><a class="footnote-ref" href="#fn:filmic-night">13</a></sup></p>
+2. Nella scheda <code>Scene</code>, impostare <code>white relative exposure = +7.32 EV</code> (su luci più brillanti) e <code>black relative exposure = −7.10 EV</code> (su cielo scuro; valori dal video)<br>
+3. Nella scheda <code>Reconstruct</code>, abilitare <code>enable highlight reconstruction</code> e regolare <code>threshold</code> e <code>transition</code> (nel video: +0.5 EV e 3.0 EV)<br>
+4. Nella scheda <code>Look</code>, regolare <code>contrast</code>, <code>linear region</code> e <code>shadows ↔ highlights balance</code> a vista<br>
+5. Verificare il grafico <code>look only</code> per eventuali avvisi (sezione arancione, punti rossi o a semicerchio)<sup id="fnref:filmic-night"><a class="footnote-ref" href="#fn:filmic-night">10</a></sup></p>
 <h3 id="esempio-ricostruzione-delle-alte-luci-e-controllo-dei-mezzitoni">Esempio: Ricostruzione delle alte luci e controllo dei mezzitoni<a class="headerlink" href="#esempio-ricostruzione-delle-alte-luci-e-controllo-dei-mezzitoni" title="Permanent link">¶</a></h3>
 <p><em>Da Filmic RGB: The Heart of Post-Production on Darktable (xtzav1-AjV4) (04:15–06:00)</em><br>
 1. Apri la scheda <em>reconstruct</em> di Filmic RGB<br>
 2. Regola <code>threshold</code> per scegliere da quale luminanza iniziare la ricostruzione e <code>transition</code> per sfumare il passaggio<br>
-3. Attiva la visualizzazione della maschera di ricostruzione (<em>display highlight reconstruction mask</em>) per vedere l’area interessata<sup id="fnref:tutorial-video-it"><a class="footnote-ref" href="#fn:tutorial-video-it">15</a></sup><br>
+3. Attiva la visualizzazione della maschera di ricostruzione (<em>display highlight reconstruction mask</em>) per vedere l’area interessata<sup id="fnref:tutorial-video-it"><a class="footnote-ref" href="#fn:tutorial-video-it">12</a></sup><br>
 4. Filmic non ha una scheda di mascheratura: per regolare i mezzitoni con una maschera usa il <em>tone equalizer</em>, scheda <em>masking</em> (<code>smoothing diameter</code>, <code>edges refinement/feathering</code>, <code>mask exposure compensation</code>)</p>
 <hr>
 <h2 id="domande-frequenti">Domande frequenti<a class="headerlink" href="#domande-frequenti" title="Permanent link">¶</a></h2>
 <h3 id="problema-immagine-appare-piatta-dopo-filmic">Problema: Immagine appare "piatta" dopo Filmic<a class="headerlink" href="#problema-immagine-appare-piatta-dopo-filmic" title="Permanent link">¶</a></h3>
-<p>La compressione tonale di Filmic riduce il contrasto locale: questo è previsto. Compensare con <code>local contrast</code> (+25–40%) o <code>tone equalizer</code> (curva leggermente a S) — non modificare <code>contrast</code> in <code>Look</code> oltre 1.6, altrimenti si perde dettaglio nei mezzi toni<sup id="fnref11:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</p>
+<p>La compressione tonale di Filmic riduce il contrasto locale: questo è previsto. Compensare con <code>local contrast</code>, aggiungere saturazione in <code>color balance rgb</code> e rifinire la distribuzione tonale con <code>tone equalizer</code><sup id="fnref10:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</p>
 <h3 id="problema-colori-sbagliati-in-ombre-profonde">Problema: Colori "sbagliati" in ombre profonde<a class="headerlink" href="#problema-colori-sbagliati-in-ombre-profonde" title="Permanent link">¶</a></h3>
-<p>Causato da <code>preserve chrominance = No</code> in combinazione con <code>black relative exposure &lt; −10.0 EV</code>. Soluzione: passare a <code>Max RGB</code> e aumentare <code>latitude</code> a 90–95% per allargare la regione lineare<sup id="fnref:firststeps"><a class="footnote-ref" href="#fn:firststeps">5</a></sup>.</p>
+<p>Con <code>preserve chrominance = no</code> (v3–v6) la curva è applicata a ogni canale in modo indipendente e satura le ombre. Soluzione: usare un’altra norma (ad esempio <code>RGB power norm</code>) oppure, in v7, regolare <code>highlights saturation mix</code>; se compaiono avvisi nel grafico, segui l’ordine di risoluzione del manuale (verifica white/black relative exposure, riduci <code>linear region</code>/<code>contrast</code>, sposta con <code>balance</code>)<sup id="fnref11:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</p>
 <h3 id="problema-clipping-persistente-nonostante-reconstruct-highlights">Problema: Clipping persistente nonostante <code>reconstruct highlights</code><a class="headerlink" href="#problema-clipping-persistente-nonostante-reconstruct-highlights" title="Permanent link">¶</a></h3>
-<p>Se <code>threshold</code> è troppo alto (es. &gt; +1.5 EV), la ricostruzione non parte. Ridurre a <code>+0.3 EV</code> e aumentare <code>transition</code> a <code>4.0 EV</code>. Se il problema persiste, l’immagine è <em>irrecuperabilmente</em> clipata: Filmic non crea dati, solo interpola<sup id="fnref12:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</p>
+<p>Se <code>threshold</code> è troppo alto, le aree clippate non vengono trattate: abbassalo guardando la maschera (<em>display highlight reconstruction mask</em>) finché sono bianche. La ricostruzione è pensata per piccole sorgenti di luce, non per grandi aree clippate: Filmic non crea dati, li approssima<sup id="fnref12:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.</p>
 <hr>
 <h2 id="riferimenti-visuali">Riferimenti visuali<a class="headerlink" href="#riferimenti-visuali" title="Permanent link">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/ui-filmic-rgb.png" data-desc-position="bottom"><img alt="Interfaccia del modulo filmic rgb in darktable" src="../../images/ui-filmic-rgb.png"></a>
@@ -5293,15 +5291,15 @@
 <h2 id="risorse-pratiche">Risorse pratiche<a class="headerlink" href="#risorse-pratiche" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Template di partenza per Filmic RGB (dt 5.4+)</strong>:<br>
-  <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Scene: white = +4.5 EV, black = -7.5 EV, DR scaling = 0%  
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Reconstruct: on, threshold = +0.5 EV, transition = 3.0 EV, mode = reconstruct color  
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Look: contrast = 1.3, latitude = 85%, balance = 0.0, highlights saturation = 20%  
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Display: white = 100%, black = 0%  
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Options: preserve = Max RGB, version = v7, safe = on  
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Scene: white = +4.5 EV, black = -7.5 EV, DR scaling = 0%  (valori indicativi da tutorial, da adattare)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Reconstruct: solo se servono piccole sorgenti di luce  
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Look: contrast, linear region e balance a vista, guardando il grafico  
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Display: default  
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Options: color science v7, contrast in highlights/shadows = hard (default)  
 </code></pre></div></li>
-<li><strong>Verifica del clipping</strong>: premere <code>O</code> per attivare la visualizzazione del clipping (aree rosse = R clip, gialle = R+G clip, bianche = tutti i canali)<sup id="fnref24:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
-<li><strong>Maschere per Filmic</strong>: filmic non ha una scheda di mascheratura; per isolare le luci e regolarle separatamente usa la maschera di luminanza del <em>tone equalizer</em> (scheda <em>masking</em>)<sup id="fnref:filmic-masking"><a class="footnote-ref" href="#fn:filmic-masking">14</a></sup>.  </li>
-<li><strong>Esportazione per web</strong>: usare profilo <code>sRGB</code> e <code>white point = 100%</code> — nessuna modifica a <code>Display</code> necessaria<sup id="fnref25:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
+<li><strong>Verifica del clipping</strong>: premere <code>O</code> per attivare la visualizzazione del clipping (aree rosse = R clip, gialle = R+G clip, bianche = tutti i canali)<sup id="fnref28:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
+<li><strong>Maschere per Filmic</strong>: filmic non ha una scheda di mascheratura; per isolare le luci e regolarle separatamente usa la maschera di luminanza del <em>tone equalizer</em> (scheda <em>masking</em>)<sup id="fnref:filmic-masking"><a class="footnote-ref" href="#fn:filmic-masking">11</a></sup>.  </li>
+<li><strong>Esportazione per web</strong>: nessuna modifica a <code>Display</code> necessaria (target white luminance 100% di default)<sup id="fnref29:manual-filmic"><a class="footnote-ref" href="#fn:manual-filmic">1</a></sup>.  </li>
 </ul>
 <hr>
 <h2 id="fonti">Fonti<a class="headerlink" href="#fonti" title="Permanent link">¶</a></h2>
@@ -5309,49 +5307,40 @@
 <hr>
 <ol>
 <li id="fn:manual-filmic">
-<p><em>darktable User Manual — Filmic RGB</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/filmic-rgb/">docs.darktable.org</a> | <code>processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-filmic-rgb.md</code>&nbsp;<a class="footnote-backref" href="#fnref:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref16:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref17:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref18:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref19:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref20:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref21:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref22:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref23:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref24:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref25:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref26:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref27:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref28:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref29:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref30:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref31:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref32:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref33:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref34:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref35:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref36:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref37:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref38:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref39:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref40:manual-filmic" title="Jump back to footnote 1 in the text">↩</a></p>
+<p><em>darktable User Manual — Filmic RGB</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/filmic-rgb/">docs.darktable.org</a> | <code>processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-filmic-rgb.md</code>&nbsp;<a class="footnote-backref" href="#fnref:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref16:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref17:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref18:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref19:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref20:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref21:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref22:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref23:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref24:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref25:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref26:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref27:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref28:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref29:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref30:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref31:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref32:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref33:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref34:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref35:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref36:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref37:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref38:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref39:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref40:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref41:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref42:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref43:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref44:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref45:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref46:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref47:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref48:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref49:manual-filmic" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref50:manual-filmic" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:manual-agx">
-<p><em>darktable User Manual — AgX</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/agx/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-agx" title="Jump back to footnote 2 in the text">↩</a></p>
+<p><em>darktable User Manual — AgX</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/agx/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-agx" title="Jump back to footnote 2 in the text">↩</a></p>
 </li>
 <li id="fn:manual-sigmoid">
 <p><em>darktable User Manual — Sigmoid</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/">docs.darktable.org</a> | <code>processed/darktable-usermanual-en/usermanual-48-en-module-reference/processing-modules-sigmoid.md</code>&nbsp;<a class="footnote-backref" href="#fnref:manual-sigmoid" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-sigmoid" title="Jump back to footnote 3 in the text">↩</a></p>
 </li>
 <li id="fn:agx-guide">
-<p><em><a href="https://www.youtube.com/watch?v=iaZ2-QvOHyA">A guide to AGX in darktable</a></em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:agx-guide" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:agx-guide" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref3:agx-guide" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref4:agx-guide" title="Jump back to footnote 4 in the text">↩</a></p>
-</li>
-<li id="fn:firststeps">
-<p><em><a href="https://www.youtube.com/watch?v=P4cL61ZHqFw">darktable first steps ep01</a></em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:firststeps" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref2:firststeps" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref3:firststeps" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref4:firststeps" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref5:firststeps" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref6:firststeps" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref7:firststeps" title="Jump back to footnote 5 in the text">↩</a></p>
+<p><em><a href="https://www.youtube.com/watch?v=iaZ2-QvOHyA">A guide to AGX in darktable</a></em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:agx-guide" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:agx-guide" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref3:agx-guide" title="Jump back to footnote 4 in the text">↩</a></p>
 </li>
 <li id="fn:landscape">
-<p><em><a href="https://www.youtube.com/watch?v=OERXOFz9lEo">Landscape edit with AI</a></em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:landscape" title="Jump back to footnote 6 in the text">↩</a></p>
+<p><em><a href="https://www.youtube.com/watch?v=OERXOFz9lEo">Landscape edit with AI</a></em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:landscape" title="Jump back to footnote 5 in the text">↩</a></p>
 </li>
 <li id="fn:pixls-compare">
-<p><em>discuss.pixls.us — Filmic vs Sigmoid vs AgX</em> | <code>processed/discuss-pixls/</code>&nbsp;<a class="footnote-backref" href="#fnref:pixls-compare" title="Jump back to footnote 7 in the text">↩</a></p>
+<p><em>discuss.pixls.us — Filmic vs Sigmoid vs AgX</em> | <code>processed/discuss-pixls/</code>&nbsp;<a class="footnote-backref" href="#fnref:pixls-compare" title="Jump back to footnote 6 in the text">↩</a></p>
 </li>
 <li id="fn:filmic-541">
-<p><em>darktable 5.4.1 release notes</em>, <a href="https://github.com/darktable-org/darktable/releases/tag/release-5.4.1">github.com/darktable-org/darktable/releases/tag/release-5.4.1</a>&nbsp;<a class="footnote-backref" href="#fnref:filmic-541" title="Jump back to footnote 8 in the text">↩</a></p>
+<p><em>darktable 5.4.1 release notes</em>, <a href="https://github.com/darktable-org/darktable/releases/tag/release-5.4.1">github.com/darktable-org/darktable/releases/tag/release-5.4.1</a>&nbsp;<a class="footnote-backref" href="#fnref:filmic-541" title="Jump back to footnote 7 in the text">↩</a></p>
 </li>
 <li id="fn:filmic-v5-tramonti">
-<p><em>[ENG] Darktable Filmic v5](https://www.youtube.com/watch?v=K7ALyEU9fHY)</em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:filmic-v5-tramonti" title="Jump back to footnote 9 in the text">↩</a><a class="footnote-backref" href="#fnref2:filmic-v5-tramonti" title="Jump back to footnote 9 in the text">↩</a><a class="footnote-backref" href="#fnref3:filmic-v5-tramonti" title="Jump back to footnote 9 in the text">↩</a><a class="footnote-backref" href="#fnref4:filmic-v5-tramonti" title="Jump back to footnote 9 in the text">↩</a></p>
-</li>
-<li id="fn:filmic-safe-mode">
-<p><em>darktable User Manual — Filmic RGB: Safe Mode</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/filmic-rgb/#safe-mode">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:filmic-safe-mode" title="Jump back to footnote 10 in the text">↩</a></p>
-</li>
-<li id="fn:bezold-brucke">
-<p><em>[ENG] How to get accurate colours in darktable](https://www.youtube.com/watch?v=TMlF85TFIUo)</em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:bezold-brucke" title="Jump back to footnote 11 in the text">↩</a></p>
+<p><em>[ENG] Darktable Filmic v5](https://www.youtube.com/watch?v=K7ALyEU9fHY)</em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:filmic-v5-tramonti" title="Jump back to footnote 8 in the text">↩</a><a class="footnote-backref" href="#fnref2:filmic-v5-tramonti" title="Jump back to footnote 8 in the text">↩</a></p>
 </li>
 <li id="fn:filmic-portrait">
-<p><em>[ENG] How to make your images POP!](https://www.youtube.com/watch?v=PWyCbGHE3C0)</em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:filmic-portrait" title="Jump back to footnote 12 in the text">↩</a><a class="footnote-backref" href="#fnref2:filmic-portrait" title="Jump back to footnote 12 in the text">↩</a><a class="footnote-backref" href="#fnref3:filmic-portrait" title="Jump back to footnote 12 in the text">↩</a></p>
+<p><em>[ENG] How to make your images POP!](https://www.youtube.com/watch?v=PWyCbGHE3C0)</em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:filmic-portrait" title="Jump back to footnote 9 in the text">↩</a><a class="footnote-backref" href="#fnref2:filmic-portrait" title="Jump back to footnote 9 in the text">↩</a></p>
 </li>
 <li id="fn:filmic-night">
-<p><em>[ENG] Filmic &amp; Sigmoid Part 4](https://www.youtube.com/watch?v=4KV9Ic-mPj0)</em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:filmic-night" title="Jump back to footnote 13 in the text">↩</a><a class="footnote-backref" href="#fnref2:filmic-night" title="Jump back to footnote 13 in the text">↩</a><a class="footnote-backref" href="#fnref3:filmic-night" title="Jump back to footnote 13 in the text">↩</a></p>
+<p><em>[ENG] Filmic &amp; Sigmoid Part 4](https://www.youtube.com/watch?v=4KV9Ic-mPj0)</em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:filmic-night" title="Jump back to footnote 10 in the text">↩</a><a class="footnote-backref" href="#fnref2:filmic-night" title="Jump back to footnote 10 in the text">↩</a><a class="footnote-backref" href="#fnref3:filmic-night" title="Jump back to footnote 10 in the text">↩</a></p>
 </li>
 <li id="fn:filmic-masking">
-<p><em>darktable User Manual — Masking</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/masking/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:filmic-masking" title="Jump back to footnote 14 in the text">↩</a></p>
+<p><em>darktable User Manual — Masking</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/masking/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:filmic-masking" title="Jump back to footnote 11 in the text">↩</a></p>
 </li>
 <li id="fn:tutorial-video-it">
-<p><em>Filmic RGB: The Heart of Post-Production on Darktable</em>, <a href="https://www.youtube.com/watch?v=xtzav1-AjV4">YouTube</a> | <code>processed/tutorial-video-it/xtzav1-AjV4.md</code>&nbsp;<a class="footnote-backref" href="#fnref:tutorial-video-it" title="Jump back to footnote 15 in the text">↩</a></p>
+<p><em>Filmic RGB: The Heart of Post-Production on Darktable</em>, <a href="https://www.youtube.com/watch?v=xtzav1-AjV4">YouTube</a> | <code>processed/tutorial-video-it/xtzav1-AjV4.md</code>&nbsp;<a class="footnote-backref" href="#fnref:tutorial-video-it" title="Jump back to footnote 12 in the text">↩</a></p>
 </li>
 </ol>
 </div>
@@ -5375,7 +5364,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     

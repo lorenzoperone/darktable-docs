@@ -4391,35 +4391,35 @@
 <tbody>
 <tr>
 <td><strong>red hue</strong></td>
-<td>Sposta la tonalità del rosso. Valori positivi spostano il rosso verso il giallo, valori negativi verso il magenta.<sup id="fnref10:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
+<td>-180° – +180° (default 0°). Sposta la tonalità del rosso. Valori positivi spostano il rosso verso il giallo, valori negativi verso il magenta.<sup id="fnref10:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>red purity</strong></td>
-<td>Controlla la purezza (saturazione) della primaria rossa. Aumentando il valore, il rosso diventa più vibrante; diminuendolo, tende al grigio.<sup id="fnref11:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
+<td>Controlla la purezza della primaria rossa (da -99% a +400%, default 0%).<sup id="fnref11:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>green hue</strong></td>
-<td>Sposta la tonalità del verde. Valori positivi spostano il verde verso il ciano, valori negativi verso il giallo.<sup id="fnref12:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
+<td>-180° – +180° (default 0°). Sposta la tonalità del verde. Valori positivi spostano il verde verso il ciano, valori negativi verso il giallo.<sup id="fnref12:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>green purity</strong></td>
-<td>Controlla la purezza della primaria verde.<sup id="fnref13:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
+<td>Controlla la purezza della primaria verde (da -99% a +400%, default 0%).<sup id="fnref13:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>blue hue</strong></td>
-<td>Sposta la tonalità del blu. Valori positivi spostano il blu verso il magenta, valori negativi verso il ciano.<sup id="fnref14:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
+<td>-180° – +180° (default 0°). Sposta la tonalità del blu. Valori positivi spostano il blu verso il magenta, valori negativi verso il ciano.<sup id="fnref14:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>blue purity</strong></td>
-<td>Controlla la purezza della primaria blu.<sup id="fnref15:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
+<td>Controlla la purezza della primaria blu (da -99% a +400%, default 0%).<sup id="fnref15:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>tint hue</strong></td>
-<td>Se applicato <strong>dopo</strong> il tone mapping, tinge le parti grigie (acromatiche) dell'immagine. Se applicato <strong>prima</strong> del tone mapping, agisce come un controllo del bilanciamento del bianco.<sup id="fnref16:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
+<td>-180° – +180° (default 0°). Se applicato <strong>dopo</strong> il tone mapping, tinge le parti grigie (acromatiche) dell'immagine. Se applicato <strong>prima</strong> del tone mapping, agisce come un controllo del bilanciamento del bianco.<sup id="fnref16:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
 </tr>
 <tr>
 <td><strong>tint purity</strong></td>
-<td>Controlla la purezza (intensità) della tinta applicata all'immagine.<sup id="fnref17:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
+<td>Controlla la purezza (intensità) della tinta applicata all'immagine (0% – 99%, default 0%).<sup id="fnref17:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -4430,7 +4430,7 @@
 </div>
 <div class="admonition info">
 <p class="admonition-title">Globalità delle modifiche</p>
-<p>Anche se i cursori sembrano agire su canali singoli, le modifiche sono globali. Cambiare il "red hue" influenzerà tutti i pixel che contengono rosso, incluse le ombre, i mezzi toni e le alte luci, alterando l'intera bilancia cromatica dell'immagine come farebbe un <em>channel mixer</em>.<sup id="fnref8:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></p>
+<p>Anche se i cursori sembrano agire su canali singoli, le modifiche sono globali. Tutte le regolazioni sono globali: cambiare il "red hue" non agisce solo sul canale rosso ma altera la colorimetria complessiva dell'immagine, come farebbe un <em>channel mixer</em>.<sup id="fnref8:manual-rgb"><a class="footnote-ref" href="#fn:manual-rgb">1</a></sup></p>
 </div>
 <h2 id="risorse">Risorse<a class="headerlink" href="#risorse" title="Permanent link">¶</a></h2>
 <ul>
@@ -4469,7 +4469,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    29 novembre 2026
   </span>
 
     
