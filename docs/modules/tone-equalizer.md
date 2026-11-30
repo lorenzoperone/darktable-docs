@@ -48,7 +48,7 @@ Durante questa operazione, il cursore mostra informazioni critiche:
 ### 3. Affinamento manuale e combinazione con altri moduli
 Dopo aver impostato le basi con l’interazione mouse:
 - Passa alla scheda **«Simple»** per regolazioni globali rapide (es. sollevare tutti i mezzi toni di +0.3 EV)
-- Usa **«Advanced»** per correggere transizioni: sposta `curve smoothing` a destra per rendere più graduali le transizioni tra i punti di controllo, ma oltre circa **0.6** la curva può diventare instabile (oscillazioni)[^dt48]
+- Usa **«Advanced»** per correggere transizioni: sposta `curve smoothing` a destra per rendere più graduali le transizioni tra i punti di controllo, ma oltre circa 0.6 la curva può diventare instabile (oscillazioni)[^dt48]
 - Combina con *filmic rgb*: se *filmic* comprime le alte luci, usa *tone equalizer* per rilanciare specifiche zone (es. volti in controluce) senza riaprire il clipping[^nightsky]
 
 ### 4. Workflow da video tutorial: maschere parametriche e selezione cromatica
@@ -65,21 +65,21 @@ Dopo aver impostato le basi con l’interazione mouse:
 1. Apri un’immagine e guarda l’istogramma della maschera (da –8 a 0 EV): se i toni si concentrano in una zona stretta, la maschera non copre tutto il range utile
 2. Vai nella scheda **«Masking»**, clicca la bacchetta magica su `mask exposure compensation` per centrare l’istogramma
 3. Regola manualmente `mask exposure compensation` a **–0.8 EV** per spostare l’istogramma verso sinistra e includere i toni chiari
-4. Aumenta `mask contrast compensation` a **+0.35** per dilatare l’istogramma e migliorare la separazione tra cielo e nuvole
+4. Aumenta `mask contrast compensation` (in EV; esempio dal video) per dilatare l’istogramma e migliorare la separazione tra cielo e nuvole
 5. Nella scheda **«Advanced»**, abbassa il punto a **+0.0 EV** di –0.6 EV per recuperare il cielo, e alza quello a **–2.0 EV** di +0.4 EV per rafforzare i dettagli della lavanda
-6. Applica `curve smoothing` a **0.45** per evitare transizioni brusche[^KABRMukapek]
+6. Se le transizioni sono brusche, sposta `curve smoothing` verso destra, restando sotto circa 0.6[^KABRMukapek]
 
 ## Parametri
 
 | Parametro | Descrizione | Range / Default | Note |
 |-----------|-------------|-----------------|------|
-| **Exposure boost** | Compensazione globale di esposizione applicata prima della maschera | –4.00 a +4.00 EV / **0.00 EV** | Utile per correzioni grossolane prima di entrare nel dettaglio tonale[^dt48] |
 | **9 cursori per zona tonale** (*blacks*, *deep shadows*, *shadows*, *light shadows*, *mid-tones*, *dark highlights*, *highlights*, *whites*, *speculars*) | Correzione in EV per ciascuna delle nove zone della maschera, da –8 a 0 EV in passi di 1 EV | –2.00 a +2.00 EV / **0.00 EV** | Nomi, intervallo e default dai sorgenti 5.6.2 (`toneequal.c`); il manuale parla di «nove zone» da –8 a 0 EV[^dt48] |
-| **Mask exposure compensation** | Sposta orizzontalmente l’istogramma della maschera | –4.00 a +4.00 EV / **0.00 EV** | Fondamentale dopo aver usato *exposure*: ricentra la maschera se l’immagine è stata globalmente schiarita/scurita[^dt54] |
-| **Mask contrast compensation** | Dilata o comprime l’istogramma della maschera | –1.00 a +1.00 / **0.00** | Valori >0.3 migliorano la separazione tra zone tonali simili (es. cielo e nuvole)[^dt48] |
-| **Curve smoothing** | Interpolazione tra i punti di controllo della curva | 0.00 a 1.00 / **0.00** | Valori >0.6 possono causare instabilità matematica (oscillazioni); 0.3–0.5 è il range sicuro per transizioni naturali[^dt48] |
+| **Mask exposure compensation** | Sposta orizzontalmente l’istogramma della maschera | –16 a +16 EV (cursore –4…+4) / **0.00 EV** | Fondamentale dopo aver usato *exposure*: ricentra la maschera se l’immagine è stata globalmente schiarita/scurita[^dt54] |
+| **Mask contrast compensation** | Dilata o comprime l’istogramma della maschera | –16 a +16 EV (cursore –2…+2) / **0.00 EV** | Dilata o comprime l'istogramma della maschera; usa la bacchetta magica per un primo valore[^dt48] |
+| **Curve smoothing** | Interpolazione tra i punti di controllo della curva | –2,33 a +1,67 (cursore –1…+1) / **0.00** | A destra le transizioni sono più graduali, ma oltre circa 0.6 possono comparire oscillazioni; a sinistra la curva è più regolare ma i passaggi tonali più duri[^dt48] |
 | **Filter diffusion** | Numero di iterazioni del filtro di sfocatura | 1–20 / **1** | Più iterazioni rendono la maschera più sfocata di un solo passaggio; il manuale non indica un fattore preciso[^dt48] |
-| **Edges refinement/feathering** | Precisione nel seguire i bordi ad alto contrasto | 0–10000 / **100** | Valori alti (>1000) migliorano la definizione di contorni netti (es. orizzonte), ma richiedono più RAM[^dt48] |
+| **Edges refinement/feathering** | Precisione nel seguire i bordi ad alto contrasto | 0,01–10000 (cursore 0,1–50) / **1.0** | Precisione con cui la maschera segue i bordi ad alto contrasto; valori bassi danno gradienti più morbidi ma possono produrre aloni[^dt48] |
+| **Smoothing diameter** | Diametro della sfocatura della maschera | 0,01–100 % (cursore 1–45 %) / **5 %** | Dai sorgenti 5.6.2 (`toneequal.c`) |
 | **Opacity** | Intensità complessiva dell’effetto | 0–100% / **100%** | Ridurre l’opacità è preferibile a modificare drasticamente la curva, per mantenere la forma della curva integra[^nightsky] |
 
 ## Consigli operativi
@@ -119,7 +119,7 @@ Dopo aver impostato le basi con l’interazione mouse:
   1. Nella scheda **Masking**, impostare `smoothing diameter` a **8%**, `edges refinement` a **500**, `filter diffusion` a **2**  
   2. Usare la bacchetta magica su `mask exposure compensation` per centrare l’istogramma  
   3. Nella scheda **Advanced**, abbassare il punto a **–6.0 EV** (interni) di –1.2 EV e alzare il punto a **+0.0 EV** (finestra) di +0.3 EV  
-  4. Applicare `curve smoothing` a **0.45** per transizioni fluide[^dt48]
+  4. Se servono transizioni più fluide, spostare `curve smoothing` verso destra (sotto circa 0.6)[^dt48]
 
 #### ✅ Selezione di fiori viola con maschera parametrica
 *Da [ENG] darktable masks Episode 4 (video-tutorials)*[^4z70D5zRAXw]  
@@ -127,7 +127,7 @@ Dopo aver impostato le basi con l’interazione mouse:
 - Soluzione:  
   1. Nella scheda **Advanced**, espandere **«parametric mask»**, selezionare spazio colore **JzCzhz**, canale **hZ** (tonalità)  
   2. Impostare il triangolo inferiore sinistro su **hZ = 263** (viola) e quello superiore destro su **hZ = 275**, con ampiezza di 12 unità  
-  3. Regolare `mask contrast` a **+0.45** per aumentare la distinzione tra viola e verde  
+  3. Regolare `mask contrast` (il cursore di fusione, mostrato in %) per aumentare la distinzione tra viola e verde  
   4. Attivare `input after blur` per applicare la maschera dopo la sfocatura della maschera, migliorando la coerenza tonale  
   5. Applicare `boost factor` a **+0.6 EV** per schiarire solo i fiori viola, lasciando inalterato lo sfondo[^4z70D5zRAXw]
 
