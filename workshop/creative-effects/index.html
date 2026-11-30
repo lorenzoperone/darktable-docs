@@ -4655,67 +4655,81 @@
 <p>L’<strong>Orton effect</strong> e il <strong>Dragan effect</strong> sono due tecniche di post-produzione che creano un’atmosfera onirica, luminosa e drammatica rispettivamente:<br>
 - <strong>Orton</strong>: glow morbido, etereo, con alta luminosità e leggera sfocatura — ideale per paesaggi, fiori e ritratti delicati<sup id="fnref:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup>.<br>
 - <strong>Dragan</strong>: contrasto esploso, dettagli iper-definiti, ombre profonde e luci incandescenti — nato per ritratti drammatici e street photography<sup id="fnref:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.  </p>
-<p>Entrambi <em>non esistono come moduli nativi singoli</em> in darktable, ma si costruiscono combinando moduli esistenti nella pipeline scene-referred. Il modulo <code>soften</code> implementa l’Orton in modo semplificato, mentre il Dragan richiede un flusso avanzato: un duplicato preparato a parte (<code>blur</code>, <code>invert</code>) da sovrapporre con <code>composite</code>, più <code>sigmoid</code> e maschere locali<sup id="fnref2:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup><sup id="fnref2:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.</p>
+<p>Entrambi <em>non esistono come moduli nativi singoli</em> in darktable, ma si costruiscono combinando moduli esistenti nella pipeline scene-referred. Il modulo <code>soften</code> implementa l’Orton in modo semplificato, mentre il Dragan richiede un flusso avanzato: un duplicato preparato a parte (<code>blurs</code> e un'inversione dei toni) da sovrapporre con <code>composite</code>, più <code>sigmoid</code> e maschere locali<sup id="fnref2:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup><sup id="fnref2:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.</p>
+<div class="admonition info">
+<p class="admonition-title">Valori dai video</p>
+<p>I valori numerici citati in questa pagina vengono dai video-tutorial e <strong>non sono raccomandazioni verificate</strong>: sono esempi. Dove un valore cade fuori dal campo reale del cursore, è stato corretto o tolto (verifica sui sorgenti di darktable 5.6.2). Regola sempre a occhio.</p>
+</div>
 <div class="admonition tip">
 <p class="admonition-title">Perché non usare preset esterni?</p>
-<p>I preset <code>.dtstyle</code> (es. <em>Red Max Payne</em>, <em>Lomo’s Effect</em>)<sup id="fnref:maxpayne"><a class="footnote-ref" href="#fn:maxpayne">5</a></sup><sup id="fnref:lomos"><a class="footnote-ref" href="#fn:lomos">6</a></sup> offrono scorciatoie stilistiche, ma <strong>non replicano fedelmente Orton/ Dragán</strong>, perché mancano del controllo fine sulla fusione dei livelli e sulla gestione della gamma dinamica. Usali solo come punto di partenza — non come soluzione definitiva<sup id="fnref5:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup>.</p>
+<p>I preset <code>.dtstyle</code> (es. <em>Red Max Payne</em>, <em>Lomo’s Effect</em>)<sup id="fnref:maxpayne"><a class="footnote-ref" href="#fn:maxpayne">14</a></sup><sup id="fnref:lomos"><a class="footnote-ref" href="#fn:lomos">15</a></sup> offrono scorciatoie stilistiche, ma <strong>non replicano fedelmente Orton/ Dragán</strong>, perché mancano del controllo fine sulla fusione dei livelli e sulla gestione della gamma dinamica. Usali solo come punto di partenza — non come soluzione definitiva<sup id="fnref4:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup>.</p>
 </div>
 <hr>
 <h2 id="panoramica-del-flusso-di-lavoro">Panoramica del flusso di lavoro<a class="headerlink" href="#panoramica-del-flusso-di-lavoro" title="Permanent link">¶</a></h2>
-<p>Entrambi gli effetti richiedono una <strong>duplicazione dell’immagine</strong>: il duplicato si prepara a parte e si trascina nel modulo <code>composite</code>, che lo sovrappone all’immagine in lavorazione (vedi <a href="../../modules/composite/">composite</a>). Del duplicato viene calcolata solo la parte di pixelpipe <em>fino a composite</em>, quindi completa prima la sua modifica<sup id="fnref:composite-manual"><a class="footnote-ref" href="#fn:composite-manual">4</a></sup>.</p>
+<p>Entrambi gli effetti richiedono una <strong>duplicazione dell’immagine</strong>: il duplicato si prepara a parte e si trascina nel modulo <code>composite</code>, che lo sovrappone all’immagine in lavorazione (vedi <a href="../../modules/composite/">composite</a>). Del duplicato viene calcolata solo la parte di pixelpipe <em>fino a composite</em>, quindi completa prima la sua modifica<sup id="fnref:composite-manual"><a class="footnote-ref" href="#fn:composite-manual">13</a></sup>.</p>
 <pre class="mermaid"><code>flowchart TD
     A["1. Correzioni base&lt;br/&gt;(esposizione, WB,&lt;br/&gt;correzione obiettivo)"] --&gt; B["2. Duplica livello&lt;br/&gt;(sfocatura Orton /&lt;br/&gt;inversione Dragan)"] --&gt; C["3. Composite&lt;br/&gt;(trascina il duplicato,&lt;br/&gt;regola opacity)"] --&gt; D["4. Tone mapping&lt;br/&gt;(AGX/Sigmoid)"] --&gt; E["5. Ritocchi locali&lt;br/&gt;(contrasto, nitidezza,&lt;br/&gt;colore)"]</code></pre>
 <div class="admonition warning">
 <p class="admonition-title">Composite importa il duplicato a 8 bit</p>
-<p>L’immagine sovrapposta entra a soli 8 bit per pixel: modifiche pesanti <em>dopo</em> <code>composite</code> possono produrre banding. Fai il più possibile prima del modulo e, se compare banding, sposta <code>composite</code> dopo <code>output color profile</code><sup id="fnref4:composite-manual"><a class="footnote-ref" href="#fn:composite-manual">4</a></sup>.</p>
+<p>L’immagine sovrapposta entra a soli 8 bit per pixel: modifiche pesanti <em>dopo</em> <code>composite</code> possono produrre banding. Fai il più possibile prima del modulo e, se compare banding, sposta <code>composite</code> dopo <code>output color profile</code><sup id="fnref4:composite-manual"><a class="footnote-ref" href="#fn:composite-manual">13</a></sup>.</p>
 </div>
 <hr>
 <h2 id="flusso-pratico-orton-effect-con-soften">Flusso pratico: Orton Effect con <code>soften</code><a class="headerlink" href="#flusso-pratico-orton-effect-con-soften" title="Permanent link">¶</a></h2>
-<p>Il metodo più rapido e controllabile per l’Orton è usare il modulo <code>soften</code>, progettato appositamente per replicare il processo analogico di Michael Orton<sup id="fnref:soften-manual"><a class="footnote-ref" href="#fn:soften-manual">3</a></sup>.</p>
+<p>Il metodo più rapido e controllabile per l’Orton è usare il modulo <code>soften</code>, progettato appositamente per replicare il processo analogico di Michael Orton<sup id="fnref:soften-manual"><a class="footnote-ref" href="#fn:soften-manual">12</a></sup>.</p>
 <h3 id="passo-1-preparazione-base">Passo 1: Preparazione base<a class="headerlink" href="#passo-1-preparazione-base" title="Permanent link">¶</a></h3>
 <ul>
-<li>Applica <code>exposure</code>: regola l’esposizione globale a <strong>0.00 EV</strong> (non sovraesporre prima di soften).</li>
-<li>Usa <code>white balance</code>: imposta un bilanciamento neutro (es. preset <em>Daylight</em> o pipetta su grigio neutro).</li>
-<li>Attiva <code>lens correction</code>: correggi distorsione e vignettatura (<strong>distortion = 1.000</strong>, <strong>vignetting = 1.000</strong>)<sup id="fnref7:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.</li>
+<li>Imposta un'esposizione corretta con <code>exposure</code>.</li>
+<li>Usa <code>white balance</code> per un bilanciamento neutro (pipetta su un grigio neutro).</li>
+<li>Se serve, attiva <code>lens correction</code> per distorsione e vignettatura dell'obiettivo.</li>
 </ul>
 <h3 id="passo-2-configurazione-soften">Passo 2: Configurazione <code>soften</code><a class="headerlink" href="#passo-2-configurazione-soften" title="Permanent link">¶</a></h3>
-<p>Attiva il modulo <code>soften</code> e imposta:</p>
+<p>Attiva il modulo <code>soften</code>. Controlli e campo reale (sorgente 5.6.2)<sup id="fnref:src-soften"><a class="footnote-ref" href="#fn:src-soften">3</a></sup>:</p>
 <table>
 <thead>
 <tr>
 <th>Parametro</th>
-<th>Valore consigliato</th>
-<th>Perché</th>
+<th>Intervallo</th>
+<th>Default</th>
+<th>Descrizione</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>size</strong></td>
-<td><code>25–40%</code></td>
-<td>Controlla l’intensità della sfocatura. Valori &gt;40% generano un glow eccessivo e perdita di dettaglio<sup id="fnref9:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup>.</td>
+<td>0–100 %</td>
+<td>50 %</td>
+<td>Intensità della sfocatura</td>
 </tr>
 <tr>
 <td><strong>saturation</strong></td>
-<td><code>80–100%</code></td>
-<td>Aumenta la vividezza del livello sfocato, fondamentale per il glow cromatico<sup id="fnref10:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup>.</td>
+<td>0–100 %</td>
+<td>100 %</td>
+<td>Saturazione della copia sfocata</td>
 </tr>
 <tr>
 <td><strong>brightness</strong></td>
-<td><code>+0.70–+1.20 EV</code></td>
-<td>Sovraesposizione del livello sfocato: +1.00 EV è il valore standard per Orton<sup id="fnref5:soften-manual"><a class="footnote-ref" href="#fn:soften-manual">3</a></sup>.</td>
+<td>−2…+2 EV</td>
+<td>+0,33 EV</td>
+<td>Luminosità (sovraesposizione) della copia sfocata</td>
 </tr>
 <tr>
 <td><strong>mix</strong></td>
-<td><code>45–55%</code></td>
-<td>Bilancia tra immagine nitida (base) e sfocata (glow). 50% = fusione perfetta<sup id="fnref6:soften-manual"><a class="footnote-ref" href="#fn:soften-manual">3</a></sup>.</td>
+<td>0–100 %</td>
+<td>50 %</td>
+<td>Miscela tra immagine nitida e copia sfocata</td>
 </tr>
 </tbody>
 </table>
+<p>Parti dai default e regola a occhio: i valori dei video (size 25–40 %, brightness intorno a +1 EV) sono solo esempi non verificati.</p>
+<div class="admonition note">
+<p class="admonition-title">Soften lavora in display-referred</p>
+<p>Secondo il manuale, <code>soften</code> ha input e output <em>display-referred</em>. Non dare per scontato un ordine rispetto al tone mapper: controlla la posizione nella pixelpipe con l'ordine dei moduli<sup id="fnref2:soften-manual"><a class="footnote-ref" href="#fn:soften-manual">12</a></sup>.</p>
+</div>
 <h3 id="passo-3-affinamento-finale">Passo 3: Affinamento finale<a class="headerlink" href="#passo-3-affinamento-finale" title="Permanent link">¶</a></h3>
 <ul>
-<li>Aggiungi <code>AGX</code>: usa <strong>Contrast = 2.20–2.60</strong> (non &gt;3.00, altrimenti il glow diventa artificiale)<sup id="fnref6:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup>.</li>
-<li>Attenua leggermente il blu nella sezione <em>primaries</em> di <code>AGX</code> (<strong>blue attenuation</strong>) per evitare clipping nei cieli<sup id="fnref:dt54-update"><a class="footnote-ref" href="#fn:dt54-update">7</a></sup>.</li>
-<li>Applica <code>vignetting</code>: bordo scuro sottile (<strong>strength = -15%</strong>, <strong>radius = 70%</strong>) per focalizzare l’attenzione sul centro<sup id="fnref2:lomos"><a class="footnote-ref" href="#fn:lomos">6</a></sup>.</li>
+<li>Aggiungi <code>AGX</code> per il tone mapping. Nel video il contrasto è alzato rispetto al default (nel sorgente il default è 3,0, intervallo 0,1–10): valore da regolare a occhio<sup id="fnref:src-agx"><a class="footnote-ref" href="#fn:src-agx">8</a></sup>.</li>
+<li>Nella sezione <em>primaries</em> di <code>AGX</code>, <em>blue attenuation</em> (0–0,99, default 0) riduce la purezza del blu prima della curva e aiuta a evitare i blu posterizzati<sup id="fnref:manuale-agx"><a class="footnote-ref" href="#fn:manuale-agx">9</a></sup>.</li>
+<li>Applica <code>vignetting</code> con una luminosità negativa e transizione ampia (<strong>brightness</strong> −1…+1, default −0,5; <strong>fall-off start</strong> e <strong>fall-off radius</strong> in %) per portare l'attenzione sul centro<sup id="fnref:src-vignette"><a class="footnote-ref" href="#fn:src-vignette">10</a></sup>.</li>
 </ul>
 <hr>
 <h2 id="flusso-pratico-dragan-effect-con-composite">Flusso pratico: Dragan Effect con <code>composite</code><a class="headerlink" href="#flusso-pratico-dragan-effect-con-composite" title="Permanent link">¶</a></h2>
@@ -4724,22 +4738,22 @@
 <ol>
 <li>Clicca su <strong>Duplicate</strong> (icona copia nel pannello sinistro) → crea una copia.</li>
 <li>Nella copia, applica:</li>
-<li><code>blur</code>: <strong>blur_type = gaussian</strong>, <strong>blur_radius = 18–22 px</strong> (valore dipende dalla risoluzione: 20 px per 6000px larghezza)<sup id="fnref8:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.</li>
-<li><code>invert</code>: cerca il modulo <code>invert</code> con la ricerca moduli (nota: lavora sui dati raw, all'inizio della pipeline).</li>
+<li><code>blurs</code>: <strong>blur type = gaussian</strong>, <strong>blur radius</strong> in px (intervallo 4–256, default 8). Nel video si usano circa 18–22 px su immagini grandi: valore dipende dalla risoluzione e non è verificato<sup id="fnref:src-blurs"><a class="footnote-ref" href="#fn:src-blurs">4</a></sup>.</li>
+<li>Un'<strong>inversione dei toni</strong>. Attenzione: il modulo <code>invert</code> di darktable è <strong>deprecato</strong> e serve a invertire i negativi su dati raw (il manuale rimanda a <code>negadoctor</code>), quindi non è lo strumento per questo effetto. Il metodo per invertire la copia mostrato nel video non è stato verificato<sup id="fnref:src-invert"><a class="footnote-ref" href="#fn:src-invert">5</a></sup>.</li>
 <li>Torna all’immagine originale, attiva <code>composite</code> e trascina il duplicato dalla filmstrip nel riquadro <em>drop image from filmstrip here</em>.</li>
 </ol>
 <h3 id="passo-2-configurazione-composite">Passo 2: Configurazione <code>composite</code><a class="headerlink" href="#passo-2-configurazione-composite" title="Permanent link">¶</a></h3>
-<p>Nel modulo <code>composite</code> i controlli sono <strong>opacity</strong>, <strong>rotation</strong>, <strong>scale</strong>, <strong>scale on</strong>, <strong>alignment</strong>, <strong>x offset</strong> e <strong>y offset</strong><sup id="fnref2:composite-manual"><a class="footnote-ref" href="#fn:composite-manual">4</a></sup>. Per il Dragan serve soprattutto <strong>opacity</strong>: tienila sotto il 100% perché traspaia l’originale e regolala a occhio. Blend mode e maschere non fanno parte dei controlli propri del modulo (esiste solo la sezione di blending standard in fondo, non descritta dal manuale per composite).</p>
+<p>Nel modulo <code>composite</code> i controlli sono <strong>opacity</strong>, <strong>rotation</strong>, <strong>scale</strong>, <strong>scale on</strong>, <strong>alignment</strong>, <strong>x offset</strong> e <strong>y offset</strong><sup id="fnref2:composite-manual"><a class="footnote-ref" href="#fn:composite-manual">13</a></sup>. Per il Dragan serve soprattutto <strong>opacity</strong>: tienila sotto il 100% perché traspaia l’originale e regolala a occhio. Blend mode e maschere non fanno parte dei controlli propri del modulo (esiste solo la sezione di blending standard in fondo, non descritta dal manuale per composite).</p>
 <h3 id="passo-3-rafforzamento-del-contrasto">Passo 3: Rafforzamento del contrasto<a class="headerlink" href="#passo-3-rafforzamento-del-contrasto" title="Permanent link">¶</a></h3>
 <ul>
 <li>Aggiungi <code>sigmoid</code> per il tone mapping.</li>
-<li><strong>contrast</strong> = <code>1.80–2.20</code> (default 1,5)  </li>
-<li><strong>skew</strong> = <code>0.00</code> (regolare per spostare il contrasto verso ombre o luci)  </li>
+<li><strong>contrast</strong>: default 1,5; nel video 1,8–2,2 (valore da regolare)  </li>
+<li><strong>skew</strong>: default 0  </li>
 <li>
-<p><strong>target black</strong> / <strong>target white</strong> = lasciare ai default<sup id="fnref10:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.</p>
+<p><strong>target black</strong> / <strong>target white</strong>: lasciare ai default (0,0152 % e 100 %)<sup id="fnref:src-sigmoid"><a class="footnote-ref" href="#fn:src-sigmoid">6</a></sup>.</p>
 </li>
 <li>
-<p>Usa <code>local contrast</code>: applica una maschera sul volto/soggetto con <strong>detail = 110–130%</strong>, <strong>highlights = 60%</strong>, <strong>shadows = 40%</strong> per enfatizzare texture senza bruciare le luci<sup id="fnref11:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.</p>
+<p>Usa <code>local contrast</code> (modalità <em>local laplacian filter</em>) con una maschera sul soggetto: <strong>detail</strong> 0–500 % (default 125 %), <strong>highlights</strong>, <strong>shadows</strong> e <strong>midtone range</strong> (0,001–1, default 0,5) per enfatizzare la texture senza bruciare le luci<sup id="fnref2:src-bilat"><a class="footnote-ref" href="#fn:src-bilat">7</a></sup>.</p>
 </li>
 </ul>
 <hr>
@@ -4759,29 +4773,22 @@
 <td><strong>Orton</strong></td>
 <td><code>soften</code></td>
 <td><code>size</code></td>
-<td><code>34.55%</code></td>
-<td>Valori &gt;45% rendono l’immagine “appannata”: controlla zoom 100% sui bordi<sup id="fnref11:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup>.</td>
+<td><code>34,55 %</code></td>
+<td>Esempio dal video (campo 0–100 %, default 50 %). Controlla a zoom 100 % se l'immagine appare appannata<sup id="fnref6:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Orton</strong></td>
 <td><code>soften</code></td>
 <td><code>brightness</code></td>
-<td><code>+1.00 EV</code></td>
-<td>Se l’immagine appare troppo lavata, riduci a <code>+0.70 EV</code> e aumenta <code>saturation</code><sup id="fnref7:soften-manual"><a class="footnote-ref" href="#fn:soften-manual">3</a></sup>.</td>
+<td><code>+1,00 EV</code></td>
+<td>Esempio dal video (campo −2…+2 EV, default +0,33 EV). Se l'immagine appare lavata, riduci e aumenta <code>saturation</code><sup id="fnref3:src-soften"><a class="footnote-ref" href="#fn:src-soften">3</a></sup>.</td>
 </tr>
 <tr>
 <td><strong>Dragan</strong></td>
-<td><code>blur</code></td>
-<td><code>blur_radius</code></td>
+<td><code>blurs</code></td>
+<td><code>blur radius</code></td>
 <td><code>20 px</code></td>
-<td>Su immagini &lt;4000px, usa <code>12–15 px</code>. Troppo poco → nessun effetto; troppo → artefatti da aliasing<sup id="fnref13:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.</td>
-</tr>
-<tr>
-<td><strong>Entrambi</strong></td>
-<td><code>AGX</code></td>
-<td><code>Shoulder power</code></td>
-<td><code>1.20–1.40</code></td>
-<td>Riduci rispetto al default per preservare i dettagli nelle luci glow/drammatiche<sup id="fnref:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">8</a></sup>.</td>
+<td>Esempio dal video (campo 4–256 px, default 8). Troppo poco → nessun effetto<sup id="fnref2:src-blurs"><a class="footnote-ref" href="#fn:src-blurs">4</a></sup>.</td>
 </tr>
 </tbody>
 </table>
@@ -4789,25 +4796,25 @@
 <h2 id="walkthrough-da-video-tutorial">Walkthrough da video tutorial<a class="headerlink" href="#walkthrough-da-video-tutorial" title="Permanent link">¶</a></h2>
 <h3 id="esempio-orton-con-blur-composite-metodo-alternativo">Esempio: Orton con blur + composite (metodo alternativo)<a class="headerlink" href="#esempio-orton-con-blur-composite-metodo-alternativo" title="Permanent link">¶</a></h3>
 <p><em>Da <a href="https://www.youtube.com/watch?v=OF7ZcDPQfeM">The Orton effect in darktable</a> (03:30–07:40)</em><br>
-1. Duplica l’immagine → nella copia applica <code>blur</code> con <strong>blur_radius = 20 px</strong>, <strong>blur_type = gaussian</strong>.<br>
+1. Duplica l’immagine → nella copia applica <code>blurs</code> con <strong>blur radius = 20 px</strong>, <strong>blur type = gaussian</strong>.<br>
 2. Attiva <code>composite</code> sull’originale, trascina il duplicato e regola <strong>opacity</strong> a occhio.<br>
 3. Aggiungi <code>sigmoid</code>: <strong>contrast = 1.90</strong>, <strong>skew</strong> e <strong>target black/white</strong> ai default<sup id="fnref3:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup>.<br>
-4. Usa <code>color balance rgb</code>: attiva <strong>shadows lift</strong> con <strong>red = 1.05</strong>, <strong>green = 0.98</strong>, <strong>blue = 0.92</strong>, per riscaldare le ombre senza alterare i toni medi<sup id="fnref4:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup>.  </p>
+4. Usa <code>color balance rgb</code> per riscaldare le ombre: nella scheda <em>4 ways</em> i controlli delle ombre sono <strong>luminance</strong>, <strong>hue</strong> e <strong>chroma</strong>, non canali RGB. Scegli una tonalità calda e una chroma moderata a occhio<sup id="fnref:src-cbrgb"><a class="footnote-ref" href="#fn:src-cbrgb">11</a></sup>.  </p>
 <h3 id="esempio-dragan-con-doppia-maschera-locale">Esempio: Dragan con doppia maschera locale<a class="headerlink" href="#esempio-dragan-con-doppia-maschera-locale" title="Permanent link">¶</a></h3>
 <p><em>Da <a href="https://www.youtube.com/watch?v=EuvG0lh8OB8">The Dragan effect in darktable</a> (04:20–08:15)</em><br>
-1. Duplica l’immagine → nella copia applica <code>blur</code> (<strong>radius = 21 px</strong>) + <code>invert</code>.<br>
+1. Duplica l’immagine → nella copia applica <code>blurs</code> (<strong>radius = 21 px</strong>) e inverti i toni (vedi sopra: <code>invert</code> non è adatto).<br>
 2. Attiva <code>composite</code>, trascina il duplicato e regola <strong>opacity</strong>.<br>
-3. Nell’originale, aggiungi <code>local contrast</code>: <strong>mode = local laplacian</strong>, <strong>detail = 125%</strong>, <strong>highlights = 50%</strong>, <strong>shadows = 45%</strong>, <strong>mid-tone range = 0.52</strong>.<br>
-4. Disegna una maschera a mano sul volto (forma irregolare), poi imposta <strong>feathering radius = 8 px</strong>, <strong>blurring radius = 3 px</strong>, <strong>mask contrast = +0.25</strong>, <strong>mask opacity = +0.15</strong><sup id="fnref4:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.<br>
-5. Infine, applica <code>color balance rgb</code>: <strong>global vibrance</strong> al massimo del cursore (100%), <strong>contrast = 2.05</strong>, <strong>contrast gray fulcrum = 18.5%</strong>, <strong>white fulcrum = +0.15 EV</strong><sup id="fnref5:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.</p>
+3. Nell’originale, aggiungi <code>local contrast</code>: <strong>mode = local laplacian filter</strong>, <strong>detail = 125 %</strong> (è il default), <strong>highlights = 50 %</strong>, <strong>shadows = 45 %</strong>, <strong>midtone range = 0,52</strong> (valori dal video, tutti nel campo reale)<sup id="fnref:src-bilat"><a class="footnote-ref" href="#fn:src-bilat">7</a></sup>.<br>
+4. Disegna una maschera a mano sul volto (forma irregolare), poi regola <strong>feathering radius</strong>, <strong>blurring radius</strong>, <strong>mask contrast</strong> e <strong>mask opacity</strong> (questi ultimi due sono mostrati in %)<sup id="fnref4:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.<br>
+5. Infine, <code>color balance rgb</code>: <strong>global vibrance</strong> (−100…+100 %), <strong>contrast</strong> (−100…+100 %: un valore come 2,05 non è possibile), <strong>contrast gray fulcrum</strong> (default 18,45 %), <strong>white fulcrum</strong> (−16…+16 EV, default 0)<sup id="fnref2:src-cbrgb"><a class="footnote-ref" href="#fn:src-cbrgb">11</a></sup>.</p>
 <hr>
 <h2 id="domande-frequenti">Domande frequenti<a class="headerlink" href="#domande-frequenti" title="Permanent link">¶</a></h2>
 <h3 id="problema-il-glow-orton-appare-sporco-o-con-artefatti-cromatici">Problema: Il glow Orton appare "sporco" o con artefatti cromatici<a class="headerlink" href="#problema-il-glow-orton-appare-sporco-o-con-artefatti-cromatici" title="Permanent link">¶</a></h3>
-<p>Questo accade quando <code>soften</code> è applicato su un'immagine con bilanciamento bianco instabile o con saturazione eccessiva. Risolvi impostando prima <code>white balance</code> con la pipetta su un'area neutra (grigio chiaro), quindi limitando <code>saturation</code> in <code>soften</code> a ≤95% e verificando che <code>exposure</code> sia ≥ -0.20 EV prima del modulo<sup id="fnref2:soften-manual"><a class="footnote-ref" href="#fn:soften-manual">3</a></sup>.  </p>
+<p>Può accadere con un bilanciamento del bianco instabile o con saturazione eccessiva. Imposta prima <code>white balance</code> con la pipetta su un'area neutra e abbassa <code>saturation</code> in <code>soften</code> (campo 0–100 %, default 100 %)<sup id="fnref2:src-soften"><a class="footnote-ref" href="#fn:src-soften">3</a></sup>.  </p>
 <h3 id="problema-il-dragan-produce-ombre-piatte-e-prive-di-dettaglio">Problema: Il Dragan produce ombre "piatte" e prive di dettaglio<a class="headerlink" href="#problema-il-dragan-produce-ombre-piatte-e-prive-di-dettaglio" title="Permanent link">¶</a></h3>
-<p>La causa è quasi sempre un <code>blur_radius</code> troppo elevato (&gt;25 px su immagini 6000px) o un <code>opacity</code> in <code>composite</code> troppo vicino a 100%. Riduci <code>blur_radius</code> a 18–20 px e abbassa <code>opacity</code>; aggiungi poi <code>local contrast</code> con <strong>shadows = 40–45%</strong>, <strong>detail = 115%</strong>, applicato tramite maschera sulle zone d’ombra<sup id="fnref6:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.  </p>
+<p>Una causa probabile è un <code>blur radius</code> troppo elevato o un <code>opacity</code> in <code>composite</code> troppo vicino a 100 %. Riduci il raggio e abbassa <code>opacity</code>; aggiungi poi <code>local contrast</code> con una maschera sulle zone d’ombra<sup id="fnref5:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.  </p>
 <h3 id="problema-leffetto-scompare-dopo-lesportazione-in-jpeg">Problema: L’effetto scompare dopo l’esportazione in JPEG<a class="headerlink" href="#problema-leffetto-scompare-dopo-lesportazione-in-jpeg" title="Permanent link">¶</a></h3>
-<p>Se nei gradienti compare banding, ricorda che <code>composite</code> importa il duplicato a 8 bit: sposta <code>composite</code> dopo <code>output color profile</code><sup id="fnref3:composite-manual"><a class="footnote-ref" href="#fn:composite-manual">4</a></sup>. Puoi anche usare <code>dither or posterize</code> per attenuare il banding<sup id="fnref:dither-manual"><a class="footnote-ref" href="#fn:dither-manual">9</a></sup>.  </p>
+<p>Se nei gradienti compare banding, ricorda che <code>composite</code> importa il duplicato a 8 bit: sposta <code>composite</code> dopo <code>output color profile</code><sup id="fnref3:composite-manual"><a class="footnote-ref" href="#fn:composite-manual">13</a></sup>. Puoi anche usare <code>dither or posterize</code> per attenuare il banding<sup id="fnref:dither-manual"><a class="footnote-ref" href="#fn:dither-manual">16</a></sup>.  </p>
 <hr>
 <h2 id="consigli-operativi">Consigli operativi<a class="headerlink" href="#consigli-operativi" title="Permanent link">¶</a></h2>
 <div class="admonition tip">
@@ -4815,29 +4822,28 @@
 <ol>
 <li>Lavora sempre su <strong>copia duplicata</strong>, mai sull’originale.  </li>
 <li>Usa <strong>snapshot</strong> per salvare stati intermedi (<em>Original</em>, <em>Orton base</em>, <em>Dragan full</em>).  </li>
-<li>Prima di esportare, verifica con <code>scopes</code> → <code>histogram</code>: il picco delle luci deve essere a <strong>~95–98%</strong>, mai al 100% (clipping)<sup id="fnref12:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>.</li>
+<li>Prima di esportare, verifica con <code>scopes</code> → <code>histogram</code> di non avere luci a clipping.</li>
 </ol>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Cosa evitare assolutamente</p>
 <ul>
-<li><strong>Usare <code>soften</code> dopo <code>AGX</code></strong>: il glow viene compresso prematuramente → risultato opaco<sup id="fnref8:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup>.  </li>
-<li><strong>Aumentare <code>saturation</code> oltre il 100% in <code>soften</code></strong>: introduce artefatti cromatici irreversibili<sup id="fnref4:soften-manual"><a class="footnote-ref" href="#fn:soften-manual">3</a></sup>.</li>
+<li><strong>Usare il modulo <code>invert</code> per invertire la copia (Dragan)</strong>: è deprecato e pensato per i negativi raw<sup id="fnref2:src-invert"><a class="footnote-ref" href="#fn:src-invert">5</a></sup>.</li>
 </ul>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Ottimizzazione per prestazioni</p>
-<p>Su immagini ad alta risoluzione (&gt;24 MP), riduci temporaneamente la preview con <strong>zoom = 1:2</strong> durante l’editing di <code>soften</code> o <code>composite</code>. Questo riduce il carico CPU/GPU senza compromettere la precisione dei parametri. Ripristina il 1:1 prima del controllo finale<sup id="fnref:performance-tips"><a class="footnote-ref" href="#fn:performance-tips">11</a></sup>.</p>
+<p>Su immagini ad alta risoluzione (&gt;24 MP), riduci temporaneamente la preview con <strong>zoom = 1:2</strong> durante l’editing di <code>soften</code> o <code>composite</code>. Questo riduce il carico CPU/GPU senza compromettere la precisione dei parametri. Ripristina il 1:1 prima del controllo finale<sup id="fnref:performance-tips"><a class="footnote-ref" href="#fn:performance-tips">18</a></sup>.</p>
 </div>
 <hr>
 <h2 id="risorse-utili">Risorse utili<a class="headerlink" href="#risorse-utili" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="https://www.youtube.com/watch?v=OF7ZcDPQfeM">Video tutorial Orton in darktable (inglese)</a> — metodo <code>soften</code>, <code>blur</code> + <code>composite</code><sup id="fnref7:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup>  </li>
-<li><a href="https://www.youtube.com/watch?v=EuvG0lh8OB8">Video tutorial Dragan in darktable (inglese)</a> — flusso completo con <code>composite</code>, <code>invert</code>, <code>sigmoid</code><sup id="fnref9:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>  </li>
-<li><a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/soften/">Manuale ufficiale <code>soften</code></a> — documentazione tecnica completa<sup id="fnref3:soften-manual"><a class="footnote-ref" href="#fn:soften-manual">3</a></sup>  </li>
-<li><a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/composite/">Manuale ufficiale <code>composite</code></a> — controlli e limiti del modulo<sup id="fnref5:composite-manual"><a class="footnote-ref" href="#fn:composite-manual">4</a></sup>  </li>
-<li><a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/dither-or-posterize/">Manuale ufficiale <code>dither or posterize</code></a> — guida alla prevenzione del banding<sup id="fnref2:dither-manual"><a class="footnote-ref" href="#fn:dither-manual">9</a></sup>  </li>
-<li><a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-balance-rgb/">Manuale ufficiale <code>color balance rgb</code></a> — controllo avanzato della tonalità e cromia<sup id="fnref:color-balance-rgb-manual"><a class="footnote-ref" href="#fn:color-balance-rgb-manual">10</a></sup>  </li>
+<li><a href="https://www.youtube.com/watch?v=OF7ZcDPQfeM">Video tutorial Orton in darktable (inglese)</a> — metodo <code>soften</code>, <code>blur</code> + <code>composite</code><sup id="fnref5:orton-video"><a class="footnote-ref" href="#fn:orton-video">1</a></sup>  </li>
+<li><a href="https://www.youtube.com/watch?v=EuvG0lh8OB8">Video tutorial Dragan in darktable (inglese)</a> — flusso completo con <code>composite</code>, <code>invert</code>, <code>sigmoid</code><sup id="fnref6:dragon-video"><a class="footnote-ref" href="#fn:dragon-video">2</a></sup>  </li>
+<li><a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/soften/">Manuale ufficiale <code>soften</code></a> — documentazione tecnica completa<sup id="fnref3:soften-manual"><a class="footnote-ref" href="#fn:soften-manual">12</a></sup>  </li>
+<li><a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/composite/">Manuale ufficiale <code>composite</code></a> — controlli e limiti del modulo<sup id="fnref5:composite-manual"><a class="footnote-ref" href="#fn:composite-manual">13</a></sup>  </li>
+<li><a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/dither-or-posterize/">Manuale ufficiale <code>dither or posterize</code></a> — guida alla prevenzione del banding<sup id="fnref2:dither-manual"><a class="footnote-ref" href="#fn:dither-manual">16</a></sup>  </li>
+<li><a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-balance-rgb/">Manuale ufficiale <code>color balance rgb</code></a> — controllo avanzato della tonalità e cromia<sup id="fnref:color-balance-rgb-manual"><a class="footnote-ref" href="#fn:color-balance-rgb-manual">17</a></sup>  </li>
 </ul>
 <hr>
 <h2 id="fonti">Fonti<a class="headerlink" href="#fonti" title="Permanent link">¶</a></h2>
@@ -4845,37 +4851,58 @@
 <hr>
 <ol>
 <li id="fn:orton-video">
-<p>A Dabble in Photography, <em>The Orton effect in darktable</em>, YouTube, 2026. URL: https://www.youtube.com/watch?v=OF7ZcDPQfeM&nbsp;<a class="footnote-backref" href="#fnref:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:orton-video" title="Jump back to footnote 1 in the text">↩</a></p>
+<p>A Dabble in Photography, <em>The Orton effect in darktable</em>, YouTube, 2026. URL: https://www.youtube.com/watch?v=OF7ZcDPQfeM&nbsp;<a class="footnote-backref" href="#fnref:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:orton-video" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:orton-video" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:dragon-video">
-<p>A Dabble in Photography, <em>The Dragan effect in darktable</em>, YouTube, 2026. URL: https://www.youtube.com/watch?v=EuvG0lh8OB8&nbsp;<a class="footnote-backref" href="#fnref:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref7:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref8:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref9:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref10:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref11:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref12:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref13:dragon-video" title="Jump back to footnote 2 in the text">↩</a></p>
+<p>A Dabble in Photography, <em>The Dragan effect in darktable</em>, YouTube, 2026. URL: https://www.youtube.com/watch?v=EuvG0lh8OB8&nbsp;<a class="footnote-backref" href="#fnref:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:dragon-video" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:dragon-video" title="Jump back to footnote 2 in the text">↩</a></p>
+</li>
+<li id="fn:src-soften">
+<p>darktable 5.6.2, <code>src/iop/soften.c</code> (<code>$MIN/$MAX/$DEFAULT</code>).&nbsp;<a class="footnote-backref" href="#fnref:src-soften" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:src-soften" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref3:src-soften" title="Jump back to footnote 3 in the text">↩</a></p>
+</li>
+<li id="fn:src-blurs">
+<p>darktable 5.6.2, <code>src/iop/blurs.c</code> (blur type lens/motion/gaussian; radius 4–256, default 8).&nbsp;<a class="footnote-backref" href="#fnref:src-blurs" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:src-blurs" title="Jump back to footnote 4 in the text">↩</a></p>
+</li>
+<li id="fn:src-invert">
+<p>darktable 5.6.2, <code>src/iop/invert.c</code> (modulo deprecato: «please use the negadoctor module instead»).&nbsp;<a class="footnote-backref" href="#fnref:src-invert" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref2:src-invert" title="Jump back to footnote 5 in the text">↩</a></p>
+</li>
+<li id="fn:src-sigmoid">
+<p>darktable 5.6.2, <code>src/iop/sigmoid.c</code> (contrast 1,5; skew 0; target black 0,0152 %; target white 100 %).&nbsp;<a class="footnote-backref" href="#fnref:src-sigmoid" title="Jump back to footnote 6 in the text">↩</a></p>
+</li>
+<li id="fn:src-bilat">
+<p>darktable 5.6.2, <code>src/iop/bilat.c</code> (detail −1…4 mostrato come 0–500 %, default 125 %; midtone range 0,001–1, default 0,5).&nbsp;<a class="footnote-backref" href="#fnref:src-bilat" title="Jump back to footnote 7 in the text">↩</a><a class="footnote-backref" href="#fnref2:src-bilat" title="Jump back to footnote 7 in the text">↩</a></p>
+</li>
+<li id="fn:src-agx">
+<p>darktable 5.6.2, <code>src/iop/agx.c</code> (contrast 0,1–10, default 3,0; blue attenuation 0–0,99).&nbsp;<a class="footnote-backref" href="#fnref:src-agx" title="Jump back to footnote 8 in the text">↩</a></p>
+</li>
+<li id="fn:manuale-agx">
+<p>darktable 5.6 user manual, <em>agx</em> e <em>sigmoid</em>, sezione primaries (attenuation).&nbsp;<a class="footnote-backref" href="#fnref:manuale-agx" title="Jump back to footnote 9 in the text">↩</a></p>
+</li>
+<li id="fn:src-vignette">
+<p>darktable 5.6.2, <code>src/iop/vignette.c</code> (brightness −1…1, default −0,5; fall-off start 0–200 %, default 80 %; fall-off radius 0–200 %, default 50 %).&nbsp;<a class="footnote-backref" href="#fnref:src-vignette" title="Jump back to footnote 10 in the text">↩</a></p>
+</li>
+<li id="fn:src-cbrgb">
+<p>darktable 5.6.2, <code>src/iop/colorbalancergb.c</code> (shadows luminance/chroma/hue; vibrance e contrast −100…+100 %; grey fulcrum 18,45 %; white fulcrum ±16 EV).&nbsp;<a class="footnote-backref" href="#fnref:src-cbrgb" title="Jump back to footnote 11 in the text">↩</a><a class="footnote-backref" href="#fnref2:src-cbrgb" title="Jump back to footnote 11 in the text">↩</a></p>
 </li>
 <li id="fn:soften-manual">
-<p>darktable User Manual v4.8, <em>soften module</em>, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/soften/&nbsp;<a class="footnote-backref" href="#fnref:soften-manual" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:soften-manual" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref3:soften-manual" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref4:soften-manual" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref5:soften-manual" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref6:soften-manual" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref7:soften-manual" title="Jump back to footnote 3 in the text">↩</a></p>
+<p>darktable User Manual v4.8, <em>soften module</em>, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/soften/&nbsp;<a class="footnote-backref" href="#fnref:soften-manual" title="Jump back to footnote 12 in the text">↩</a><a class="footnote-backref" href="#fnref2:soften-manual" title="Jump back to footnote 12 in the text">↩</a><a class="footnote-backref" href="#fnref3:soften-manual" title="Jump back to footnote 12 in the text">↩</a></p>
 </li>
 <li id="fn:composite-manual">
-<p>darktable 5.6 user manual, <em>composite</em> (§ 8.2.20); https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/composite/&nbsp;<a class="footnote-backref" href="#fnref:composite-manual" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:composite-manual" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref3:composite-manual" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref4:composite-manual" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref5:composite-manual" title="Jump back to footnote 4 in the text">↩</a></p>
+<p>darktable 5.6 user manual, <em>composite</em> (§ 8.2.20); https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/composite/&nbsp;<a class="footnote-backref" href="#fnref:composite-manual" title="Jump back to footnote 13 in the text">↩</a><a class="footnote-backref" href="#fnref2:composite-manual" title="Jump back to footnote 13 in the text">↩</a><a class="footnote-backref" href="#fnref3:composite-manual" title="Jump back to footnote 13 in the text">↩</a><a class="footnote-backref" href="#fnref4:composite-manual" title="Jump back to footnote 13 in the text">↩</a><a class="footnote-backref" href="#fnref5:composite-manual" title="Jump back to footnote 13 in the text">↩</a></p>
 </li>
 <li id="fn:maxpayne">
-<p>darktable.fr, <em>Style Red Max Payne Effect</em>, 2016. URL: https://darktable.fr/posts/2016/03/style-red-max-payne-effect/&nbsp;<a class="footnote-backref" href="#fnref:maxpayne" title="Jump back to footnote 5 in the text">↩</a></p>
+<p>darktable.fr, <em>Style Red Max Payne Effect</em>, 2016. URL: https://darktable.fr/posts/2016/03/style-red-max-payne-effect/&nbsp;<a class="footnote-backref" href="#fnref:maxpayne" title="Jump back to footnote 14 in the text">↩</a></p>
 </li>
 <li id="fn:lomos">
-<p>darktable.fr, <em>Style Lomo's Effect</em>, 2016. URL: https://darktable.fr/posts/2016/04/style-lomos-effect/&nbsp;<a class="footnote-backref" href="#fnref:lomos" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref2:lomos" title="Jump back to footnote 6 in the text">↩</a></p>
-</li>
-<li id="fn:dt54-update">
-<p>darktable 5.4 Release Notes, <em>AGX as default tone mapper</em>, https://github.com/darktable-org/darktable/releases/tag/release-5.4.0&nbsp;<a class="footnote-backref" href="#fnref:dt54-update" title="Jump back to footnote 7 in the text">↩</a></p>
-</li>
-<li id="fn:agx-guide">
-<p>darktable Documentation, <em>AGX Tone Mapping Guide</em>, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/agx/&nbsp;<a class="footnote-backref" href="#fnref:agx-guide" title="Jump back to footnote 8 in the text">↩</a></p>
+<p>darktable.fr, <em>Style Lomo's Effect</em>, 2016. URL: https://darktable.fr/posts/2016/04/style-lomos-effect/&nbsp;<a class="footnote-backref" href="#fnref:lomos" title="Jump back to footnote 15 in the text">↩</a></p>
 </li>
 <li id="fn:dither-manual">
-<p>darktable User Manual v4.8, <em>dither or posterize module</em>, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/dither-or-posterize/&nbsp;<a class="footnote-backref" href="#fnref:dither-manual" title="Jump back to footnote 9 in the text">↩</a><a class="footnote-backref" href="#fnref2:dither-manual" title="Jump back to footnote 9 in the text">↩</a></p>
+<p>darktable User Manual v4.8, <em>dither or posterize module</em>, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/dither-or-posterize/&nbsp;<a class="footnote-backref" href="#fnref:dither-manual" title="Jump back to footnote 16 in the text">↩</a><a class="footnote-backref" href="#fnref2:dither-manual" title="Jump back to footnote 16 in the text">↩</a></p>
 </li>
 <li id="fn:color-balance-rgb-manual">
-<p>darktable User Manual v4.8, <em>color balance rgb module</em>, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-balance-rgb/&nbsp;<a class="footnote-backref" href="#fnref:color-balance-rgb-manual" title="Jump back to footnote 10 in the text">↩</a></p>
+<p>darktable User Manual v4.8, <em>color balance rgb module</em>, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-balance-rgb/&nbsp;<a class="footnote-backref" href="#fnref:color-balance-rgb-manual" title="Jump back to footnote 17 in the text">↩</a></p>
 </li>
 <li id="fn:performance-tips">
-<p>darktable User Manual v4.8, <em>Performance tuning guide</em>, https://docs.darktable.org/usermanual/development/en/preferences-settings/performance/&nbsp;<a class="footnote-backref" href="#fnref:performance-tips" title="Jump back to footnote 11 in the text">↩</a></p>
+<p>darktable User Manual v4.8, <em>Performance tuning guide</em>, https://docs.darktable.org/usermanual/development/en/preferences-settings/performance/&nbsp;<a class="footnote-backref" href="#fnref:performance-tips" title="Jump back to footnote 18 in the text">↩</a></p>
 </li>
 </ol>
 </div>
