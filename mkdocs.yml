@@ -171,6 +171,14 @@ nav:
     - modules/grain.md
     - modules/negadoctor.md
     - modules/composite.md
+    - modules/tone-curve.md
+    - modules/rgb-curve.md
+    - modules/rgb-levels.md
+    - modules/color-zones.md
+    - modules/shadows-and-highlights.md
+    - modules/sharpen.md
+    - modules/monochrome.md
+    - modules/contrast-texture.md
     - modules/scopes.md
     - modules/masking.md
   - Workshop:

@@ -71,7 +71,7 @@ Nel workflow b/n, il grain è fondamentale per sostituire la “struttura” per
 
 - `Coarseness`: medio-alta (per enfatizzare la trama della pelle o del tessuto)  
 - `Strength`: più alta rispetto al colore, perché la grana diventa l’unica fonte di texture  
-- **Attenzione**: evita di applicare `grain` dopo `monochrome`, poiché quest’ultimo opera in RGB e potrebbe alterare la distribuzione del noise. Preferisci `grain` prima di `monochrome` o in un flusso scene-referred[^pixls-bw-conversion].
+- Per il b/n con [monochrome](monochrome.md) (che come grain lavora in Lab, display-referred) controlla a occhio il risultato della grana: l'ordine dei due moduli influisce sull'aspetto[^pixls-bw-conversion].
 
 ### Performance e compatibilità
 

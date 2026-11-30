@@ -24,9 +24,10 @@ Fonte: file di traduzione italiano di darktable (`po/it.po`, revisione 2025-12-2
 | *color harmonizer* | — (non tradotto) | — |
 | *color look up table* | Tabella ricerca colore | — |
 | *color mapping* | Mappatura dei colori | [apri](../modules/color-mapping.md) |
-| *color zones* | Zone colore | — |
+| *color zones* | Zone colore | [apri](../modules/color-zones.md) |
 | *composite* | Fusione | [apri](../modules/composite.md) |
 | *contrast equalizer* | Equalizzatore contrasto | [apri](../modules/contrast-equalizer.md) |
+| *contrast & texture* | Contrasto e texture (nome non verificato) | [apri](../modules/contrast-texture.md) |
 | *crop* | Ritaglio | [apri](../modules/crop-rotate.md) |
 | *defringe* | Defringe | [apri](../modules/defringe.md) |
 | *demosaic* | Demosaicizzazione | [apri](../modules/demosaicing.md) |
@@ -45,7 +46,7 @@ Fonte: file di traduzione italiano di darktable (`po/it.po`, revisione 2025-12-2
 | *local contrast* | Contrasto locale | [apri](../modules/local-contrast.md) |
 | *lowlight vision* | Visione luminosità scarsa | — |
 | *lut 3D* | LUT 3D | — |
-| *monochrome* | Monocromatico | — |
+| *monochrome* | Monocromatico | [apri](../modules/monochrome.md) |
 | *negadoctor* | Negadoctor | [apri](../modules/negadoctor.md) |
 | *neural restore* | — (non tradotto) | — |
 | *orientation* | Orientamento | — |
@@ -53,15 +54,17 @@ Fonte: file di traduzione italiano di darktable (`po/it.po`, revisione 2025-12-2
 | *raw chromatic aberrations* | Aberrazioni cromatiche grezze | — |
 | *raw denoise* | Riduzione rumore | — |
 | *retouch* | Ritocco | [apri](../modules/retouch.md) |
-| *rgb curve* | Curva RGB | — |
-| *rgb levels* | Livelli RGB | — |
+| *rgb curve* | Curva RGB | [apri](../modules/rgb-curve.md) |
+| *rgb levels* | Livelli RGB | [apri](../modules/rgb-levels.md) |
 | *rgb primaries* | Primarie RGB | [apri](../modules/rgb-primaries.md) |
 | *rotate and perspective* | Rotazione e prospettiva | [apri](../modules/rotate-perspective.md) |
 | *scopes* | Istogramma e colore | [apri](../modules/scopes.md) |
-| *sharpen* | Nitidezza | — |
+| *sharpen* | Nitidezza | [apri](../modules/sharpen.md) |
+| *shadows and highlights* | Ombre e luci (nome non verificato) | [apri](../modules/shadows-and-highlights.md) |
 | *sigmoid* | Sigmoideo | [apri](../modules/sigmoid.md) |
 | *soften* | Sfumatura | [apri](../modules/soften.md) |
 | *tone equalizer* | Equalizzatore toni | [apri](../modules/tone-equalizer.md) |
+| *tone curve* | Curva tonale (nome non verificato) | [apri](../modules/tone-curve.md) |
 | *velvia* | Velvia | [apri](../modules/velvia.md) |
 | *vignetting* | Vignettatura | [apri](../modules/vignetting.md) |
 | *watermark* | Filigrana | [apri](../modules/watermark.md) |
