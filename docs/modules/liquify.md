@@ -1,8 +1,8 @@
 # Fluidifica (liquify)
 
-Il modulo **liquify** permette di spostare i pixel dell'immagine applicando distorsioni in stile libero a parti specifiche della foto. Utilizza un sistema basato su nodi (punti, linee e curve) per definire percorsi e aree di influenza, offrendo un controllo granulare simile agli strumenti di deformazione di Photoshop, ma integrato nella pipeline non distruttiva di darktable.[^liquify-manual]
+Il modulo **liquify** (scopo creativo; input e output lineari, RGB, scene-referred) permette di spostare i pixel dell'immagine applicando distorsioni in stile libero a parti specifiche della foto. Utilizza un sistema basato su nodi (punti, linee e curve) per definire percorsi e aree di influenza.[^liquify-manual]
 
-A differenza di altri moduli, liquify consuma una quantità significativa di risorse di sistema, specialmente con molti nodi attivi.[^liquify-manual] Dalla versione 4.6, il modulo mostra sempre l'immagine completa non ritagliata (con il rettangolo di crop sovrapposto), permettendo di prelevare pixel da aree esterne al taglio corrente.[^v4.6-notes]
+Liquify consuma molte risorse di sistema.[^liquify-manual] Mentre il modulo è attivo mostra l'immagine non ritagliata, eventualmente con il rettangolo di crop sovrapposto come guida, così puoi prelevare pixel anche da aree esterne al taglio corrente.[^liquify-manual][^v4.6-notes]
 
 ## Panoramica
 
@@ -15,22 +15,22 @@ Il funzionamento di liquify si basa su tre concetti fondamentali:[^liquify-manua
 È importante notare che ogni istanza del modulo è limitata a un massimo di **100 nodi**. Se si necessita di più nodi, è necessario aggiungere un'altra istanza del modulo alla pipeline.[^liquify-manual]
 
 !!! warning "Impatto sulle prestazioni"
-    Il modulo liquify è computazionalmente pesante. In darktable 5.4, le trasformazioni del modulo liquify vengono ignorate durante lo zoom e il pan nella vista centrale per migliorare la reattività dell'interfaccia.[^v5.4-notes] Se riscontri rallentamenti, riduci il numero di nodi o il raggio di azione.
+    Il modulo liquify consuma molte risorse.[^liquify-manual] Durante lo zoom e il pan nella vista centrale le sue trasformazioni vengono ignorate, per migliorare la reattività dell'interfaccia.[^v5.4-notes] Se riscontri rallentamenti, riduci il numero di nodi (il manuale non indica altri rimedi).
 
 ## Flusso di lavoro consigliato
 
-L'utilizzo tipico di liquify segue questi passaggi:[^liquify-manual]
+Sequenza d'uso, ricostruita dalle azioni descritte nel manuale:[^liquify-manual]
 
 ```mermaid
 flowchart TD
-    A["1. Attiva liquify"] --> B["2. Scegli strumento<br/>(punto, linea, curva)"] --> C["3. Crea nodi<br/>sull'immagine"] --> D["4. Regola raggio,<br/>forza, piumatura"] --> E["5. Strumento nodo<br/>(modifiche fini)"]
+    A["1. Attiva liquify"] --> B["2. Scegli strumento<br/>(punto, linea, curva)"] --> C["3. Crea nodi<br/>sull'immagine"] --> D["4. Regola raggio,<br/>forza, piumatura"] --> E["5. Strumento nodo<br/>(mostra e modifica<br/>i controlli)"]
 ```
 
 ### Passo 1: Creazione della forma
 
 Seleziona l'icona dello strumento desiderato nella barra degli strumenti del modulo:
-*   **Point**: Clicca sull'immagine per posizionare un singolo nodo. Tieni premuto `Ctrl` cliccando l'icona per aggiungere più punti senza dover selezionare di nuovo lo strumento.
-*   **Line / Curve**: Clicca una serie di punti per definire il percorso. Clicca con il tasto destro per terminare il disegno.
+*   **Point**: Clicca sull'immagine per posizionare un singolo nodo. Tieni premuto `Ctrl` cliccando l'icona per aggiungere più punti senza dover selezionare di nuovo lo strumento; il tasto destro esce dalla modalità di creazione.
+*   **Line / Curve**: Clicca una serie di punti per definire il percorso. Clicca con il tasto destro per terminare il disegno. Con `Ctrl` + clic sull'icona puoi creare più forme di seguito; il tasto destro esce dalla modalità di creazione.
 
 ### Passo 2: Modifica della distorsione
 
@@ -42,9 +42,10 @@ Dopo aver posizionato i nodi, puoi manipolarli direttamente sull'immagine:[^liqu
 ### Passo 3: Piumatura (Feathering)
 
 Per rendere la transizione della distorsione più naturale:
-1.  Clicca al centro del cerchio del nodo per attivare la modalità **feathered** (piumata).
-2.  Verranno visualizzati due cerchi concentrici.
-3.  Trascina i cerchi per regolare indipendentemente la zona di transizione (fallo) della distorsione.[^liquify-manual]
+1.  Clicca al centro del cerchio del nodo per mostrare i controlli di piumatura.
+2.  Vengono visualizzati due cerchi di controllo, modificabili indipendentemente.
+3.  Trascinali per regolare come varia la forza dell'effetto. Di default la forza varia linearmente dallo 0% al 100% tra il centro e il raggio del punto.
+4.  Un secondo clic al centro nasconde i controlli di piumatura, ma **non** riporta il punto alla modalità predefinita.[^liquify-manual]
 
 ## Parametri principali
 
@@ -65,8 +66,8 @@ Disponibili per le curve e le linee, queste modalità controllano come i punti s
 | Modalità | Simbolo | Descrizione |
 |----------|---------|-------------|
 | **Autosmooth** | Nessuno | Modalità predefinita. Le maniglie non sono mostrate; i controlli sono calcolati automaticamente per garantire una curva liscia. |
-| **Cusp** | Triangolo | Le maniglie di controllo possono essere spostate indipendentemente, creando angoli acuti o punti di rottura nella curva. |
-| **Smooth** | Diamante | Le maniglie garantiscono sempre una curva liscia, ma permettono di modificare la pendenza in modo differenziato sui due lati. |
+| **Cusp** | Triangolo | Le maniglie di controllo possono essere spostate indipendentemente. |
+| **Smooth** | Diamante | Le maniglie garantiscono sempre una curva liscia. |
 | **Symmetrical** | Quadrato | Le maniglie vengono spostate sempre insieme, mantenendo simmetrica la curva rispetto al nodo. |
 
 ### Gestione dei nodi
@@ -74,6 +75,7 @@ Disponibili per le curve e le linee, queste modalità controllano come i punti s
 | Azione | Combinazione/Tasto |
 |--------|-------------------|
 | **Rimuovere un punto** | Tasto destro sul centro del nodo. |
+| **Rimuovere un'intera linea/curva** | Tasto destro su un segmento. |
 | **Aggiungere punto a linea/curva** | `Ctrl` + clic su un segmento. |
 | **Rimuovere punto da linea/curva** | `Ctrl` + tasto destro sul centro del nodo. |
 | **Cambiare segmento (Linea/Curva)** | `Ctrl` + `Alt` + clic sul segmento. |
@@ -84,18 +86,18 @@ Disponibili per le curve e le linee, queste modalità controllano come i punti s
 | Parametro | Descrizione |
 |-----------|-------------|
 | **Warps and nodes count** | Campo informativo che mostra il numero di oggetti di distorsione (warps) e nodi attualmente in uso. |
-| **Show guides** | Se attivato, mostra le guide compositive quando il modulo è attivo. Clicca l'icona a destra per configurare le guide (es. griglia, regola dei terzi).[^guides-manual] |
+| **Show guides** | Se attivato, mostra le guide compositive quando il modulo è attivo. Clicca l'icona a destra per configurare le proprietà delle guide.[^guides-manual] |
 
 ## Consigli
 
 !!! tip "Usa istanze multiple per nodi complessi"
-    Poiché il limite è di 100 nodi per istanza, per ritocchi complessi (es. body reshaping completo) è meglio dividere il lavoro in più istanze del modulo liquify (es. una per il viso, una per il corpo) piuttosto che sovraccaricare una singola istanza.[^liquify-manual]
+    Poiché il limite è di 100 nodi per istanza, per ritocchi che richiedono più nodi devi usare istanze aggiuntive del modulo.[^liquify-manual]
 
 !!! tip "Interpolazione dei pixel"
     La qualità della distorsione dipende dall'impostazione "pixel interpolator (warp)" nelle preferenze di elaborazione. Le opzioni disponibili sono *bilinear*, *bicubic* e *lanczos2*. In generale, *bicubic* è l'opzione più sicura per la maggior parte dei casi ed è il valore predefinito.[^processing-manual]
 
 !!! info "Lavorare con il crop attivo"
-    Grazie alle modifiche introdotte nella versione 4.6, non è necessario disabilitare il modulo *crop* per usare liquify su pixel che sono stati tagliati fuori. L'intera immagine originale è visibile con un rettangolo di crop sovrapposto, permettendoti di spostare pixel da aree nascoste verso quelle visibili.[^v4.6-notes]
+    Non è necessario disabilitare il modulo *crop* per usare liquify su pixel tagliati fuori: mentre liquify è attivo vedi l'immagine non ritagliata, con il rettangolo di crop come guida, e puoi spostare pixel da aree nascoste verso quelle visibili.[^liquify-manual][^v4.6-notes]
 
 ## Risorse
 
