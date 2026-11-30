@@ -65,7 +65,7 @@ Per recuperare dettagli da RAW gravemente sottoesposti (es. notturni senza illum
 | **fusion** | on/off | off | Abilita la fusione multi-esposizione per compressione dinamica HDR[^base-curve-manual]. |
 | **exposure shift (fusion)** | in EV | 1 EV | Differenza di esposizione tra le copie fuse[^base-curve-manual]. |
 | **exposure bias (fusion)** | -1 – +1 | +1 | +1 = fusione con copie sovraesposte; -1 = sottoesposte; 0 = combina sovra e sotto per preservare la luminosità complessiva[^base-curve-manual]. |
-| **preserve colors** | none / luminance / max RGB / average RGB / sum RGB / norm RGB / basic power | n.d. | Metodo per calcolare la luminanza di riferimento e applicare la stessa correzione a tutti i canali RGB, riducendo gli shift cromatici[^curves-manual]. |
+| **preserve colors** | none / luminance / max RGB / average RGB / sum RGB / norm RGB / basic power | luminance | Metodo per calcolare la luminanza di riferimento e applicare la stessa correzione a tutti i canali RGB, riducendo gli shift cromatici[^curves-manual]. |
 
 ## Curve predefinite e personalizzazione
 

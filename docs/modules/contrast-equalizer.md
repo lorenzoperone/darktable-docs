@@ -59,7 +59,7 @@ Lo slider **mix** controlla l’intensità complessiva dell’effetto e, con val
 
 | Parametro | Range | Default | Descrizione |
 |-----------|-------|---------|-------------|
-| **mix** | n.d. | n.d. | Intensità globale dell’effetto. Valori negativi invertono la curva[^dt48-manual]. |
+| **mix** | –2…+2 | 1.0 | Intensità globale dell’effetto: 1 applica la curva così com'è, 0 la annulla, valori negativi la invertono (sorgente 5.6.2)[^dt48-manual]. |
 | **luma curve** | per ogni punto | curva piatta | Aumenta o diminuisce il contrasto luminoso a ciascuna scala wavelet[^dt48-manual]. |
 | **chroma curve** | per ogni punto | curva piatta | Aumenta o diminuisce la saturazione cromatica a ciascuna scala[^dt48-manual]. |
 | **edges curve** | per ogni punto | posizione centrale | Regola l'edge awareness della trasformata wavelet, per ridurre aloni e gradient reversal[^dt48-manual]. |
