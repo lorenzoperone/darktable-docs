@@ -4958,7 +4958,7 @@ Funziona in due modalità:
 5. Regolare manualmente a <code>+0.850 EV</code> se il soggetto appare ancora troppo scuro nel contesto del bordo bianco della color assessment mode<sup id="fnref:discuss-pixls"><a class="footnote-ref" href="#fn:discuss-pixls">18</a></sup>.</p>
 <h2 id="domande-frequenti">Domande frequenti<a class="headerlink" href="#domande-frequenti" title="Permanent link">¶</a></h2>
 <h3 id="problema-il-modulo-exposure-non-reagisce-al-clic-del-contagocce-in-modalita-automatic">Problema: Il modulo <code>exposure</code> non reagisce al clic del contagocce in modalità <code>automatic</code><a class="headerlink" href="#problema-il-modulo-exposure-non-reagisce-al-clic-del-contagocce-in-modalita-automatic" title="Permanent link">¶</a></h3>
-<p>La causa più comune è che il modulo è impostato su <code>mode = manual</code>. Per usare il contagocce automatico, è necessario impostare prima <code>mode = automatic</code>, quindi cliccare sull’icona rossa accanto a <code>spot exposure mapping</code> per attivare la modalità <code>input</code>. Se il modulo è già in <code>automatic</code>, assicurarsi che <code>area exposure mapping</code> sia abilitato e che il <code>clipping threshold</code> non sia impostato a zero<sup id="fnref3:dt40-new"><a class="footnote-ref" href="#fn:dt40-new">11</a></sup>.</p>
+<p>La causa più comune è che il modulo è impostato su <code>mode = manual</code>. Per usare il contagocce automatico, è necessario impostare prima <code>mode = automatic</code>, quindi cliccare sull’icona rossa accanto a <code>spot exposure mapping</code> per attivare la modalità <code>input</code>. Se il modulo è già in <code>automatic</code>, assicurarsi che <code>area exposure mapping</code> sia abilitato<sup id="fnref3:dt40-new"><a class="footnote-ref" href="#fn:dt40-new">11</a></sup>.</p>
 <h3 id="problema-dopo-aver-applicato-exposure-20-ev-limmagine-rimane-scura-e-listogramma-non-si-sposta">Problema: Dopo aver applicato <code>exposure +2.0 EV</code>, l’immagine rimane scura e l’istogramma non si sposta<a class="headerlink" href="#problema-dopo-aver-applicato-exposure-20-ev-limmagine-rimane-scura-e-listogramma-non-si-sposta" title="Permanent link">¶</a></h3>
 <p>Questo indica che il modulo <code>exposure</code> sta operando in uno spazio colore errato. Verificare che il profilo colore di input sia <code>linear rec 2020 RGB</code> e che il modulo <code>filmic rgb</code> (o <code>sigmoid</code>) sia attivo e configurato correttamente: un <code>filmic rgb</code> disattivato o con <code>white relative exposure</code> troppo basso non visualizzerà l’aumento di esposizione. Il problema è frequente quando si lavora con preset personalizzati che disabilitano i moduli di tonemapping<sup id="fnref:pipeline"><a class="footnote-ref" href="#fn:pipeline">5</a></sup>.</p>
 <h3 id="problema-la-maschera-disegnata-non-appare-traslucida-sul-modulo-exposure">Problema: La maschera disegnata non appare traslucida sul modulo <code>exposure</code><a class="headerlink" href="#problema-la-maschera-disegnata-non-appare-traslucida-sul-modulo-exposure" title="Permanent link">¶</a></h3>
@@ -4966,7 +4966,7 @@ Funziona in due modalità:
 <h2 id="risorse-pratiche">Risorse pratiche<a class="headerlink" href="#risorse-pratiche" title="Permanent link">¶</a></h2>
 <h3 id="esempio-completo-workflow-street-photography-in-bn">Esempio completo: workflow street photography in B/N<a class="headerlink" href="#esempio-completo-workflow-street-photography-in-bn" title="Permanent link">¶</a></h3>
 <p>Per una foto RAW Olympus E-M5 scattata in condizioni di scarsa luce:
-1. <code>exposure</code>: <code>+1.000 EV</code>, <code>clipping threshold = 0.005%</code><sup id="fnref:lowlight"><a class="footnote-ref" href="#fn:lowlight">7</a></sup>;
+1. <code>exposure</code>: <code>+1.000 EV</code><sup id="fnref:lowlight"><a class="footnote-ref" href="#fn:lowlight">7</a></sup>;
 2. <code>color calibration</code> (istanza 1): <code>CAT16</code>, <code>illuminant = daylight</code>, <code>detect from surfaces</code>;
 3. <code>color calibration</code> (istanza 2, rinominata “BW”): <code>gray = on</code>, <code>normalize channels = on</code>, <code>input R/G/B = 0.000</code><sup id="fnref2:b&amp;w-street"><a class="footnote-ref" href="#fn:b&amp;w-street">15</a></sup>;
 4. <code>exposure</code> (istanza 2, “vignette”): <code>ellipse</code>, <code>invert mask</code>, <code>exposure = -0.55 EV</code>, <code>feathering radius = 150 px</code>.</p>
@@ -5082,7 +5082,7 @@ Funziona in due modalità:
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    30 novembre 2026
   </span>
 
     
