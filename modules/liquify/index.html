@@ -4474,41 +4474,42 @@
 
 
 <h1 id="fluidifica-liquify">Fluidifica (liquify)<a class="headerlink" href="#fluidifica-liquify" title="Permanent link">¶</a></h1>
-<p>Il modulo <strong>liquify</strong> permette di spostare i pixel dell'immagine applicando distorsioni in stile libero a parti specifiche della foto. Utilizza un sistema basato su nodi (punti, linee e curve) per definire percorsi e aree di influenza, offrendo un controllo granulare simile agli strumenti di deformazione di Photoshop, ma integrato nella pipeline non distruttiva di darktable.<sup id="fnref:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
-<p>A differenza di altri moduli, liquify consuma una quantità significativa di risorse di sistema, specialmente con molti nodi attivi.<sup id="fnref2:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup> Dalla versione 4.6, il modulo mostra sempre l'immagine completa non ritagliata (con il rettangolo di crop sovrapposto), permettendo di prelevare pixel da aree esterne al taglio corrente.<sup id="fnref:v4.6-notes"><a class="footnote-ref" href="#fn:v4.6-notes">3</a></sup></p>
+<p>Il modulo <strong>liquify</strong> (scopo creativo; input e output lineari, RGB, scene-referred) permette di spostare i pixel dell'immagine applicando distorsioni in stile libero a parti specifiche della foto. Utilizza un sistema basato su nodi (punti, linee e curve) per definire percorsi e aree di influenza.<sup id="fnref:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
+<p>Liquify consuma molte risorse di sistema.<sup id="fnref2:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup> Mentre il modulo è attivo mostra l'immagine non ritagliata, eventualmente con il rettangolo di crop sovrapposto come guida, così puoi prelevare pixel anche da aree esterne al taglio corrente.<sup id="fnref3:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup><sup id="fnref:v4.6-notes"><a class="footnote-ref" href="#fn:v4.6-notes">3</a></sup></p>
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
-<p>Il funzionamento di liquify si basa su tre concetti fondamentali:<sup id="fnref3:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
+<p>Il funzionamento di liquify si basa su tre concetti fondamentali:<sup id="fnref4:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
 <ol>
 <li><strong>Nodi</strong>: Ogni strumento (punto, linea, curva) è composto da nodi.</li>
 <li><strong>Raggio (Radius)</strong>: Definisce l'area circolare attorno al nodo in cui avviene la distorsione.</li>
 <li><strong>Vettore di forza (Strength vector)</strong>: Indica la direzione e l'intensità dello spostamento dei pixel.</li>
 </ol>
-<p>È importante notare che ogni istanza del modulo è limitata a un massimo di <strong>100 nodi</strong>. Se si necessita di più nodi, è necessario aggiungere un'altra istanza del modulo alla pipeline.<sup id="fnref4:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
+<p>È importante notare che ogni istanza del modulo è limitata a un massimo di <strong>100 nodi</strong>. Se si necessita di più nodi, è necessario aggiungere un'altra istanza del modulo alla pipeline.<sup id="fnref5:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
 <div class="admonition warning">
 <p class="admonition-title">Impatto sulle prestazioni</p>
-<p>Il modulo liquify è computazionalmente pesante. In darktable 5.4, le trasformazioni del modulo liquify vengono ignorate durante lo zoom e il pan nella vista centrale per migliorare la reattività dell'interfaccia.<sup id="fnref:v5.4-notes"><a class="footnote-ref" href="#fn:v5.4-notes">4</a></sup> Se riscontri rallentamenti, riduci il numero di nodi o il raggio di azione.</p>
+<p>Il modulo liquify consuma molte risorse.<sup id="fnref11:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup> Durante lo zoom e il pan nella vista centrale le sue trasformazioni vengono ignorate, per migliorare la reattività dell'interfaccia.<sup id="fnref:v5.4-notes"><a class="footnote-ref" href="#fn:v5.4-notes">4</a></sup> Se riscontri rallentamenti, riduci il numero di nodi (il manuale non indica altri rimedi).</p>
 </div>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
-<p>L'utilizzo tipico di liquify segue questi passaggi:<sup id="fnref5:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
+<p>Sequenza d'uso, ricostruita dalle azioni descritte nel manuale:<sup id="fnref6:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
 <pre class="mermaid"><code>flowchart TD
-    A["1. Attiva liquify"] --&gt; B["2. Scegli strumento&lt;br/&gt;(punto, linea, curva)"] --&gt; C["3. Crea nodi&lt;br/&gt;sull'immagine"] --&gt; D["4. Regola raggio,&lt;br/&gt;forza, piumatura"] --&gt; E["5. Strumento nodo&lt;br/&gt;(modifiche fini)"]</code></pre>
+    A["1. Attiva liquify"] --&gt; B["2. Scegli strumento&lt;br/&gt;(punto, linea, curva)"] --&gt; C["3. Crea nodi&lt;br/&gt;sull'immagine"] --&gt; D["4. Regola raggio,&lt;br/&gt;forza, piumatura"] --&gt; E["5. Strumento nodo&lt;br/&gt;(mostra e modifica&lt;br/&gt;i controlli)"]</code></pre>
 <h3 id="passo-1-creazione-della-forma">Passo 1: Creazione della forma<a class="headerlink" href="#passo-1-creazione-della-forma" title="Permanent link">¶</a></h3>
 <p>Seleziona l'icona dello strumento desiderato nella barra degli strumenti del modulo:
-*   <strong>Point</strong>: Clicca sull'immagine per posizionare un singolo nodo. Tieni premuto <code>Ctrl</code> cliccando l'icona per aggiungere più punti senza dover selezionare di nuovo lo strumento.
-*   <strong>Line / Curve</strong>: Clicca una serie di punti per definire il percorso. Clicca con il tasto destro per terminare il disegno.</p>
+*   <strong>Point</strong>: Clicca sull'immagine per posizionare un singolo nodo. Tieni premuto <code>Ctrl</code> cliccando l'icona per aggiungere più punti senza dover selezionare di nuovo lo strumento; il tasto destro esce dalla modalità di creazione.
+*   <strong>Line / Curve</strong>: Clicca una serie di punti per definire il percorso. Clicca con il tasto destro per terminare il disegno. Con <code>Ctrl</code> + clic sull'icona puoi creare più forme di seguito; il tasto destro esce dalla modalità di creazione.</p>
 <h3 id="passo-2-modifica-della-distorsione">Passo 2: Modifica della distorsione<a class="headerlink" href="#passo-2-modifica-della-distorsione" title="Permanent link">¶</a></h3>
-<p>Dopo aver posizionato i nodi, puoi manipolarli direttamente sull'immagine:<sup id="fnref6:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup>
+<p>Dopo aver posizionato i nodi, puoi manipolarli direttamente sull'immagine:<sup id="fnref7:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup>
 *   Trascina il <strong>nodo centrale</strong> per spostare l'intero punto.
 *   Trascina la <strong>maniglia sulla circonferenza</strong> per modificare il <strong>raggio</strong> (l'area di effetto).
 *   Trascina la <strong>punta del vettore di forza</strong> (la freccia) per definire direzione e intensità della distorsione.</p>
 <h3 id="passo-3-piumatura-feathering">Passo 3: Piumatura (Feathering)<a class="headerlink" href="#passo-3-piumatura-feathering" title="Permanent link">¶</a></h3>
 <p>Per rendere la transizione della distorsione più naturale:
-1.  Clicca al centro del cerchio del nodo per attivare la modalità <strong>feathered</strong> (piumata).
-2.  Verranno visualizzati due cerchi concentrici.
-3.  Trascina i cerchi per regolare indipendentemente la zona di transizione (fallo) della distorsione.<sup id="fnref7:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
+1.  Clicca al centro del cerchio del nodo per mostrare i controlli di piumatura.
+2.  Vengono visualizzati due cerchi di controllo, modificabili indipendentemente.
+3.  Trascinali per regolare come varia la forza dell'effetto. Di default la forza varia linearmente dallo 0% al 100% tra il centro e il raggio del punto.
+4.  Un secondo clic al centro nasconde i controlli di piumatura, ma <strong>non</strong> riporta il punto alla modalità predefinita.<sup id="fnref8:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
 <h2 id="parametri-principali">Parametri principali<a class="headerlink" href="#parametri-principali" title="Permanent link">¶</a></h2>
 <h3 id="modalita-del-punto-point-modes">Modalità del punto (Point Modes)<a class="headerlink" href="#modalita-del-punto-point-modes" title="Permanent link">¶</a></h3>
-<p>Il vettore di forza di un punto può operare in tre diverse modalità. Per cambiarle, tieni premuto <code>Ctrl</code> e clicca sulla punta del vettore di forza.<sup id="fnref8:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
+<p>Il vettore di forza di un punto può operare in tre diverse modalità. Per cambiarle, tieni premuto <code>Ctrl</code> e clicca sulla punta del vettore di forza.<sup id="fnref9:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
 <table>
 <thead>
 <tr>
@@ -4536,7 +4537,7 @@
 </tbody>
 </table>
 <h3 id="modalita-di-collegamento-link-modes">Modalità di collegamento (Link Modes)<a class="headerlink" href="#modalita-di-collegamento-link-modes" title="Permanent link">¶</a></h3>
-<p>Disponibili per le curve e le linee, queste modalità controllano come i punti sono collegati tra loro, influenzando la pendenza della curva di Bézier tramite le maniglie di controllo. Tieni premuto <code>Ctrl</code> e clicca sul centro di un nodo per cambiare modalità.<sup id="fnref9:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
+<p>Disponibili per le curve e le linee, queste modalità controllano come i punti sono collegati tra loro, influenzando la pendenza della curva di Bézier tramite le maniglie di controllo. Tieni premuto <code>Ctrl</code> e clicca sul centro di un nodo per cambiare modalità.<sup id="fnref10:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
 <table>
 <thead>
 <tr>
@@ -4554,12 +4555,12 @@
 <tr>
 <td><strong>Cusp</strong></td>
 <td>Triangolo</td>
-<td>Le maniglie di controllo possono essere spostate indipendentemente, creando angoli acuti o punti di rottura nella curva.</td>
+<td>Le maniglie di controllo possono essere spostate indipendentemente.</td>
 </tr>
 <tr>
 <td><strong>Smooth</strong></td>
 <td>Diamante</td>
-<td>Le maniglie garantiscono sempre una curva liscia, ma permettono di modificare la pendenza in modo differenziato sui due lati.</td>
+<td>Le maniglie garantiscono sempre una curva liscia.</td>
 </tr>
 <tr>
 <td><strong>Symmetrical</strong></td>
@@ -4580,6 +4581,10 @@
 <tr>
 <td><strong>Rimuovere un punto</strong></td>
 <td>Tasto destro sul centro del nodo.</td>
+</tr>
+<tr>
+<td><strong>Rimuovere un'intera linea/curva</strong></td>
+<td>Tasto destro su un segmento.</td>
 </tr>
 <tr>
 <td><strong>Aggiungere punto a linea/curva</strong></td>
@@ -4614,14 +4619,14 @@
 </tr>
 <tr>
 <td><strong>Show guides</strong></td>
-<td>Se attivato, mostra le guide compositive quando il modulo è attivo. Clicca l'icona a destra per configurare le guide (es. griglia, regola dei terzi).<sup id="fnref:guides-manual"><a class="footnote-ref" href="#fn:guides-manual">5</a></sup></td>
+<td>Se attivato, mostra le guide compositive quando il modulo è attivo. Clicca l'icona a destra per configurare le proprietà delle guide.<sup id="fnref:guides-manual"><a class="footnote-ref" href="#fn:guides-manual">5</a></sup></td>
 </tr>
 </tbody>
 </table>
 <h2 id="consigli">Consigli<a class="headerlink" href="#consigli" title="Permanent link">¶</a></h2>
 <div class="admonition tip">
 <p class="admonition-title">Usa istanze multiple per nodi complessi</p>
-<p>Poiché il limite è di 100 nodi per istanza, per ritocchi complessi (es. body reshaping completo) è meglio dividere il lavoro in più istanze del modulo liquify (es. una per il viso, una per il corpo) piuttosto che sovraccaricare una singola istanza.<sup id="fnref10:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
+<p>Poiché il limite è di 100 nodi per istanza, per ritocchi che richiedono più nodi devi usare istanze aggiuntive del modulo.<sup id="fnref12:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup></p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Interpolazione dei pixel</p>
@@ -4629,7 +4634,7 @@
 </div>
 <div class="admonition info">
 <p class="admonition-title">Lavorare con il crop attivo</p>
-<p>Grazie alle modifiche introdotte nella versione 4.6, non è necessario disabilitare il modulo <em>crop</em> per usare liquify su pixel che sono stati tagliati fuori. L'intera immagine originale è visibile con un rettangolo di crop sovrapposto, permettendoti di spostare pixel da aree nascoste verso quelle visibili.<sup id="fnref2:v4.6-notes"><a class="footnote-ref" href="#fn:v4.6-notes">3</a></sup></p>
+<p>Non è necessario disabilitare il modulo <em>crop</em> per usare liquify su pixel tagliati fuori: mentre liquify è attivo vedi l'immagine non ritagliata, con il rettangolo di crop come guida, e puoi spostare pixel da aree nascoste verso quelle visibili.<sup id="fnref13:liquify-manual"><a class="footnote-ref" href="#fn:liquify-manual">1</a></sup><sup id="fnref2:v4.6-notes"><a class="footnote-ref" href="#fn:v4.6-notes">3</a></sup></p>
 </div>
 <h2 id="risorse">Risorse<a class="headerlink" href="#risorse" title="Permanent link">¶</a></h2>
 <ul>
@@ -4642,7 +4647,7 @@
 <hr>
 <ol>
 <li id="fn:liquify-manual">
-<p>darktable user manual - liquify (https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/liquify/#)&nbsp;<a class="footnote-backref" href="#fnref:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:liquify-manual" title="Jump back to footnote 1 in the text">↩</a></p>
+<p>darktable user manual - liquify (https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/liquify/#)&nbsp;<a class="footnote-backref" href="#fnref:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:liquify-manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:liquify-manual" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:processing-manual">
 <p>darktable user manual - processing (https://docs.darktable.org/usermanual/development/en/preferences-settings/processing/)&nbsp;<a class="footnote-backref" href="#fnref:processing-manual" title="Jump back to footnote 2 in the text">↩</a></p>
@@ -4678,7 +4683,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    30 novembre 2026
   </span>
 
     
