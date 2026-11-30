@@ -169,11 +169,19 @@
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/color-zones/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
          <loc>https://lorenzoperone.github.io/darktable-docs/modules/composite/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
          <loc>https://lorenzoperone.github.io/darktable-docs/modules/contrast-equalizer/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/contrast-texture/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
@@ -241,6 +249,10 @@
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/monochrome/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
          <loc>https://lorenzoperone.github.io/darktable-docs/modules/negadoctor/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
@@ -250,6 +262,14 @@
     </url>
     <url>
          <loc>https://lorenzoperone.github.io/darktable-docs/modules/retouch/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/rgb-curve/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/rgb-levels/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
@@ -265,11 +285,23 @@
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/shadows-and-highlights/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/sharpen/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
          <loc>https://lorenzoperone.github.io/darktable-docs/modules/sigmoid/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
          <loc>https://lorenzoperone.github.io/darktable-docs/modules/soften/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/tone-curve/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
