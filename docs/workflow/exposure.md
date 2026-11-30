@@ -147,7 +147,7 @@ Questo approccio e' molto piu' preciso del tradizionale bilanciamento con temper
 ## Domande frequenti
 
 ### Problema: Il modulo `exposure` non reagisce al clic del contagocce in modalità `automatic`
-La causa più comune è che il modulo è impostato su `mode = manual`. Per usare il contagocce automatico, è necessario impostare prima `mode = automatic`, quindi cliccare sull’icona rossa accanto a `spot exposure mapping` per attivare la modalità `input`. Se il modulo è già in `automatic`, assicurarsi che `area exposure mapping` sia abilitato e che il `clipping threshold` non sia impostato a zero[^dt40-new].
+La causa più comune è che il modulo è impostato su `mode = manual`. Per usare il contagocce automatico, è necessario impostare prima `mode = automatic`, quindi cliccare sull’icona rossa accanto a `spot exposure mapping` per attivare la modalità `input`. Se il modulo è già in `automatic`, assicurarsi che `area exposure mapping` sia abilitato[^dt40-new].
 
 ### Problema: Dopo aver applicato `exposure +2.0 EV`, l’immagine rimane scura e l’istogramma non si sposta
 Questo indica che il modulo `exposure` sta operando in uno spazio colore errato. Verificare che il profilo colore di input sia `linear rec 2020 RGB` e che il modulo `filmic rgb` (o `sigmoid`) sia attivo e configurato correttamente: un `filmic rgb` disattivato o con `white relative exposure` troppo basso non visualizzerà l’aumento di esposizione. Il problema è frequente quando si lavora con preset personalizzati che disabilitano i moduli di tonemapping[^pipeline].
@@ -159,7 +159,7 @@ La maschera potrebbe essere invisibile perché `mask opacity` è impostata a `0%
 
 ### Esempio completo: workflow street photography in B/N
 Per una foto RAW Olympus E-M5 scattata in condizioni di scarsa luce:
-1. `exposure`: `+1.000 EV`, `clipping threshold = 0.005%`[^lowlight];
+1. `exposure`: `+1.000 EV`[^lowlight];
 2. `color calibration` (istanza 1): `CAT16`, `illuminant = daylight`, `detect from surfaces`;
 3. `color calibration` (istanza 2, rinominata “BW”): `gray = on`, `normalize channels = on`, `input R/G/B = 0.000`[^b&w-street];
 4. `exposure` (istanza 2, “vignette”): `ellipse`, `invert mask`, `exposure = -0.55 EV`, `feathering radius = 150 px`.

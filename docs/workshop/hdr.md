@@ -34,7 +34,6 @@ Apri l’immagine RAW e vai subito al modulo **exposure**. Obiettivo: massimizza
 |-----------|---------------------|--------|
 | `compensate camera exposure` | `0.00 EV` | Disattiva la compensazione automatica della fotocamera per avere il controllo totale[^sigmoid-v5-video]. |
 | `exposure` | `+0.30 EV` | Leggero aumento per “alzare” le ombre senza bruciare le nuvole (valore tipico per tramonti con cielo coperto)[^sigmoid-v5-video]. |
-| `clipping threshold` | `0.010%` | Imposta la soglia di clipping più bassa possibile per rivelare anche i primi segni di sovraesposizione[^sigmoid-v5-video]. |
 | `black level correction` | `-0.0002` | Corregge leggermente il nero per evitare blocchi di colore uniforme nelle ombre profonde[^sigmoid-v5-video]. |
 
 ✅ **Cosa osservare**:  
@@ -130,7 +129,6 @@ Dopo la compressione tonale, i colori saturi nelle luci tendono a “uscire dal 
 
 | Modulo | Parametro | Range sicuro | Valore tipico HDR | Cosa succede se esageri |
 |--------|-----------|--------------|---------------------|--------------------------|
-| `exposure` | `clipping threshold` | `0.001% – 0.050%` | `0.010%` | Troppo basso → falso clipping; troppo alto → non vedi i veri problemi |
 | `sigmoid` | `contrast` | `1.20 – 2.00` | `1.60` | >2.0 → curve instabili, artefatti nelle transizioni[^sigmoid-v5-video] |
 | `tone equalizer` | `curve smoothing` | `0.2 – 0.5` | `0.35` | >0.6 → oscillazioni matematiche, banding[^dt48-tone-equalizer] |
 | `sigmoid` (primaries) | `blue attenuation` | `10% – 70%` | `42%` | >70% → immagine spenta, perdita di atmosfera[^dt54-update] |

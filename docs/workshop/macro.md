@@ -56,10 +56,10 @@ Le luci speculari (gocce d’acqua, riflessi su carapaci, venature traslucide) s
 - Abilita `highlight reconstruction` → scheda *Options*  
 - Imposta:  
   - `method`: `guided laplacians`  
-  - `clipping threshold`: `1.000` (default, sicuro per RAW)  
-  - `noise level`: `0.050` (valore minimo per evitare granularità artificiale)  
+  - `clipping threshold`: `1.000` (default; intervallo 0–2)  
+  - `noise level`: `0.050` (intervallo 0–0,5, default 0; valore dal video, da regolare)  
   - `iterations`: `1` (sufficiente per macro; >2 introduce blur)  
-  - `diameter of reconstruction`: `64 px` (ottimale per dettagli submillimetrici)  
+  - `diameter of reconstruction`: `64 px` (menu a scelte fisse da 2 a 1024 px, default 128 px)  
 - Usa una maschera circolare per applicare la ricostruzione *solo* sulle aree interessate (es. goccia su foglia)  
 
 !!! tip "Perché Guided Laplacians e non LCH?"
