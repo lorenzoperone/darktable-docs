@@ -4716,7 +4716,7 @@
 <h3 id="3-affinamento-manuale-e-combinazione-con-altri-moduli">3. Affinamento manuale e combinazione con altri moduli<a class="headerlink" href="#3-affinamento-manuale-e-combinazione-con-altri-moduli" title="Permanent link">¶</a></h3>
 <p>Dopo aver impostato le basi con l’interazione mouse:
 - Passa alla scheda <strong>«Simple»</strong> per regolazioni globali rapide (es. sollevare tutti i mezzi toni di +0.3 EV)
-- Usa <strong>«Advanced»</strong> per correggere transizioni: sposta <code>curve smoothing</code> a destra per rendere più graduali le transizioni tra i punti di controllo, ma oltre circa <strong>0.6</strong> la curva può diventare instabile (oscillazioni)<sup id="fnref6:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>
+- Usa <strong>«Advanced»</strong> per correggere transizioni: sposta <code>curve smoothing</code> a destra per rendere più graduali le transizioni tra i punti di controllo, ma oltre circa 0.6 la curva può diventare instabile (oscillazioni)<sup id="fnref6:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>
 - Combina con <em>filmic rgb</em>: se <em>filmic</em> comprime le alte luci, usa <em>tone equalizer</em> per rilanciare specifiche zone (es. volti in controluce) senza riaprire il clipping<sup id="fnref:nightsky"><a class="footnote-ref" href="#fn:nightsky">5</a></sup></p>
 <h3 id="4-workflow-da-video-tutorial-maschere-parametriche-e-selezione-cromatica">4. Workflow da video tutorial: maschere parametriche e selezione cromatica<a class="headerlink" href="#4-workflow-da-video-tutorial-maschere-parametriche-e-selezione-cromatica" title="Permanent link">¶</a></h3>
 <p><em>Da [ENG] darktable masks Episode 4 (video-tutorials)</em><sup id="fnref:4z70D5zRAXw"><a class="footnote-ref" href="#fn:4z70D5zRAXw">9</a></sup>
@@ -4731,9 +4731,9 @@
 1. Apri un’immagine e guarda l’istogramma della maschera (da –8 a 0 EV): se i toni si concentrano in una zona stretta, la maschera non copre tutto il range utile
 2. Vai nella scheda <strong>«Masking»</strong>, clicca la bacchetta magica su <code>mask exposure compensation</code> per centrare l’istogramma
 3. Regola manualmente <code>mask exposure compensation</code> a <strong>–0.8 EV</strong> per spostare l’istogramma verso sinistra e includere i toni chiari
-4. Aumenta <code>mask contrast compensation</code> a <strong>+0.35</strong> per dilatare l’istogramma e migliorare la separazione tra cielo e nuvole
+4. Aumenta <code>mask contrast compensation</code> (in EV; esempio dal video) per dilatare l’istogramma e migliorare la separazione tra cielo e nuvole
 5. Nella scheda <strong>«Advanced»</strong>, abbassa il punto a <strong>+0.0 EV</strong> di –0.6 EV per recuperare il cielo, e alza quello a <strong>–2.0 EV</strong> di +0.4 EV per rafforzare i dettagli della lavanda
-6. Applica <code>curve smoothing</code> a <strong>0.45</strong> per evitare transizioni brusche<sup id="fnref2:KABRMukapek"><a class="footnote-ref" href="#fn:KABRMukapek">10</a></sup></p>
+6. Se le transizioni sono brusche, sposta <code>curve smoothing</code> verso destra, restando sotto circa 0.6<sup id="fnref2:KABRMukapek"><a class="footnote-ref" href="#fn:KABRMukapek">10</a></sup></p>
 <h2 id="parametri">Parametri<a class="headerlink" href="#parametri" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -4746,46 +4746,46 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Exposure boost</strong></td>
-<td>Compensazione globale di esposizione applicata prima della maschera</td>
-<td>–4.00 a +4.00 EV / <strong>0.00 EV</strong></td>
-<td>Utile per correzioni grossolane prima di entrare nel dettaglio tonale<sup id="fnref16:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
-</tr>
-<tr>
 <td><strong>9 cursori per zona tonale</strong> (<em>blacks</em>, <em>deep shadows</em>, <em>shadows</em>, <em>light shadows</em>, <em>mid-tones</em>, <em>dark highlights</em>, <em>highlights</em>, <em>whites</em>, <em>speculars</em>)</td>
 <td>Correzione in EV per ciascuna delle nove zone della maschera, da –8 a 0 EV in passi di 1 EV</td>
 <td>–2.00 a +2.00 EV / <strong>0.00 EV</strong></td>
-<td>Nomi, intervallo e default dai sorgenti 5.6.2 (<code>toneequal.c</code>); il manuale parla di «nove zone» da –8 a 0 EV<sup id="fnref17:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
+<td>Nomi, intervallo e default dai sorgenti 5.6.2 (<code>toneequal.c</code>); il manuale parla di «nove zone» da –8 a 0 EV<sup id="fnref16:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Mask exposure compensation</strong></td>
 <td>Sposta orizzontalmente l’istogramma della maschera</td>
-<td>–4.00 a +4.00 EV / <strong>0.00 EV</strong></td>
+<td>–16 a +16 EV (cursore –4…+4) / <strong>0.00 EV</strong></td>
 <td>Fondamentale dopo aver usato <em>exposure</em>: ricentra la maschera se l’immagine è stata globalmente schiarita/scurita<sup id="fnref4:dt54"><a class="footnote-ref" href="#fn:dt54">3</a></sup></td>
 </tr>
 <tr>
 <td><strong>Mask contrast compensation</strong></td>
 <td>Dilata o comprime l’istogramma della maschera</td>
-<td>–1.00 a +1.00 / <strong>0.00</strong></td>
-<td>Valori &gt;0.3 migliorano la separazione tra zone tonali simili (es. cielo e nuvole)<sup id="fnref18:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
+<td>–16 a +16 EV (cursore –2…+2) / <strong>0.00 EV</strong></td>
+<td>Dilata o comprime l'istogramma della maschera; usa la bacchetta magica per un primo valore<sup id="fnref17:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Curve smoothing</strong></td>
 <td>Interpolazione tra i punti di controllo della curva</td>
-<td>0.00 a 1.00 / <strong>0.00</strong></td>
-<td>Valori &gt;0.6 possono causare instabilità matematica (oscillazioni); 0.3–0.5 è il range sicuro per transizioni naturali<sup id="fnref19:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
+<td>–2,33 a +1,67 (cursore –1…+1) / <strong>0.00</strong></td>
+<td>A destra le transizioni sono più graduali, ma oltre circa 0.6 possono comparire oscillazioni; a sinistra la curva è più regolare ma i passaggi tonali più duri<sup id="fnref18:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Filter diffusion</strong></td>
 <td>Numero di iterazioni del filtro di sfocatura</td>
 <td>1–20 / <strong>1</strong></td>
-<td>Più iterazioni rendono la maschera più sfocata di un solo passaggio; il manuale non indica un fattore preciso<sup id="fnref20:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
+<td>Più iterazioni rendono la maschera più sfocata di un solo passaggio; il manuale non indica un fattore preciso<sup id="fnref19:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Edges refinement/feathering</strong></td>
 <td>Precisione nel seguire i bordi ad alto contrasto</td>
-<td>0–10000 / <strong>100</strong></td>
-<td>Valori alti (&gt;1000) migliorano la definizione di contorni netti (es. orizzonte), ma richiedono più RAM<sup id="fnref21:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
+<td>0,01–10000 (cursore 0,1–50) / <strong>1.0</strong></td>
+<td>Precisione con cui la maschera segue i bordi ad alto contrasto; valori bassi danno gradienti più morbidi ma possono produrre aloni<sup id="fnref20:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
+</tr>
+<tr>
+<td><strong>Smoothing diameter</strong></td>
+<td>Diametro della sfocatura della maschera</td>
+<td>0,01–100 % (cursore 1–45 %) / <strong>5 %</strong></td>
+<td>Dai sorgenti 5.6.2 (<code>toneequal.c</code>)</td>
 </tr>
 <tr>
 <td><strong>Opacity</strong></td>
@@ -4838,7 +4838,7 @@
 <li>Nella scheda <strong>Masking</strong>, impostare <code>smoothing diameter</code> a <strong>8%</strong>, <code>edges refinement</code> a <strong>500</strong>, <code>filter diffusion</code> a <strong>2</strong>  </li>
 <li>Usare la bacchetta magica su <code>mask exposure compensation</code> per centrare l’istogramma  </li>
 <li>Nella scheda <strong>Advanced</strong>, abbassare il punto a <strong>–6.0 EV</strong> (interni) di –1.2 EV e alzare il punto a <strong>+0.0 EV</strong> (finestra) di +0.3 EV  </li>
-<li>Applicare <code>curve smoothing</code> a <strong>0.45</strong> per transizioni fluide<sup id="fnref15:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></li>
+<li>Se servono transizioni più fluide, spostare <code>curve smoothing</code> verso destra (sotto circa 0.6)<sup id="fnref15:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></li>
 </ul>
 <h4 id="selezione-di-fiori-viola-con-maschera-parametrica">✅ Selezione di fiori viola con maschera parametrica<a class="headerlink" href="#selezione-di-fiori-viola-con-maschera-parametrica" title="Permanent link">¶</a></h4>
 <p><em>Da [ENG] darktable masks Episode 4 (video-tutorials)</em><sup id="fnref3:4z70D5zRAXw"><a class="footnote-ref" href="#fn:4z70D5zRAXw">9</a></sup><br>
@@ -4846,7 +4846,7 @@
 - Soluzione:<br>
   1. Nella scheda <strong>Advanced</strong>, espandere <strong>«parametric mask»</strong>, selezionare spazio colore <strong>JzCzhz</strong>, canale <strong>hZ</strong> (tonalità)<br>
   2. Impostare il triangolo inferiore sinistro su <strong>hZ = 263</strong> (viola) e quello superiore destro su <strong>hZ = 275</strong>, con ampiezza di 12 unità<br>
-  3. Regolare <code>mask contrast</code> a <strong>+0.45</strong> per aumentare la distinzione tra viola e verde<br>
+  3. Regolare <code>mask contrast</code> (il cursore di fusione, mostrato in %) per aumentare la distinzione tra viola e verde<br>
   4. Attivare <code>input after blur</code> per applicare la maschera dopo la sfocatura della maschera, migliorando la coerenza tonale<br>
   5. Applicare <code>boost factor</code> a <strong>+0.6 EV</strong> per schiarire solo i fiori viola, lasciando inalterato lo sfondo<sup id="fnref4:4z70D5zRAXw"><a class="footnote-ref" href="#fn:4z70D5zRAXw">9</a></sup></p>
 <h2 id="domande-frequenti">Domande frequenti<a class="headerlink" href="#domande-frequenti" title="Permanent link">¶</a></h2>
@@ -4916,7 +4916,7 @@ Il video <em>Full b&amp;w edits in darktable for street photography</em> dimostr
 <p><em>darktable User Manual -- Tone Equalizer</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/">docs.darktable.org</a> | <code>processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-tone-equalizer.md</code>&nbsp;<a class="footnote-backref" href="#fnref:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:dt48">
-<p><em>darktable user manual - tone equalizer</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/">docs.darktable.org</a> | <code>processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-tone-equalizer.md</code>&nbsp;<a class="footnote-backref" href="#fnref:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref7:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref8:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref9:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref10:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref11:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref12:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref13:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref14:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref15:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref16:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref17:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref18:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref19:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref20:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref21:dt48" title="Jump back to footnote 2 in the text">↩</a></p>
+<p><em>darktable user manual - tone equalizer</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/">docs.darktable.org</a> | <code>processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-tone-equalizer.md</code>&nbsp;<a class="footnote-backref" href="#fnref:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref7:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref8:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref9:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref10:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref11:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref12:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref13:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref14:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref15:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref16:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref17:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref18:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref19:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref20:dt48" title="Jump back to footnote 2 in the text">↩</a></p>
 </li>
 <li id="fn:dt54">
 <p><em><a href="https://www.youtube.com/watch?v=yiTqUgoWg6Q">darktable 5.4 UPDATE</a></em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:dt54" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt54" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt54" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref4:dt54" title="Jump back to footnote 3 in the text">↩</a></p>
@@ -4964,7 +4964,7 @@ Il video <em>Full b&amp;w edits in darktable for street photography</em> dimostr
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    29 novembre 2026
+    30 novembre 2026
   </span>
 
     
