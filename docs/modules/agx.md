@@ -211,11 +211,11 @@ Per il look ad alto contrasto stile Andrzej Dragan:[^dragan-effect]
 2. Duplica l'immagine
 3. Sulla duplicata: converti in bianco e nero (Color Calibration - Monochrome)
 4. Applica sfocatura (Blur module, gaussiano, raggio 15-20px)
-5. Composite: fondi con modalita' *Overlay* o *Hard Light*
+5. Composite: trascina la duplicata nel riquadro del modulo
 6. Regola l'opacita' del composite per controllare l'intensita'[^dragan-effect]
 
 !!! info "Il modulo Composite e' fondamentale"
-    Il modulo *Composite* permette di fondere due versioni della stessa immagine. E' posizionato nella pipeline: i moduli *sotto* di esso vengono elaborati separatamente, quelli *sopra* lavorano sul risultato fuso.[^dragan-effect]
+    Il modulo *Composite* sovrappone un'altra immagine gia' elaborata (qui la duplicata), con controlli di opacita', rotazione, scala, allineamento e spostamento. Dell'immagine sovrapposta viene calcolata solo la parte di pixelpipe fino a composite, e viene importata a 8 bit: vedi [composite](composite.md).
 
 ## I "Notorious 6"
 
