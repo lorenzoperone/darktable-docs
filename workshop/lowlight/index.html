@@ -1629,6 +1629,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../modules/spektrafilm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spektrafilm (spektrafilm)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../modules/color-calibration/" class="md-nav__link">
         
   
@@ -1825,6 +1853,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../modules/saturation-curve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curva di saturazione (saturation curve)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../modules/diffuse-sharpen/" class="md-nav__link">
         
   
@@ -2001,6 +2057,34 @@
     
   
     Riduzione rumore profilata (denoise profiled)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/astrophoto-denoise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Riduci rumore foto astronomiche (astrophoto denoise)
   
 
     
@@ -5854,33 +5938,33 @@
 <tr>
 <th>Parametro</th>
 <th>Range</th>
-<th>Valore tipico (ISO 6400, esposizione 8s)</th>
+<th>Default</th>
 <th>Note</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>patch size</code></td>
-<td>1–8</td>
-<td>3</td>
-<td>Dimensione del quadrato di confronto (in pixel). Valori alti migliorano la coerenza strutturale ma aumentano i tempi di calcolo.</td>
+<td>0–10</td>
+<td>2 (default)</td>
+<td>Raggio della patch usata per valutare la somiglianza. Valori alti aumentano i tempi di calcolo.</td>
 </tr>
 <tr>
 <td><code>strength</code></td>
-<td>0.00–1.00</td>
-<td>0.72</td>
-<td>Valore &gt;0.65 è efficace per rumore coarse-grain; oltre 0.85 rischia di omogeneizzare le stelle.</td>
+<td>0–100000 (cursore fino a 100)</td>
+<td>50 (default)</td>
+<td>Forza della riduzione; valori alti rischiano di omogeneizzare le stelle.</td>
 </tr>
 <tr>
 <td><code>luma</code></td>
-<td>0.00–1.00</td>
-<td>0.55</td>
+<td>0–100 %</td>
+<td>50 % (default)</td>
 <td>Conserva dettagli strutturali (es. contorni di edifici, venature di foglie).</td>
 </tr>
 <tr>
 <td><code>chroma</code></td>
-<td>0.00–1.00</td>
-<td>0.92</td>
+<td>0–100 %</td>
+<td>100 % (default)</td>
 <td>Può essere molto aggressivo: il rumore cromatico è meno strutturale e più facile da rimuovere<sup id="fnref:astrophoto-chroma-aggressive"><a class="footnote-ref" href="#fn:astrophoto-chroma-aggressive">19</a></sup>.</td>
 </tr>
 </tbody>
@@ -5893,7 +5977,7 @@
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Ordine critico nella pipeline</p>
-<p>Nella pipeline <code>astrophoto denoise</code><sup id="fnref:astrophoto-pipeline-order"><a class="footnote-ref" href="#fn:astrophoto-pipeline-order">20</a></sup> si trova <strong>dopo</strong> <code>exposure</code> e <code>color calibration</code>, ma <strong>prima</strong> del tone mapper (<code>filmic rgb</code>/<code>sigmoid</code>/<code>AgX</code>), di <code>sharpen</code> e di <code>local contrast</code>.</p>
+<p>Nella pipeline <code>astrophoto denoise</code><sup id="fnref:astrophoto-pipeline-order"><a class="footnote-ref" href="#fn:astrophoto-pipeline-order">20</a></sup> lavora in Lab display-referred, quindi sta <strong>dopo</strong> il tone mapper (<code>filmic rgb</code>/<code>sigmoid</code>/<code>AgX</code>) nella pixelpipe. Il manuale consiglia di attivarlo tardi nel flusso di lavoro perché rallenta molto l'elaborazione. Vedi la <a href="../../modules/astrophoto-denoise/">pagina del modulo</a>.</p>
 </div>
 <hr>
 <h2 id="domande-frequenti">Domande frequenti<a class="headerlink" href="#domande-frequenti" title="Permanent link">¶</a></h2>
@@ -5901,8 +5985,8 @@
 <p>Il rumore cromatico persiste soprattutto nelle ombre, nonostante <code>U0V0</code> sia impostato a 90%.<br>
 La soluzione è applicare un secondo modulo <code>denoise (profiled)</code> in modalità <code>RGB color mode</code>, con maschera parametrica su <code>Jz &lt; 15%</code>, e regolare solo la curva <code>R</code> (perché il canale rosso è spesso il più rumoroso nei sensori Sony e Canon a ISO elevati)<sup id="fnref:denoise-rgb-residual"><a class="footnote-ref" href="#fn:denoise-rgb-residual">21</a></sup>.</p>
 <h3 id="problema-immagine-plastificata-dopo-astrophoto-denoise">Problema: Immagine “plastificata” dopo <code>astrophoto denoise</code><a class="headerlink" href="#problema-immagine-plastificata-dopo-astrophoto-denoise" title="Permanent link">¶</a></h3>
-<p>L’uso di <code>strength = 0.85</code> e <code>patch size = 4</code> ha omogeneizzato eccessivamente le texture (es. pelle, tessuti).<br>
-Ridurre <code>strength</code> a 0.62 e <code>patch size</code> a 2; aumentare <code>opacity</code> a 92% e applicare una maschera disegnata per escludere volti e superfici organiche<sup id="fnref:astrophoto-over-smooth"><a class="footnote-ref" href="#fn:astrophoto-over-smooth">22</a></sup>.</p>
+<p>Valori troppo alti di <code>strength</code> e <code>patch size</code> hanno omogeneizzato eccessivamente le texture (es. pelle, tessuti).<br>
+Ridurre <code>strength</code> e <code>patch size</code>; aumentare l’opacità di fusione e applicare una maschera disegnata per escludere volti e superfici organiche<sup id="fnref:astrophoto-over-smooth"><a class="footnote-ref" href="#fn:astrophoto-over-smooth">22</a></sup>.</p>
 <h3 id="problema-raw-denoise-non-riconosce-il-mio-obiettivo">Problema: <code>raw denoise</code> non riconosce il mio obiettivo<a class="headerlink" href="#problema-raw-denoise-non-riconosce-il-mio-obiettivo" title="Permanent link">¶</a></h3>
 <p>Il modulo <code>raw denoise</code> non dipende da profili di obiettivo: funziona su tutti i RAW. Se non appare, verificare che il file sia davvero in formato RAW (non JPEG o TIFF) e che il modulo non sia disabilitato nelle preferenze sotto <em>Processing &gt; Disable modules</em><sup id="fnref:raw-denoise-raw-only"><a class="footnote-ref" href="#fn:raw-denoise-raw-only">23</a></sup>.</p>
 <hr>
@@ -6009,7 +6093,7 @@ Ridurre <code>strength</code> a 0.62 e <code>patch size</code> a 2; aumentare <c
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    1 dicembre 2026
   </span>
 
     
