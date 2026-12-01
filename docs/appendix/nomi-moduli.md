@@ -12,7 +12,7 @@ Fonte: file di traduzione italiano di darktable (`po/it.po`, revisione 2025-12-2
 | Inglese (interfaccia) | Italiano (traduzione ufficiale) | Pagina |
 |---|---|---|
 | *AgX* | AgX | [apri](../modules/agx.md) |
-| *astrophoto denoise* | Riduci rumore foto astronomiche | — |
+| *astrophoto denoise* | Riduci rumore foto astronomiche | [apri](../modules/astrophoto-denoise.md) |
 | *base curve* | Curva base | [apri](../modules/base-curve.md) |
 | *blurs* | Sfocature | [apri](../modules/blurs.md) |
 | *censorize* | Censura | [apri](../modules/censorize.md) |
@@ -60,8 +60,10 @@ Fonte: file di traduzione italiano di darktable (`po/it.po`, revisione 2025-12-2
 | *rotate and perspective* | Rotazione e prospettiva | [apri](../modules/rotate-perspective.md) |
 | *scopes* | Istogramma e colore | [apri](../modules/scopes.md) |
 | *sharpen* | Nitidezza | [apri](../modules/sharpen.md) |
+| *saturation curve* | (nome non verificato) | [apri](../modules/saturation-curve.md) |
 | *shadows and highlights* | Ombre e luci (nome non verificato) | [apri](../modules/shadows-and-highlights.md) |
 | *sigmoid* | Sigmoideo | [apri](../modules/sigmoid.md) |
+| *spektrafilm* | (nome non verificato) | [apri](../modules/spektrafilm.md) |
 | *soften* | Sfumatura | [apri](../modules/soften.md) |
 | *tone equalizer* | Equalizzatore toni | [apri](../modules/tone-equalizer.md) |
 | *tone curve* | Curva tonale (nome non verificato) | [apri](../modules/tone-curve.md) |

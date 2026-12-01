@@ -134,6 +134,7 @@ nav:
     - modules/exposure.md
     - modules/filmic-rgb.md
     - modules/sigmoid.md
+    - modules/spektrafilm.md
     - modules/color-calibration.md
     - modules/color-balance-rgb.md
     - modules/channel-mixer.md
@@ -141,6 +142,7 @@ nav:
     - modules/color-harmonizer.md
     - modules/rgb-primaries.md
     - modules/velvia.md
+    - modules/saturation-curve.md
     - modules/diffuse-sharpen.md
     - modules/blurs.md
     - modules/soften.md
@@ -148,6 +150,7 @@ nav:
     - modules/local-contrast.md
     - modules/haze-removal.md
     - modules/denoise.md
+    - modules/astrophoto-denoise.md
     - modules/neural-restore.md
     - modules/lens-correction.md
     - modules/retouch.md

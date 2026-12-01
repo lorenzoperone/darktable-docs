@@ -351,12 +351,12 @@ Progettato per astrofotografia, questo modulo è efficace anche su immagini lowl
 
 ### Parametri chiave
 
-| Parametro | Range | Valore tipico (ISO 6400, esposizione 8s) | Note |
-|-----------|-------|------------------------------------------|------|
-| `patch size` | 1–8 | 3 | Dimensione del quadrato di confronto (in pixel). Valori alti migliorano la coerenza strutturale ma aumentano i tempi di calcolo. |
-| `strength` | 0.00–1.00 | 0.72 | Valore >0.65 è efficace per rumore coarse-grain; oltre 0.85 rischia di omogeneizzare le stelle. |
-| `luma` | 0.00–1.00 | 0.55 | Conserva dettagli strutturali (es. contorni di edifici, venature di foglie). |
-| `chroma` | 0.00–1.00 | 0.92 | Può essere molto aggressivo: il rumore cromatico è meno strutturale e più facile da rimuovere[^astrophoto-chroma-aggressive]. |
+| Parametro | Range | Default | Note |
+|-----------|-------|---------|------|
+| `patch size` | 0–10 | 2 (default) | Raggio della patch usata per valutare la somiglianza. Valori alti aumentano i tempi di calcolo. |
+| `strength` | 0–100000 (cursore fino a 100) | 50 (default) | Forza della riduzione; valori alti rischiano di omogeneizzare le stelle. |
+| `luma` | 0–100 % | 50 % (default) | Conserva dettagli strutturali (es. contorni di edifici, venature di foglie). |
+| `chroma` | 0–100 % | 100 % (default) | Può essere molto aggressivo: il rumore cromatico è meno strutturale e più facile da rimuovere[^astrophoto-chroma-aggressive]. |
 
 ### Quando usarlo
 
@@ -365,7 +365,7 @@ Progettato per astrofotografia, questo modulo è efficace anche su immagini lowl
 - Su immagini con cielo stellato: permette di preservare le stelle come punti luminosi senza “smussarle”
 
 !!! warning "Ordine critico nella pipeline"
-    Nella pipeline `astrophoto denoise`[^astrophoto-pipeline-order] si trova **dopo** `exposure` e `color calibration`, ma **prima** del tone mapper (`filmic rgb`/`sigmoid`/`AgX`), di `sharpen` e di `local contrast`.
+    Nella pipeline `astrophoto denoise`[^astrophoto-pipeline-order] lavora in Lab display-referred, quindi sta **dopo** il tone mapper (`filmic rgb`/`sigmoid`/`AgX`) nella pixelpipe. Il manuale consiglia di attivarlo tardi nel flusso di lavoro perché rallenta molto l'elaborazione. Vedi la [pagina del modulo](../modules/astrophoto-denoise.md).
 
 ---
 
@@ -376,8 +376,8 @@ Il rumore cromatico persiste soprattutto nelle ombre, nonostante `U0V0` sia impo
 La soluzione è applicare un secondo modulo `denoise (profiled)` in modalità `RGB color mode`, con maschera parametrica su `Jz < 15%`, e regolare solo la curva `R` (perché il canale rosso è spesso il più rumoroso nei sensori Sony e Canon a ISO elevati)[^denoise-rgb-residual].
 
 ### Problema: Immagine “plastificata” dopo `astrophoto denoise`
-L’uso di `strength = 0.85` e `patch size = 4` ha omogeneizzato eccessivamente le texture (es. pelle, tessuti).  
-Ridurre `strength` a 0.62 e `patch size` a 2; aumentare `opacity` a 92% e applicare una maschera disegnata per escludere volti e superfici organiche[^astrophoto-over-smooth].
+Valori troppo alti di `strength` e `patch size` hanno omogeneizzato eccessivamente le texture (es. pelle, tessuti).  
+Ridurre `strength` e `patch size`; aumentare l’opacità di fusione e applicare una maschera disegnata per escludere volti e superfici organiche[^astrophoto-over-smooth].
 
 ### Problema: `raw denoise` non riconosce il mio obiettivo
 Il modulo `raw denoise` non dipende da profili di obiettivo: funziona su tutti i RAW. Se non appare, verificare che il file sia davvero in formato RAW (non JPEG o TIFF) e che il modulo non sia disabilitato nelle preferenze sotto *Processing > Disable modules*[^raw-denoise-raw-only].
