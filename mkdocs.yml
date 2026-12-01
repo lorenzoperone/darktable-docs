@@ -182,6 +182,12 @@ nav:
     - modules/sharpen.md
     - modules/monochrome.md
     - modules/contrast-texture.md
+    - modules/colorize.md
+    - modules/dither-or-posterize.md
+    - modules/highpass.md
+    - modules/lowpass.md
+    - modules/framing.md
+    - modules/enlarge-canvas.md
     - modules/scopes.md
     - modules/masking.md
   - Workshop:

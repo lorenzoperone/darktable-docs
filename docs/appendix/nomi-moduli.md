@@ -24,6 +24,7 @@ Fonte: file di traduzione italiano di darktable (`po/it.po`, revisione 2025-12-2
 | *color harmonizer* | — (non tradotto) | — |
 | *color look up table* | Tabella ricerca colore | — |
 | *color mapping* | Mappatura dei colori | [apri](../modules/color-mapping.md) |
+| *colorize* | (nome non verificato) | [apri](../modules/colorize.md) |
 | *color zones* | Zone colore | [apri](../modules/color-zones.md) |
 | *composite* | Fusione | [apri](../modules/composite.md) |
 | *contrast equalizer* | Equalizzatore contrasto | [apri](../modules/contrast-equalizer.md) |
@@ -33,17 +34,22 @@ Fonte: file di traduzione italiano di darktable (`po/it.po`, revisione 2025-12-2
 | *demosaic* | Demosaicizzazione | [apri](../modules/demosaicing.md) |
 | *denoise (profiled)* | Riduzione rumore (profilato) | [apri](../modules/denoise.md) |
 | *diffuse or sharpen* | Diffusione o nitidezza | [apri](../modules/diffuse-sharpen.md) |
+| *dither or posterize* | (nome non verificato) | [apri](../modules/dither-or-posterize.md) |
+| *enlarge canvas* | (nome non verificato) | [apri](../modules/enlarge-canvas.md) |
 | *exposure* | Esposizione | [apri](../modules/exposure.md) |
 | *filmic rgb* | Filmic RGB | [apri](../modules/filmic-rgb.md) |
+| *framing* | (nome non verificato) | [apri](../modules/framing.md) |
 | *graduated density* | Filtro graduato | [apri](../modules/graduated-density.md) |
 | *grain* | Grana | [apri](../modules/grain.md) |
 | *haze removal* | Rimozione foschia | [apri](../modules/haze-removal.md) |
 | *highlight reconstruction* | Ricostruzione alteluci | [apri](../modules/highlight-reconstruction.md) |
 | *hot pixels* | Pixel bruciati | — |
+| *highpass* | (nome non verificato) | [apri](../modules/highpass.md) |
 | *input color profile* | Profilo colore di ingresso | [apri](../modules/color-profiles.md) |
 | *lens correction* | Correzione obiettivo | [apri](../modules/lens-correction.md) |
 | *liquify* | Fluidifica | [apri](../modules/liquify.md) |
 | *local contrast* | Contrasto locale | [apri](../modules/local-contrast.md) |
+| *lowpass* | (nome non verificato) | [apri](../modules/lowpass.md) |
 | *lowlight vision* | Visione luminosità scarsa | — |
 | *lut 3D* | LUT 3D | — |
 | *monochrome* | Monocromatico | [apri](../modules/monochrome.md) |
