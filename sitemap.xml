@@ -177,6 +177,10 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/colorize/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
          <loc>https://lorenzoperone.github.io/darktable-docs/modules/composite/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -209,11 +213,23 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/dither-or-posterize/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/enlarge-canvas/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
          <loc>https://lorenzoperone.github.io/darktable-docs/modules/exposure/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://lorenzoperone.github.io/darktable-docs/modules/filmic-rgb/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/framing/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
@@ -233,6 +249,10 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/highpass/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
          <loc>https://lorenzoperone.github.io/darktable-docs/modules/lens-correction/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -242,6 +262,10 @@
     </url>
     <url>
          <loc>https://lorenzoperone.github.io/darktable-docs/modules/local-contrast/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://lorenzoperone.github.io/darktable-docs/modules/lowpass/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
