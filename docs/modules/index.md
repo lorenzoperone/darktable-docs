@@ -12,7 +12,6 @@ Ogni scheda modulo riporta: funzione, parametri principali, consigli dai video-t
 | [AgX](agx.md) | Tone mapping (default dt 5.4+) | 8/12 video |
 | [Filmic RGB / Sigmoid](filmic-rgb.md) | Tone mapping alternativo | 12/12 video |
 | [Color Calibration](color-calibration.md) | Adattamento cromatico CAT16 | 11/12 video |
-| [Channel Mixer](channel-mixer.md) | Mix canali RGB (B&W, infrarosso) | 3 video |
 | [Tone Equalizer](tone-equalizer.md) | Scultura della luce per zone | 10/12 video |
 | [Denoise (profiled)](denoise.md) | Riduzione rumore | 6/12 video |
 | [Maschere e blending](masking.md) | Editing selettivo | 11/12 video |

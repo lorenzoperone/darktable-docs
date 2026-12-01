@@ -16,7 +16,6 @@ Fonte: file di traduzione italiano di darktable (`po/it.po`, revisione 2025-12-2
 | *base curve* | Curva base | [apri](../modules/base-curve.md) |
 | *blurs* | Sfocature | [apri](../modules/blurs.md) |
 | *censorize* | Censura | [apri](../modules/censorize.md) |
-| *channel mixer* | Miscelatore canali | [apri](../modules/channel-mixer.md) |
 | *chromatic aberrations* | Aberrazioni cromatiche | [apri](../modules/chromatic-aberrations.md) |
 | *color balance rgb* | Bilanciamento colore RGB | [apri](../modules/color-balance-rgb.md) |
 | *color calibration* | Calibrazione colore | [apri](../modules/color-calibration.md) |
@@ -30,7 +29,6 @@ Fonte: file di traduzione italiano di darktable (`po/it.po`, revisione 2025-12-2
 | *contrast equalizer* | Equalizzatore contrasto | [apri](../modules/contrast-equalizer.md) |
 | *contrast & texture* | Contrasto e texture (nome non verificato) | [apri](../modules/contrast-texture.md) |
 | *crop* | Ritaglio | [apri](../modules/crop-rotate.md) |
-| *defringe* | Defringe | [apri](../modules/defringe.md) |
 | *demosaic* | Demosaicizzazione | [apri](../modules/demosaicing.md) |
 | *denoise (profiled)* | Riduzione rumore (profilato) | [apri](../modules/denoise.md) |
 | *diffuse or sharpen* | Diffusione o nitidezza | [apri](../modules/diffuse-sharpen.md) |

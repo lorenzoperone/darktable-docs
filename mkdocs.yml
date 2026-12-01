@@ -137,7 +137,6 @@ nav:
     - modules/spektrafilm.md
     - modules/color-calibration.md
     - modules/color-balance-rgb.md
-    - modules/channel-mixer.md
     - modules/color-equalizer.md
     - modules/color-harmonizer.md
     - modules/rgb-primaries.md
@@ -167,7 +166,6 @@ nav:
     - modules/watermark.md
     - modules/base-curve.md
     - modules/chromatic-aberrations.md
-    - modules/defringe.md
     - modules/color-profiles.md
     - modules/lut-3d.md
     - modules/color-mapping.md
