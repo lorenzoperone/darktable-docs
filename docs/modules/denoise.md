@@ -1,10 +1,10 @@
 # Riduzione rumore profilata (denoise profiled)
 
-Il modulo utilizza profili specifici per sensore e ISO per ridurre il rumore in modo intelligente. Attivarlo **prima** dei selettori automatici (esposizione, calibrazione colore) perché il rumore confonde gli algoritmi[^48-profiled]. Questo posizionamento è critico: il modulo opera *prima* di `input color profile` nella pipeline pixelpipe, in modo che i parametri del profilo di rumore siano accurati[^48-profiled]. Il modulo lavora su dati già demosaicizzati in RGB lineare, scene-referred[^48-profiled]. Ciò permette una correzione più precisa della varianza del rumore — che non è costante, ma dipende dalla luminosità del segnale e dall’ISO effettivo[^48-profiled].
+Il modulo utilizza profili specifici per sensore e ISO per ridurre il rumore in modo intelligente. Nella pixelpipe il modulo sta *prima* di `input color profile`, in modo che i parametri del profilo di rumore siano accurati[^48-profiled]. Il modulo lavora su dati già demosaicizzati in RGB lineare, scene-referred[^48-profiled]. Ciò permette una correzione più precisa della varianza del rumore — che non è costante, ma dipende dalla luminosità del segnale e dall’ISO effettivo[^48-profiled].
 
 ## Panoramica
 
-`denoise (profiled)` è il modulo principale per la riduzione rumore in darktable 5.4+, progettato per essere sia facile da usare che altamente efficace. A differenza di algoritmi generici, sfrutta database di profili di rumore misurati empiricamente su oltre **300 modelli di fotocamere** (Canon, Nikon, Sony, Fujifilm, Panasonic, ecc.)[^48-profiled]. Ogni profilo contiene curve di varianza rumore in funzione della luminanza per diversi valori ISO (es. ISO 100, 200, 400, 800, 1600, 3200, 6400, 12800), con interpolazione automatica per valori intermedi[^48-profiled]. Il modulo supporta due algoritmi fondamentali — *non-local means* e *wavelets* — entrambi disponibili in modalità **auto** (interfaccia semplificata) e **manual** (controllo fine per ogni scala di dettaglio). Non richiede alcuna installazione esterna ed è incluso di default in darktable 5.4+.
+`denoise (profiled)` è un modulo di riduzione rumore facile da usare e molto efficace, adattato ai profili di rumore di un'ampia gamma di sensori: darktable ha profili per oltre **300 modelli di fotocamere** dei principali produttori[^48-profiled]. Molti algoritmi assumono che la varianza del rumore sia indipendente dalla luminosità del segnale; profilando il sensore a diversi ISO si può invece livellare il rumore in modo più uniforme[^48-profiled]. Il profilo misura la varianza del rumore a diverse luminosità per diversi valori ISO; per un ISO intermedio le impostazioni sono interpolate tra i due set di dati più vicini[^48-profiled]. Il modulo supporta due algoritmi fondamentali — *non-local means* e *wavelets* — entrambi disponibili in modalità **auto** (interfaccia semplificata) e **manual** (controllo fine per ogni scala di dettaglio).
 
 !!! info "Posizionamento nella pipeline"
     Il modulo si trova **subito dopo `demosaic`** e **prima di `exposure` e di `input color profile`** (posizione fissa). Il manuale lo colloca prima di `input color profile`, così che i parametri del profilo siano accurati[^48-profiled]. Inserire `denoise (profiled)` dopo `exposure` o `filmic rgb` compromette l’efficacia del profilo.
@@ -20,21 +20,22 @@ Il modulo utilizza profili specifici per sensore e ISO per ridurre il rumore in 
    - Per immagini ad altissimo ISO (>6400) o con rumore strutturato (es. lunghe esposizioni notturne), usa le curve della modalità *wavelets Y0U0V0* (luma e chroma si gestiscono con una sola istanza). Il manuale sconsiglia l'uso di due istanze con blend mode *chroma*/*lightness*, perché i blend mode di colore vanno usati solo dopo `input color profile`[^48-profiled].
 
 3. **Fase finale (opzionale)**:  
-   - Per casi estremi (astrofotografia, scatti in condizioni di luce molto scarsa), combina con `astrophoto denoise` *solo dopo* `denoise (profiled)` e *prima di `shadows and highlights`*, poiché è computazionalmente pesante[^48-astrophoto].
+   - Per casi estremi (astrofotografia, scatti in condizioni di luce molto scarsa), puoi aggiungere [astrophoto denoise](astrophoto-denoise.md) se resta rumore dopo `denoise (profiled)`. Lavora in Lab display-referred, quindi sta dopo il tone mapper, ed è computazionalmente pesante: il manuale consiglia di attivarlo tardi nel flusso[^48-astrophoto].
 
-> ✅ **Ordine ottimale della pipeline per ISO > 3200**:  
-> `raw black/white point` → `demosaic` (con capture sharpening) → `denoise (profiled)` → `exposure` → `input color profile` → `astrophoto denoise` (solo se necessario) → `contrast equalizer` (denoise spline attivata) → `filmic rgb`.
+> ✅ **Sequenza nella pipeline per immagini rumorose**:  
+> `raw black/white point` → `demosaic` (con capture sharpening) → `denoise (profiled)` → `exposure` → `input color profile` → … → `contrast equalizer` (denoise spline attivata) → tone mapper → `astrophoto denoise` (solo se necessario).
+>
+> Questa è la sequenza dei moduli nella pixelpipe, non l'ordine in cui li attivi.
 
 ## Modalità
 
-| Modalità | Uso consigliato | Note |
+| Algoritmo | Caratteristiche | Note |
 |----------|------------------|------|
-| **Non-local means** | ISO bassi-medi (≤1600), texture fine (ritratti, paesaggi con dettagli delicati) | Preserva meglio i dettagli e la microstruttura; richiede più RAM e CPU. Default `patch size`: **1**, `search radius`: **7**, `scattering`: **0**[^48-profiled]. |
-| **Wavelets** | ISO alti (≥1600), rumore strutturato (notturno, indoor con poca luce) | Più efficiente in termini di risorse; consente controllo indipendente di luma e chroma. Modalità colore predefinita `Y0U0V0`, con `strength`: **1.0**, `preserve shadows`: **1.0**, `bias correction`: **0.0**[^48-profiled]. |
-| **Auto** | Uso generale, workflow rapido | Bilancia automaticamente luma/chroma in base al profilo ISO. Utile per batch processing con preset ISO-specifici. |
+| **Non-local means** | Lavora nel dominio spaziale, come astrophoto denoise | Il manuale lo definisce piuttosto oneroso in risorse. Default `patch size`: **1**, `search radius`: **7**, `scattering`: **0**[^48-profiled]. |
+| **Wavelets** (default) | Lavora nel dominio wavelet: permette di regolare la forza in base alla grossezza del rumore | Meno oneroso di non-local means; con la modalità colore `Y0U0V0` si controllano separatamente luma e chroma. Modalità colore predefinita `Y0U0V0`, con `strength`: **1.0**, `preserve shadows`: **1.0**, `bias correction`: **0.0**[^48-profiled]. |
 
-!!! tip "Modalità avanzata vs. auto"
-    La modalità *auto* imposta tutti i parametri in base all’ISO rilevato e al profilo del sensore. Passando a *manual*, il cursore `adjust autoset parameters` viene sostituito da controlli granulari: per non-local means `patch size`, `search radius`, `scattering`; per wavelets `preserve shadows` e `bias correction`, oltre alle curve (`Y0`, `U0V0`), mostrate in tutte le modalità wavelets. Questo permette di intervenire su singole scale di rumore — ad esempio, alzare solo la parte sinistra della curva `Y0` per eliminare il rumore “grana grossa” senza toccare i dettagli fini[^48-profiled].
+!!! tip "Interfaccia auto o manual"
+    Ciascun algoritmo ha un'interfaccia semplificata (*auto*) e una completa (*manual*), scelta con il controllo *mode*. In *auto* i parametri si ricavano dall’ISO rilevato e dal profilo del sensore. Passando a *manual*, il cursore `adjust autoset parameters` viene sostituito da controlli granulari: per non-local means `patch size`, `search radius`, `scattering`; per wavelets `preserve shadows` e `bias correction`, oltre alle curve (`Y0`, `U0V0`), mostrate in tutte le modalità wavelets. Questo permette di intervenire su singole scale di rumore — ad esempio, alzare solo la parte sinistra della curva `Y0` per eliminare il rumore “grana grossa” senza toccare i dettagli fini[^48-profiled].
 
 ## Parametri
 
@@ -45,7 +46,7 @@ Il modulo utilizza profili specifici per sensore e ISO per ridurre il rumore in 
 | **Profile** | Profilo rumore selezionato. darktable lo sceglie automaticamente da Exif (modello + ISO), con interpolazione lineare tra i due profili ISO più vicini (es. ISO 2500 → interpolazione tra ISO 2000 e 3200)[^48-profiled]. | Lista a tendina con voci come `Canon EOS R5 ISO 800 (interpolated)` | Auto-selezionato | Cliccando sulla prima voce si ripristina il profilo automatico. |
 | **Mode** | Algoritmo e livello di controllo: `non-local means auto`, `non-local means manual`, `wavelets Y0U0V0 auto`, `wavelets Y0U0V0 manual`, `wavelets RGB auto`, `wavelets RGB manual`[^48-profiled]. | — | `wavelets` (colore `Y0U0V0`) | `Y0U0V0` è fortemente preferita rispetto a `RGB` per maggiore precisione e minori artefatti[^48-profiled]. |
 | **Whitebalance-adaptive transform** | Adatta l’algoritmo alla moltiplicazione dei canali RGB operata dal bilanciamento del bianco. Va disabilitata sulla seconda istanza se la prima usa un blend mode di colore[^48-profiled]. | `on` / `off` | `on` | Vedi sopra. |
-| **Adjust autoset parameters** (solo modalità auto) | Regola l’“ISO efficace”: `actual_ISO × slider_value`. Utile per compensare l’aumento di rumore dopo un aumento di esposizione (es. +1.5 EV → impostare a `1.5`)[^48-profiled]. | `0.001` – `1000` | `1.0` | Valori >1.5 indicano rumore equivalente a un ISO superiore (es. ISO 800 + `2.0` = rumore come ISO 1600). |
+| **Adjust autoset parameters** (solo modalità auto) | Regola l’“ISO efficace”: `actual_ISO × slider_value`. Utile per compensare l’aumento di rumore dopo un aumento di esposizione[^48-profiled]. | `0.001` – `1000` | `1.0` | È un fattore moltiplicativo, non un valore in EV: con ISO 800 e valore `2.0` il rumore è trattato come a ISO 1600. |
 | **Strength** | Intensità complessiva del denoising. Non è lineare: valori alti possono appiattire le texture[^48-profiled]. | `0.001` – `1000` (cursore fino a `4.0`) | `1.0` | Il default è scelto per massimizzare il rapporto segnale/rumore di picco[^48-profiled]. |
 | **Preserve shadows** (solo modalità avanzata) | Controlla quanto aggressivamente il denoising agisce sulle zone scure. Valori bassi = più denoise nelle ombre[^48-profiled]. | `0.0` – `1.8` | `1.0` | Valori bassi = più denoise nelle ombre. |
 | **Bias correction** (solo modalità avanzata) | Corregge deviazioni cromatiche nelle ombre causate dal denoising (es. verde o viola). Valori positivi correggono tonalità verdi, negativi quelle violacee[^48-profiled]. | `-1000` – `100` (cursore da `-10` a `10`) | `0.0` | Correzione da applicare solo se compaiono dominanti nelle ombre. |
@@ -81,49 +82,30 @@ Il modulo utilizza profili specifici per sensore e ISO per ridurre il rumore in 
     Dopo `denoise (profiled)`, usa `contrast equalizer` per interventi localizzati:  
     - Nella scheda **Luma**, alza la *denoising spline* (linea nera in basso) solo sui punti corrispondenti alle scale di rumore residue (es. punto 3 da sinistra per rumore medio-fine).  
     - Nella scheda **Chroma**, alza la denoising spline sui primi 2–3 punti per eliminare il “rumore a macchia” nei colori saturi[^48-contrast-equalizer].  
-    - Imposta `mix` a `0.6–0.8` per un effetto sottile e naturale.
+    - Regola `mix` per dosare l'effetto.
 
-## Esempi pratici
+## Esempi d'uso
 
-### ✅ Caso 1: Ritratto in studio (ISO 200, Canon EOS R6)
-- **Modalità**: `non-local means auto`  
-- **Parametri**: `Strength` moderata, `adjust autoset parameters` ai valori di default  
-- **Perché**: rumore minimo, priorità alla texture della pelle.
+Sono indicazioni qualitative ricavate dal manuale, non ricette: regola a occhio sull'immagine.
 
-### ✅ Caso 2: Paesaggio notturno (ISO 6400, Sony A7IV)
-- **Modalità**: `wavelets Y0U0V0 manual`  
-- **Parametri**: `Y0 curve` alzata sul lato sinistro (grana grossa), `U0V0 curve` più aggressiva della Y0  
-- **Perché**: rumore luma dominante a bassa frequenza + rumore cromatico isolato (pixel rossi/verdi). La curva U0V0 aggressiva elimina il “colore saltuario” senza toccare i dettagli stellari.
-
-### ✅ Caso 3: Foto di evento indoor (ISO 12800, Fujifilm X-H2)
-- **Pipeline**: `denoise (profiled)` (wavelets, `Strength = 1.4`) → `contrast equalizer` (scheda Luma, denoising spline alzata al punto 2 e 3) → `astrophoto denoise` (`patch size = 5`, `luma = 0.3`, `chroma = 0.8`)  
-- **Perché**: il rumore è eterogeneo (grana grossa + rumore cromatico + pattern strutturato). La combinazione sfrutta i punti di forza di ogni modulo senza sovrapposizioni.
-
-### Esempio: Denoise per fotografia notturna con esposizione +1.2 EV
-*Da [The darktable pipeline for beginners](https://www.youtube.com/watch?v=1nPW6WPhhTo) (timestamp 12:45)*  
-1. Apri l’immagine RAW sottoesposta (ISO 6400, esposizione -1.2 EV).  
-2. Applica `exposure` con `+1.2 EV` per recuperare le luci.  
-3. Attiva `denoise (profiled)` in modalità `wavelets Y0U0V0 auto`.  
-4. Imposta `adjust autoset parameters = 2.0` per compensare il rumore aggiuntivo equivalente a ISO 12800.  
-5. Regola `Strength` se necessario (`preserve shadows` è disponibile solo in modalità avanzata).  
-6. Conferma con `demosaic` → `input color profile` → `filmic rgb`[^pipeline].
-
-### Esempio: Riduzione rumore cromatico residuo su ritratto in luce fluorescente  
-*Da [darktable 5.4 UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q) (timestamp 24:18)*  
-1. Completa la pipeline principale con `denoise (profiled)` in `wavelets Y0U0V0 auto`.  
-2. Passa a `wavelets Y0U0V0 manual` e, nella curva `U0V0`, alza la curva (soprattutto il lato destro) per ridurre il rumore cromatico: una sola istanza basta, il manuale non raccomanda più una seconda istanza con blend mode colore.  
-6. Usa `contrast equalizer` in seguito per affinare ulteriormente il rumore a scala fine[^dt54].
+- **Poco rumore** (ISO basso): lascia l'interfaccia *auto* ai valori predefiniti. Il valore di *strength* è scelto per massimizzare il rapporto segnale/rumore di picco; il resto è questione di gusto tra meno rumore e più dettaglio fine[^48-profiled].
+- **Immagine sottoesposta recuperata con `exposure`**: il rumore aumenta come se avessi scattato a un ISO più alto. In modalità *auto* alza *adjust autoset parameters*: l'ISO effettivo è l'ISO reale moltiplicato per il valore del cursore (un fattore, non un valore in EV: +1 EV corrisponde a un fattore 2)[^48-profiled].
+- **Rumore di colore su pixel isolati**: in modalità wavelets `Y0U0V0` manual puoi alzare il lato destro della curva *chroma*, perché alle scale fini i colori cambiano poco[^48-profiled].
+- **Rifinitura per scala**: dopo `denoise (profiled)` puoi usare la *denoising spline* del [contrast equalizer](contrast-equalizer.md) solo sulle scale con rumore residuo.
 
 ## Domande frequenti
 
-### Problema: Rumore verde/viola persistente nelle ombre anche dopo denoising  
-La bias correction non risolve completamente il problema cromatico residuo. La causa è spesso un’eccessiva attenuazione delle componenti U/V rispetto a Y, che amplifica il rapporto di errore cromatico. La soluzione è combinare `bias correction` con un intervento mirato su `U0V0 curve`: abbassare leggermente il punto centrale (punto 4) mentre si alzano i primi due punti, per bilanciare la correzione globale con un’azione locale[^48-profiled].
+### L'immagine diventa «plastica» o «acquerellata»
 
-### Problema: Immagine diventa “plastica” o “acquerellata” con `non-local means`  
-Questo artefatto è tipico di valori eccessivi di `search radius` o `scattering`, specialmente su immagini con alta gamma dinamica. Ridurre `search radius` e usare `scattering` con moderazione mantiene l’efficacia senza appiattire il contrasto locale. Se il problema persiste, passare a `wavelets Y0U0V0 manual` e regolare solo la parte sinistra della curva `Y0`[^48-profiled].
+Succede quando la riduzione è eccessiva: il manuale descrive *strength* come un compromesso tra poco rumore e dettaglio fine. Con non-local means, *search radius* alto e *scattering* alto possono inoltre ammorbidire il contrasto locale; il manuale raccomanda *scattering* rispetto a *search radius*, che ha un costo di calcolo molto maggiore[^48-profiled]. In modalità wavelets puoi abbassare la curva nelle scale da preservare.
 
-### Problema: `denoise (profiled)` non riconosce il mio modello di fotocamera  
-darktable cerca il profilo tramite tag Exif `Make`, `Model` e `ExposureIndex`. Se il firmware della fotocamera scrive valori non standard (es. `Model = "X-H2S"` invece di `"FUJIFILM X-H2S"`), il profilo non viene trovato. Soluzione: usare `raw denoise` come alternativa temporanea, oppure generare un profilo personalizzato con [Noise Profile Generator (NPG)](https://github.com/BR0k3N/noise-profile-generator)[^pixls-noise].
+### Compaiono dominanti verdi o viola nelle ombre
+
+Usa *bias correction* (modalità avanzata): aumenta il valore se le ombre scure sono troppo verdi, diminuiscilo se sono troppo viola[^48-profiled]. Anche *preserve shadows* incide sull'intensità del denoise nelle ombre.
+
+### Il modulo non trova il profilo della mia fotocamera
+
+darktable ricava modello e ISO dai dati Exif del raw e cerca il profilo corrispondente nel suo database. Per un modello non supportato si può generare un profilo di rumore personalizzato e, come chiede il manuale, condividerlo con gli sviluppatori[^48-profiled][^pixls-noise].
 
 ## Preset integrati
 
@@ -137,13 +119,12 @@ darktable include un solo preset integrato per `denoise (profiled)`, accessibile
 
 | Modulo | Uso | Posizionamento ideale | Note |
 |--------|-----|------------------------|------|
-| **Raw denoise** | Denoise *sui dati raw grezzi*, prima del demosaic. Basato su dcraw. Utile per sensori con rumore particolarmente omogeneo (es. vecchie DSLR)[^48-raw-denoise]. | Subito dopo `raw black/white point`, prima di `denoise (profiled)` | Usa curve *coarse/fine* per rumore a diverse scale. Non usa profili ISO: meno preciso ma più universale. |
-| **Surface blur** | Sfuocatura conservativa dei bordi con filtro bilaterale. **Non è un modulo di denoise primario**[^48-surface-blur]. | Subito dopo `denoise (profiled)`; i blend mode di colore (*chroma*/*luminance*) vanno usati solo dopo `input color profile` | Utile per rimuovere *moire cromatico* o uniformare tonalità della pelle. Evitare su immagini con rumore luma diffuso. |
-| **Astrophoto denoise** | Ottimizzato per fotografia astronomica: algoritmo non-local means con maggiore enfasi su strutture deboli[^48-astrophoto]. | Dopo `denoise (profiled)` e prima di `shadows and highlights` | Richiede tempi di elaborazione lunghi: usare solo su immagini con rumore residuo visibile a 100% zoom. |
-| **Contrast equalizer** | Denoise *mirato su scale specifiche* nel dominio wavelet. Complementare a `denoise (profiled)`[^48-contrast-equalizer]. | Dopo `denoise (profiled)` e prima di `shadows and highlights` | La *denoising spline* nella scheda Luma/Chroma permette di eliminare rumore solo su determinate scale di dettaglio. |
+| **Raw denoise** | Denoise *sui dati raw grezzi*, prima del demosaic. Basato su dcraw.[^48-raw-denoise]. | Prima del demosaic | Modulo portato da dcraw; non usa i profili di rumore per sensore e ISO. |
+| **Surface blur** | Sfuocatura che preserva i bordi, non un modulo di denoise primario[^48-surface-blur]. | — | Per il rumore usa prima `denoise (profiled)`. |
+| **Astrophoto denoise** | Rimozione di rumore di tipo Poisson adatta all'astrofotografia, con algoritmo non-local means[^48-astrophoto]. Vedi la [pagina dedicata](astrophoto-denoise.md). | Dopo il tone mapper (lavora in Lab display-referred) | Rallenta molto la pixelpipe: il manuale consiglia di attivarlo tardi nel flusso. |
+| **Contrast equalizer** | Denoise *mirato su scale specifiche* nel dominio wavelet. Complementare a `denoise (profiled)`[^48-contrast-equalizer]. | Dopo `denoise (profiled)` | La *denoising spline* nella scheda Luma/Chroma permette di eliminare rumore solo su determinate scale di dettaglio. |
 | **Neural restore** (darktable 5.6, modulo utility) | Restauro basato su AI applicato a immagini già selezionate: raw denoise, RGB denoise e upscaling 2x / 4x; i modelli si attivano nelle preferenze AI[^48-profiled]. | Più avanti nel flusso, su immagine già demosaicizzata e modificata | Alternativa AI a `denoise (profiled)`, non un modulo della pixelpipe. |
 
-> Per la creazione di profili rumore personalizzati: *PIXLS.US — How to Create Camera Noise Profiles for Darktable*[^pixls-noise] | Copia locale: `processed/pixls-articles/articles-how-to-create-camera-noise-profiles-for-darktable.md`
 
 ## Riferimenti visuali
 
@@ -153,16 +134,14 @@ darktable include un solo preset integrato per `denoise (profiled)`, accessibile
 ## Risorse avanzate
 
 - **[darktable Noise Profile Database](https://github.com/darktable-org/darktable/tree/main/data/noise_profiles)**: repository ufficiale con tutti i profili ISO per ogni sensore supportato.  
-- **[Noise Profile Generator (NPG)](https://github.com/BR0k3N/noise-profile-generator)**: tool CLI per generare profili personalizzati da sequenze di dark frame.  
-- **[Darktable Denoise Comparison Charts](https://pixls.us/forums/t/darktable-denoise-comparison-charts/55212)**: benchmark visivi tra `non-local means`, `wavelets`, `astrophoto denoise` su diversi ISO (PIXLS.US forum).  
 
 ## Fonti
 
-[^48-profiled]: *darktable User Manual — Denoise (profiled)*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/denoise-profiled/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-denoise-profiled.md`
+[^48-profiled]: *darktable User Manual — Denoise (profiled)*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/denoise-profiled/)
 [^pipeline]: *[The darktable pipeline for beginners](https://www.youtube.com/watch?v=1nPW6WPhhTo)* — A Dabble in Photography
 [^dt54]: *[darktable 5.4 UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q)* — A Dabble in Photography
-[^pixls-noise]: *PIXLS.US — How to Create Camera Noise Profiles for Darktable*, [pixls.us](https://pixls.us/articles/how-to-create-camera-noise-profiles-for-darktable/) | `processed/pixls-articles/articles-how-to-create-camera-noise-profiles-for-darktable.md`
-[^48-astrophoto]: *darktable user manual — astrophoto denoise*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/astrophoto-denoise/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-astrophoto-denoise.md`
-[^48-raw-denoise]: *darktable user manual — raw denoise*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/raw-denoise/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-raw-denoise.md`
-[^48-surface-blur]: *darktable user manual — surface blur*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/surface-blur/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-surface-blur.md`
-[^48-contrast-equalizer]: *darktable user manual — contrast equalizer*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/contrast-equalizer/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-contrast-equalizer.md`
+[^pixls-noise]: *PIXLS.US — How to Create Camera Noise Profiles for Darktable*, [pixls.us](https://pixls.us/articles/how-to-create-camera-noise-profiles-for-darktable/)
+[^48-astrophoto]: *darktable user manual — astrophoto denoise*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/astrophoto-denoise/)
+[^48-raw-denoise]: *darktable user manual — raw denoise*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/raw-denoise/)
+[^48-surface-blur]: *darktable user manual — surface blur*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/surface-blur/)
+[^48-contrast-equalizer]: *darktable user manual — contrast equalizer*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/contrast-equalizer/)
