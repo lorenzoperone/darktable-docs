@@ -4800,6 +4800,7 @@
 Il suo scopo e' accompagnarti dall'apertura del programma all'esportazione finale,
 con un ordine logico, esempi concreti e le ragioni dietro ogni scelta.</p>
 </div>
+<p>Guida basata su darktable <strong>5.6</strong> (sorgenti 5.6.2) · ultimo aggiornamento: <strong>2026-12-03</strong>.</p>
 <h2 id="cosa-trovi-qui">Cosa trovi qui<a class="headerlink" href="#cosa-trovi-qui" title="Permanent link">¶</a></h2>
 <div class="grid cards">
 <ul>
@@ -4847,11 +4848,7 @@ e la compressione tonale avviene solo a fine processo (Filmic RGB, AgX, Sigmoid)
 <h2 id="la-pipeline-di-elaborazione">La pipeline di elaborazione<a class="headerlink" href="#la-pipeline-di-elaborazione" title="Permanent link">¶</a></h2>
 <p>In darktable i dati attraversano una sequenza fissa di moduli chiamata <strong>pixelpipe</strong>.
 L'ordine e' il seguente:</p>
-<pre class="mermaid"><code>flowchart LR
-    A["Fase lineare&lt;br/&gt;&lt;i&gt;scene-referred&lt;/i&gt;&lt;br/&gt;8 moduli tecnici"] --&gt; B{"Tone mapping&lt;br/&gt;&lt;i&gt;scegline uno&lt;/i&gt;"}
-    B --&gt; C["Fase display&lt;br/&gt;&lt;i&gt;display-referred&lt;/i&gt;&lt;br/&gt;5 moduli creativi"]
-    C --&gt; D["Esporta"]
-</code></pre>
+<p><svg class="pipe" viewBox="0 0 900 220" role="img" aria-label="Pipeline: fase lineare scene-referred, tone mapping, fase display-referred, esportazione"><style>.pipe{width:100%;height:auto;font-family:inherit}.pipe .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.5}.pipe .accent{stroke:var(--md-accent-fg-color);stroke-width:2.5}.pipe .t{font-size:19px;font-weight:600;fill:var(--md-default-fg-color)}.pipe .s{font-size:14px;fill:var(--md-default-fg-color--light);font-style:italic}.pipe .m{font-size:15px;fill:var(--md-default-fg-color)}.pipe .arr{stroke:var(--md-default-fg-color--light);stroke-width:2;fill:none}.pipe .ah{fill:var(--md-default-fg-color--light)}</style><defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="box" x="10" y="20" width="215" height="180" rx="10"></rect><text class="t" x="117.5" y="62" text-anchor="middle">Fase lineare</text><text class="s" x="117.5" y="92" text-anchor="middle">scene-referred</text><text class="m" x="117.5" y="116" text-anchor="middle">rumore</text><text class="m" x="117.5" y="140" text-anchor="middle">esposizione</text><text class="m" x="117.5" y="164" text-anchor="middle">colore</text><rect class="box accent" x="263" y="20" width="215" height="180" rx="10"></rect><text class="t" x="370.5" y="62" text-anchor="middle">Tone mapping</text><text class="s" x="370.5" y="92" text-anchor="middle">uno solo tra</text><text class="m" x="370.5" y="116" text-anchor="middle">AgX</text><text class="m" x="370.5" y="140" text-anchor="middle">Filmic RGB</text><text class="m" x="370.5" y="164" text-anchor="middle">Sigmoid</text><rect class="box" x="516" y="20" width="215" height="180" rx="10"></rect><text class="t" x="623.5" y="62" text-anchor="middle">Fase display</text><text class="s" x="623.5" y="92" text-anchor="middle">display-referred</text><text class="m" x="623.5" y="116" text-anchor="middle">contrasto locale</text><text class="m" x="623.5" y="140" text-anchor="middle">finitura</text><rect class="box" x="769" y="20" width="121" height="180" rx="10"></rect><text class="t" x="829.5" y="62" text-anchor="middle">Esporta</text><path class="arr" d="M225 110H261" marker-end="url(#pa)"></path><path class="arr" d="M478 110H514" marker-end="url(#pa)"></path><path class="arr" d="M731 110H767" marker-end="url(#pa)"></path></svg></p>
 <p>Il dettaglio completo della pipeline è nella <a href="pipeline/">sezione pipeline</a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Prima di tutto</p>
@@ -4866,9 +4863,9 @@ Imposta il tema su <code>darktable-elegant-grey</code> per valutare correttament
 <h3 id="codice-sorgente-di-darktable">Codice sorgente di darktable<a class="headerlink" href="#codice-sorgente-di-darktable" title="Permanent link">¶</a></h3>
 <p>Per <strong>default, intervalli e preset</strong> dei parametri la guida non si fida né della memoria né dei video: i valori sono verificati sul codice sorgente di darktable <strong>5.6.2</strong> (tag <code>release-5.6.2</code>). Dove un modulo non è presente in quel tag (per esempio <code>contrast &amp; texture</code>, <code>saturation curve</code>, <code>spektrafilm</code>) la pagina non riporta intervalli e default.</p>
 <h3 id="community-pixlsus">Community PIXLS.US<a class="headerlink" href="#community-pixlsus" title="Permanent link">¶</a></h3>
-<p><strong>36 articoli</strong> da <a href="https://pixls.us/articles/">pixls.us/articles</a> (tutorial fotografici) e <strong>31 thread</strong> da <a href="https://discuss.pixls.us/c/software/darktable">discuss.pixls.us</a> (forum). Copie locali in <code>processed/pixls-articles/</code> e <code>processed/discuss-pixls/</code>.</p>
+<p><strong>36 articoli</strong> da <a href="https://pixls.us/articles/">pixls.us/articles</a> (tutorial fotografici) e <strong>31 thread</strong> da <a href="https://discuss.pixls.us/c/software/darktable">discuss.pixls.us</a> (forum)..</p>
 <h3 id="community-darktablefr">Community darktable.fr<a class="headerlink" href="#community-darktablefr" title="Permanent link">¶</a></h3>
-<p><strong>746 pagine</strong> dalla community francese <a href="https://darktable.fr/">darktable.fr</a>, inclusi tutorial, guide per versione e FAQ. Copie locali in <code>processed/darktable-fr/</code>.</p>
+<p><strong>746 pagine</strong> dalla community francese <a href="https://darktable.fr/">darktable.fr</a>, inclusi tutorial, guide per versione e FAQ..</p>
 <h3 id="video-tutorial-manualize">Video tutorial (manualize)<a class="headerlink" href="#video-tutorial-manualize" title="Permanent link">¶</a></h3>
 <p><strong>72 video analizzati</strong> tramite manualize (strumento interno che estrae trascrizioni word-level, capitoli strutturati e consigli operativi dai video). I canali video inclusi sono:</p>
 <ul>

@@ -5165,7 +5165,7 @@
 <p>Il passaggio dai dati lineari infiniti alla gamma dinamica limitata del monitor e' gestito dai moduli di tone mapping. darktable offre tre percorsi principali. <strong>Usa solo uno dei tre alla volta</strong>: non sovrapporre Filmic, Sigmoid e AgX.</p>
 <h2 id="agx-la-scelta-consigliata-per-darktable-54">AgX: la scelta consigliata per darktable 5.4+<a class="headerlink" href="#agx-la-scelta-consigliata-per-darktable-54" title="Permanent link">¶</a></h2>
 <p>AgX e' il tone mapper piu' recente ed e' progettato per gestire il viraggio dei colori saturi verso tonalita' sgradevoli quando si avvicinano al clipping -- il fenomeno dei <strong>«Notorious 6»</strong>.<sup id="fnref:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">1</a></sup><br>
-L’algoritmo è basato su modelli fisici della risposta cromatica della pellicola analogica e include una gestione esplicita della <em>chromaticity compression</em> per evitare la perdita di purezza cromatica nelle alte luci<sup id="fnref:dt54"><a class="footnote-ref" href="#fn:dt54">7</a></sup>. Il modulo è attivo di default nelle nuove installazioni di darktable 5.4+ quando è selezionato il profilo <em>scene-referred (agx)</em> nelle preferenze globali<sup id="fnref2:dt54"><a class="footnote-ref" href="#fn:dt54">7</a></sup>.</p>
+L’algoritmo è basato su modelli fisici della risposta cromatica della pellicola analogica e include una gestione esplicita della <em>chromaticity compression</em> per evitare la perdita di purezza cromatica nelle alte luci<sup id="fnref:dt54"><a class="footnote-ref" href="#fn:dt54">7</a></sup>. Il modulo è attivo di default nelle nuove installazioni di darktable 5.6 quando è selezionato il profilo <em>scene-referred (agx)</em> nelle preferenze globali<sup id="fnref2:dt54"><a class="footnote-ref" href="#fn:dt54">7</a></sup>.</p>
 <h3 id="procedura-operativa">Procedura operativa<a class="headerlink" href="#procedura-operativa" title="Permanent link">¶</a></h3>
 <ol>
 <li>Assicurati che AgX sia attivo (default con <em>scene-referred (agx)</em> nelle preferenze)</li>
@@ -5487,10 +5487,10 @@ La versione v7 introduce un <em>highlight saturation mix</em> più aggressivo, u
 <p><em>darktable User Manual -- AgX</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/agx/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:manual-agx" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-agx" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:manual-sigmoid">
-<p><em>darktable User Manual -- Sigmoid</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/">docs.darktable.org</a> | Copia locale: <code>processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-sigmoid.md</code>&nbsp;<a class="footnote-backref" href="#fnref:manual-sigmoid" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-sigmoid" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-sigmoid" title="Jump back to footnote 2 in the text">↩</a></p>
+<p><em>darktable User Manual -- Sigmoid</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:manual-sigmoid" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-sigmoid" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-sigmoid" title="Jump back to footnote 2 in the text">↩</a></p>
 </li>
 <li id="fn:manual-filmic">
-<p><em>darktable User Manual -- Filmic RGB</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/filmic-rgb/">docs.darktable.org</a> | Copia locale: <code>processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-filmic-rgb.md</code>&nbsp;<a class="footnote-backref" href="#fnref:manual-filmic" title="Jump back to footnote 3 in the text">↩</a></p>
+<p><em>darktable User Manual -- Filmic RGB</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/filmic-rgb/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:manual-filmic" title="Jump back to footnote 3 in the text">↩</a></p>
 </li>
 <li id="fn:manual-tone-eq">
 <p><em>darktable User Manual -- Tone Equalizer</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:manual-tone-eq" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-tone-eq" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-tone-eq" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual-tone-eq" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual-tone-eq" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual-tone-eq" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual-tone-eq" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual-tone-eq" title="Jump back to footnote 4 in the text">↩</a></p>
@@ -5511,7 +5511,7 @@ La versione v7 introduce un <em>highlight saturation mix</em> più aggressivo, u
 <p><em><a href="https://www.youtube.com/watch?v=OERXOFz9lEo">Darktable landscape edit with AI</a></em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:landscape" title="Jump back to footnote 9 in the text">↩</a><a class="footnote-backref" href="#fnref2:landscape" title="Jump back to footnote 9 in the text">↩</a></p>
 </li>
 <li id="fn:pixls-filmic-vs">
-<p><em>discuss.pixls.us -- Compare and contrast: Filmic RGB vs AgX</em> | Copia locale: <code>processed/discuss-pixls/</code>&nbsp;<a class="footnote-backref" href="#fnref:pixls-filmic-vs" title="Jump back to footnote 10 in the text">↩</a></p>
+<p><em>discuss.pixls.us -- Compare and contrast: Filmic RGB vs AgX</em>&nbsp;<a class="footnote-backref" href="#fnref:pixls-filmic-vs" title="Jump back to footnote 10 in the text">↩</a></p>
 </li>
 <li id="fn:sigmoid-tutorial">
 <p><em><a href="https://darktable.fr/posts/2023/01/utilisation-du-module-sigmoid/">Utilisation du module Sigmoid</a></em> -- darktable.fr (tutoriel francese)&nbsp;<a class="footnote-backref" href="#fnref:sigmoid-tutorial" title="Jump back to footnote 11 in the text">↩</a><a class="footnote-backref" href="#fnref2:sigmoid-tutorial" title="Jump back to footnote 11 in the text">↩</a><a class="footnote-backref" href="#fnref3:sigmoid-tutorial" title="Jump back to footnote 11 in the text">↩</a><a class="footnote-backref" href="#fnref4:sigmoid-tutorial" title="Jump back to footnote 11 in the text">↩</a><a class="footnote-backref" href="#fnref5:sigmoid-tutorial" title="Jump back to footnote 11 in the text">↩</a></p>
@@ -5541,7 +5541,7 @@ La versione v7 introduce un <em>highlight saturation mix</em> più aggressivo, u
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    24 novembre 2026
+    3 dicembre 2026
   </span>
 
     
