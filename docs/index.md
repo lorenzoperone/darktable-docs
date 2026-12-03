@@ -85,11 +85,17 @@ Il dettaglio completo della pipeline è nella [sezione pipeline](pipeline/index.
 
 ## Sorgenti di questa guida
 
-Questa documentazione aggrega e cita contenuti da quattro famiglie di fonti:
+Questa documentazione aggrega e cita contenuti da cinque famiglie di fonti:
 
 ### Documentazione ufficiale
 
-**277 pagine** dal [manuale utente darktable](https://docs.darktable.org/usermanual/development/en/) (versione 4.8), salvate in `processed/darktable-usermanual-en/`. Citate in ogni pagina come `[^manual-*]`.
+Il riferimento principale è il **manuale utente di darktable 5.6**, in versione offline (file PDF/ebook del manuale, convertito in testo e suddiviso per modulo). È la fonte per le descrizioni dei moduli e per le schede tecniche (scopo, ingresso, elaborazione, uscita). Nelle pagine è citato come «manuale utente darktable 5.6», con il numero di paragrafo.
+
+Le pagine pubblicate online del [manuale utente](https://docs.darktable.org/usermanual/development/en/) sono usate come link di riferimento. Per i contenuti scritti prima dell'adozione della versione 5.6 restano anche le pagine del manuale 4.8, citate come `[^manual-*]`.
+
+### Codice sorgente di darktable
+
+Per **default, intervalli e preset** dei parametri la guida non si fida né della memoria né dei video: i valori sono verificati sul codice sorgente di darktable **5.6.2** (tag `release-5.6.2`). Dove un modulo non è presente in quel tag (per esempio `contrast & texture`, `saturation curve`, `spektrafilm`) la pagina non riporta intervalli e default.
 
 ### Community PIXLS.US
 
