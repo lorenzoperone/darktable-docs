@@ -3749,7 +3749,7 @@
   <span class="md-ellipsis">
     
   
-    Migrazione da Lightroom a darktable: workshop pratico
+    Da Lightroom a darktable
   
 
     
@@ -5130,8 +5130,7 @@
 <p>Il modulo non modifica i dati RAW sottostanti, ma applica trasformazioni geometriche e fotometriche nella pixelpipe. In caso di correzioni forti, darktable riempie i pixel mancanti ai bordi ripetendo i valori dei bordi stessi (<em>edge replication</em>), un comportamento visibile su immagini rumorose o fortemente distorte<sup id="fnref3:dt48-lens-correction"><a class="footnote-ref" href="#fn:dt48-lens-correction">1</a></sup>.</p>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
 <p>Il flusso ideale segue una sequenza rigorosa per massimizzare precisione e prevenire artefatti:</p>
-<pre class="mermaid"><code>flowchart TD
-    A["1. Verifica EXIF&lt;br/&gt;(camera/obiettivo)"] --&gt; B["2. Correzione obiettivo&lt;br/&gt;(attivazione auto)"] --&gt; C["3. Ruota e prospettiva&lt;br/&gt;(raddrizza linee)"] --&gt; D["4. Ritaglia e ruota&lt;br/&gt;(bordi neri residui)"]</code></pre>
+<p><svg class="pipe" viewBox="0 0 900 126" role="img" aria-label="1. Verifica EXIF (camera/obiettivo) → 2. Correzione obiettivo (attivazione auto) → 3. Ruota e prospettiva (raddrizza linee) → 4. Ritaglia e ruota (bordi neri residui)"><defs><marker id="pa-lenscorrection1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="pipe-box" x="10.0" y="10" width="191.5" height="106" rx="10"></rect><text class="pipe-t" x="105.8" y="57.4" text-anchor="middle">1. Verifica EXIF</text><text class="pipe-m" x="105.8" y="77.4" text-anchor="middle">(camera/obiettivo)</text><rect class="pipe-box" x="239.5" y="10" width="191.5" height="106" rx="10"></rect><text class="pipe-t" x="335.2" y="47.4" text-anchor="middle">2. Correzione</text><text class="pipe-m" x="335.2" y="67.4" text-anchor="middle">obiettivo</text><text class="pipe-m" x="335.2" y="87.4" text-anchor="middle">(attivazione auto)</text><rect class="pipe-box" x="469.0" y="10" width="191.5" height="106" rx="10"></rect><text class="pipe-t" x="564.8" y="57.4" text-anchor="middle">3. Ruota e prospettiva</text><text class="pipe-m" x="564.8" y="77.4" text-anchor="middle">(raddrizza linee)</text><rect class="pipe-box" x="698.5" y="10" width="191.5" height="106" rx="10"></rect><text class="pipe-t" x="794.2" y="57.4" text-anchor="middle">4. Ritaglia e ruota</text><text class="pipe-m" x="794.2" y="77.4" text-anchor="middle">(bordi neri residui)</text><path class="pipe-arr" d="M201.5 63.0H237.5" marker-end="url(#pa-lenscorrection1)"></path><path class="pipe-arr" d="M431.0 63.0H467.0" marker-end="url(#pa-lenscorrection1)"></path><path class="pipe-arr" d="M660.5 63.0H696.5" marker-end="url(#pa-lenscorrection1)"></path></svg></p>
 <div class="admonition tip">
 <p class="admonition-title">Automatizza con i preset</p>
 <p>Per ogni obiettivo utilizzato frequentemente, crea un preset automatico:

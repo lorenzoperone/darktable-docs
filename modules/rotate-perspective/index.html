@@ -3727,7 +3727,7 @@
   <span class="md-ellipsis">
     
   
-    Migrazione da Lightroom a darktable: workshop pratico
+    Da Lightroom a darktable
   
 
     
@@ -5089,8 +5089,7 @@
 <p>Il vecchio modulo <em>crop and rotate</em> è deprecato: il manuale indica <code>rotate and perspective</code> per rotazione e correzione keystone (il ritaglio si fa con <em>crop</em>, il flip con <em>orientation</em>). Il modulo include <em>shear</em> e <em>lens shift</em> verticale/orizzontale<sup id="fnref2:manual-48-rotate"><a class="footnote-ref" href="#fn:manual-48-rotate">1</a></sup>.</p>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
 <p>Il workflow ideale segue tre fasi sequenziali, con priorità alla precisione strutturale prima di ogni rotazione finale:</p>
-<pre class="mermaid"><code>flowchart TD
-    A["1. Identifica&lt;br/&gt;strutture"] --&gt; B["2. Adattamento&lt;br/&gt;automatico (fit)"] --&gt; C["3. Rotazione finale&lt;br/&gt;+ ritaglio automatico"]</code></pre>
+<p><svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Identifica strutture → 2. Adattamento automatico (fit) → 3. Rotazione finale + ritaglio automatico"><defs><marker id="pa-rotateperspective1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="144.0" y="47.4" text-anchor="middle">1. Identifica</text><text class="pipe-m" x="144.0" y="67.4" text-anchor="middle">strutture</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="450.0" y="47.4" text-anchor="middle">2. Adattamento</text><text class="pipe-m" x="450.0" y="67.4" text-anchor="middle">automatico (fit)</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="756.0" y="47.4" text-anchor="middle">3. Rotazione finale</text><text class="pipe-m" x="756.0" y="67.4" text-anchor="middle">+ ritaglio automatico</text><path class="pipe-arr" d="M278.0 53.0H314.0" marker-end="url(#pa-rotateperspective1)"></path><path class="pipe-arr" d="M584.0 53.0H620.0" marker-end="url(#pa-rotateperspective1)"></path></svg></p>
 <h3 id="passo-1-definizione-delle-strutture">Passo 1: Definizione delle strutture<a class="headerlink" href="#passo-1-definizione-delle-strutture" title="Permanent link">¶</a></h3>
 <p>Prima di qualsiasi correzione, devi fornire al modulo informazioni sulle linee che definiscono la geometria della scena. Tre metodi sono disponibili:</p>
 <table>

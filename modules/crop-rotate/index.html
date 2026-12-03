@@ -3721,7 +3721,7 @@
   <span class="md-ellipsis">
     
   
-    Migrazione da Lightroom a darktable: workshop pratico
+    Da Lightroom a darktable
   
 
     
@@ -5077,8 +5077,7 @@
 <p>A differenza del vecchio <code>crop and rotate</code>, non offre controlli per l’angolo né per la prospettiva: per queste operazioni usa i moduli <em>rotate and perspective</em> e <em>orientation</em><sup id="fnref2:crop-rotate-deprecated"><a class="footnote-ref" href="#fn:crop-rotate-deprecated">2</a></sup>.</p>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
 <p>Il flusso di lavoro ottimale per il ritaglio in darktable segue una sequenza rigorosa di tre passaggi, rispettando l’ordine della pipeline<sup id="fnref:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">5</a></sup><sup id="fnref:dt38-what-new"><a class="footnote-ref" href="#fn:dt38-what-new">3</a></sup>:</p>
-<pre class="mermaid"><code>flowchart TD
-    A["1. Ruota e prospettiva&lt;br/&gt;(angolo e prospettiva)"] --&gt; B["2. Orientamento&lt;br/&gt;(flip H/V)"] --&gt; C["3. Crop&lt;br/&gt;(ritaglio artistico)"]</code></pre>
+<p><svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Ruota e prospettiva (angolo e prospettiva) → 2. Orientamento (flip H/V) → 3. Crop (ritaglio artistico)"><defs><marker id="pa-croprotate1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="144.0" y="47.4" text-anchor="middle">1. Ruota e prospettiva</text><text class="pipe-m" x="144.0" y="67.4" text-anchor="middle">(angolo e prospettiva)</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="450.0" y="47.4" text-anchor="middle">2. Orientamento</text><text class="pipe-m" x="450.0" y="67.4" text-anchor="middle">(flip H/V)</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="756.0" y="47.4" text-anchor="middle">3. Crop</text><text class="pipe-m" x="756.0" y="67.4" text-anchor="middle">(ritaglio artistico)</text><path class="pipe-arr" d="M278.0 53.0H314.0" marker-end="url(#pa-croprotate1)"></path><path class="pipe-arr" d="M584.0 53.0H620.0" marker-end="url(#pa-croprotate1)"></path></svg></p>
 <div class="admonition tip">
 <p class="admonition-title">Regola d’oro: ritaglia sempre per ultimo</p>
 <p>Applica sempre <code>crop</code> <em>dopo</em> aver completato tutte le correzioni geometriche e tecniche. Ritagliare prima comporta la perdita di dati necessari per operazioni come <code>retouch</code> (che richiede aree esterne al crop per le sorgenti) o <code>diffuse or sharpen</code> (che beneficia di un contesto più ampio)<sup id="fnref14:crop-manual"><a class="footnote-ref" href="#fn:crop-manual">1</a></sup><sup id="fnref3:pipeline-beginner"><a class="footnote-ref" href="#fn:pipeline-beginner">5</a></sup>.</p>

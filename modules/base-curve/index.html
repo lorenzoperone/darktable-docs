@@ -3710,7 +3710,7 @@
   <span class="md-ellipsis">
     
   
-    Migrazione da Lightroom a darktable: workshop pratico
+    Da Lightroom a darktable
   
 
     
@@ -5055,8 +5055,7 @@
 </div>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
 <p>Il flusso tipico con <code>base curve</code> segue un ordine rigoroso, essenziale per preservare la coerenza del segnale:</p>
-<pre class="mermaid"><code>flowchart TD
-    A["1. Bilanciamento&lt;br/&gt;del bianco"] --&gt; B["2. Demosaicizzazione"] --&gt; C["3. Esposizione"] --&gt; D["4. Profilo input&lt;br/&gt;(spazio di lavoro)"] --&gt; E["5. Curva base&lt;br/&gt;(non-linearizzazione)"]</code></pre>
+<p><svg class="pipe" viewBox="0 0 900 226" role="img" aria-label="1. Bilanciamento del bianco → 2. Demosaicizzazione → 3. Esposizione → 4. Profilo input (spazio di lavoro) → 5. Curva base (non-linearizzazione)"><defs><marker id="pa-basecurve1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="144.0" y="47.4" text-anchor="middle">1. Bilanciamento</text><text class="pipe-m" x="144.0" y="67.4" text-anchor="middle">del bianco</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="450.0" y="57.4" text-anchor="middle">2. Demosaicizzazione</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="756.0" y="57.4" text-anchor="middle">3. Esposizione</text><rect class="pipe-box" x="163.0" y="130" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="297.0" y="167.4" text-anchor="middle">4. Profilo input</text><text class="pipe-m" x="297.0" y="187.4" text-anchor="middle">(spazio di lavoro)</text><rect class="pipe-box" x="469.0" y="130" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="603.0" y="167.4" text-anchor="middle">5. Curva base</text><text class="pipe-m" x="603.0" y="187.4" text-anchor="middle">(non-linearizzazione)</text><path class="pipe-arr" d="M278.0 53.0H314.0" marker-end="url(#pa-basecurve1)"></path><path class="pipe-arr" d="M584.0 53.0H620.0" marker-end="url(#pa-basecurve1)"></path><path class="pipe-arr" d="M756.0 96.0V113.0H297.0V128.0" marker-end="url(#pa-basecurve1)"></path><path class="pipe-arr" d="M431.0 173.0H467.0" marker-end="url(#pa-basecurve1)"></path></svg></p>
 <h3 id="passo-1-verifica-e-selezione-della-curva">Passo 1: Verifica e selezione della curva<a class="headerlink" href="#passo-1-verifica-e-selezione-della-curva" title="Permanent link">¶</a></h3>
 <p>All’apertura di un RAW, darktable cerca automaticamente una curva specifica per modello (es. <code>olympus OM-D E-M5 II</code>). Se non trovata, applica la curva generica per marca (es. <code>olympus like alternate</code>)<sup id="fnref5:base-curve-manual"><a class="footnote-ref" href="#fn:base-curve-manual">1</a></sup>. Per verificarla:</p>
 <ul>

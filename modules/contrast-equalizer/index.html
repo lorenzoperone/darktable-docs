@@ -3816,7 +3816,7 @@
   <span class="md-ellipsis">
     
   
-    Migrazione da Lightroom a darktable: workshop pratico
+    Da Lightroom a darktable
   
 
     
@@ -5276,8 +5276,7 @@
 </div>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
 <p>Il flusso ottimale segue la gerarchia fisica della luce e dei sensori:</p>
-<pre class="mermaid"><code>flowchart TD
-    A["1. Correzioni tecniche&lt;br/&gt;(obiettivo, rumore)"] --&gt; B["2. Esposizione&lt;br/&gt;(grigio medio ~18%)"] --&gt; C["3. Calibrazione&lt;br/&gt;colore"] --&gt; D["4. Equalizzatore&lt;br/&gt;contrasto (nitidezza,&lt;br/&gt;bloom)"] --&gt; E["5. CB RGB +&lt;br/&gt;tone mapping&lt;br/&gt;(AGX/Sigmoid)"]</code></pre>
+<p><svg class="pipe" viewBox="0 0 900 246" role="img" aria-label="1. Correzioni tecniche (obiettivo, rumore) → 2. Esposizione (grigio medio ~18%) → 3. Calibrazione colore → 4. Equalizzatore contrasto (nitidezza, bloom) → 5. CB RGB + tone mapping (AGX/Sigmoid)"><defs><marker id="pa-contrastequalizer1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="144.0" y="47.4" text-anchor="middle">1. Correzioni tecniche</text><text class="pipe-m" x="144.0" y="67.4" text-anchor="middle">(obiettivo, rumore)</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="450.0" y="47.4" text-anchor="middle">2. Esposizione</text><text class="pipe-m" x="450.0" y="67.4" text-anchor="middle">(grigio medio ~18%)</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="756.0" y="47.4" text-anchor="middle">3. Calibrazione</text><text class="pipe-m" x="756.0" y="67.4" text-anchor="middle">colore</text><rect class="pipe-box" x="163.0" y="130" width="268.0" height="106" rx="10"></rect><text class="pipe-t" x="297.0" y="167.4" text-anchor="middle">4. Equalizzatore</text><text class="pipe-m" x="297.0" y="187.4" text-anchor="middle">contrasto (nitidezza,</text><text class="pipe-m" x="297.0" y="207.4" text-anchor="middle">bloom)</text><rect class="pipe-box" x="469.0" y="130" width="268.0" height="106" rx="10"></rect><text class="pipe-t" x="603.0" y="167.4" text-anchor="middle">5. CB RGB +</text><text class="pipe-m" x="603.0" y="187.4" text-anchor="middle">tone mapping</text><text class="pipe-m" x="603.0" y="207.4" text-anchor="middle">(AGX/Sigmoid)</text><path class="pipe-arr" d="M278.0 53.0H314.0" marker-end="url(#pa-contrastequalizer1)"></path><path class="pipe-arr" d="M584.0 53.0H620.0" marker-end="url(#pa-contrastequalizer1)"></path><path class="pipe-arr" d="M756.0 96.0V113.0H297.0V128.0" marker-end="url(#pa-contrastequalizer1)"></path><path class="pipe-arr" d="M431.0 183.0H467.0" marker-end="url(#pa-contrastequalizer1)"></path></svg></p>
 <h3 id="passo-1-imposta-la-scala-di-visualizzazione">Passo 1: Imposta la scala di visualizzazione<a class="headerlink" href="#passo-1-imposta-la-scala-di-visualizzazione" title="Permanent link">¶</a></h3>
 <p>Prima di modificare qualsiasi curva, <strong>zooma</strong> per vedere i livelli di dettaglio che ti interessano. Le bande alternate (chiare/scure) nel fondo della griglia indicano quali scale sono visibili al tuo zoom attuale:<br>
 - Le bande <strong>visibili</strong> = scale che avranno effetto immediato<br>

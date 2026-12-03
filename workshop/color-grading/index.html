@@ -3436,7 +3436,7 @@
   <span class="md-ellipsis">
     
   
-    Migrazione da Lightroom a darktable: workshop pratico
+    Da Lightroom a darktable
   
 
     
@@ -5069,8 +5069,7 @@
 - <strong>Brilliance</strong>: luminanza relativa al contesto circostante <sup id="fnref:dt48-color-dimensions"><a class="footnote-ref" href="#fn:dt48-color-dimensions">3</a></sup></p>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
 <p>Il flusso ottimale segue l’ordine della pipeline scene-referred <sup id="fnref:workflow-manual"><a class="footnote-ref" href="#fn:workflow-manual">8</a></sup>:</p>
-<pre class="mermaid"><code>flowchart TD
-    A["1. Esposizione"] --&gt; B["2. Calibrazione&lt;br/&gt;colore (CAT16)"] --&gt; C["3. Bilanciamento&lt;br/&gt;colore RGB"] --&gt; D["4. Ritocchi locali&lt;br/&gt;(con maschere)"]</code></pre>
+<p><svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Esposizione → 2. Calibrazione colore (CAT16) → 3. Bilanciamento colore RGB → 4. Ritocchi locali (con maschere)"><defs><marker id="pa-colorgrading1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="pipe-box" x="10.0" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="105.8" y="57.4" text-anchor="middle">1. Esposizione</text><rect class="pipe-box" x="239.5" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="335.2" y="47.4" text-anchor="middle">2. Calibrazione</text><text class="pipe-m" x="335.2" y="67.4" text-anchor="middle">colore (CAT16)</text><rect class="pipe-box" x="469.0" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="564.8" y="47.4" text-anchor="middle">3. Bilanciamento</text><text class="pipe-m" x="564.8" y="67.4" text-anchor="middle">colore RGB</text><rect class="pipe-box" x="698.5" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="794.2" y="47.4" text-anchor="middle">4. Ritocchi locali</text><text class="pipe-m" x="794.2" y="67.4" text-anchor="middle">(con maschere)</text><path class="pipe-arr" d="M201.5 53.0H237.5" marker-end="url(#pa-colorgrading1)"></path><path class="pipe-arr" d="M431.0 53.0H467.0" marker-end="url(#pa-colorgrading1)"></path><path class="pipe-arr" d="M660.5 53.0H696.5" marker-end="url(#pa-colorgrading1)"></path></svg></p>
 <div class="admonition warning">
 <p class="admonition-title">Non invertire l'ordine</p>
 <p>Applicare <em>color balance rgb</em> prima di <em>color calibration</em> produce risultati imprevedibili: la calibrazione del colore deve stabilire un punto di partenza neutro prima di qualsiasi grading creativo <sup id="fnref8:dt48-color-balance-rgb"><a class="footnote-ref" href="#fn:dt48-color-balance-rgb">1</a></sup>.</p>

@@ -3704,7 +3704,7 @@
   <span class="md-ellipsis">
     
   
-    Migrazione da Lightroom a darktable: workshop pratico
+    Da Lightroom a darktable
   
 
     
@@ -5036,8 +5036,7 @@
 </div>
 <h2 id="panoramica-del-flusso-di-lavoro">Panoramica del flusso di lavoro<a class="headerlink" href="#panoramica-del-flusso-di-lavoro" title="Permanent link">¶</a></h2>
 <p>Il workflow macro in darktable si articola in <strong>5 fasi sequenziali</strong>, con priorità assoluta alla conservazione dei dati RAW:</p>
-<pre class="mermaid"><code>flowchart TD
-    A["1. Focus Peaking&lt;br/&gt;(lighttable)"] --&gt; B["2. Spot Exposure +&lt;br/&gt;Color Mapping"] --&gt; C["3. Ricostruzione luci&lt;br/&gt;(Guided Laplacians)"] --&gt; D["4. Contrasto locale&lt;br/&gt;(+ maschere)"] --&gt; E["5. Rifinitura finale&lt;br/&gt;(rumore, vignettatura,&lt;br/&gt;filigrana)"]</code></pre>
+<p><svg class="pipe" viewBox="0 0 900 246" role="img" aria-label="1. Focus Peaking (lighttable) → 2. Spot Exposure + Color Mapping → 3. Ricostruzione luci (Guided Laplacians) → 4. Contrasto locale (+ maschere) → 5. Rifinitura finale (rumore, vignettatura, filigrana)"><defs><marker id="pa-macro1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="144.0" y="47.4" text-anchor="middle">1. Focus Peaking</text><text class="pipe-m" x="144.0" y="67.4" text-anchor="middle">(lighttable)</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="450.0" y="47.4" text-anchor="middle">2. Spot Exposure +</text><text class="pipe-m" x="450.0" y="67.4" text-anchor="middle">Color Mapping</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="756.0" y="47.4" text-anchor="middle">3. Ricostruzione luci</text><text class="pipe-m" x="756.0" y="67.4" text-anchor="middle">(Guided Laplacians)</text><rect class="pipe-box" x="163.0" y="130" width="268.0" height="106" rx="10"></rect><text class="pipe-t" x="297.0" y="177.4" text-anchor="middle">4. Contrasto locale</text><text class="pipe-m" x="297.0" y="197.4" text-anchor="middle">(+ maschere)</text><rect class="pipe-box" x="469.0" y="130" width="268.0" height="106" rx="10"></rect><text class="pipe-t" x="603.0" y="167.4" text-anchor="middle">5. Rifinitura finale</text><text class="pipe-m" x="603.0" y="187.4" text-anchor="middle">(rumore, vignettatura,</text><text class="pipe-m" x="603.0" y="207.4" text-anchor="middle">filigrana)</text><path class="pipe-arr" d="M278.0 53.0H314.0" marker-end="url(#pa-macro1)"></path><path class="pipe-arr" d="M584.0 53.0H620.0" marker-end="url(#pa-macro1)"></path><path class="pipe-arr" d="M756.0 96.0V113.0H297.0V128.0" marker-end="url(#pa-macro1)"></path><path class="pipe-arr" d="M431.0 183.0H467.0" marker-end="url(#pa-macro1)"></path></svg></p>
 <p>Ogni fase opera su dati <em>scene-referred</em>, senza conversione prematura in output-referred. Questo garantisce che le correzioni siano fisicamente coerenti con la profondità di campo reale e la distribuzione luminosa dell’oggetto.</p>
 <h2 id="flusso-di-lavoro-pratico-passo-passo">Flusso di lavoro pratico passo-passo<a class="headerlink" href="#flusso-di-lavoro-pratico-passo-passo" title="Permanent link">¶</a></h2>
 <h3 id="passo-1-identificazione-del-piano-a-fuoco-con-focus-peaking">Passo 1: Identificazione del piano a fuoco con Focus Peaking<a class="headerlink" href="#passo-1-identificazione-del-piano-a-fuoco-con-focus-peaking" title="Permanent link">¶</a></h3>

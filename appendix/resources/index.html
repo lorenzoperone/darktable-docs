@@ -3433,7 +3433,7 @@
   <span class="md-ellipsis">
     
   
-    Migrazione da Lightroom a darktable: workshop pratico
+    Da Lightroom a darktable
   
 
     
@@ -5260,12 +5260,7 @@
 <li><code>sharpen</code>: applicare <em>dopo</em> <code>filmic rgb</code>, altrimenti genera artefatti cromatici <sup id="fnref:pixls-rgb-or-lab"><a class="footnote-ref" href="#fn:pixls-rgb-or-lab">11</a></sup>  </li>
 </ul>
 <h3 id="esempio-pratico-ritratto-in-luce-scarsa">Esempio pratico: ritratto in luce scarsa<a class="headerlink" href="#esempio-pratico-ritratto-in-luce-scarsa" title="Permanent link">¶</a></h3>
-<pre class="mermaid"><code>flowchart TD
-    A["Demosaicizzazione"] --&gt; B["Profilo input"]
-    B --&gt; C["Filmic RGB&lt;br/&gt;(DR=13.2)"]
-    C --&gt; D["Esposizione (+0.95)&lt;br/&gt;Bilanciamento bianco (5200K)&lt;br/&gt;Calibrazione colore (R+3, B-2)"]
-    D --&gt; E["Equalizzatore toni&lt;br/&gt;(maschera luminanza)"]
-    E --&gt; F["Riduzione rumore (forza 0.78)&lt;br/&gt;Nitidezza (raggio 1.4)"]</code></pre>
+<p><svg class="pipe" viewBox="0 0 900 226" role="img" aria-label="Esempio di pipeline: demosaicizzazione, profilo input, esposizione, bilanciamento, tone mapping, equalizzatore toni, riduzione rumore, nitidezza"><defs><marker id="pa-resources1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="pipe-box" x="10.0" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="105.8" y="57.4" text-anchor="middle">Demosaicizzazione</text><rect class="pipe-box" x="239.5" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="335.2" y="57.4" text-anchor="middle">Profilo input</text><rect class="pipe-box" x="469.0" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="564.8" y="57.4" text-anchor="middle">Esposizione</text><rect class="pipe-box" x="698.5" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="794.2" y="47.4" text-anchor="middle">Bilanciamento bianco</text><text class="pipe-m" x="794.2" y="67.4" text-anchor="middle">e calibrazione colore</text><rect class="pipe-box" x="10.0" y="130" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="105.8" y="167.4" text-anchor="middle">Tone mapping</text><text class="pipe-m" x="105.8" y="187.4" text-anchor="middle">(filmic RGB)</text><rect class="pipe-box" x="239.5" y="130" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="335.2" y="177.4" text-anchor="middle">Equalizzatore toni</text><rect class="pipe-box" x="469.0" y="130" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="564.8" y="177.4" text-anchor="middle">Riduzione rumore</text><rect class="pipe-box" x="698.5" y="130" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="794.2" y="177.4" text-anchor="middle">Nitidezza</text><path class="pipe-arr" d="M201.5 53.0H237.5" marker-end="url(#pa-resources1)"></path><path class="pipe-arr" d="M431.0 53.0H467.0" marker-end="url(#pa-resources1)"></path><path class="pipe-arr" d="M660.5 53.0H696.5" marker-end="url(#pa-resources1)"></path><path class="pipe-arr" d="M794.2 96.0V113.0H105.8V128.0" marker-end="url(#pa-resources1)"></path><path class="pipe-arr" d="M201.5 173.0H237.5" marker-end="url(#pa-resources1)"></path><path class="pipe-arr" d="M431.0 173.0H467.0" marker-end="url(#pa-resources1)"></path><path class="pipe-arr" d="M660.5 173.0H696.5" marker-end="url(#pa-resources1)"></path></svg></p>
 <h2 id="consigli-operativi-avanzati">Consigli operativi avanzati<a class="headerlink" href="#consigli-operativi-avanzati" title="Permanent link">¶</a></h2>
 <div class="admonition tip">
 <p class="admonition-title">Parametri ottimali per workflow 5.4+</p>

@@ -3699,7 +3699,7 @@
   <span class="md-ellipsis">
     
   
-    Migrazione da Lightroom a darktable: workshop pratico
+    Da Lightroom a darktable
   
 
     
@@ -5035,8 +5035,7 @@
 </div>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
 <p>Il flusso ottimale prevede tre fasi sequenziali, con <strong>local contrast</strong> sempre in posizione <em>finale</em> della pipeline (dopo tone mapping e bilanciamento cromatico):</p>
-<pre class="mermaid"><code>flowchart TD
-    A["1. Esposizione&lt;br/&gt;globale"] --&gt; B["2. Bilanciamento&lt;br/&gt;colore"] --&gt; C["3. Tone mapping&lt;br/&gt;(AGX/Sigmoid/Filmic)"] --&gt; D["4. Contrasto locale&lt;br/&gt;(texture e dettaglio)"]</code></pre>
+<p><svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Esposizione globale → 2. Bilanciamento colore → 3. Tone mapping (AGX/Sigmoid/Filmic) → 4. Contrasto locale (texture e dettaglio)"><defs><marker id="pa-localcontrast1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="pipe-box" x="10.0" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="105.8" y="47.4" text-anchor="middle">1. Esposizione</text><text class="pipe-m" x="105.8" y="67.4" text-anchor="middle">globale</text><rect class="pipe-box" x="239.5" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="335.2" y="47.4" text-anchor="middle">2. Bilanciamento</text><text class="pipe-m" x="335.2" y="67.4" text-anchor="middle">colore</text><rect class="pipe-box" x="469.0" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="564.8" y="47.4" text-anchor="middle">3. Tone mapping</text><text class="pipe-m" x="564.8" y="67.4" text-anchor="middle">(AGX/Sigmoid/Filmic)</text><rect class="pipe-box" x="698.5" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="794.2" y="47.4" text-anchor="middle">4. Contrasto locale</text><text class="pipe-m" x="794.2" y="67.4" text-anchor="middle">(texture e dettaglio)</text><path class="pipe-arr" d="M201.5 53.0H237.5" marker-end="url(#pa-localcontrast1)"></path><path class="pipe-arr" d="M431.0 53.0H467.0" marker-end="url(#pa-localcontrast1)"></path><path class="pipe-arr" d="M660.5 53.0H696.5" marker-end="url(#pa-localcontrast1)"></path></svg></p>
 <div class="admonition tip">
 <p class="admonition-title">Ordine critico: dopo AGX</p>
 <p>Applica <strong>local contrast</strong> <em>dopo</em> <strong>AGX</strong>, perché lavora sui dati già compressi e bilanciati. Non usarlo prima di AGX: potrebbe amplificare il rumore o generare artefatti nella fase di compressione tonale. <sup id="fnref9:manual-local-contrast"><a class="footnote-ref" href="#fn:manual-local-contrast">1</a></sup><sup id="fnref3:manual-shadows-highlights"><a class="footnote-ref" href="#fn:manual-shadows-highlights">2</a></sup> Nota: nella pipeline <strong>sharpen</strong> e <strong>diffuse or sharpen</strong> si trovano <em>prima</em> di local contrast (e prima del tone mapper).</p>

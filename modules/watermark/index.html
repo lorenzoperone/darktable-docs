@@ -3699,7 +3699,7 @@
   <span class="md-ellipsis">
     
   
-    Migrazione da Lightroom a darktable: workshop pratico
+    Da Lightroom a darktable
   
 
     
@@ -5029,8 +5029,7 @@
 </ul>
 <p>I file SVG devono essere salvati nella cartella <code>$HOME/.config/darktable/watermarks/</code>. Il limite massimo di dimensione per un file SVG è <strong>8 MB</strong>, come confermato da tutorial comunitari<sup id="fnref:weekly-edit-13"><a class="footnote-ref" href="#fn:weekly-edit-13">3</a></sup>.</p>
 <p>Il flusso di lavoro tipico prevede tre fasi distinte:</p>
-<pre class="mermaid"><code>flowchart TD
-    A["1. Crea o importa&lt;br/&gt;filigrana (SVG/PNG)"] --&gt; B["2. Configura modulo&lt;br/&gt;(posizione, scala, testo)"] --&gt; C["3. Applica&lt;br/&gt;(prima dell'esportazione)"]</code></pre>
+<p><svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Crea o importa filigrana (SVG/PNG) → 2. Configura modulo (posizione, scala, testo) → 3. Applica (prima dell'esportazione)"><defs><marker id="pa-watermark1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="144.0" y="47.4" text-anchor="middle">1. Crea o importa</text><text class="pipe-m" x="144.0" y="67.4" text-anchor="middle">filigrana (SVG/PNG)</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="450.0" y="47.4" text-anchor="middle">2. Configura modulo</text><text class="pipe-m" x="450.0" y="67.4" text-anchor="middle">(posizione, scala, testo)</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="86" rx="10"></rect><text class="pipe-t" x="756.0" y="47.4" text-anchor="middle">3. Applica</text><text class="pipe-m" x="756.0" y="67.4" text-anchor="middle">(prima dell'esportazione)</text><path class="pipe-arr" d="M278.0 53.0H314.0" marker-end="url(#pa-watermark1)"></path><path class="pipe-arr" d="M584.0 53.0H620.0" marker-end="url(#pa-watermark1)"></path></svg></p>
 <div class="admonition warning">
 <p class="admonition-title">Attenzione alla posizione nel flusso</p>
 <p><code>watermark</code> appartiene al gruppo <strong>(special) effects modules</strong>, ed è collocato <em>alla fine</em> della pipeline scene-referred (dopo <code>output color profile</code>, <code>color calibration</code>, <code>filmic rgb</code> o <code>AGX</code>)<sup id="fnref2:dt48-module-groups"><a class="footnote-ref" href="#fn:dt48-module-groups">2</a></sup>. Se posizionato troppo presto (es. prima del tone mapping), il watermark potrebbe apparire troppo luminoso o desaturato<sup id="fnref7:dt48-watermark"><a class="footnote-ref" href="#fn:dt48-watermark">1</a></sup>.</p>
