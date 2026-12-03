@@ -18,10 +18,7 @@ A differenza di Lightroom’s Spot Removal o Photoshop’s Healing Brush, *retou
 
 Il flusso ottimale per ritocchi professionali si articola in tre fasi sequenziali[^pixls-wavelet][^darktable-usermanual-retouch]:
 
-```mermaid
-flowchart TD
-    A["1. Esposizione +<br/>bilanciamento colore"] --> B["2. Decomposizione<br/>wavelet (retouch)"] --> C["3. Ritocco per scala<br/>(clone/heal sui livelli grossolani,<br/>blur sui livelli fini)"]
-```
+<svg class="pipe" viewBox="0 0 900 146" role="img" aria-label="1. Esposizione + bilanciamento colore → 2. Decomposizione wavelet (retouch) → 3. Ritocco per scala (clone/heal sui livelli grossolani, blur sui livelli fini)"><defs><marker id="pa-retouch1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="126" rx="10"/><text class="pipe-t" x="144.0" y="67.4" text-anchor="middle">1. Esposizione +</text><text class="pipe-m" x="144.0" y="87.4" text-anchor="middle">bilanciamento colore</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="126" rx="10"/><text class="pipe-t" x="450.0" y="67.4" text-anchor="middle">2. Decomposizione</text><text class="pipe-m" x="450.0" y="87.4" text-anchor="middle">wavelet (retouch)</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="126" rx="10"/><text class="pipe-t" x="756.0" y="47.4" text-anchor="middle">3. Ritocco per scala</text><text class="pipe-m" x="756.0" y="67.4" text-anchor="middle">(clone/heal sui livelli</text><text class="pipe-m" x="756.0" y="87.4" text-anchor="middle">grossolani,</text><text class="pipe-m" x="756.0" y="107.4" text-anchor="middle">blur sui livelli fini)</text><path class="pipe-arr" d="M278.0 73.0H314.0" marker-end="url(#pa-retouch1)"/><path class="pipe-arr" d="M584.0 73.0H620.0" marker-end="url(#pa-retouch1)"/></svg>
 
 !!! tip "Quando usare la decomposizione wavelet"
     Di default non viene eseguita alcuna decomposizione wavelet (clone e heal funzionano anche senza). La decomposizione serve quando vuoi correggere un difetto su un solo livello di dettaglio, ad esempio macchie e imperfezioni della pelle su un livello grossolano lasciando intatta la texture fine (peli, capelli)[^darktable-usermanual-retouch].

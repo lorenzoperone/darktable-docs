@@ -20,10 +20,7 @@ A differenza del modulo `lens correction`, che corregge TCA usando profili Lensf
 
 Il flusso ottimale per la correzione TCA è gerarchico e sequenziale[^chromatic-aberrations-manual]:
 
-```mermaid
-flowchart TD
-    A["1. Correzione primaria<br/>(correzione obiettivo,<br/>slider TCA)"] --> B["2. Affinamento con<br/>aberrazioni cromatiche"] --> C["3. Correzione locale<br/>con maschere"]
-```
+<svg class="pipe" viewBox="0 0 900 126" role="img" aria-label="1. Correzione primaria (correzione obiettivo, slider TCA) → 2. Affinamento con aberrazioni cromatiche → 3. Correzione locale con maschere"><defs><marker id="pa-chromaticaberrations1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="106" rx="10"/><text class="pipe-t" x="144.0" y="47.4" text-anchor="middle">1. Correzione primaria</text><text class="pipe-m" x="144.0" y="67.4" text-anchor="middle">(correzione obiettivo,</text><text class="pipe-m" x="144.0" y="87.4" text-anchor="middle">slider TCA)</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="106" rx="10"/><text class="pipe-t" x="450.0" y="57.4" text-anchor="middle">2. Affinamento con</text><text class="pipe-m" x="450.0" y="77.4" text-anchor="middle">aberrazioni cromatiche</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="106" rx="10"/><text class="pipe-t" x="756.0" y="57.4" text-anchor="middle">3. Correzione locale</text><text class="pipe-m" x="756.0" y="77.4" text-anchor="middle">con maschere</text><path class="pipe-arr" d="M278.0 63.0H314.0" marker-end="url(#pa-chromaticaberrations1)"/><path class="pipe-arr" d="M584.0 63.0H620.0" marker-end="url(#pa-chromaticaberrations1)"/></svg>
 
 !!! tip "Correggi prima nel modulo lens correction"
     La correzione TCA nel modulo [`lens correction`](lens-correction.md) è il primo passo consigliato dal manuale: attenua la TCA il più possibile con i cursori TCA di `lens correction`, poi passa a `chromatic aberrations`[^chromatic-aberrations-manual].

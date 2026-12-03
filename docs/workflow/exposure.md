@@ -2,197 +2,89 @@
 
 Dopo le correzioni tecniche automatiche (lente, denoise, demosaic), i primi due interventi manuali nel flusso scene-referred sono l'**ancoraggio dell'esposizione** e la **calibrazione cromatica**.
 
-## Il modulo Esposizione
+## Il modulo exposure
 
-Nel flusso scene-referred, il modulo Exposure ha un compito preciso: posizionare correttamente il **grigio medio** della scena. In un sistema lineare, il grigio medio al 18.45% e' il fulcro attorno al quale ruota tutta l'elaborazione successiva.[^manual-exposure]
+Nel flusso scene-referred il modulo `exposure` ha un compito preciso: fissare la luminosità globale dell'immagine, in particolare dei toni medi, prima che il tone mapper comprima la gamma dinamica. In un sistema lineare il grigio medio (18,45 % nel fulcro predefinito di `filmic rgb`) è il riferimento attorno al quale ruota l'elaborazione successiva[^manual-exposure][^manual-filmic].
+
+I controlli, i limiti e i valori predefiniti sono descritti nella pagina del [modulo exposure](../modules/exposure.md); qui il metodo.
 
 ### Procedura operativa
 
-1. Attiva la modalita' di valutazione colore (++cmd+b++) -- aggiunge un bordo bianco attorno all'immagine per un contesto cromatico corretto[^firststeps]
-2. Regola il cursore esposizione finche' i toni medi del soggetto principale non appaiono naturali
-3. Ignora temporaneamente le alte luci bruciate o le ombre profonde: verranno gestite dal tone mapper
-4. Se non sei sicuro, usa il selettore automatico: disegna un rettangolo sul soggetto principale
+1. Attiva la modalità di valutazione colore (++cmd+b++, ++ctrl+b++ su Linux e Windows): l'immagine viene circondata da un bordo grigio medio spesso, che dà un contesto neutro per valutare luminosità e colore[^manual-ui].
+2. Regola il cursore `exposure` finché i toni medi del soggetto principale appaiono naturali.
+3. Ignora temporaneamente alte luci bruciate e ombre profonde: le gestiscono i moduli successivi (tone mapper, `highlight reconstruction`).
+4. Se non sei sicuro, usa il picker a destra del cursore: disegna un rettangolo sul soggetto, e l'esposizione viene impostata in modo che la media dell'area raggiunga la luminosità obiettivo di *area exposure mapping* (50 % per impostazione predefinita, cioè grigio medio)[^manual-exposure].
 
 !!! tip "Scorciatoia"
-    Premi ++e++ per la regolazione rapida dell'esposizione + rotella del mouse.[^lowlight]
+    Il sorgente registra `e` come scorciatoia del cursore `exposure`: tieni premuto ++e++ e usa la rotella del mouse[^src].
 
-!!! important "L'esposizione e' una scelta artistica"
-    Un'immagine high-key avra' il grigio medio piu' chiaro; un'immagine low-key piu' scuro. L'obiettivo non e' che l'istogramma sia «centrato», ma che il soggetto principale abbia la luminosita' percettivamente giusta.[^manual-exposure]
+!!! important "L'esposizione è una scelta artistica"
+    Un'immagine high-key avrà il grigio medio più chiaro, una low-key più scuro. L'obiettivo non è che l'istogramma sia «centrato», ma che il soggetto principale abbia la luminosità percettivamente giusta.
 
-Il manuale ufficiale descrive le due modalita' di regolazione (*manual* e *automatic*) e il concetto di *area exposure mapping* per immagini con gamma dinamica ampia:
+### Il valore di partenza
 
-> In *automatic* mode, darktable selects an area from the image and adjusts the exposure to match a target lightness value. The area can be set using a drawn mask or a parametric mask.[^manual-exposure]
+Con il flusso scene-referred attivo, la prima istanza di `exposure` su un RAW parte da **+0,7 EV** (invece del default 0 EV del modulo) con `compensate camera exposure` attivo. Il manuale lo presenta come un punto di partenza ragionevole, sostituibile con un preset ad applicazione automatica se per la tua fotocamera produce immagini sistematicamente scure[^manual-processing]. Il cursore mostra di default da -3 a +4 EV; con il clic destro si possono digitare valori fino a ±18 EV[^src].
 
-### Parametri del modulo exposure
+!!! warning "Non usare black level correction per scurire i neri"
+    Il controllo serve a recuperare valori RGB negativi, non ad aggiungere densità ai neri. Per quello serve il tone mapper (ad esempio *relative black exposure* nella scheda *scene* di `filmic rgb`)[^manual-exposure].
 
-Il modulo `exposure` lavora nello spazio scene-referred lineare, prima di qualsiasi compressione tonale. I valori predefiniti sono quelli di darktable 5.6, letti dal codice sorgente[^manual-exposure].
+### Esposizione automatica e serie di immagini
 
-| Parametro | Tipo | Range | Default | Descrizione |
-|-----------|------|-------|---------|-------------|
-| `mode` | selezione | `manual`, `automatic` | `manual` | In modalità manuale imposti tu esposizione e livello del nero; in modalità automatica (solo RAW) darktable calcola l’esposizione da un'analisi dell'istogramma, utile ad esempio per il deflickering di sequenze time-lapse. |
-| `compensate camera exposure` | interruttore | acceso/spento | spento | Rimuove la compensazione di esposizione registrata dalla fotocamera nei dati Exif (modalità manuale). |
-| `exposure` | cursore | `-18` a `+18 EV` (il cursore mostra un intervallo più stretto; clic destro per inserire un valore) | `0 EV` | Regolazione principale dell’esposizione globale. Con il flusso scene-referred il valore di partenza applicato all'apertura è `+0.7 EV` (preset *scene-referred default*). |
-| `black level correction` | cursore | `-1` a `+1` | `0` | Regola il punto del nero per recuperare valori RGB negativi. Non usarlo per aggiungere densità ai neri: per quello serve il tone mapper. |
-| `percentile` | cursore | `0` a `100%` | `50%` | Solo modalità automatica: posizione dell'istogramma usata per correggere l'esposizione. |
-| `target level` | cursore | `-18` a `+18 EV` | `-4 EV` | Solo modalità automatica: livello obiettivo rispetto al punto bianco della fotocamera. |
-| `area exposure mapping` | sezione | valore L in CIE Lab, modalità *measure*/*correction* | — | Imposta o misura la luminosità di un'area di riferimento per uniformare l'esposizione di una serie di immagini. |
+Il modulo ha due modalità: *manual* e *automatic* (solo RAW). In *automatic* darktable porta un percentile dell'istogramma a un livello obiettivo rispetto al punto bianco della fotocamera; il manuale la indica come utile per modificare molte immagini in modo che abbiano la stessa esposizione, ad esempio per il deflickering dei time-lapse[^manual-exposure].
 
-Il modulo `exposure` si può usare anche con maschere disegnate e parametriche: la sezione *masks* del modulo mostra quante forme sono applicate, e l'opacità regola l'intensità dell'effetto per fondere più istanze[^masking-ep1].
+Per una serie con luce leggermente variabile l'alternativa è *area exposure mapping*: si sviluppa un'immagine di riferimento, si misura la luminosità di un'area di controllo (soggetto costante o superficie immobile e uniformemente illuminata), si copia lo stack sulle altre immagini e si riseleziona la stessa area su ciascuna. Il modulo calcola l'esposizione necessaria per raggiungere la luminosità memorizzata[^manual-exposure]. Un esempio numerico ricavato da un video non è riportato: i valori dipendono dalla serie.
 
+### Maschere
 
-### Flusso di lavoro avanzato con maschere
+`exposure` supporta maschere disegnate e parametriche e si può usare in più istanze, con maschere diverse, per correzioni locali: schiarire il soggetto, scurire un cielo, simulare un filtro graduato o una vignettatura. I valori (EV, sfumatura, opacità) dipendono interamente dall'immagine e vanno scelti a vista. Per le regole di costruzione e di combinazione delle maschere vedi il manuale[^manual-masks].
 
-Il modulo `exposure` è uno dei più frequentemente usati in combinazione con **maschere disegnate** e **maschere parametriche**, soprattutto per:
-- creazione di vignette artistiche (ellisse invertita);
-- recupero locale di dettagli in ombre o luci;
-- simulazione di filtri ND graduali (gradiente orizzontale);
-- enfasi selettiva di elementi chiave (es. “tree highlights” in paesaggi[^landscape]).
+## Correzioni tecniche preliminari
 
-Le maschere possono essere combinate tramite **operazioni logiche** (unione, intersezione, differenza, esclusione), definite nell’ordine di apparizione nel `mask manager`. L’ordine è critico: la prima maschera nella lista è il “base layer”, la seconda viene applicata come operatore logico rispetto alla prima[^masking-ep3].
-
-Per esempio, per isolare *solo le foglie illuminate* di un albero:
-1. Disegnare un `path` intorno alla chioma (maschera A);
-2. Creare una maschera parametrica `hue & lightness` per i rossi/gialli brillanti (maschera B);
-3. Impostare la combinazione come **intersezione** (A ∩ B), ottenendo solo i pixel che soddisfano entrambe le condizioni[^landscape].
-
-!!! info "Maschere e performance"
-    Le maschere disegnate (`circle`, `ellipse`, `gradient`, `path`) hanno impatto minimo sulle prestazioni. Le maschere parametriche richiedono invece elaborazione intensiva, specialmente se applicate su moduli post-`filmic rgb` o `tone curve`. Per ottimizzare: applicare maschere *prima* di `filmic rgb` quando possibile, e usare `details threshold` ≥ `5%` per ridurre il numero di pixel analizzati[^masking-ep2].
-
-### Consigli operativi avanzati
-
-#### 1. Uso strategico di `spot exposure mapping`
-Introdotta in darktable 4.0, questa funzionalità permette di campionare l’esposizione su un’area precisa (con il contagocce) e applicarla a un’altra immagine — ideale per serie fotografiche sotto illuminazione costante.  
-Funziona in due modalità:
-- **`input`**: misura la luminosità relativa (L\* CIE Lab) dell’area selezionata e la converte in EV per l’output;
-- **`correction`**: applica la stessa correzione EV a tutte le immagini della collezione selezionata[^dt40-new].
-
-Valore tipico misurato su superficie neutra: `lightness = 52.9%` → `exposure = +0.858 EV`[^dt40-new].
-
-#### 2. Vignettatura con maschera ellittica
-Per creare una vignetta naturale:
-- Attivare `exposure` → cliccare sull’icona “disegna maschera” → selezionare `ellipse`;
-- Ridimensionare l’ellisse per coprire l’intera immagine;
-- **Invertire la maschera** (toggle `invert mask`);
-- Impostare `exposure = -0.60 EV`, `opacity = 100%`, `feathering radius = 120 px`;
-- Regolare `mask contrast = +20%` per aumentare la transizione netta tra centro e bordi[^masking-ep1].
-
-#### 3. Recupero di dettagli in ombre con maschera di luminanza
-Quando si desidera schiarire *solo le ombre senza toccare i mezzi toni*:
-- Creare una maschera parametrica `lightness` con `min = 0.0%`, `max = 25.0%`, `softness = 15%`;
-- Applicarla a un’istanza `exposure` rinominata “shadow lift”;
-- Impostare `exposure = +0.40 EV`, `black level correction = +0.0005`[^b&w-street].
-
-#### 4. Workflow AGX integrato
-Con il profilo colore `AgX - scene-referred default`, il modulo `exposure` diventa il primo passo di una catena tonale più sofisticata:
-- `exposure`: ancoraggio del grigio medio (es. `+1.420 EV`);
-- `tone curve` (AGX): definizione del range dinamico (`white relative exposure = +6.50 EV`, `black relative exposure = -10.00 EV`);
-- `filmic rgb`: compressione finale e controllo del pivot[^agx-guide].
-
-Questo approccio separa chiaramente l’ancoraggio (exposure) dalla mappatura (AGX/filmic), migliorando prevedibilità e riproducibilità[^agx-guide].
-
-### Correzioni tecniche preliminari
-
-Prima dell'esposizione manuale, e' fondamentale che alcuni moduli tecnici siano gia' configurati:
+Prima dell'esposizione manuale conviene che alcuni moduli tecnici siano già a posto:
 
 | Modulo | Azione | Note |
 |--------|--------|------|
-| **Raw black/white point** | Non toccare | Essenziale per la pipeline[^pipeline] |
-| **White balance** | Lasciare su *Camera Reference* | Serve solo per la demosaicizzazione[^pipeline] |
-| **Demosaic** | Attivare *Capture Sharpening* | Salvare come stile predefinito[^dt54] |
-| **Lens correction** | Creare auto-preset per obiettivo | Applicare presto per non alterare le maschere[^nightsky] |
-| **Denoise (profiled)** | Attivare prima dei selettori auto | Il rumore confonde gli algoritmi[^manual-denoise] |
+| `raw black/white point` | Non toccare | Fa parte della pipeline di base |
+| `white balance` | Lasciare su *camera reference* | Con `color calibration` il manuale prescrive questa impostazione, e i due moduli segnalano eventuali incoerenze[^manual-processing] |
+| `demosaic` | Valutare *capture sharpening* | Lavora dentro il modulo demosaic, sui dati CFA del RAW[^manual-demosaic] |
+| `lens correction` | Applicare presto | Le correzioni geometriche alterano la posizione dei pixel, quindi conviene applicarle prima di disegnare le maschere |
+| `denoise (profiled)` | Attivare prima dei selettori automatici | Il rumore può disturbare le misure del picker |
 
-!!! danger "NON modificare i moduli disabilitati"
-    I moduli grigi (*raw black/white point*, *input/output color profile*) sono essenziali per il funzionamento della pipeline. Non modificarli.[^pipeline]
+!!! danger "Non modificare i moduli disabilitati"
+    I moduli grigi (*raw black/white point*, *input/output color profile*) fanno parte della pipeline di base. Lasciali com'è.
 
-## Calibrazione del Colore
+## Calibrazione del colore
 
-La gestione del colore in darktable segue un approccio a **due stadi**:[^manual-colorcal]
+La gestione del colore in darktable nel flusso scene-referred coinvolge due moduli, `white balance` e `color calibration`[^manual-processing]:
 
-1. **White Balance**: lascia su *Camera Reference*. Corregge solo la dominante verde del sensore Bayer[^pipeline]
-2. **Color Calibration** (tab CAT): adattamento cromatico percettivo con il modello **CAT16**
-
-Questo approccio e' molto piu' preciso del tradizionale bilanciamento con temperatura/tinta, e previene i color shift nelle alte luci.
-
-### Metodi di rilevamento illuminante
-
-| Metodo | Quando usarlo |
-|--------|--------------|
-| **As shot in camera** | Punto di partenza consigliato |
-| **Detect from image surfaces** | Scene con superfici neutre |
-| **Detect from image edges** | Scene con bordi ad alto contrasto |
-| **Istanze multiple + maschere** | Illuminazione mista (es. finestra + incandescenza) |
-
-!!! warning "Cursore della tinta"
-    Evitare il cursore della tinta nella calibrazione colore: e' troppo sensibile. Usare il selettore di area neutra o aggiungere magenta per correggere dominanti verdi.[^pipeline]
+1. **white balance**: resta su *camera reference* (temperatura al punto bianco di riferimento della fotocamera, D65 o simile) quando si usa `color calibration`;
+2. **color calibration** (scheda CAT): adattamento cromatico con la trasformata CAT16 della CIE.
 
 > *Color calibration provides a more accurate white balance than the legacy white balance module using the CAT16 chromatic adaptation transform from the CIE.*[^manual-colorcal]
 
-### Casi particolari
-
-!!! tip "Doppia calibrazione"
-    Quando si applica la Calibrazione Colore due volte sulla stessa area, usare una **maschera invertita** sulla seconda istanza per prevenire doppia applicazione e artefatti cromatici.[^landscape]
-
-!!! info "Profilo colore di input"
-    Mantenere *linear rec 2020 RGB* come profilo colore di input per la compatibilita' scene-referred.[^pipeline]
-
-### Esempio: workflow macro con flash (da video tutorial)
-*Da [darktable 5.4 - A Introductory Beginner Workflow](https://discuss.pixls.us/t/darktable-5-4-a-introductory-beginner-workflow-and-interactive-walkthrough/54755) (timestamp 7.0–7.2)*  
-1. Attivare `exposure` e cliccare sull’icona del contagocce;  
-2. Disegnare un rettangolo sull’area principale del soggetto (es. corpo della farfalla);  
-3. Il modulo calcola automaticamente `exposure = +0.700 EV` (valore predefinito per compensare la mancanza di curve in-camera)[^processing];  
-4. Verificare che il waveform non mostri clipping ai bordi sinistro (ombra) o destro (luce);  
-5. Regolare manualmente a `+0.850 EV` se il soggetto appare ancora troppo scuro nel contesto del bordo bianco della color assessment mode[^discuss-pixls].
+I dettagli (metodi di rilevamento dell'illuminante, picker CCT, canali) sono nella pagina [color calibration](../modules/color-calibration.md). Con i due moduli impostati come prescritto si può comunque rilevare il bilanciamento del bianco da un'area dell'immagine con il picker CCT della scheda CAT[^manual-processing].
 
 ## Domande frequenti
 
-### Problema: Il modulo `exposure` non reagisce al clic del contagocce in modalità `automatic`
-La causa più comune è che il modulo è impostato su `mode = manual`. Per usare il contagocce automatico, è necessario impostare prima `mode = automatic`, quindi cliccare sull’icona rossa accanto a `spot exposure mapping` per attivare la modalità `input`. Se il modulo è già in `automatic`, assicurarsi che `area exposure mapping` sia abilitato[^dt40-new].
+### Dopo aver alzato l'esposizione l'immagine rimane scura
 
-### Problema: Dopo aver applicato `exposure +2.0 EV`, l’immagine rimane scura e l’istogramma non si sposta
-Questo indica che il modulo `exposure` sta operando in uno spazio colore errato. Verificare che il profilo colore di input sia `linear rec 2020 RGB` e che il modulo `filmic rgb` (o `sigmoid`) sia attivo e configurato correttamente: un `filmic rgb` disattivato o con `white relative exposure` troppo basso non visualizzerà l’aumento di esposizione. Il problema è frequente quando si lavora con preset personalizzati che disabilitano i moduli di tonemapping[^pipeline].
+L'esposizione agisce in lineare. Come appare il risultato dipende dal tone mapper a valle (`filmic rgb`, `sigmoid` o `agx`): verifica che ce ne sia uno attivo e controlla le sue impostazioni.
 
-### Problema: La maschera disegnata non appare traslucida sul modulo `exposure`
-La maschera potrebbe essere invisibile perché `mask opacity` è impostata a `0%`, oppure perché `opacity` del modulo è `0%`. Entrambi i controlli sono indipendenti: `mask opacity` regola la trasparenza della sovrapposizione grafica della maschera (utile per la composizione visiva), mentre `opacity` regola l’intensità dell’effetto esposizione stesso. Per visualizzare la maschera, impostare `mask opacity = 50%` e `opacity = 100%`[^masking-ep1].
+### Il picker del modulo exposure non reagisce
 
-## Risorse pratiche
+Il picker a destra del cursore `exposure` imposta l'esposizione in base alla media dell'area selezionata e al valore di *lightness* di *area exposure mapping*. Verifica che stia misurando l'area che intendi e di che modalità si tratta (*measure* o *correction*)[^manual-exposure].
 
-### Esempio completo: workflow street photography in B/N
-Per una foto RAW Olympus E-M5 scattata in condizioni di scarsa luce:
-1. `exposure`: `+1.000 EV`[^lowlight];
-2. `color calibration` (istanza 1): `CAT16`, `illuminant = daylight`, `detect from surfaces`;
-3. `color calibration` (istanza 2, rinominata “BW”): `gray = on`, `normalize channels = on`, `input R/G/B = 0.000`[^b&w-street];
-4. `exposure` (istanza 2, “vignette”): `ellipse`, `invert mask`, `exposure = -0.55 EV`, `feathering radius = 150 px`.
+### La maschera non si vede
 
-### Scorciatoie da tastiera per l’esposizione
-- `E` + rotella: regola rapidamente lo slider `exposure` (non attiva/disattiva il modulo);
-- `Mouse wheel`: regola `exposure` con incrementi di `0.05 EV` (premendo `Shift` durante lo scroll: `0.01 EV`)[^dt38-new].
-
-### Debugging comuni
-
-| Problema | Causa probabile | Soluzione |
-|----------|------------------|-----------|
-| Immagine rimane troppo scura dopo `exposure +2.0 EV` | Tone mapper assente o disattivato[^pipeline] | Verificare che un tone mapper (AgX, sigmoid o filmic rgb) sia attivo; il profilo colore di uscita resta sRGB |
-| Maschera non visibile pur essendo attiva | `mask opacity = 0%` o `opacity = 0%` nel modulo | Controllare i due slider indipendenti: `opacity` (effetto globale) e `mask opacity` (opacità della maschera stessa)[^masking-ep1] |
-| `spot exposure mapping` non reagisce al clic | Il modulo non è in modalità `automatic` o `spot mode` non è impostato su `input` | Impostare `mode = automatic`, quindi cliccare sull’icona rossa accanto a `spot exposure mapping`[^dt40-new] |
+Controlla l'opacità del modulo e la visualizzazione della maschera nelle opzioni di fusione: sono controlli distinti. Per i dettagli vedi il manuale[^manual-masks].
 
 ## Fonti
 
-[^manual-exposure]: *darktable User Manual -- Exposure module*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/exposure/)
-[^manual-colorcal]: *darktable User Manual -- Color Calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/)
-[^manual-denoise]: *darktable User Manual -- Denoise (profiled)*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/denoise-profiled/)
-[^firststeps]: *[darktable first steps ep01](https://www.youtube.com/watch?v=P4cL61ZHqFw)* -- A Dabble in Photography
-[^pipeline]: *[The darktable pipeline for beginners](https://www.youtube.com/watch?v=1nPW6WPhhTo)* -- A Dabble in Photography
-[^dt54]: *[darktable 5.4 NEW UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q)* -- A Dabble in Photography
-[^lowlight]: *[Lowlight photos in darktable](https://www.youtube.com/watch?v=O7wXgmQZqiU)* -- A Dabble in Photography
-[^nightsky]: *[darktable Night Sky Full Edit](https://www.youtube.com/watch?v=5P0Yj_vqy5w)* -- A Dabble in Photography
-[^landscape]: *[Darktable landscape edit with AI](https://www.youtube.com/watch?v=OERXOFz9lEo)* -- A Dabble in Photography
-[^agx-guide]: *[A guide to AgX in darktable](https://www.youtube.com/watch?v=iaZ2-QvOHyA)* -- A Dabble in Photography
-[^dt40-new]: *[What is new in darktable 4.0?](https://www.youtube.com/watch?v=_EOGBmksHDw)* -- A Dabble in Photography
-[^masking-ep1]: *[darktable masking Episode 1](https://www.youtube.com/watch?v=807sNff1TMk)* -- A Dabble in Photography
-[^masking-ep2]: *[darktable masking episode 2](https://www.youtube.com/watch?v=P1W1tmk8HLk)* -- A Dabble in Photography
-[^masking-ep3]: *[darktable masking Episode 3](https://www.youtube.com/watch?v=wUrhoiU1bTM)* -- A Dabble in Photography
-[^b&w-street]: *[Full b&w edits in darktable for street photography](https://www.youtube.com/watch?v=f9szYMJ9wYo)* -- A Dabble in Photography
-[^dt38-new]: *[darktable 3.8 What is new?](https://www.youtube.com/watch?v=5smugZ5pXN0)* -- A Dabble in Photography
-[^processing]: *darktable User Manual — Processing Preferences*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/preferences-settings/processing/)
-[^discuss-pixls]: *[darktable 5.4 - A Introductory Beginner Workflow](https://discuss.pixls.us/t/darktable-5-4-a-introductory-beginner-workflow-and-interactive-walkthrough/54755)* -- discuss.pixls.us
+[^manual-exposure]: *darktable User Manual: exposure*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/exposure/)
+[^manual-filmic]: *darktable User Manual: filmic rgb*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/filmic-rgb/)
+[^manual-colorcal]: *darktable User Manual: color calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/)
+[^manual-demosaic]: *darktable User Manual: demosaic*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/demosaic/)
+[^manual-processing]: *darktable User Manual: processing preferences*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/preferences-settings/processing/)
+[^manual-ui]: *darktable User Manual: the darkroom view (color assessment)*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/the-darkroom-view/)
+[^manual-masks]: *darktable User Manual: masking and blending*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/)
+[^src]: Sorgente di darktable {{ dt_source_tag }}, modulo `exposure`, [github.com](https://github.com/darktable-org/darktable/blob/release-5.6.2/src/iop/exposure.c)

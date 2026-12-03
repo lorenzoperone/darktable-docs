@@ -22,10 +22,7 @@ A differenza del vecchio `crop and rotate`, non offre controlli per l’angolo n
 
 Il flusso di lavoro ottimale per il ritaglio in darktable segue una sequenza rigorosa di tre passaggi, rispettando l’ordine della pipeline[^pipeline-beginner][^dt38-what-new]:
 
-```mermaid
-flowchart TD
-    A["1. Ruota e prospettiva<br/>(angolo e prospettiva)"] --> B["2. Orientamento<br/>(flip H/V)"] --> C["3. Crop<br/>(ritaglio artistico)"]
-```
+<svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Ruota e prospettiva (angolo e prospettiva) → 2. Orientamento (flip H/V) → 3. Crop (ritaglio artistico)"><defs><marker id="pa-croprotate1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="144.0" y="47.4" text-anchor="middle">1. Ruota e prospettiva</text><text class="pipe-m" x="144.0" y="67.4" text-anchor="middle">(angolo e prospettiva)</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="450.0" y="47.4" text-anchor="middle">2. Orientamento</text><text class="pipe-m" x="450.0" y="67.4" text-anchor="middle">(flip H/V)</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="756.0" y="47.4" text-anchor="middle">3. Crop</text><text class="pipe-m" x="756.0" y="67.4" text-anchor="middle">(ritaglio artistico)</text><path class="pipe-arr" d="M278.0 53.0H314.0" marker-end="url(#pa-croprotate1)"/><path class="pipe-arr" d="M584.0 53.0H620.0" marker-end="url(#pa-croprotate1)"/></svg>
 
 !!! tip "Regola d’oro: ritaglia sempre per ultimo"
     Applica sempre `crop` *dopo* aver completato tutte le correzioni geometriche e tecniche. Ritagliare prima comporta la perdita di dati necessari per operazioni come `retouch` (che richiede aree esterne al crop per le sorgenti) o `diffuse or sharpen` (che beneficia di un contesto più ampio)[^crop-manual][^pipeline-beginner].

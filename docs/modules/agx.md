@@ -18,10 +18,7 @@ AGX gestisce la saturazione con un approccio filmico: i colori molto luminosi si
 
 Il flusso di lavoro tipico con AGX si articola in tre fasi:[^agx-guide][^pipeline-beginner]
 
-```mermaid
-flowchart TD
-    A["1. Esposizione"] --> B["2. AGX<br/>(compressione tonale)"] --> C["3. Bilanciamento<br/>colore RGB"]
-```
+<svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Esposizione → 2. AGX (compressione tonale) → 3. Bilanciamento colore RGB"><defs><marker id="pa-agx1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="144.0" y="57.4" text-anchor="middle">1. Esposizione</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="450.0" y="47.4" text-anchor="middle">2. AGX</text><text class="pipe-m" x="450.0" y="67.4" text-anchor="middle">(compressione tonale)</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="756.0" y="47.4" text-anchor="middle">3. Bilanciamento</text><text class="pipe-m" x="756.0" y="67.4" text-anchor="middle">colore RGB</text><path class="pipe-arr" d="M278.0 53.0H314.0" marker-end="url(#pa-agx1)"/><path class="pipe-arr" d="M584.0 53.0H620.0" marker-end="url(#pa-agx1)"/></svg>
 
 !!! tip "Regola d'oro: esponi prima, comprimi dopo"
     Imposta **sempre** l'esposizione globale *prima* di toccare AGX. Il tone mapper lavora sui dati gia' esposti; se l'esposizione e' sbagliata, nessun parametro di AGX potra' recuperare la situazione.[^agx-guide]

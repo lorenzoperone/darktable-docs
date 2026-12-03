@@ -24,10 +24,7 @@ A differenza di Lightroom, qui ogni parametro ha una definizione CIE rigorosa:
 
 Il flusso ottimale segue l’ordine della pipeline scene-referred [^workflow-manual]:
 
-```mermaid
-flowchart TD
-    A["1. Esposizione"] --> B["2. Calibrazione<br/>colore (CAT16)"] --> C["3. Bilanciamento<br/>colore RGB"] --> D["4. Ritocchi locali<br/>(con maschere)"]
-```
+<svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Esposizione → 2. Calibrazione colore (CAT16) → 3. Bilanciamento colore RGB → 4. Ritocchi locali (con maschere)"><defs><marker id="pa-colorgrading1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="105.8" y="57.4" text-anchor="middle">1. Esposizione</text><rect class="pipe-box" x="239.5" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="335.2" y="47.4" text-anchor="middle">2. Calibrazione</text><text class="pipe-m" x="335.2" y="67.4" text-anchor="middle">colore (CAT16)</text><rect class="pipe-box" x="469.0" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="564.8" y="47.4" text-anchor="middle">3. Bilanciamento</text><text class="pipe-m" x="564.8" y="67.4" text-anchor="middle">colore RGB</text><rect class="pipe-box" x="698.5" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="794.2" y="47.4" text-anchor="middle">4. Ritocchi locali</text><text class="pipe-m" x="794.2" y="67.4" text-anchor="middle">(con maschere)</text><path class="pipe-arr" d="M201.5 53.0H237.5" marker-end="url(#pa-colorgrading1)"/><path class="pipe-arr" d="M431.0 53.0H467.0" marker-end="url(#pa-colorgrading1)"/><path class="pipe-arr" d="M660.5 53.0H696.5" marker-end="url(#pa-colorgrading1)"/></svg>
 
 !!! warning "Non invertire l'ordine"
     Applicare *color balance rgb* prima di *color calibration* produce risultati imprevedibili: la calibrazione del colore deve stabilire un punto di partenza neutro prima di qualsiasi grading creativo [^dt48-color-balance-rgb].

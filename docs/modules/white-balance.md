@@ -1,142 +1,112 @@
 # Bilanciamento del bianco (white balance)
 
-Il modulo **white balance** è il primo modulo tecnico della pipeline di elaborazione RAW in darktable, responsabile della correzione obbligatoria del bilanciamento del bianco prima che i dati possano essere correttamente demosaicati e processati. Il suo scopo non è creativo ma *tecnico*: garantire che i grigi neutri della scena siano resi con valori RGB uguali (R = G = B) nel flusso di lavoro[^wb-manual]. A differenza di Lightroom, dove il bilanciamento del bianco è un singolo strumento flessibile, in darktable esso opera in sinergia con il modulo **color calibration**, che gestisce la successiva adattazione cromatica percepita[^color-calib-manual].
+Il modulo **white balance** scala i canali RGB dei dati raw per bilanciare i bianchi e aiutare il `demosaic`[^src-temp]. Il suo scopo è *tecnico*: i grigi neutri della scena devono avere valori uguali (R = G = B). Nel flusso *scene-referred* di darktable {{ dt_version }} lavora in tandem con `color calibration`, che calcola poi un bilanciamento percettivamente più accurato dopo l'applicazione del profilo colore d'ingresso[^cc-manual].
 
-!!! info "White balance è obbligatorio — non opzionale"
-    Il modulo `white balance` è attivo per ogni immagine RAW caricata e **non può essere disattivato**. Anche se impostato su “as shot”, i suoi coefficienti RGB vengono comunque calcolati e applicati per permettere al modulo `demosaic` di funzionare correttamente[^wb-manual]. Questo è un requisito tecnico del flusso RAW, non una scelta editoriale.
+!!! info "Fonti e verifica"
+    I valori di questa pagina vengono dal manuale utente {{ dt_version }} e dai sorgenti darktable {{ dt_source_tag }} (`temperature.c`). Il confronto con `color calibration` e la divisione dei compiti tra i due moduli sono in [Bilanciamento del bianco: due stadi](../color/white-balance.md).
+
+!!! info "Quando è attivo"
+    Per i file raw il modulo è attivo per impostazione predefinita[^src-temp]. Per i raw *monochrome* veri (per esempio quelli di fotocamere monocromatiche) il pulsante di attivazione è nascosto e il modulo mostra «white balance disabled for camera»[^src-temp].
 
 ## Panoramica
 
-Il modulo `white balance` opera esclusivamente sui dati RAW *prima* dell’applicazione del profilo colore d’ingresso (`input color profile`) e del demosaicing. I suoi parametri influenzano direttamente i coefficienti RGB che moltiplicano i canali del sensore, determinando così come verrà interpretata la luce incidente. La sua azione è fondamentale perché:
+- Il modulo agisce sui dati raw, prima di `input color profile`: i moduli che lo precedono nella pipeline (`highlights reconstruction`, `raw chromatic aberrations`, `demosaic`, `denoise (profiled)`) ricevono dati già bilanciati[^wb-manual].
+- I coefficienti RGB (`red`, `green`, `blue`) sono calcolati automaticamente dalle altre impostazioni e sono nascosti per impostazione predefinita[^wb-manual].
+- Il manuale precisa che il modulo `white balance` resta necessario anche quando l'adattamento cromatico è affidato a `color calibration`[^cc-manual].
 
-- Un bilanciamento errato genera dominanti cromatiche che compromettono tutti i moduli successivi (es. `exposure`, `filmic rgb`, `color balance rgb`)
-- Senza una correzione accurata, il modulo `demosaic` produce artefatti cromatici e perdita di dettaglio, specialmente nelle zone con transizioni morbide o texture fini[^wb-manual][^pipeline-beginner]
+## Controlli
 
-Il modulo fornisce tre modalità di controllo complementari:
-1. **Temperature & Tint**: interfaccia intuitiva basata su Kelvin e correzione magenta-verde
-2. **Presets**: preimpostazioni derivate dai metadati EXIF della fotocamera (es. “sunny”, “cloudy”, “tungsten”)
-3. **Channel coefficients**: controllo diretto e preciso dei moltiplicatori RGB (da 0.000 a 8.000), usato internamente da tutti gli altri metodi[^wb-manual]
+### Impostazione (`setting`)
 
-!!! warning "Attenzione alla compatibilità tra fotocamere"
-    I coefficienti RGB calcolati da temperature/tint dipendono dalle caratteristiche specifiche del sensore e del firmware della fotocamera. Applicare le impostazioni di bilanciamento di una Canon su un file Fujifilm produrrà risultati imprevedibili e spesso errati[^wb-manual]. Per questo motivo, i preset sono generati per modello di fotocamera e non sono trasferibili.
+Il menu `setting` permette di scegliere un bilanciamento predefinito. Le voci specifiche dipendono dai preset della fotocamera con cui è stata scattata la foto; in aggiunta ne sono previste cinque[^wb-manual]:
 
-## Flusso di lavoro consigliato
+| Impostazione | Significato secondo il manuale |
+|---|---|
+| `as shot` | Il bilanciamento riportato dalla fotocamera |
+| `from image area` | Si disegna un rettangolo su un colore neutro dell'immagine e il bilanciamento è calcolato da quell'area |
+| `user modified` | L'ultima impostazione modificata a mano; si seleziona automaticamente quando si cambiano temperatura, tinta o coefficienti, e permette di tornare allo stato più recente dopo aver scelto un altro preset |
+| `camera reference` | Imposta la temperatura al punto bianco di riferimento della fotocamera, assunto D65 (circa 6502 K); i moltiplicatori sono calcolati in modo che il bianco puro nello spazio colore della fotocamera diventi bianco puro in sRGB D65 |
+| `as shot to reference` (predefinito) | Usa il bilanciamento della fotocamera nei moduli precedenti a `input color profile`, per risultati leggermente migliori in `highlights reconstruction`, `raw chromatic aberrations`, `demosaic` e `denoise (profiled)`; la correzione al punto bianco di riferimento avviene più avanti, in `input color profile`, come in `camera reference` |
 
-Il flusso ideale per il bilanciamento del bianco segue una sequenza rigorosa, specie nei workflow *scene-referred* (AGX, Filmic RGB):
+Gli stessi cinque modi si impostano anche con i pulsanti sopra il menu `setting`[^wb-manual][^src-temp].
 
-```mermaid
-flowchart TD
-    A["1. Verifica iniziale<br/>(istogramma RGB)"] --> B["2. Preset<br/>(\"as shot\")"] --> C["3. Affinamento manuale<br/>(pipetta su area neutra<br/>o temp/tint)"] --> D["4. Convalida con<br/>calibrazione colore<br/>(CAT16)"]
-```
+Il manuale avverte che, in pochi casi, i coefficienti riportati dalla fotocamera per `as shot` sono errati: per quelle fotocamere può essere preferibile `camera reference`[^wb-manual].
 
-### Passo 1: Diagnosi visiva con l’istogramma RGB
+!!! note "Impostazione iniziale"
+    Il manuale indica `as shot to reference` come predefinita. Nel sorgente {{ dt_source_tag }} l'impostazione iniziale è `as shot to reference` con il flusso *scene-referred* (o quando un'altra istanza di adattamento cromatico è già presente nella cronologia), `as shot` negli altri casi[^src-temp].
 
-Prima di qualsiasi regolazione, osserva l’istogramma RGB nel pannello destro:  
-- Se un canale domina nettamente (es. verde molto più alto di rosso/blu), l’immagine appare con una forte dominante cromatica (tipicamente verde, poiché i sensori Bayer hanno il doppio dei pixel verdi)[^wb-manual][^pipeline-beginner]  
-- L’immagine apparirà “verde” anche se il bilanciamento è tecnicamente corretto: questo è normale e sarà risolto solo dopo il demosaicing e il profilo colore
+### Finetune
 
-### Passo 2: Partenza dal preset “as shot”
+`finetune` ritocca un preset specifico della fotocamera ed è mostrato solo se per quella fotocamera sono disponibili le voci di regolazione fine; la direzione dipende dai preset forniti. Nel sorgente il cursore va da -9 a +9 mired[^wb-manual][^src-temp]. Se la tua fotocamera non ha preset di bilanciamento del bianco, il manuale rimanda alla guida della comunità per proporne di nuovi[^wb-manual].
 
-Il preset predefinito è **as shot**, che legge direttamente i metadati EXIF della fotocamera. È il punto di partenza più affidabile, soprattutto se la fotocamera era stata impostata correttamente sul campo[^wb-manual].  
-- **Non modificare mai** `white balance` prima di aver verificato che `input color profile` sia impostato su “scene-referred default” o “embedded” — un profilo errato invalida ogni regolazione successiva[^color-calib-manual]
+### Temperature e tint (`scene illuminant temp`)
 
-### Passo 3: Correzione con la pipetta “from image area”
+| Controllo | Cosa fa | Intervallo | Valore di partenza |
+|---|---|---|---|
+| `temperature` | Temperatura di colore in kelvin | 1901 K – 25000 K | cursore creato a 5000 K |
+| `tint` | Dominante dall'asse magenta (valori < 1) al verde (valori > 1) | 0,135 – 2,326 | cursore creato a 1,000 |
 
-Per precisione massima, usa la funzione **from image area**:  
-- Disegna un rettangolo su una zona *effettivamente neutra* (es. carta grigia, asfalto asciutto, parete bianca non illuminata da luci colorate)  
-- Il modulo calcola automaticamente i coefficienti RGB per rendere quella zona con R=G=B  
-- **Range tipico dei coefficienti risultanti**:  
-  - `red`: 1.200 – 3.500  
-  - `green`: 1.000 (valore di riferimento, fissato a 1.000)  
-  - `blue`: 1.300 – 4.200  
-  *(es. screenshot video: red=2.009, green=1.000, blue=1.450)[^wb-video-1]*
+Per ogni immagine il valore predefinito effettivo dei due cursori viene ricalcolato dai coefficienti dell'impostazione iniziale; 5000 K e 1,000 sono solo i valori con cui il cursore è creato[^src-temp][^wb-manual].
 
-!!! tip "Area neutra ≠ superficie bianca"
-    Una superficie bianca sotto luce fluorescente non è neutra: contiene una dominante verde. Cerca aree con riflettanza uniforme e bassa saturazione cromatica. Se non trovi nulla, usa “AI detect from surfaces” in `color calibration` come backup[^color-calib-manual].
+Un clic sull'etichetta di sezione `scene illuminant temp` fa scorrere tre modalità di colore dei cursori: `no color`, `illuminant color` ed `effect emulation`; `no color` (cursori monocromatici) è il valore predefinito[^wb-manual][^src-temp].
 
-## Parametri principali
+### Coefficienti dei canali (`channel coefficients`)
 
-| Parametro | Range | Default | Descrizione |
-|-----------|-------|---------|-------------|
-| **temperature** | 2000 K – 15000 K | ~5000–6500 K (dipende dalla fotocamera) | Regola la temperatura cromatica. Valori bassi → tonalità fredde (blu); alti → tonalità calde (giallo/oro). Usato per bilanciare luci da lampade, sole, flash[^wb-manual]. |
-| **tint** | 0.10 – 10.00 | 1.00 | Corregge la dominante magenta-verde. <1.00 → più magenta; >1.00 → più verde. Fondamentale per compensare aberrazioni cromatiche e illuminazione artificiale[^wb-manual]. |
-| **red channel** | 0.000 – 8.000 | variabile (calcolato) | Coefficiente moltiplicativo per il canale rosso. Aumentarlo schiarisce i rossi; diminuirlo li scurisce. Valore tipico: 1.800–2.500 per scene esterne[^wb-manual]. |
-| **green channel** | 0.000 – 8.000 | **1.000** (fisso) | Canale di riferimento. Non modificabile manualmente: tutti gli altri coefficienti sono relativi a questo valore[^wb-manual]. |
-| **blue channel** | 0.000 – 8.000 | variabile (calcolato) | Coefficiente moltiplicativo per il canale blu. Tipicamente più alto del rosso in condizioni di luce fredda (es. 2.800–3.600)[^wb-manual]. |
+La sezione `channel coefficients` si espande o si comprime con un clic sull'etichetta o sul triangolo accanto. Contiene i cursori `red`, `green` e `blue`, ciascuno da 0 a 8 con tre decimali[^wb-manual][^src-temp]. Modificare a mano temperatura, tinta o coefficienti seleziona automaticamente `user modified`[^wb-manual].
 
-### Modalità di visualizzazione slider
+Per i sensori a quattro canali il sorgente prevede un quarto coefficiente (parametro `various`, etichettato `emerald`), normalmente nascosto; per i sensori CYGM le etichette sono verde, magenta, ciano e giallo[^src-temp].
 
-Le barre di regolazione possono essere personalizzate in **Preferences > Darkroom > white balance slider colors**:  
-- **no color** (default): slider monocromatici  
-- **illuminant color**: il colore dello slider rappresenta la luce da cui ti stai bilanciando (es. blu per luce fredda)  
-- **effect emulation**: il colore rappresenta l’effetto applicato all’immagine (es. giallo per riscaldare)[^wb-manual]
+## Flusso di lavoro
 
-## Presets avanzati e uso professionale
+<svg class="pipe" viewBox="0 0 900 126" role="img" aria-label="1. Impostazione iniziale (as shot to reference) → 2. Affinamento (from image area o temperature/tint) → 3. Adattamento cromatico in color calibration"><defs><marker id="pa-whitebalance1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="106" rx="10"/><text class="pipe-t" x="144.0" y="57.4" text-anchor="middle">1. Impostazione iniziale</text><text class="pipe-m" x="144.0" y="77.4" text-anchor="middle">(as shot to reference)</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="106" rx="10"/><text class="pipe-t" x="450.0" y="47.4" text-anchor="middle">2. Affinamento</text><text class="pipe-m" x="450.0" y="67.4" text-anchor="middle">(from image area</text><text class="pipe-m" x="450.0" y="87.4" text-anchor="middle">o temperature/tint)</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="106" rx="10"/><text class="pipe-t" x="756.0" y="57.4" text-anchor="middle">3. Adattamento cromatico</text><text class="pipe-m" x="756.0" y="77.4" text-anchor="middle">in color calibration</text><path class="pipe-arr" d="M278.0 63.0H314.0" marker-end="url(#pa-whitebalance1)"/><path class="pipe-arr" d="M584.0 63.0H620.0" marker-end="url(#pa-whitebalance1)"/></svg>
 
-Oltre ai preset standard (“as shot”, “cloudy”, “tungsten”), darktable offre due preset strategici per il workflow professionale:
+1. **Parti dall'impostazione iniziale.** Per un nuovo raw in flusso *scene-referred* è `as shot to reference`, che usa il bilanciamento della fotocamera[^wb-manual][^src-temp].
+2. **Se serve, usa `from image area`.** Disegna un rettangolo su un colore *neutro* dell'immagine: il modulo calcola il bilanciamento da quell'area[^wb-manual].
+3. **Lascia l'adattamento cromatico a `color calibration`**, se lo usi (vedi sotto)[^cc-manual].
 
-| Preset | Quando usarlo | Valore tipico (esempio) |
-|--------|----------------|--------------------------|
-| **camera reference** | Per calibrazione precisa o quando si usano profili custom. Imposta la temperatura a D65 (~6502 K) e calcola i coefficienti per convertire il bianco della fotocamera in sRGB D65[^wb-manual]. | `temperature`: 6502 K, `tint`: 1.000, `red`: 1.972, `blue`: 2.410 |
-| **user modified** | Automaticamente selezionato dopo ogni modifica manuale. Permette di tornare rapidamente allo stato più recente senza dover salvare un preset[^wb-manual]. | Dinamico — memorizza l’ultima combinazione modificata |
-
-!!! tip "Crea preset specifici per fotocamera"
-    Per ottenere coerenza assoluta tra immagini della stessa sessione, scatta una foto su un foglio bianco o grigio neutro sotto la stessa illuminazione. Usa `from image area` su quell’immagine, quindi salva un preset con nome come `GFX100S-studio-D65`. Questo preset sarà disponibile *solo* per immagini della stessa fotocamera[^wb-video-1].
+!!! tip "Colore neutro"
+    `from image area` calcola il bilanciamento da ciò che gli indichi come neutro. Se l'area scelta ha una dominante propria, il risultato eredita quella dominante: scegli un colore davvero neutro[^wb-manual].
 
 ## Relazione con color calibration
 
-Il modulo `white balance` non sostituisce `color calibration`: ne è il *prerequisito tecnico*. Mentre `white balance` garantisce che i grigi siano neutri, `color calibration` (nella scheda **CAT**) effettua una vera e propria *adattazione cromatica* per simulare come la scena sarebbe apparsa sotto un diverso illuminante (es. D50 del monitor vs luce solare reale)[^color-calib-manual].
+`white balance` non è sostituito da `color calibration`: il manuale lo descrive come un passaggio ancora necessario, collegato ai valori di `input color profile`. `white balance` esegue un bilanciamento tecnico («flat») che rende neutri i grigi sotto un illuminante D65 e rende più accurato il `demosaic`, ma non esegue alcun adattamento percettivo alla scena; l'adattamento vero e proprio è eseguito da `color calibration` (scheda **CAT**) sopra le correzioni dei moduli `white balance` e `input color profile`[^cc-manual].
 
-- `white balance` → “rendi neutro il grigio”  
-- `color calibration` → “fai sembrare questa scena come se fosse stata illuminata da D50”  
+Per applicare automaticamente entrambi i moduli ai nuovi file si imposta `preferences > processing > auto-apply chromatic adaptation defaults` su `modern`; l'opzione `legacy` lascia tutto il bilanciamento a `white balance`[^cc-manual].
 
-Per abilitare il workflow moderno:  
-1. Vai in **Preferences > Processing > auto-apply chromatic adaptation defaults**  
-2. Seleziona **modern** (anziché legacy)  
-3. `color calibration` verrà applicato automaticamente *dopo* `white balance`, con parametri ottimizzati per CAT16[^color-calib-manual]
+I coefficienti RGB di `white balance` devono essere accurati perché `color calibration` si comporti in modo prevedibile[^cc-manual].
 
-## Consigli operativi
-
-- **Non usare mai temperature > 10000 K o < 3000 K** senza verifica: valori estremi possono generare coefficienti RGB non fisicamente plausibili, causando clipping cromatico irrecuperabile[^wb-manual].  
-- **Abilita sempre la visualizzazione “display sample in vectorscope”** quando usi la pipetta: ti mostra in tempo reale se il campione è davvero neutro (punto centrale del vettore)[^wb-video-1].  
-- **Evita di regolare `white balance` dopo `color calibration`**: la gerarchia è fissa — ogni modifica successiva invalida l’adattazione cromatica già calcolata[^color-calib-manual].  
-- **Per immagini notturne con luci miste**, usa `color calibration` > **(AI) detect from edges**, che identifica meglio le transizioni cromatiche rispetto alla media globale[^color-calib-manual].
-
-### Esempio: Calibrazione rapida con AI detect from surfaces  
-*Da [darktable Full edit #1](https://www.youtube.com/watch?v=DzdGL30lYjU) (timestamp 12:45)*  
-1. Apri l’immagine RAW in camera oscura  
-2. Nella scheda **CAT** di `color calibration`, seleziona **(AI) detect from surfaces**  
-3. Assicurati che `white balance` sia impostato su **camera reference** (automatico con workflow moderno)  
-4. Osserva il valore **CCT** mostrato accanto al campione di illuminante: se etichettato `(invalid)`, passa a **custom** illuminant  
-5. Usa i cursori **hue** e **chroma** in LCh per affinare: tipicamente `hue = 120°–180°`, `chroma = 0.05–0.12` per luci fluorescenti interne[^wb-video-1]  
-
-### Esempio: Workflow batch per serie fotografica  
-*Da [batch-editing images](https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/) (sezione “profiling the series”)*  
-1. Scatta un’immagine di un color checker X-Rite sotto la stessa illuminazione della serie  
-2. In `color calibration` > CAT tab, usa **(AI) detect from surfaces** sull’immagine del color checker  
-3. Salva lo stato come **preset automatico** con nome `Studio_D65_XRite24`  
-4. Applica il preset a tutta la serie con **copy/paste history stack** in lighttable  
-5. Verifica che `white balance` mostri **camera reference** e che il valore `temperature` sia fisso a **6502 K**[^batch-editing]  
+!!! warning "Camera reference o as shot to reference?"
+    Il manuale dice che, se `color calibration` esegue l'adattamento cromatico e `white balance` non è su `camera reference`, compare un avviso in entrambi i moduli (ignorabile se alcuni sensori richiedono piccole correzioni in `white balance`)[^cc-manual]. Nel sorgente {{ dt_source_tag }} la verifica considera corretta anche la correzione tardiva di `as shot to reference`, l'impostazione iniziale del flusso *scene-referred*[^src-temp-cc]. Per le impostazioni effettivamente applicate al tuo file fanno fede quanto mostrato nei moduli e i loro eventuali avvisi.
 
 ## Domande frequenti
 
-### Problema: Il modulo `white balance` non risponde ai cursori temperature/tint  
-Questo accade quando `white balance` è impostato su **camera reference**, che blocca i controlli temperature/tint per garantire la stabilità della calibrazione tecnica. Per modificare manualmente, cambia prima il preset in **as shot**, apporta le modifiche, quindi torna a **camera reference** per validare l’adattazione cromatica con `color calibration`[^process-settings].  
+### In `color calibration` compare l'avviso «white balance applied twice» (o `white balance module error`)
 
-### Problema: Dopo aver usato `from image area`, i coefficienti `red` e `blue` sono fuori scala (>5.000)  
-Coefficienti superiori a 4.000 indicano un illuminante non standard (es. LED a spettro limitato, lampade al sodio). In questi casi, `white balance` non è sufficiente: procedi subito con `color calibration` > CAT tab e seleziona **custom** illuminant per un controllo preciso in CIE LCh[^color-calib-manual].  
+Significa che `color calibration` esegue l'adattamento cromatico mentre `white balance` applica coefficienti diversi dal riferimento. Il messaggio propone di impostare `white balance` su camera reference (D65) oppure di disattivare l'adattamento cromatico in `color calibration`[^src-temp-cc][^cc-manual].
 
-### Problema: Il valore CCT mostrato in `color calibration` è etichettato `(invalid)`  
-Ciò significa che l’illuminante stimato non giace vicino al locus Planckiano o Daylight. Non è un errore: è un segnale che il sistema richiede un approccio più preciso. Attiva **custom** illuminant e usa i cursori **hue** e **chroma**, non la temperatura[^color-calib-manual].  
+### Il modulo mostra «white balance disabled for camera»
 
-## Tabella preset built-in
+Succede per i file raw monocromatici veri: il pulsante di attivazione è nascosto e il modulo non viene applicato[^src-temp].
 
-| Preset | Descrizione | Compatibilità |
-|--------|-------------|---------------|
-| **as shot** | Legge i metadati EXIF della fotocamera (`Exif.Photo.WhiteBalance`). Valore predefinito. | Universale, ma dipende dall’accuratezza della fotocamera |
-| **from image area** | Calcola i coefficienti RGB da un rettangolo disegnato. Imposta `green = 1.000` come riferimento. | Tutti i sensori RAW, richiede area neutra con minimo 200 pixel |
-| **camera reference** | Fissa `temperature = 6502 K` e calcola `red/blue` per convertire il bianco della fotocamera in D65 sRGB. Richiesto per workflow moderno. | Solo con fotocamere supportate da RawSpeed e profili WB completi[^wb-manual] |
-| **user modified** | Memorizza l’ultima combinazione di `temperature`, `tint`, `red`, `blue` modificata manualmente. | Automatico per ogni immagine modificata |
+### Non trovo i coefficienti RGB
+
+Sono nascosti per impostazione predefinita: espandi la sezione `channel coefficients`[^wb-manual].
+
+## Scheda sintetica: intervalli e predefiniti verificati
+
+Valori dai sorgenti darktable {{ dt_source_tag }} e dal manuale.
+
+| Controllo | Intervallo | Predefinito |
+|---|---|---|
+| `red`, `green`, `blue` | 0 – 8 (tre decimali) | calcolati dall'impostazione scelta[^src-temp][^wb-manual] |
+| `temperature` | 1901 K – 25000 K | per immagine; cursore creato a 5000 K[^src-temp] |
+| `tint` | 0,135 – 2,326 (tre decimali) | per immagine; cursore creato a 1,000[^src-temp] |
+| `finetune` | da -9 a +9 mired | 0[^src-temp] |
+| `setting` | `as shot`, `from image area`, `user modified`, `camera reference`, `as shot to reference` più i preset della fotocamera | `as shot to reference` (flusso *scene-referred*) o `as shot`[^src-temp][^wb-manual] |
+
+## Cosa non è verificato in questa pagina
+
+Non sono riportati valori tipici di temperatura, tinta o coefficienti per specifiche condizioni di luce o fotocamere, né numeri tratti da video: non sono documentati nel manuale né ricavabili dal sorgente. Gli elenchi di preset per fotocamera dipendono dai dati di preset di darktable e non sono qui riprodotti. Non è verificato l'effetto esatto delle modalità `illuminant color` ed `effect emulation` dei cursori.
 
 ## Riferimenti visuali
 
@@ -145,17 +115,13 @@ Ciò significa che l’illuminante stimato non giace vicino al locus Planckiano 
 
 ## Risorse aggiuntive
 
-- [darktable user manual — white balance](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/white-balance/)  
-- [darktable user manual — color calibration](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/)  
-- [ENG] darktable Full edit #1 — White balance calibration workflow ([YouTube](https://www.youtube.com/watch?v=DzdGL30lYjU))  
-- [ENG] The darktable pipeline for beginners — Technical modules deep dive ([YouTube](https://www.youtube.com/watch?v=1nPW6WPhhTo))  
-- [ENG] Filmic & Sigmoid Part 4 — Exposure and white balance setup ([YouTube](https://www.youtube.com/watch?v=4KV9Ic-mPj0))
+- [darktable user manual — white balance](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/white-balance/)
+- [darktable user manual — color calibration](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/)
+- [Bilanciamento del bianco: due stadi](../color/white-balance.md)
 
 ## Fonti
 
 [^wb-manual]: darktable user manual - white balance, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/white-balance/
-[^color-calib-manual]: darktable user manual - color calibration, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/
-[^wb-video-1]: [ENG] darktable Full edit #1, https://www.youtube.com/watch?v=DzdGL30lYjU
-[^pipeline-beginner]: [ENG] The darktable pipeline for beginners, https://www.youtube.com/watch?v=1nPW6WPhhTo
-[^batch-editing]: darktable user manual - batch-editing images, https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/
-[^process-settings]: darktable user manual - processing, https://docs.darktable.org/usermanual/development/en/preferences-settings/processing/
+[^cc-manual]: darktable user manual - color calibration, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/
+[^src-temp]: Sorgente darktable `release-5.6.2`, `src/iop/temperature.c`, https://github.com/darktable-org/darktable/blob/release-5.6.2/src/iop/temperature.c
+[^src-temp-cc]: Sorgente darktable `release-5.6.2`, `src/iop/channelmixerrgb.c`, https://github.com/darktable-org/darktable/blob/release-5.6.2/src/iop/channelmixerrgb.c

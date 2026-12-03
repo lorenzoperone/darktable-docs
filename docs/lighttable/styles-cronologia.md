@@ -20,10 +20,7 @@ Gli stili supportano una struttura gerarchica utilizzando il simbolo della pipe 
 
 Il flusso tipico per creare e applicare uno stile (copy history) prevede tre fasi:[^styles-man][^history-stack]
 
-```mermaid
-flowchart TD
-    A["1. Modifica immagine<br/>sorgente (darkroom)"] --> B["2. Crea stile<br/>(cronologia)"] --> C["3. Applica alle<br/>destinazioni (lighttable)"]
-```
+<svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Modifica immagine sorgente (darkroom) → 2. Crea stile (cronologia) → 3. Applica alle destinazioni (lighttable)"><defs><marker id="pa-stylescronologia1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="144.0" y="47.4" text-anchor="middle">1. Modifica immagine</text><text class="pipe-m" x="144.0" y="67.4" text-anchor="middle">sorgente (darkroom)</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="450.0" y="47.4" text-anchor="middle">2. Crea stile</text><text class="pipe-m" x="450.0" y="67.4" text-anchor="middle">(cronologia)</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="756.0" y="47.4" text-anchor="middle">3. Applica alle</text><text class="pipe-m" x="756.0" y="67.4" text-anchor="middle">destinazioni (lighttable)</text><path class="pipe-arr" d="M278.0 53.0H314.0" marker-end="url(#pa-stylescronologia1)"/><path class="pipe-arr" d="M584.0 53.0H620.0" marker-end="url(#pa-stylescronologia1)"/></svg>
 
 ### Passo 1: Creazione dello stile dalla History Stack
 

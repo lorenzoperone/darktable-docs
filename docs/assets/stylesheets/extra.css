@@ -111,3 +111,12 @@
   color: var(--md-default-fg-color);
 }
 .dt-sweep__caption { font-size: .68rem; color: var(--md-default-fg-color--light); margin-top: .2rem; }
+
+/* Diagrammi di flusso SVG inline (generati da d1_mermaid_to_svg.py) */
+svg.pipe { width: 100%; height: auto; font-family: inherit; margin: 1rem 0; }
+.pipe-box { fill: var(--md-code-bg-color); stroke: var(--md-default-fg-color--lighter); stroke-width: 1.5; }
+.pipe-accent { stroke: var(--md-accent-fg-color); stroke-width: 2.5; }
+.pipe-t { font-size: 19px; font-weight: 600; fill: var(--md-default-fg-color); }
+.pipe-m { font-size: 15px; fill: var(--md-default-fg-color); }
+.pipe-arr { stroke: var(--md-default-fg-color--light); stroke-width: 2; fill: none; }
+.pipe-ah { fill: var(--md-default-fg-color--light); }

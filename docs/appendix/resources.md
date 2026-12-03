@@ -110,14 +110,7 @@ Per utenti provenienti da Lightroom o Photoshop, il flusso di lavoro *scene-refe
 - `sharpen`: applicare *dopo* `filmic rgb`, altrimenti genera artefatti cromatici [^pixls-rgb-or-lab]  
 
 ### Esempio pratico: ritratto in luce scarsa
-```mermaid
-flowchart TD
-    A["Demosaicizzazione"] --> B["Profilo input"]
-    B --> C["Filmic RGB<br/>(DR=13.2)"]
-    C --> D["Esposizione (+0.95)<br/>Bilanciamento bianco (5200K)<br/>Calibrazione colore (R+3, B-2)"]
-    D --> E["Equalizzatore toni<br/>(maschera luminanza)"]
-    E --> F["Riduzione rumore (forza 0.78)<br/>Nitidezza (raggio 1.4)"]
-```
+<svg class="pipe" viewBox="0 0 900 226" role="img" aria-label="Esempio di pipeline: demosaicizzazione, profilo input, esposizione, bilanciamento, tone mapping, equalizzatore toni, riduzione rumore, nitidezza"><defs><marker id="pa-resources1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="105.8" y="57.4" text-anchor="middle">Demosaicizzazione</text><rect class="pipe-box" x="239.5" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="335.2" y="57.4" text-anchor="middle">Profilo input</text><rect class="pipe-box" x="469.0" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="564.8" y="57.4" text-anchor="middle">Esposizione</text><rect class="pipe-box" x="698.5" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="794.2" y="47.4" text-anchor="middle">Bilanciamento bianco</text><text class="pipe-m" x="794.2" y="67.4" text-anchor="middle">e calibrazione colore</text><rect class="pipe-box" x="10.0" y="130" width="191.5" height="86" rx="10"/><text class="pipe-t" x="105.8" y="167.4" text-anchor="middle">Tone mapping</text><text class="pipe-m" x="105.8" y="187.4" text-anchor="middle">(filmic RGB)</text><rect class="pipe-box" x="239.5" y="130" width="191.5" height="86" rx="10"/><text class="pipe-t" x="335.2" y="177.4" text-anchor="middle">Equalizzatore toni</text><rect class="pipe-box" x="469.0" y="130" width="191.5" height="86" rx="10"/><text class="pipe-t" x="564.8" y="177.4" text-anchor="middle">Riduzione rumore</text><rect class="pipe-box" x="698.5" y="130" width="191.5" height="86" rx="10"/><text class="pipe-t" x="794.2" y="177.4" text-anchor="middle">Nitidezza</text><path class="pipe-arr" d="M201.5 53.0H237.5" marker-end="url(#pa-resources1)"/><path class="pipe-arr" d="M431.0 53.0H467.0" marker-end="url(#pa-resources1)"/><path class="pipe-arr" d="M660.5 53.0H696.5" marker-end="url(#pa-resources1)"/><path class="pipe-arr" d="M794.2 96.0V113.0H105.8V128.0" marker-end="url(#pa-resources1)"/><path class="pipe-arr" d="M201.5 173.0H237.5" marker-end="url(#pa-resources1)"/><path class="pipe-arr" d="M431.0 173.0H467.0" marker-end="url(#pa-resources1)"/><path class="pipe-arr" d="M660.5 173.0H696.5" marker-end="url(#pa-resources1)"/></svg>
 
 ## Consigli operativi avanzati
 

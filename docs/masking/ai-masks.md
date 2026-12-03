@@ -29,10 +29,7 @@ Il flusso operativo si basa su tre fasi distinte ma integrate:
 
 Il flusso ottimale per sfruttare SAM2 segue un ordine rigoroso, allineato al paradigma scene-referred[^manual-flusso]:
 
-```mermaid
-flowchart TD
-    A["1. Correzioni tecniche<br/>(obiettivo, rumore)"] --> B["2. Esposizione<br/>globale"] --> C["3. Genera SAM2,<br/>rifinisci, applica"] --> D["4. Regolazioni locali<br/>(con maschera)"]
-```
+<svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Correzioni tecniche (obiettivo, rumore) → 2. Esposizione globale → 3. Genera SAM2, rifinisci, applica → 4. Regolazioni locali (con maschera)"><defs><marker id="pa-aimasks1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="105.8" y="47.4" text-anchor="middle">1. Correzioni tecniche</text><text class="pipe-m" x="105.8" y="67.4" text-anchor="middle">(obiettivo, rumore)</text><rect class="pipe-box" x="239.5" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="335.2" y="47.4" text-anchor="middle">2. Esposizione</text><text class="pipe-m" x="335.2" y="67.4" text-anchor="middle">globale</text><rect class="pipe-box" x="469.0" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="564.8" y="47.4" text-anchor="middle">3. Genera SAM2,</text><text class="pipe-m" x="564.8" y="67.4" text-anchor="middle">rifinisci, applica</text><rect class="pipe-box" x="698.5" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="794.2" y="47.4" text-anchor="middle">4. Regolazioni locali</text><text class="pipe-m" x="794.2" y="67.4" text-anchor="middle">(con maschera)</text><path class="pipe-arr" d="M201.5 53.0H237.5" marker-end="url(#pa-aimasks1)"/><path class="pipe-arr" d="M431.0 53.0H467.0" marker-end="url(#pa-aimasks1)"/><path class="pipe-arr" d="M660.5 53.0H696.5" marker-end="url(#pa-aimasks1)"/></svg>
 
 ### Passo 1: Abilitazione e configurazione del modello
 

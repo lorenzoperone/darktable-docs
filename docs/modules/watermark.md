@@ -16,10 +16,7 @@ I file SVG devono essere salvati nella cartella `$HOME/.config/darktable/waterma
 
 Il flusso di lavoro tipico prevede tre fasi distinte:
 
-```mermaid
-flowchart TD
-    A["1. Crea o importa<br/>filigrana (SVG/PNG)"] --> B["2. Configura modulo<br/>(posizione, scala, testo)"] --> C["3. Applica<br/>(prima dell'esportazione)"]
-```
+<svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Crea o importa filigrana (SVG/PNG) → 2. Configura modulo (posizione, scala, testo) → 3. Applica (prima dell'esportazione)"><defs><marker id="pa-watermark1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="144.0" y="47.4" text-anchor="middle">1. Crea o importa</text><text class="pipe-m" x="144.0" y="67.4" text-anchor="middle">filigrana (SVG/PNG)</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="450.0" y="47.4" text-anchor="middle">2. Configura modulo</text><text class="pipe-m" x="450.0" y="67.4" text-anchor="middle">(posizione, scala, testo)</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="756.0" y="47.4" text-anchor="middle">3. Applica</text><text class="pipe-m" x="756.0" y="67.4" text-anchor="middle">(prima dell'esportazione)</text><path class="pipe-arr" d="M278.0 53.0H314.0" marker-end="url(#pa-watermark1)"/><path class="pipe-arr" d="M584.0 53.0H620.0" marker-end="url(#pa-watermark1)"/></svg>
 
 !!! warning "Attenzione alla posizione nel flusso"
     `watermark` appartiene al gruppo **(special) effects modules**, ed è collocato *alla fine* della pipeline scene-referred (dopo `output color profile`, `color calibration`, `filmic rgb` o `AGX`)[^dt48-module-groups]. Se posizionato troppo presto (es. prima del tone mapping), il watermark potrebbe apparire troppo luminoso o desaturato[^dt48-watermark].

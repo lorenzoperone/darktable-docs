@@ -20,13 +20,7 @@ Dall'importazione all'esportazione: ogni passo nel giusto ordine.
 | 9 | [Finitura](../modules/diffuse-sharpen.md) | Diffuse or Sharpen | Con parsimonia |
 | 10 | [Esportazione](export.md) | Export | sRGB per web, AdobeRGB per stampa |
 
-```mermaid
-flowchart TD
-    A["RAW"] --> B["Correzioni tecniche<br/>(esposizione, bilanciamento,<br/>calibrazione colore)"]
-    B --> C["Tone mapping<br/>(AgX / Sigmoid / Filmic)"]
-    C --> D["Color grading e maschere<br/>(Tone EQ, CB RGB, finitura)"]
-    D --> E["Esporta"]
-```
+<svg class="pipe" viewBox="0 0 900 246" role="img" aria-label="RAW → Correzioni tecniche (esposizione, bilanciamento, calibrazione colore) → Tone mapping (AgX / Sigmoid / Filmic) → Color grading e maschere (Tone EQ, CB RGB, finitura) → Esporta"><defs><marker id="pa-index1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="106" rx="10"/><text class="pipe-t" x="144.0" y="67.4" text-anchor="middle">RAW</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="106" rx="10"/><text class="pipe-t" x="450.0" y="47.4" text-anchor="middle">Correzioni tecniche</text><text class="pipe-m" x="450.0" y="67.4" text-anchor="middle">(esposizione, bilanciamento,</text><text class="pipe-m" x="450.0" y="87.4" text-anchor="middle">calibrazione colore)</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="106" rx="10"/><text class="pipe-t" x="756.0" y="57.4" text-anchor="middle">Tone mapping</text><text class="pipe-m" x="756.0" y="77.4" text-anchor="middle">(AgX / Sigmoid / Filmic)</text><rect class="pipe-box" x="163.0" y="150" width="268.0" height="86" rx="10"/><text class="pipe-t" x="297.0" y="187.4" text-anchor="middle">Color grading e maschere</text><text class="pipe-m" x="297.0" y="207.4" text-anchor="middle">(Tone EQ, CB RGB, finitura)</text><rect class="pipe-box" x="469.0" y="150" width="268.0" height="86" rx="10"/><text class="pipe-t" x="603.0" y="197.4" text-anchor="middle">Esporta</text><path class="pipe-arr" d="M278.0 63.0H314.0" marker-end="url(#pa-index1)"/><path class="pipe-arr" d="M584.0 63.0H620.0" marker-end="url(#pa-index1)"/><path class="pipe-arr" d="M756.0 116.0V133.0H297.0V148.0" marker-end="url(#pa-index1)"/><path class="pipe-arr" d="M431.0 193.0H467.0" marker-end="url(#pa-index1)"/></svg>
 
 ## 10 principi universali
 

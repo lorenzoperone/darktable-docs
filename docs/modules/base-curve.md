@@ -21,10 +21,7 @@ A differenza dei moduli `tone curve` o `rgb curve`, `base curve`:
 
 Il flusso tipico con `base curve` segue un ordine rigoroso, essenziale per preservare la coerenza del segnale:
 
-```mermaid
-flowchart TD
-    A["1. Bilanciamento<br/>del bianco"] --> B["2. Demosaicizzazione"] --> C["3. Esposizione"] --> D["4. Profilo input<br/>(spazio di lavoro)"] --> E["5. Curva base<br/>(non-linearizzazione)"]
-```
+<svg class="pipe" viewBox="0 0 900 226" role="img" aria-label="1. Bilanciamento del bianco → 2. Demosaicizzazione → 3. Esposizione → 4. Profilo input (spazio di lavoro) → 5. Curva base (non-linearizzazione)"><defs><marker id="pa-basecurve1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="144.0" y="47.4" text-anchor="middle">1. Bilanciamento</text><text class="pipe-m" x="144.0" y="67.4" text-anchor="middle">del bianco</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="450.0" y="57.4" text-anchor="middle">2. Demosaicizzazione</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="756.0" y="57.4" text-anchor="middle">3. Esposizione</text><rect class="pipe-box" x="163.0" y="130" width="268.0" height="86" rx="10"/><text class="pipe-t" x="297.0" y="167.4" text-anchor="middle">4. Profilo input</text><text class="pipe-m" x="297.0" y="187.4" text-anchor="middle">(spazio di lavoro)</text><rect class="pipe-box" x="469.0" y="130" width="268.0" height="86" rx="10"/><text class="pipe-t" x="603.0" y="167.4" text-anchor="middle">5. Curva base</text><text class="pipe-m" x="603.0" y="187.4" text-anchor="middle">(non-linearizzazione)</text><path class="pipe-arr" d="M278.0 53.0H314.0" marker-end="url(#pa-basecurve1)"/><path class="pipe-arr" d="M584.0 53.0H620.0" marker-end="url(#pa-basecurve1)"/><path class="pipe-arr" d="M756.0 96.0V113.0H297.0V128.0" marker-end="url(#pa-basecurve1)"/><path class="pipe-arr" d="M431.0 173.0H467.0" marker-end="url(#pa-basecurve1)"/></svg>
 
 ### Passo 1: Verifica e selezione della curva
 

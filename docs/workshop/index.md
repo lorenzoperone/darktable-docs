@@ -42,15 +42,6 @@ Dall'analisi dei video-tutorial di *A Dabble in Photography* e degli articoli pi
 
 Ogni pagina segue questa struttura:
 
-```mermaid
-flowchart TD
-    A["Contesto"] --> B["Analisi RAW"]
-    B --> C["Correzioni tecniche"]
-    C --> D["Tone mapping"]
-    D --> E["Maschere"]
-    E --> F["Color grading"]
-    F --> G["Finitura"]
-    G --> H["Riepilogo"]
-```
+<svg class="pipe" viewBox="0 0 900 186" role="img" aria-label="Contesto → Analisi RAW → Correzioni tecniche → Tone mapping → Maschere → Color grading → Finitura → Riepilogo"><defs><marker id="pa-index1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="191.5" height="66" rx="10"/><text class="pipe-t" x="105.8" y="47.4" text-anchor="middle">Contesto</text><rect class="pipe-box" x="239.5" y="10" width="191.5" height="66" rx="10"/><text class="pipe-t" x="335.2" y="47.4" text-anchor="middle">Analisi RAW</text><rect class="pipe-box" x="469.0" y="10" width="191.5" height="66" rx="10"/><text class="pipe-t" x="564.8" y="47.4" text-anchor="middle">Correzioni tecniche</text><rect class="pipe-box" x="698.5" y="10" width="191.5" height="66" rx="10"/><text class="pipe-t" x="794.2" y="47.4" text-anchor="middle">Tone mapping</text><rect class="pipe-box" x="10.0" y="110" width="191.5" height="66" rx="10"/><text class="pipe-t" x="105.8" y="147.4" text-anchor="middle">Maschere</text><rect class="pipe-box" x="239.5" y="110" width="191.5" height="66" rx="10"/><text class="pipe-t" x="335.2" y="147.4" text-anchor="middle">Color grading</text><rect class="pipe-box" x="469.0" y="110" width="191.5" height="66" rx="10"/><text class="pipe-t" x="564.8" y="147.4" text-anchor="middle">Finitura</text><rect class="pipe-box" x="698.5" y="110" width="191.5" height="66" rx="10"/><text class="pipe-t" x="794.2" y="147.4" text-anchor="middle">Riepilogo</text><path class="pipe-arr" d="M201.5 43.0H237.5" marker-end="url(#pa-index1)"/><path class="pipe-arr" d="M431.0 43.0H467.0" marker-end="url(#pa-index1)"/><path class="pipe-arr" d="M660.5 43.0H696.5" marker-end="url(#pa-index1)"/><path class="pipe-arr" d="M794.2 76.0V93.0H105.8V108.0" marker-end="url(#pa-index1)"/><path class="pipe-arr" d="M201.5 143.0H237.5" marker-end="url(#pa-index1)"/><path class="pipe-arr" d="M431.0 143.0H467.0" marker-end="url(#pa-index1)"/><path class="pipe-arr" d="M660.5 143.0H696.5" marker-end="url(#pa-index1)"/></svg>
 
 Le tabelle **Riepilogo impostazioni** a fine pagina riassumono tutti i moduli e i parametri usati, per riferimento rapido.

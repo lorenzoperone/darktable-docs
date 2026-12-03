@@ -19,13 +19,7 @@ A differenza di Lightroom, dove la visualizzazione è fissa, darktable permette 
 
 L'utilizzo delle modalità dipende dalla fase del processo DAM (Digital Asset Management) in cui ti trovi:
 
-```mermaid
-flowchart TD
-    A["Importa"] --> B["Lighttable zoomabile"]
-    B --> C["Culling (selezione)"]
-    C --> D["Anteprima intero"]
-    D --> E["File manager (organizzazione)"]
-```
+<svg class="pipe" viewBox="0 0 900 186" role="img" aria-label="Importa → Lighttable zoomabile → Culling (selezione) → Anteprima intero → File manager (organizzazione)"><defs><marker id="pa-modalita1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="66" rx="10"/><text class="pipe-t" x="144.0" y="47.4" text-anchor="middle">Importa</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="66" rx="10"/><text class="pipe-t" x="450.0" y="47.4" text-anchor="middle">Lighttable zoomabile</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="66" rx="10"/><text class="pipe-t" x="756.0" y="47.4" text-anchor="middle">Culling (selezione)</text><rect class="pipe-box" x="163.0" y="110" width="268.0" height="66" rx="10"/><text class="pipe-t" x="297.0" y="147.4" text-anchor="middle">Anteprima intero</text><rect class="pipe-box" x="469.0" y="110" width="268.0" height="66" rx="10"/><text class="pipe-t" x="603.0" y="147.4" text-anchor="middle">File manager (organizzazione)</text><path class="pipe-arr" d="M278.0 43.0H314.0" marker-end="url(#pa-modalita1)"/><path class="pipe-arr" d="M584.0 43.0H620.0" marker-end="url(#pa-modalita1)"/><path class="pipe-arr" d="M756.0 76.0V93.0H297.0V108.0" marker-end="url(#pa-modalita1)"/><path class="pipe-arr" d="M431.0 143.0H467.0" marker-end="url(#pa-modalita1)"/></svg>
 
 ### Passo 1: Esplorazione con Zoomable Lighttable
 

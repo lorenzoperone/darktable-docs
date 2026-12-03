@@ -20,10 +20,7 @@ Le funzionalità chiave includono:
 
 Il flusso tipico per organizzare una sessione di riproduzione in darktable segue questi passi logici:[^collections][^star-color][^collection-filters]
 
-```mermaid
-flowchart TD
-    A["1. Importa immagini"] --> B["2. Collezioni<br/>(cartella/rullino)"] --> C["3. Valutazione stelle<br/>(cernita rapida)"] --> D["4. Filtri collezione<br/>(stelle/colore)"]
-```
+<svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Importa immagini → 2. Collezioni (cartella/rullino) → 3. Valutazione stelle (cernita rapida) → 4. Filtri collezione (stelle/colore)"><defs><marker id="pa-organizzazione1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="105.8" y="57.4" text-anchor="middle">1. Importa immagini</text><rect class="pipe-box" x="239.5" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="335.2" y="47.4" text-anchor="middle">2. Collezioni</text><text class="pipe-m" x="335.2" y="67.4" text-anchor="middle">(cartella/rullino)</text><rect class="pipe-box" x="469.0" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="564.8" y="47.4" text-anchor="middle">3. Valutazione stelle</text><text class="pipe-m" x="564.8" y="67.4" text-anchor="middle">(cernita rapida)</text><rect class="pipe-box" x="698.5" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="794.2" y="47.4" text-anchor="middle">4. Filtri collezione</text><text class="pipe-m" x="794.2" y="67.4" text-anchor="middle">(stelle/colore)</text><path class="pipe-arr" d="M201.5 53.0H237.5" marker-end="url(#pa-organizzazione1)"/><path class="pipe-arr" d="M431.0 53.0H467.0" marker-end="url(#pa-organizzazione1)"/><path class="pipe-arr" d="M660.5 53.0H696.5" marker-end="url(#pa-organizzazione1)"/></svg>
 
 ### Passo 1: Definire la Collezione base
 

@@ -18,10 +18,7 @@ Configurare correttamente queste preferenze prima di iniziare un nuovo progetto 
 
 Il setup iniziale di darktable per un nuovo utente dovrebbe seguire questo ordine logico:[^manual-general][^manual-import]
 
-```mermaid
-flowchart TD
-    A["1. Configura interfaccia<br/>(scheda General)"] --> B["2. Regole importazione<br/>(scheda Import)"] --> C["3. Importa immagini"] --> D["4. Cernita (rating)"]
-```
+<svg class="pipe" viewBox="0 0 900 126" role="img" aria-label="1. Configura interfaccia (scheda General) → 2. Regole importazione (scheda Import) → 3. Importa immagini → 4. Cernita (rating)"><defs><marker id="pa-generalimport1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="191.5" height="106" rx="10"/><text class="pipe-t" x="105.8" y="47.4" text-anchor="middle">1. Configura</text><text class="pipe-m" x="105.8" y="67.4" text-anchor="middle">interfaccia</text><text class="pipe-m" x="105.8" y="87.4" text-anchor="middle">(scheda General)</text><rect class="pipe-box" x="239.5" y="10" width="191.5" height="106" rx="10"/><text class="pipe-t" x="335.2" y="57.4" text-anchor="middle">2. Regole importazione</text><text class="pipe-m" x="335.2" y="77.4" text-anchor="middle">(scheda Import)</text><rect class="pipe-box" x="469.0" y="10" width="191.5" height="106" rx="10"/><text class="pipe-t" x="564.8" y="67.4" text-anchor="middle">3. Importa immagini</text><rect class="pipe-box" x="698.5" y="10" width="191.5" height="106" rx="10"/><text class="pipe-t" x="794.2" y="67.4" text-anchor="middle">4. Cernita (rating)</text><path class="pipe-arr" d="M201.5 63.0H237.5" marker-end="url(#pa-generalimport1)"/><path class="pipe-arr" d="M431.0 63.0H467.0" marker-end="url(#pa-generalimport1)"/><path class="pipe-arr" d="M660.5 63.0H696.5" marker-end="url(#pa-generalimport1)"/></svg>
 
 ### Passo 1: Configurazione dell'interfaccia
 

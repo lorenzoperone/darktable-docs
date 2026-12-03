@@ -1,154 +1,127 @@
 # Bilanciamento del bianco
 
-In darktable, il bilanciamento del bianco segue un **approccio a due stadi** che è più preciso del metodo tradizionale[^manual-wb][^manual-colorcal].
+In darktable {{ dt_version }} il bilanciamento del bianco nel flusso *scene-referred* è diviso tra due moduli che lavorano in tandem: `white balance` esegue una correzione tecnica iniziale, `color calibration` calcola poi un adattamento cromatico percettivo[^cc-manual]. Questa pagina spiega come si dividono i compiti; i controlli di ciascun modulo sono descritti nelle pagine dedicate: [white balance](../modules/white-balance.md) e [color calibration](../modules/color-calibration.md).
 
-## Due stadi
+## Bilanciamento del bianco e adattamento cromatico
 
-### Stadio 1: White Balance (tecnico)
+Il manuale distingue due obiettivi[^cc-manual]:
 
-Il modulo **White Balance** va lasciato su **Camera Reference**. Il suo unico compito è rendere i dati neutri per la demosaicizzazione — corregge la dominante verde del sensore Bayer[^pipeline].
+- il **bilanciamento del bianco** vuole solo garantire che bianchi e grigi siano davvero neutri (R = G = B) e «non si preoccupa del resto della gamma di colori»: è quindi un adattamento cromatico solo parziale;
+- l'**adattamento cromatico** (*chromatic adaptation*) cerca di prevedere come apparirebbero tutte le superfici della scena se fossero illuminate dallo stesso illuminante del monitor.
 
-!!! warning "Non usare per la correzione creativa"
-    Il white balance tradizionale con temperatura/tinta è un metodo legacy. Per la correzione creativa, usa la Color Calibration[^manual-colorcal].
+Per questo il flusso moderno usa entrambi i moduli[^cc-manual]:
 
-### Stadio 2: Color Calibration (percettivo)
+1. `white balance` esegue una correzione tecnica di base, necessaria perché `demosaic` lavori in modo efficace e collegata ai valori di `input color profile`;
+2. `color calibration` (scheda **CAT**) esegue l'adattamento cromatico vero e proprio, dopo l'applicazione del profilo colore d'ingresso.
 
-Il modulo **Color Calibration** (tab CAT) esegue l'adattamento cromatico percettivo reale usando il modello **CAT16**. Offre:[^manual-colorcal]
+## Stadio 1: white balance (tecnico)
 
-- Rilevamento automatico dell'illuminante (AI)
-- Adattamento cromatico fisicamente accurato
-- Prevenzione dei color shift nelle alte luci
-- Supporto per illuminazione mista con istanze multiple
+Il modulo `white balance` imposta i coefficienti dei canali RGB. Il manuale elenca queste impostazioni (`setting`)[^wb-manual]:
 
-> *Color calibration provides a more accurate white balance than the legacy white balance module using the CAT16 chromatic adaptation transform from the CIE.*[^manual-colorcal]
+| Impostazione | Significato secondo il manuale |
+|---|---|
+| `as shot` | Bilanciamento riportato dalla fotocamera |
+| `from image area` | Si disegna un rettangolo su un colore neutro dell'immagine e il bilanciamento è calcolato da quell'area |
+| `user modified` | L'ultima impostazione modificata a mano; si seleziona automaticamente quando si cambiano temperatura, tinta o coefficienti |
+| `camera reference` | Imposta la temperatura al punto bianco di riferimento della fotocamera, assunto D65 (circa 6502 K); i moltiplicatori sono calcolati in modo che il bianco puro nello spazio colore della fotocamera diventi bianco puro in sRGB D65 |
+| `as shot to reference` (predefinito) | Usa il bilanciamento della fotocamera nei moduli precedenti a `input color profile` (per risultati leggermente migliori in `highlights reconstruction`, `raw chromatic aberrations`, `demosaic`, `denoise (profiled)`); la correzione al punto bianco di riferimento avviene più avanti in `input color profile`, come in `camera reference` |
 
-### Perché due stadi?
+Il manuale avverte che in pochi casi i coefficienti riportati dalla fotocamera per `as shot` sono errati: per quelle fotocamere può essere preferibile `camera reference`[^wb-manual].
 
-| Aspetto | WB tradizionale | WB + Color Cal |
-|---------|----------------|----------------|
-| **Precisione** | Bassa (lineare) | Alta (percettiva, CAT16) |
-| **Alte luci** | Color shift | Preservate |
-| **Illuminazione mista** | Non gestibile | Istanze + maschere |
-| **Automatismo** | Solo EXIF | AI detection + EXIF |
+Il sorgente conferma che, con il flusso *scene-referred*, l'impostazione iniziale del modulo è `as shot to reference`; nel flusso *display-referred* è `as shot`[^src-temp].
 
-## Flusso di lavoro completo
+!!! note "Dove si fa il resto"
+    Il manuale indica `color calibration` come il modo moderno di gestire bilanciamento del bianco e adattamento cromatico nei flussi *scene-referred*, e `color balance rgb` per la grading creativa a valle[^cc-manual][^prefs-manual].
 
-Il flusso ottimale per un bilanciamento del bianco accurato in darktable {{ dt_version }} richiede una sequenza rigorosa e una corretta configurazione delle preferenze:
+## Stadio 2: color calibration (adattamento cromatico)
 
-1. **Impostare il workflow moderno**:  
-   `Preferences > Processing > Auto-apply chromatic adaptation defaults` → selezionare **"modern"**. Questo abilita l’uso automatico di `CAT16` e forza `White Balance` su `Camera Reference`[^manual-colorcal-48].  
+Nella scheda **CAT** di `color calibration` si imposta l'illuminante che si suppone abbia illuminato la scena; l'algoritmo trasforma quel colore in bianco puro[^cc-manual].
 
-2. **Verificare il profilo colore d’ingresso**:  
-   Il modulo **Input Color Profile** deve usare la matrice standard (`Linear Rec.2020`, `sRGB`, o `Adobe RGB`) — le matrici personalizzate sono sconsigliate poiché interferiscono con la precisione di CAT16[^manual-colorcal-48]. Se si utilizza un profilo calibrato con color checker, assicurarsi che sia stato estratto tramite `Color Calibration > Extract settings using a color checker`[^batch-editing].
+Per impostazione predefinita il modulo[^cc-manual]:
 
-3. **Applicare la correzione globale**:  
-   - Attivare **White Balance** → impostare su `Camera Reference`.  
-   - Attivare **Color Calibration**, tab **CAT**, e selezionare un metodo di rilevamento illuminante (vedi [Parametri](#parametri)).  
-   - Evitare di modificare manualmente i coefficienti RGB nel modulo `White Balance`: qualsiasi deviazione compromette la coerenza della catena CAT16[^manual-colorcal-48].
+- legge dai dati Exif del RAW il bilanciamento del bianco impostato in macchina;
+- lo corregge con il riferimento di `white balance` (camera reference);
+- lo corregge ulteriormente con il profilo d'ingresso in uso (solo matrice standard).
 
-4. **Gestire illuminazioni miste**:  
-   Creare **istanze multiple** di `Color Calibration`:  
-   - Prima istanza: maschera parametrica (es. `JzCzhz → hue: 120–180°`, `chroma: 30–70%`) per isolare lo sfondo verde; impostare `illuminant = custom`, `hue = 142°`, `chroma = 48%`.  
-   - Seconda istanza: maschera invertita (raster mask), per il soggetto principale; impostare `illuminant = (AI) detect from surfaces`.  
-   Questo approccio è dimostrato in [Some Color calibration ideas](https://www.youtube.com/watch?v=MJJR8DJ3rr8) per una foto di coccinella su finocchio[^dabble-mjjr].
+Per coerenza, i valori predefiniti di `color calibration` assumono sempre la matrice standard in `input color profile`; l'uso di matrici personalizzate è quindi sconsigliato. I coefficienti RGB di `white balance` devono inoltre essere accurati perché il modulo si comporti in modo prevedibile[^cc-manual].
 
-5. **Verifica finale con strumenti diagnostici**:  
-   - Usare il **vettorscopio** (abilitato da `Color Picker > display samples on image/vectorscope`) per controllare la distribuzione cromatica: un bilanciamento corretto mostra i punti concentrati attorno al centro (grigio neutro)[^dabble-channel-mixer].  
-   - Abilitare `Spot Color Mapping` per misurare valori LCh di aree critiche (es. pelle, cielo, superfici neutre): `lightness` tra 40–60%, `chroma` < 50% per neutralità[^dabble-spot-color].
+Se `white balance` non è su `camera reference` mentre `color calibration` esegue l'adattamento, il manuale prevede un avviso in entrambi i moduli; alcuni sensori possono però richiedere piccole correzioni in `white balance`, e in quel caso l'avviso può essere ignorato[^cc-manual].
 
-!!! tip "Workflow batch editing"
-    Per serie fotografiche omogenee (stesso illuminante, stessa fotocamera), applicare prima la calibrazione primaria con un color checker, quindi copiare lo stack di sviluppo (`History Stack > Copy history`) e incollarlo in modalità **Append** per preservare la base neutra[^batch-editing]. Questo garantisce ripetibilità nella fase secondaria (color grading creativo).
+### Controlli della scheda CAT
 
-## Parametri
+| Controllo | Cosa fa, secondo il manuale |
+|---|---|
+| `adaptation` | Spazio in cui si esegue la trasformazione di adattamento: `Linear Bradford (1985)`, `CAT16 (2016)` (predefinito, più robusto contro i colori immaginari), `Non-linear Bradford (1985)`, `XYZ` (meno accurato, sconsigliato salvo test), `none (disable)` |
+| `illuminant` | Tipo di illuminante supposto: `same as pipeline (D50)` (nessun adattamento, solo channel mixing), `CIE standard illuminant`, `custom`, `as shot in camera` |
+| `temperature` | Regola la temperatura dell'illuminante; compare solo per illuminanti vicini al locus planckiano. Spostando a destra si assume un illuminante più blu e l'immagine compensata appare più calda |
+| `hue`, `chroma` | Con l'illuminante `custom`: tinta e croma dell'illuminante in LCh (derivato da CIE Luv) |
+| `gamut compression` | Comprime la croma preservando luminanza e, per quanto possibile, tinta, per riportare l'immagine nella gamma dello spazio di lavoro; utile per le luci LED blu |
+| `clip negative RGB from gamut` | Azzera i valori RGB negativi; distruttivo per il colore, ma garantisce un'uscita valida |
 
-### Tab CAT — Illuminant
+Fonte: manuale[^cc-manual]. Il selettore (*picker*) accanto al campione colore permette di rilevare l'illuminante dall'immagine: scegliendo un colore neutro o l'intera immagine, l'algoritmo usa la media dell'area come illuminante, secondo l'ipotesi *gray-world*, che non vale per scene artificiali (per esempio con superfici dipinte)[^cc-manual].
 
-| Parametro | Descrizione | Range / Valori | Default | Note |
-|-----------|-------------|----------------|---------|------|
-| `illuminant` | Tipo di illuminante ipotizzato per la scena | `same as pipeline (D50)`, `CIE standard illuminant`, `custom`, `(AI) detect from image surfaces`, `(AI) detect from image edges`, `as shot in camera` | `as shot in camera` | Per scene naturali con elementi neutri, preferire `(AI) detect from surfaces`; per scene artificiali o con rumore ISO alto, usare `(AI) detect from edges`[^manual-colorcal-48]. |
-| `temperature` | Regolazione fine lungo il locus Planckiano | `-100` a `+100` (unità relative) | `0` | Disponibile solo se l’illuminante rilevato è vicino al locus Planckiano (CCT taggato come `(daylight)` o `(black body)`). Un valore positivo sposta l’illuminante verso il blu, rendendo l’immagine più calda dopo compensazione[^manual-colorcal-48]. |
-| `hue` | Tonalità dell’illuminante in spazio LCh (CIE Luv) | `0°` a `360°` | `0°` | Disponibile solo in modalità `custom`. Valori tipici: `100°–120°` per illuminazione fluorescente, `200°–240°` per LED freddi, `300°–330°` per LED caldi[^manual-colorcal-48]. |
-| `chroma` | Purezza cromatica dell’illuminante | `0%` a `100%` | `35%` | Valori oltre il 50% indicano illuminanti altamente saturi (es. luci sceniche); valori sotto il 20% suggeriscono illuminazione diffusa o nebbia[^manual-colorcal-48]. |
+### Il valore CCT e i tag
 
-### Tab CAT — Adaptation
+Accanto al campione colore compare la temperatura di colore correlata (CCT). Il manuale spiega i tre tag[^cc-manual]:
 
-| Parametro | Descrizione | Opzioni | Default | Note |
-|-----------|-------------|---------|---------|------|
-| `adaptation` | Algoritmo di trasformazione cromatica | `Linear Bradford (1985)`, `CAT16 (2016)`, `Non-linear Bradford (1985)`, `XYZ`, `none (disable)` | `CAT16 (2016)` | CAT16 è il default e il più robusto: evita colori immaginari anche con illuminanti estremi (es. CCT < 3000K o > 10000K)[^manual-colorcal-48]. `Linear Bradford` è obsoleto e produce out-of-gamut con illuminanti non daylight[^manual-colorcal-48]. |
+- `(daylight)`: l'illuminante è vicino a uno spettro di luce diurna ideale (±0,5 %); il valore è significativo e conviene l'illuminante «D (daylight)»;
+- `(black body)`: vicino a uno spettro di corpo nero (planckiano) entro ±0,5 %; conviene l'illuminante «Planckian (black body)»;
+- `(invalid)`: il valore è privo di significato perché lo spettro è lontano da entrambi; conviene l'illuminante `custom`. L'adattamento funziona comunque, il tag indica solo che il colore dell'illuminante non è legato con precisione alla CCT mostrata.
 
-### Tab Spot Color Mapping
+Il colore dell'illuminante mostrato nel campione viene sempre rispettato dall'algoritmo.
 
-Introdotta in darktable 4.0, questa funzionalità permette di misurare e correggere puntualmente aree specifiche[^dabble-spot-color].
+## Illuminazione mista
 
-| Parametro | Descrizione | Range / Valori | Default | Note |
-|-----------|-------------|----------------|---------|------|
-| `spot mode` | Modalità operativa | `measure`, `correction` | `measure` | In `measure`, il color picker registra LCh dell’area selezionata. In `correction`, applica una trasformazione per allineare quel punto a un target[^dabble-spot-color]. |
-| `lightness`, `hue_target`, `chroma_target` | Valori LCh del target di riferimento | `lightness`: `0%–100%`, `hue_target`: `0°–360°`, `chroma_target`: `0–100` | `N/A` | Per una correzione precisa, misurare un’area neutra (es. carta grigia 18%) e impostare `lightness_target = 50%`, `chroma_target < 5%`[^dabble-spot-color]. |
-| `take channel mixing into account` | Abilita l’integrazione con il canale mixer | `on/off` | `on` | Se attivo, la correzione tiene conto delle trasformazioni precedenti nei moduli `Channel Mixer` o `Color Balance RGB`[^dabble-spot-color]. |
+A differenza di `white balance`, `color calibration` può usare le maschere. Il manuale propone questa procedura[^cc-manual]:
 
-### Tab Channel Mixer
+1. creare un'istanza di `color calibration` per le correzioni globali, con una maschera che esclude le parti da trattare diversamente;
+2. creare una seconda istanza, aggiungere la maschera della prima come *raster mask* e invertirla.
 
-Utilizzato per correzioni cromatiche globali avanzate (es. viraggio del cielo da blu a ciano)[^dabble-channel-mixer].
+Se due o più istanze tentano l'adattamento cromatico, il modulo mostra un avviso sulla seconda; nel caso delle maschere l'avviso può essere ignorato. Per impostazione predefinita, ogni nuova istanza creata mentre un'altra esegue già l'adattamento ha `adaptation` su `none (bypass)` per evitare la doppia correzione[^cc-manual].
 
-| Parametro | Descrizione | Range / Valori | Default | Note |
-|-----------|-------------|----------------|---------|------|
-| `input R/G/B` | Peso dei canali di ingresso nella combinazione | `-100` a `+200` | `100.000`, `100.000`, `100.000` | Per virare un cielo blu (`R=86,G=100,B=159`) verso il ciano, aumentare `input G` a `120` e ridurre `input B` a `85` — questo aggiunge verde senza alterare eccessivamente i verdi della vegetazione[^dabble-channel-mixer]. |
-| `CAT R/G/B` | Coefficienti di adattamento cromatico post-CAT | `-100` a `+200` | `0.000`, `0.000`, `0.000` | Utilizzato raramente; serve per correzioni molto aggressive (es. simulazione pellicola)[^dabble-channel-mixer]. |
+## Come attivare il flusso moderno
 
-## Consigli operativi
+L'opzione `preferences > processing > auto-apply chromatic adaptation defaults` accetta `modern` o `legacy`. Con `modern` darktable applica automaticamente `white balance` e `color calibration` ai nuovi file; con `legacy` il bilanciamento resta interamente in `white balance`. In entrambi i casi si possono usare altri moduli, come `color balance rgb`, per la grading creativa a valle[^cc-manual].
 
-### ✅ Best practice per la precisione
+L'opzione `auto-apply pixel workflow defaults` su `scene-referred (filmic)` abilita automaticamente `filmic rgb`, `exposure` e `color calibration` per le nuove modifiche. Il manuale precisa che, usando `color calibration`, il modulo `white balance` deve essere attivo e impostato su `camera reference`[^prefs-manual].
 
-- **Usare sempre `Camera Reference` in White Balance**: Qualsiasi altro valore (es. `As shot`, `Auto`) introduce errori sistematici nella catena CAT16[^manual-colorcal-48].  
-- **Evitare la temperatura manuale**: Il valore CCT visualizzato è spesso `invalid` per illuminanti non Planckiani (es. LED, fluorescenza). Preferire `custom` + `hue/chroma` o metodi AI[^manual-colorcal-48].  
-- **Controllare il gamut prima di esportare**: Abilitare `Gamut check` in `Output Color Profile` per evidenziare aree fuori gamut (rosse). Ridurre `chroma` nel `Color Calibration` o usare `gamut compression = 1.20` per compressione morbida[^dabble-lowlight].  
+!!! warning "Nota di coerenza con il sorgente"
+    Il manuale cita `camera reference` come impostazione richiesta, ma nel sorgente {{ dt_version }} l'impostazione iniziale con il flusso *scene-referred* è `as shot to reference`[^src-temp]. Per le impostazioni effettivamente applicate al proprio file, fa fede quanto mostrato nel modulo e gli eventuali avvisi.
 
-### ⚠️ Errori comuni da evitare
+## Pagine di riferimento in questa guida
 
-- **Mascherare direttamente `Color Calibration` per correzioni locali**: Questo causa squilibri cromatici innaturali (es. bordi cromatici). Usare invece maschere parametriche basate su `JzCzhz` o `Lab` per isolare aree per tonalità e cromia[^dabble-channel-mixer].  
-- **Applicare `Color Calibration` prima di `Filmic RGB`**: La sequenza corretta è `White Balance` → `Input Color Profile` → `Color Calibration` → `Filmic RGB`. Invertire l’ordine genera clipping prematuro e perdita di dettagli nelle alte luci[^dabble-filmic].  
-- **Usare `Temperature/Tint` in `White Balance` per correzioni creative**: Questo compromette la linearità della pipeline. Tutte le correzioni artistiche vanno fatte in `Color Balance RGB` o `Channel Mixer`[^manual-colorcal-48].  
+- [white balance](../modules/white-balance.md): controlli e preset del modulo.
+- [color calibration](../modules/color-calibration.md): CAT, channel mixing, color checker.
+- [Scene-referred](scene-referred.md): il flusso in cui i due moduli si inseriscono.
 
-### 🎯 Esempi pratici
+## Scheda sintetica: intervalli e predefiniti verificati
 
-#### Caso 1: Paesaggio al tramonto con dominante arancione eccessiva  
-- Problema: Versioni recenti di `Filmic RGB` (v6+) desaturano troppo i rossi/orange, rendendoli "rossi" invece che "arancioni" (effetto Bezold-Brücke)[^dabble-bezold].  
-- Soluzione:  
-  1. In `Color Calibration`, tab CAT: selezionare `illuminant = custom`, `hue = 30°`, `chroma = 65%` (per illuminante solare basso).  
-  2. Nella tab `Channel Mixer`: impostare `input R = 110`, `input G = 95`, `input B = 90` per rinforzare il giallo-arancio.  
-  3. In `Filmic RGB`, versione `v5 (2021)` per preservare la saturazione nei highlight[^dabble-bezold].  
+Valori ricavati dai sorgenti darktable `release-5.6.2` e dal manuale.
 
-#### Caso 2: Foto in studio con illuminazione LED fredda  
-- Problema: CCT rilevato `5200 K (invalid)` → l’illuminante non è Planckiano.  
-- Soluzione:  
-  1. Usare `(AI) detect from surfaces` → genera `hue = 225°`, `chroma = 42%`.  
-  2. Impostare `gamut compression = 1.10` per prevenire clipping nei blu.  
-  3. Verificare con vettorscopio: i punti devono essere concentrati attorno a `L* ≈ 50`, `a* ≈ 0`, `b* ≈ 0`[^dabble-channel-mixer].  
+| Modulo | Controllo | Intervallo / valore | Predefinito |
+|---|---|---|---|
+| `white balance` | `red`, `green`, `blue` (coefficienti) | 0 – 8 | calcolati dall'impostazione scelta[^src-temp][^wb-manual] |
+| `white balance` | `temperature` (cursore) | 1901 K – 25000 K | 5000 K (valore iniziale del cursore)[^src-temp] |
+| `white balance` | `tint` (cursore) | 0,135 – 2,326 | 1,000[^src-temp] |
+| `white balance` | `finetune` | da -9 a +9 mired | 0[^src-temp] |
+| `white balance` | `setting` iniziale | `as shot to reference` (*scene-referred*), `as shot` (*display-referred*) | n/d[^src-temp] |
+| `color calibration` | `adaptation` | CAT16, Bradford lineare e non lineare, XYZ, nessuna | CAT16[^src-cc] |
+| `color calibration` | `temperature` | 1667 K – 25000 K (cursore: 3000 K – 7000 K) | 5003 K[^src-cc] |
+| `color calibration` | `hue` (illuminante custom) | 0° – 360° | determinato dall'illuminante[^src-cc] |
+| `color calibration` | `chroma` (illuminante custom) | 0 % – 300 % (limite massimo del cursore) | determinato dall'illuminante[^src-cc] |
+| `color calibration` | `gamut compression` | 0 – 12 (cursore fino a 4) | 1,0[^src-cc] |
+| `color calibration` | `clip negative RGB from gamut` | attivo / non attivo | attivo[^src-cc] |
 
-#### Caso 3: Batch editing con color checker X-Rite 24  
-- Workflow:  
-  1. Scattare una foto del color checker sotto le stesse condizioni di illuminazione.  
-  2. In `Color Calibration`: cliccare `Extract settings using a color checker`.  
-  3. Copiare lo stack (`History Stack > Copy history`) e incollare in modalità **Append** su tutte le immagini della serie[^batch-editing].  
-  4. Applicare `Spot Color Mapping` su un’area neutra (es. patch grigio 18%) per allineare `lightness = 50.0%`, `chroma = 3.2%`[^dabble-spot-color].
+Il predefinito di `illuminant` nella struttura del sorgente è `D (daylight)`, con `x`, `y` e temperatura 5003 K; il comportamento effettivo dei nuovi file in darktable, però, parte da `as shot in camera` (valori letti dall'Exif) quando si usa il flusso moderno[^src-cc][^cc-manual].
 
-## Risorse
+## Cosa non è verificato in questa pagina
 
-- [darktable User Manual — Color Calibration (v5.4)](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/)  
-- [Video tutorial: “Some Color calibration ideas” — A Dabble in Photography](https://www.youtube.com/watch?v=MJJR8DJ3rr8)  
-- [Video tutorial: “How to get accurate colours in darktable” — A Dabble in Photography](https://www.youtube.com/watch?v=TMlF85TFIUo)  
-- [darktable User Manual — Batch Editing](https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/)  
+Non sono riportati valori tipici di tinta/croma per sorgenti di luce specifiche, risultati numerici di rilevamento automatico dell'illuminante, intervalli «consigliati» per le impostazioni, né esempi con numeri tratti da video: non sono documentati nel manuale né ricavabili dal sorgente.
 
 ## Fonti
 
-[^manual-wb]: *darktable User Manual -- White Balance*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/white-balance/)
-[^manual-colorcal]: *darktable User Manual -- Color Calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/)
-[^pipeline]: *[The darktable pipeline for beginners](https://www.youtube.com/watch?v=1nPW6WPhhTo)* — A Dabble in Photography
-[^manual-colorcal-48]: *darktable user manual — Color Calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/#)
-[^batch-editing]: *darktable user manual — Batch-editing images*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/#)
-[^dabble-spot-color]: *A Dabble in Photography — What is new in darktable 4.0?*, [YouTube](https://www.youtube.com/watch?v=_EOGBmksHDw)
-[^dabble-channel-mixer]: *A Dabble in Photography — Channel Mixer Part 2*, [YouTube](https://www.youtube.com/watch?v=QX_HItCqDtE)
-[^dabble-bezold]: *A Dabble in Photography — How to get accurate colours in darktable*, [YouTube](https://www.youtube.com/watch?v=TMlF85TFIUo)
-[^dabble-lowlight]: *A Dabble in Photography — Lowlight photos in darktable*, [YouTube](https://www.youtube.com/watch?v=O7wXgmQZqiU)
-[^dabble-mjjr]: *A Dabble in Photography — Some Color calibration ideas*, [YouTube](https://www.youtube.com/watch?v=MJJR8DJ3rr8)
-[^dabble-filmic]: *A Dabble in Photography — Filmic & Sigmoid Part 4*, [YouTube](https://www.youtube.com/watch?v=4KV9Ic-mPj0)
+[^cc-manual]: *darktable user manual -- color calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/)
+[^wb-manual]: *darktable user manual -- white balance*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/white-balance/)
+[^prefs-manual]: *darktable user manual -- preferences & settings, processing*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/preferences-settings/processing/)
+[^src-temp]: Sorgente darktable `release-5.6.2`, `src/iop/temperature.c`, [GitHub](https://github.com/darktable-org/darktable/blob/release-5.6.2/src/iop/temperature.c)
+[^src-cc]: Sorgente darktable `release-5.6.2`, `src/iop/channelmixerrgb.c`, [GitHub](https://github.com/darktable-org/darktable/blob/release-5.6.2/src/iop/channelmixerrgb.c)

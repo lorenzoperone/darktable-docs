@@ -16,10 +16,7 @@ Le funzionalità trattate in questa sezione riguardano due aspetti distinti ma c
 
 L'utilizzo combinato di preset e istanze multiple segue tipicamente questo schema logico:
 
-```mermaid
-flowchart TD
-    A["1. Configura modulo<br/>manualmente"] --> B["2. Salva come preset<br/>(con regole EXIF)"] --> C["3. Applica preset<br/>(auto o manuale)"] --> D["4. Crea nuove istanze<br/>per correzioni mirate"]
-```
+<svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Configura modulo manualmente → 2. Salva come preset (con regole EXIF) → 3. Applica preset (auto o manuale) → 4. Crea nuove istanze per correzioni mirate"><defs><marker id="pa-presetistanze1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="105.8" y="47.4" text-anchor="middle">1. Configura modulo</text><text class="pipe-m" x="105.8" y="67.4" text-anchor="middle">manualmente</text><rect class="pipe-box" x="239.5" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="335.2" y="47.4" text-anchor="middle">2. Salva come preset</text><text class="pipe-m" x="335.2" y="67.4" text-anchor="middle">(con regole EXIF)</text><rect class="pipe-box" x="469.0" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="564.8" y="47.4" text-anchor="middle">3. Applica preset</text><text class="pipe-m" x="564.8" y="67.4" text-anchor="middle">(auto o manuale)</text><rect class="pipe-box" x="698.5" y="10" width="191.5" height="86" rx="10"/><text class="pipe-t" x="794.2" y="47.4" text-anchor="middle">4. Crea nuove istanze</text><text class="pipe-m" x="794.2" y="67.4" text-anchor="middle">per correzioni mirate</text><path class="pipe-arr" d="M201.5 53.0H237.5" marker-end="url(#pa-presetistanze1)"/><path class="pipe-arr" d="M431.0 53.0H467.0" marker-end="url(#pa-presetistanze1)"/><path class="pipe-arr" d="M660.5 53.0H696.5" marker-end="url(#pa-presetistanze1)"/></svg>
 
 ### Passo 1: Creare un Preset
 

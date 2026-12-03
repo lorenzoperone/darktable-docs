@@ -1,247 +1,127 @@
 # Importazione e organizzazione
 
-Il processo di post-produzione non inizia con la manipolazione dei pixel, ma con l'organizzazione strategica degli asset digitali. darktable non è solo un editor: è un sistema **DAM** (Digital Asset Management) che opera in modo non distruttivo tramite un database SQLite e file XMP sidecar.
+Il post-processing non inizia con la manipolazione dei pixel, ma con l'ingresso delle immagini nella libreria. In darktable {{ dt_version }} ogni immagine deve prima essere aggiunta alla libreria con il modulo **import** della vista *lighttable*: questo crea una voce nel database, con cui darktable tiene traccia delle modifiche.[^import-review] Le modifiche sono non distruttive e, se abilitato, vengono salvate anche in file sidecar XMP accanto alle immagini.[^storage]
 
-## Importazione: copia vs. aggiunta
+## Le tre modalità di importazione
 
-Hai due opzioni fondamentali:
+Il modulo **import** offre tre pulsanti.[^import-review]
 
-=== "Copia"
-    darktable copia i file dalla sorgente (scheda SD, cartella temporanea) nella directory di destinazione. Consigliato per il flusso da fotocamera.
+| Pulsante | Cosa fa |
+|---|---|
+| *add to library* | Aggiunge le immagini alla libreria senza copiarle né spostarle: i file restano dove sono. Legge i metadati dai file e dall'eventuale sidecar XMP; se l'immagine è già nel database, carica le modifiche apportate al sidecar. |
+| *copy & import* | Copia le immagini nella posizione di archiviazione, secondo il pattern di nomi definito in *preferences > import*, poi aggiunge le **copie** alla libreria. Gli originali non vengono modificati né spostati. Un eventuale sidecar XMP esistente **non** viene letto, copiato o usato. |
+| *copy & import from camera* | Copia le immagini da una fotocamera collegata alla destinazione indicata dal pattern di nomi e aggiunge le copie alla libreria. |
 
-=== "Aggiunta alla libreria"
-    darktable indicizza i file nella posizione corrente, senza spostarli. Consigliato quando i file sono già organizzati.
+Per i primi due, il dialogo di importazione permette di scegliere un *place* (posizione comune, per esempio la cartella Immagini o un dispositivo montato) e una cartella dall'albero. L'elenco dei file è selezionato per intero per impostazione predefinita; puoi vedere le miniature con l'icona dedicata e usare i pulsanti *all* e *none*. Conferma con Invio o con il pulsante in basso a destra, annulla con Esc.[^import-module]
 
-!!! warning "Percorsi di rete"
-    Se usi un NAS, darktable indicizza il percorso completo nel database: se il punto di mount cambia, perdi il collegamento. Usa percorsi stabili.[^dt54]
+### Importazione da fotocamera
 
-### Struttura consigliata delle directory
+1. Collega la fotocamera con un cavo USB. Se il sistema la monta automaticamente, smontala prima: darktable non può accedervi finché è occupata.
+2. Se non compare nel modulo **import**, premi *scan for devices*.
+3. Passando il mouse sull'etichetta della fotocamera, un tooltip mostra modello e versione del firmware.
+4. Se la fotocamera non è già montata, premi *mount camera*; poi usa *copy & import from camera*. Per scattare direttamente da darktable esiste anche *tethered shoot*, e *unmount camera* rilascia la fotocamera per altre applicazioni.[^import-module][^import-review]
 
-```
-Foto/
-├── 2026/
-│   ├── 01_Praga/
-│   ├── 03_Ritratti_Studio/
-│   └── 04_Matrimonio_Rossi/
-└── 2025/
-    └── ...
-```
+### Parametri del modulo
 
-Il formato `YYYY/MM_NomeEvento` permette l'ordinamento cronologico naturale e la leggibilità immediata.
+Espandendo l'etichetta *parameters* compaiono le opzioni seguenti, conservate tra una sessione e l'altra e salvabili come preset del modulo.[^import-module]
 
-> La struttura dei file e il flusso di importazione sono documentati nel manuale ufficiale nella sezione *Overview > Lighttable > Import*.[^manual-overview]
+- *ignore exif rating*: ignora il voto contenuto nei dati Exif e usa il valore fisso indicato sotto.
+- *initial rating*: voto iniziale, da 0 a 5 stelle, assegnato alle immagini appena importate (predefinito 1).
+- *apply metadata*: imposta metadati e/o tag all'importazione. Compare l'elenco dei campi *visibili* del *metadata editor*; i campi compilati vengono aggiunti alle immagini importate. Un doppio clic su un'etichetta azzera il campo.
+- *tags*: tag aggiuntivi da applicare per impostazione predefinita, come elenco separato da virgole; si possono scegliere anche i preset del modulo *tagging*.
 
-## Il modulo **import**: funzionalità e flusso operativo
+Se *preferences > storage > create XMP files* è impostato su *never*, compare una colonna aggiuntiva «from XMP» per escludere l'importazione dei metadati dai file XMP.
 
-Il modulo **import**, accessibile nella vista *Lighttable*, è il punto di ingresso obbligato per ogni immagine che entra nel flusso di lavoro. Non è un semplice dialogo di selezione file: è un sistema integrato di gestione del ciclo di vita iniziale dell’asset, con tre modalità operative distinte, ciascuna con comportamenti specifici riguardo a copia, metadata, XMP e persistenza dei dati.
+## Dove vengono copiati i file: preferences > import
 
-### Flusso di lavoro completo del modulo **import**
+I pattern usati da *copy & import* e *copy & import from camera* (e dalle riprese in tethering) si definiscono in *preferences > import*. Il pattern ha tre parti: cartella base, nome del film roll (specifico della sessione di importazione) e nome del file.[^pref-import]
 
-1. **Apertura del modulo**: clicca su *Import* nella barra laterale sinistra della vista *Lighttable* o premi `Ctrl+Shift+I`.
-2. **Selezione della modalità**: scegli tra:
-   - `add to library`
-   - `copy & import`
-   - `copy & import from camera` *(solo se rilevata una fotocamera compatibile)*
-3. **Configurazione del dialogo**: personalizza i parametri di destinazione, naming e metadata.
-4. **Selezione file/folder**: naviga nelle cartelle, filtra con `recursive directory` o `ignore JPEG images`, visualizza anteprime con l’icona occhio.
-5. **Esecuzione**: conferma con *Import* (tasto Invio o pulsante in basso a destra).
+| Opzione | Predefinito |
+|---|---|
+| *base filmroll's directory naming pattern* | `$(PICTURES_FOLDER)/Darktable` |
+| *filmroll naming pattern* | `$(YEAR)$(MONTH)$(DAY)_$(JOBCODE)` |
+| *file naming pattern* | `$(YEAR)$(MONTH)$(DAY)_$(SEQUENCE).$(FILE_EXTENSION)` |
+| *keep original filename* | disattivato |
 
-### Le tre modalità di importazione — dettagli tecnici
+*keep original filename* mantiene il nome originale invece del pattern quando importi da fotocamera o scheda. Le variabili disponibili includono, tra le altre, `$(HOME)`, `$(PICTURES_FOLDER)`, `$(USERNAME)`, `$(FILE_NAME)`, `$(FILE_EXTENSION)`, `$(JOBCODE)` (identificatore dell'importazione), `$(SEQUENCE)` (numero progressivo nell'importazione), `$(ID)`, quelle con la data e l'ora di importazione (`$(YEAR)`, `$(MONTH)`, `$(DAY)` ecc.) e quelle con la data di scatto letta dall'Exif (`$(EXIF_YEAR)`, `$(EXIF_MONTH)`, `$(EXIF_DAY)`, `$(EXIF_HOUR)`, `$(EXIF_MINUTE)`, `$(EXIF_SECOND)`, `$(EXIF_ISO)`). L'elenco completo è nel manuale.[^pref-import]
 
-| Modalità | Copia fisica? | Legge XMP esistenti? | Genera nuovo XMP? | Aggiorna DB con Exif? | Note chiave |
-|----------|----------------|------------------------|---------------------|-------------------------|-------------|
-| `add to library` | ❌ No | ✅ Sì (`.xmp`, `*.xmp`, `*_1.xmp`) | ✅ Sì (se non esiste) | ✅ Sì | I file devono essere accessibili al momento dell’import; nessun trasferimento. |
-| `copy & import` | ✅ Sì (da filesystem locale/mounted) | ❌ No (ignora XMP esistenti) | ✅ Sì (XMP nuovo, nome standard `file.ext.xmp`) | ✅ Sì | Utile per normalizzare la struttura di archiviazione. |
-| `copy & import from camera` | ✅ Sì (da fotocamera USB/MTP) | ❌ No | ✅ Sì | ✅ Sì | Richiede che la fotocamera sia *unmounted* da altri processi prima di avviare darktable[^dt48-import-review]. |
+!!! tip "Data di scatto o data di importazione"
+    `$(YEAR)`, `$(MONTH)` e `$(DAY)` si riferiscono alla data di **importazione**; per organizzare le cartelle in base alla data di **scatto** usa le variabili `$(EXIF_*)`, che dipendono dai dati Exif presenti nel file.
 
-!!! tip "Importazione da fotocamera: workflow ottimale"
-    1. Disconnetti la fotocamera da altri software (es. Nautilus/Gnome Files).
-    2. In darktable, clicca *scan for devices*.
-    3. Seleziona la fotocamera → clicca *mount camera*.
-    4. Verifica il modello e firmware nel tooltip (es. `"Canon EOS R6 Mark II / Firmware 1.4.0"`).
-    5. Usa *copy & import from camera*: i file vengono copiati con timestamp di scatto (`$(EXIF_YEAR)` ecc.), non di importazione[^dt48-module-import].
+Una struttura di cartelle con anno e evento, per esempio `2026/04_NomeEvento`, mantiene l'ordine cronologico e la leggibilità; è una convenzione personale, non un requisito di darktable.
 
-## Parametri del modulo **import**
+## File sidecar XMP
 
-Tutti i parametri sono persistenti tra sessioni e possono essere salvati come *preset* del modulo.
+Le modifiche sono salvate nel database della libreria e, se abilitato, anche in file XMP accanto ai RAW. In *preferences > storage > XMP sidecar files*, l'opzione *create XMP files* stabilisce quando scrivere i sidecar per la prima volta: *never*, *on import* (alla prima aggiunta alla libreria) o *after edit* (alla prima modifica o aggiunta di un tag). Il manuale raccomanda *on import* o *after edit*, perché i sidecar proteggono dalla perdita di dati se il database si corrompe (predefinito: *on import*).[^storage]
 
-### Parametri principali
+Altre opzioni della stessa sezione: *look for updated XMP files on startup* controlla all'avvio se altri programmi hanno modificato gli XMP e permette di scegliere quali ricaricare (predefinito: disattivato). Nei file sidecar creati da darktable esiste anche il tipo DTDATA, che contiene dati per pixel (per esempio maschere raster importate) ed è creato solo quando serve e solo se la scrittura dei sidecar non è su *never*.[^sidecar]
 
-| Nome parametro | Descrizione | Valore default | Range/Formato | Note |
-|----------------|-------------|----------------|----------------|------|
-| `ignore exif rating` | Ignora il rating Exif (es. da Lightroom) e usa `initial rating` | `off` | boolean | Abilita questa opzione se vuoi sovrascrivere rating esterni con un valore uniforme. |
-| `initial rating` | Rating in stelle assegnato automaticamente a tutte le immagini importate | `1` | `0`–`5` intero | darktable assegna sempre `1 star` per default alle nuove immagini[^dt48-module-import]. |
-| `apply metadata` | Attiva l’applicazione automatica di metadati predefiniti | `off` | boolean | Quando attivato, mostra i campi visibili del [metadata editor](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/shared/metadata-editor/). |
-| `metadata` | Campi metadati da applicare (autore, copyright, descrizione, ecc.) | vuoto | testo libero o preset | Supporta variabili come `$(USERNAME)` e `$(JOBCODE)` solo se inserite manualmente nel campo *copyright* o *description* (non nativamente nel modulo import, ma in `preferences > metadata`). |
-| `tags` | Etichette da applicare in blocco a tutti i file importati | vuoto | stringa CSV (es. `vacanze,praga,2026`) | I tag vengono salvati nel database e sincronizzati negli XMP. Puoi usare preset salvati nel modulo [tagging](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/shared/tagging/). |
+!!! warning "Archivi su disco esterno o NAS"
+    Per sviluppare immagini conservate su un archivio esterno (NAS, dischi esterni) il manuale prevede la funzione **local copies**: dal modulo *actions on selection* si crea una copia locale (*copy locally*), che darktable usa quando presente anche se l'archivio non è collegato; al ritorno dell'archivio si sincronizzano gli XMP con *resync local copy*.[^sidecar]
 
-### Parametri avanzati (naming rules)
+## Cernita e valutazione
 
-Accessibili espandendo la sezione *naming rules* nel dialogo *copy & import* o *copy & import from camera*. Questi controllano la struttura della destinazione fisica.
+Il manuale propone un processo di cernita incrementale basato sul voto a stelle, che sfrutta il fatto che le immagini appena importate hanno 1 stella (predefinito di *initial rating*).[^import-review]
 
-| Campo | Descrizione | Default | Variabili supportate | Esempio pratico |
-|--------|-------------|---------|------------------------|-----------------|
-| `base directory naming pattern` | Cartella radice di destinazione | `$(PICTURES_FOLDER)/Darktable` | `$(HOME)`, `$(PICTURES_FOLDER)`, `$(DESKTOP)`, `$(USERNAME)` | `$(HOME)/Foto/Archivio` |
-| `sub directory naming pattern` | Sottocartella per sessione | `$(YEAR)$(MONTH)$(DAY)_$(JOBCODE)` | `$(YEAR)`, `$(MONTH)`, `$(DAY)`, `$(JOBCODE)`, `$(EXIF_YEAR)`, `$(EXIF_MONTH)`, `$(EXIF_DAY)` | `$(EXIF_YEAR)/$(EXIF_MONTH)_$(JOBCODE)` → `2026/04_ViaggioPraga_001` |
-| `keep original filename` | Mantiene il nome originale invece del pattern | `off` | boolean | Utile per preservare codici produttore (es. `IMG_1234.CR3`). |
-| `file naming pattern` | Nome file finale | `$(YEAR)$(MONTH)$(DAY)_$(SEQUENCE).$(FILE_EXTENSION)` | `$(SEQUENCE)`, `$(FILE_NAME)`, `$(FILE_EXTENSION)`, `$(EXIF_ISO)`, `$(ID)` | `$(EXIF_YEAR)-$(EXIF_MONTH)-$(EXIF_DAY)_$(SEQUENCE)_ISO$(EXIF_ISO).$(FILE_EXTENSION)` → `2026-04-15_001_ISO400.CR3` |
-| `override today’s date` | Sovrascrive data/ora di importazione con data Exif o personalizzata | vuoto | `YYYY-MM-DD[Thh:mm:ss]` | `2026-04-15T14:30:00` → tutte le variabili `$(YEAR)` ecc. usano questa data, non quella di import. |
+1. Imposta la vista della *lighttable* per mostrare solo le immagini con esattamente 1 stella, con l'impostazione *view* del pannello superiore. Puoi restringere ulteriormente con il modulo *collections*. Scorri le immagini: scarta quelle sfocate o inutilizzabili con **R** (reject) oppure **0** (zero stelle), mentre **2** le promuove alla fase successiva. Le immagini che non hanno più 1 stella spariscono dalla vista; prosegui finché non ne restano.
+2. Mostra solo le immagini a 2 stelle, valutale con più attenzione e decidi se promuoverle a 3 stelle o riportarle a un voto inferiore.
+3. Mostra le immagini a 3 stelle: fai modifiche rapide e prove nella vista *darkroom* per capire se meritano ulteriore lavoro; se il risultato ti soddisfa, promuovile a 4 stelle.
+4. Sulle immagini a 4 stelle completa l'editing ed esporta; poi portale a 5 stelle per indicare che l'elaborazione è conclusa.
 
-!!! info "Variabili `$(EXIF_*)`: uso critico"
-    Le variabili `$(EXIF_YEAR)`, `$(EXIF_MONTH)`, `$(EXIF_DAY)` funzionano **solo se il file contiene dati Exif validi**. RAW da fotocamere recenti li includono sempre; JPEG da smartphone potrebbero non averli o avere timestamp errati. Verifica con `exiftool -G1 file.cr3 \| grep "Date\|Time"` prima di affidarti a questi pattern[^dt48-preferences-import].
+### Voti, scarti ed etichette colore
 
-## Cernita (Culling): metodo strutturato e ottimizzato
+- Con il cursore sopra una miniatura, i tasti **0**-**5** impostano le stelle e **R** scarta l'immagine; premendo di nuovo **R** lo scarto viene annullato. Lo stesso si può fare cliccando sulle stelle sovrapposte alle miniature o nel pannello inferiore. Con più immagini selezionate, il tasto agisce su tutte.[^rating]
+- Cliccando una seconda volta la prima stella il voto torna a zero; questo comportamento si cambia in *preferences > lighttable*.[^rating]
+- Ogni immagine può avere una o più etichette colore (rosso, giallo, verde, blu, viola), impostate con **F1**-**F5**. Con più immagini selezionate, l'etichetta è aggiunta a tutte se almeno una non la possiede, altrimenti è rimossa da tutte. Le etichette sono un'alternativa ai voti oppure possono affiancarli, e si possono usare come filtro nel modulo *collections*. Il significato di ciascun colore lo decidi tu: con il clic destro puoi assegnare una descrizione, visibile solo nel tooltip.[^rating]
+- Per ispezionare la nitidezza, tieni premuto **W** per vedere l'immagine sotto il cursore a ingrandimento pieno; **Ctrl+W** evidenzia anche le zone a fuoco (serve la miniatura JPEG incorporata, presente nella maggior parte dei RAW). Con **F** l'anteprima resta fissa e puoi ingrandire e spostarti, come in modalità culling; **F** o Esc riportano alla vista precedente.[^import-review]
 
-La cernita è il passaggio più sottovalutato del flusso di lavoro, eppure è quello che ha il maggiore impatto sulla produttività. Un metodo disciplinato di selezione ti risparmia ore di editing su foto mediocri.[^piero-vera]
+!!! warning "Cancellazione definitiva"
+    Se lo spazio è critico, il manuale suggerisce di eliminare in modo permanente le immagini scartate o a 0 stelle, selezionandole e usando *delete / delete (trash)* nel modulo *actions on selection*. L'azione rimuove dalla libreria le immagini e i relativi sidecar XMP e DTDATA e, se non restano duplicati, anche il file immagine. Se il file va davvero nel cestino o viene eliminato in modo irreversibile, e se viene chiesta conferma, dipende da opzioni in *preferences > security*. Fallo solo per immagini che non ti serviranno più. *remove*, invece, toglie le immagini dalla libreria senza cancellare i file.[^selected]
 
-### Passaggio 1: Scarto rapido (Reject)
+## Importare i sidecar di Lightroom
 
-Entra in modalità culling premendo ++x++ nel tavolo luminoso. Scorri velocemente tutte le immagini. Per ogni foto, fai zoom con ++ctrl+wheel++ per verificare la nitidezza. Scarta con ++r++ (Reject) tutte le foto fuori fuoco, mosse o con errori tecnici irrecuperabili.
+All'importazione darktable controlla se l'immagine ha un sidecar XMP. Oltre ai propri formati (`<basename>.<extension>.xmp` e `<basename>_<numero>.<extension>.xmp`) cerca anche `<basename>.xmp`, il formato di Lightroom: questi file vengono letti ma mai riscritti, e dopo l'importazione darktable crea un proprio file XMP con la sua convenzione.[^sidecar-import]
 
-### Passaggio 2: Selezione iniziale (1 stella)
+Dai sidecar di Lightroom vengono caricati: tag (anche gerarchici), etichette colore, voti e informazioni GPS.[^sidecar-import]
 
-Secondo passaggio più lento. Guarda composizione, luce, soggetto. Premi ++1++ per assegnare una stella alle foto che hanno potenziale. Non devi decidere se sono «grandi foto»: basta che abbiano qualcosa di interessante.
+Le impostazioni di sviluppo vengono convertite automaticamente all'ingresso nella vista *darkroom*, se è presente il sidecar corrispondente. Il risultato non sarà mai identico a quello dell'altro programma, perché i motori di elaborazione sono diversi: servono in genere ulteriori regolazioni. Operazioni gestite:[^sidecar-import]
 
-### Passaggio 3: Raffinamento (2-3 stelle)
+| Da Lightroom | Modulo darktable |
+|---|---|
+| ritaglio | *crop* |
+| angolo di raddrizzamento | *rotate and perspective* |
+| livello del nero, esposizione | *exposure* |
+| vignettatura | *vignetting* |
+| clarity | *local contrast* |
+| curva dei toni | *tone curve* |
+| HSL | *color zones* |
+| split-toning | *split-toning* |
+| grana | *grain* |
+| rimozione macchie | *retouch* |
 
-Lavora solo sulle foto a 1 stella, usando il filtro del tavolo luminoso. Confrontale tra loro con la vista di confronto (++x++). Promuovi a 2 o 3 stelle quelle che meritano l'editing.
+Esposizione e livello del nero si sommano all'esposizione predefinita di darktable invece di sostituirla; il profilo di lavoro nel modulo *input color profile* viene impostato su ProPhoto RGB lineare, lo spazio usato da Lightroom; le curve dei toni che non modificherebbero l'immagine non vengono importate. Gli elementi creati sono etichettati «lr import» nella *history stack*.[^sidecar-import]
 
-### Passaggio 4: Eccellenza (4-5 stelle)
+Cosa non è convertito: il manuale elenca solo le operazioni della tabella; per tutto il resto (per esempio correzioni obiettivo, nitidezza e riduzione del rumore, maschere) non c'è conversione documentata.
 
-Dopo l'editing, assegna 4 stelle alle foto destinate alla pubblicazione e 5 stelle ai master di portfolio. Le etichette colore aggiungono un livello semantico (es. rosso = «da ri-editare», verde = «approvata dal cliente»).
+## Tag e metadati
 
-### Workflow alternativo ottimizzato (basato sul manuale ufficiale)
-
-Il manuale darktable propone un flusso *incrementale filtrato*, particolarmente efficace per grandi batch:
-
-1. Imposta il filtro *View* in alto a destra su `Rating = 1 star`.  
-   → Mostra **solo** le immagini appena importate (poiché `initial rating = 1` è il default)[^dt48-module-import].
-2. Scorri e premi `R` (reject) o `0` per scartare; premi `2` per promuovere. Le foto con rating ≠ 1 spariranno automaticamente.
-3. Cambia filtro in `Rating = 2 stars`. Ripeti: `3` per promuovere, `1` per retrocedere.
-4. Cambia filtro in `Rating = 3 stars`. Entra in *darkroom* per prove rapide di sviluppo (crop, esposizione base). Se soddisfatto, premi `4`.
-5. Filtra `Rating = 4 stars`. Completa l’editing, esporta, quindi assegna `5`.
-
-> Questo approccio riduce drasticamente il carico cognitivo: lavori sempre su un insieme piccolo e omogeneo, con obiettivi chiari per ogni fase[^dt48-import-review].
-
-!!! warning "Attenzione alla cancellazione definitiva"
-    Se lo spazio è critico, puoi eliminare permanentemente le immagini con rating `0` o `rejected` selezionandole e usando *trash/delete* nel modulo [actions on selection](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/selected-image/).  
-    **Attenzione**: questa azione elimina **fisicamente** i file dal disco e non può essere annullata. È sicura *solo* se hai un backup verificato (es. rsync su NAS o backup su cloud)[^dt48-import-review].
-
-## Migrazione da Lightroom: importazione intelligente degli XMP
-
-darktable supporta nativamente l’importazione di file XMP generati da Lightroom, consentendo il recupero parziale del lavoro già fatto.
-
-### Compatibilità XMP Lightroom
-
-Durante l’`add to library`, darktable cerca automaticamente file XMP con nome `<basename>.xmp` (formato Lightroom) e li legge, **senza sovrascriverli**[^dt48-sidecar-import]. Vengono caricati:
-
-- Tag (anche gerarchici, es. `Luoghi > Italia > Roma`)
-- Etichette colore (rosso, giallo, verde…)
-- Rating (stelle)
-- Coordinate GPS
-
-Una volta importato, darktable genera un proprio XMP secondario (`<basename>.xmp` o `<basename>_1.xmp`) per memorizzare le modifiche future, mantenendo intatto l’originale Lightroom.
-
-### Conversione automatica dei moduli di sviluppo
-
-All’ingresso in *darkroom*, se rileva un XMP Lightroom compatibile, darktable converte automaticamente alcune impostazioni nei propri moduli equivalenti:
-
-| Impostazione Lightroom | Modulo darktable corrispondente | Accuratezza di conversione | Note |
-|------------------------|----------------------------------|------------------------------|------|
-| Crop & Rotate | `crop and rotate` | ✅ Alta | Angoli e proporzioni preservati. |
-| Exposure | `exposure` | ✅ Alta | Baseline exposure + black level. |
-| Contrast / Clarity | `local contrast` | ⚠️ Media | Effetto simile, ma algoritmo diverso (non è “clarity” pura). |
-| Tone Curve (parametric) | `tone curve` | ✅ Alta | Punti chiave mappati fedelmente. |
-| HSL (Hue/Saturation/Luminance) | `color zones` | ⚠️ Media | Mappatura approssimata su 3 bande (shadow/midtone/highlight); richiede affinamento manuale. |
-| Split Toning | `split-toning` | ✅ Alta | Bilanciamento tonale preservato. |
-| Grain | `grain` | ✅ Alta | Intensità e dimensione convertite con buona fedeltà. |
-| Spot Removal | `spot removal` | ✅ Alta | Posizione e dimensione dei cerchi riprodotte esattamente. |
-| Vignetting | `vignetting` | ✅ Alta | Intensità e forma replicate. |
-
-!!! info "Limitazioni critiche della migrazione"
-    - Nessuna conversione per: *Lens Corrections*, *Detail (Sharpening/Noise Reduction)*, *Calibration*, *Presets complessi*.  
-    - I profili colore (Adobe RGB, ProPhoto RGB) non vengono interpretati: darktable usa sempre il suo spazio di lavoro `RGB (Rec709)` o `RGB (Linear Adobe RGB)` a seconda della configurazione.  
-    - Le maschere locali (radiali, lineari, pennelli) **non sono supportate** e vengono ignorate[^dt48-sidecar-import].
-
-## Consigli operativi per utenti migrati da Lightroom/Photoshop
-
-### ✅ Best practice consolidate
-
-- **Usa `copy & import` per nuovi scatti**, mai `add to library` direttamente dalla scheda SD: evita rotture di percorso e garantisce coerenza strutturale.
-- **Abilita sempre `create XMP files` in `preferences > storage`**: è l’unica garanzia di portabilità e interoperabilità con altri software (es. RawTherapee, DigiKam)[^dt48-storage].
-- **Imposta `initial rating = 0`** se preferisci partire da zero: molti professionisti usano `0` per “da valutare”, `1` per “scartabile ma conservato”, `2+` per “potenziale”.
-- **Personalizza i naming pattern** per allinearti al tuo flusso:  
-  `base directory`: `$(HOME)/Foto/RAW`  
-  `sub directory`: `$(EXIF_YEAR)/$(EXIF_MONTH)_$(JOBCODE)`  
-  `file naming`: `$(EXIF_YEAR)$(EXIF_MONTH)$(EXIF_DAY)_$(JOBCODE)_$(SEQUENCE).$(FILE_EXTENSION)`
-
-### ⚠️ Trappole comuni da evitare
-
-- **Non usare `recursive directory` su cartelle con >500 file**: causa rallentamenti severi nel generare le anteprime in cache. Importa per evento o giornata[^dt48-module-import].
-- **Non abilitare `ignore JPEG images` se lavori in RAW+JPEG**: darktable importerà entrambi, ma puoi filtrare in seguito con `film roll` o `metadata` (es. `format = CR3`).
-- **Non modificare manualmente i file XMP esterni durante una sessione attiva**: darktable potrebbe sovrascriverli al salvataggio. Usa sempre l’interfaccia o il modulo *metadata editor*.
-
-### 🛠 Esempio pratico: setup per fotografo di matrimonio
-
-1. **Prima dell’evento**:  
-   In `preferences > import`, imposta:  
-   `base directory naming pattern` → `$(HOME)/Foto/Matrimoni`  
-   `sub directory naming pattern` → `$(EXIF_YEAR)/$(EXIF_YEAR)-$(EXIF_MONTH)-$(EXIF_DAY)_$(JOBCODE)`  
-   `file naming pattern` → `$(JOBCODE)_$(SEQUENCE).$(FILE_EXTENSION)`  
-   `initial rating` → `0`
-
-2. **Post-evento**:  
-   Collega la scheda SD → `copy & import` → inserisci `JOBCODE = Rossi_20260415`  
-   Risultato: `/home/utente/Foto/Matrimoni/2026/2026-04-15_Rossi_20260415/Rossi_20260415_001.CR3`
-
-3. **Cernita**:  
-   Filtra `Rating = 0` → scarta con `R` → promuovi con `1` → filtra `Rating = 1` → confronta con `x` → promuovi con `2` → ecc.
-
-### Esempio: Importazione da fotocamera con correzione tempo (video tutorial)
-*Da [A Dabble in Photography — darktable 5.4 NEW UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q) (timestamp 12:45)*  
-1. Collega la Canon EOS R6 Mark II in modalità MTP.  
-2. Clicca *scan for devices*, quindi *mount camera*.  
-3. Nella finestra *import*, imposta `override today’s date` a `2026-04-15T09:12:00` (ora effettiva di scatto, non di importazione).  
-4. Imposta `file naming pattern` su `$(EXIF_YEAR)-$(EXIF_MONTH)-$(EXIF_DAY)_$(JOBCODE)_$(SEQUENCE).$(FILE_EXTENSION)`.  
-5. Clicca *copy & import from camera*: i file vengono copiati con timestamp coerente e nome prevedibile (`2026-04-15_Rossi_20260415_001.CR3`).[^dt54-video]
-
-### Esempio: Geotagging con offset manuale (video tutorial)
-*Da [darktable FR — Importer des photos avec darktable 4.2.0](https://darktable.fr/posts/2023/01/importer-des-photos-avec-darktable-4.2.0/) (timestamp 08:22)*  
-1. Carica un file GPX registrato con Garmin elettronico.  
-2. Seleziona una foto scattata davanti all’orologio del municipio di Praga.  
-3. Nel modulo *geotagging*, modifica `date/time` in `2026:04:15 14:32:18` (ora UTC letta dall’orologio GPS).  
-4. L’offset calcolato appare come `-02:14:03` → clicca *lock*.  
-5. Seleziona tutte le foto del roll e clicca *apply offset*: tutti i timestamp vengono corretti con precisione sub-secondo.[^dt42-fr-video]
-
-## Domande frequenti
-
-### Problema: Importazione fallita con errore "device busy" su fotocamera Canon
-Il sistema operativo (es. GNOME) ha montato automaticamente la fotocamera come dispositivo di archiviazione. darktable non può accedere al bus USB finché il dispositivo è occupato. Soluzione: smontare manualmente la fotocamera da Nautilus prima di lanciare darktable, oppure disabilitare l’auto-mount in `Settings > Removable Media`[^dt48-module-import].
-
-### Problema: I tag gerarchici importati da Lightroom non appaiono in `collections`
-I tag Lightroom vengono importati correttamente, ma il modulo *collections* filtra per attributo `tag` e non mostra i nodi genitori (es. `Luoghi > Italia` non compare se non è stato definito come tag esplicito). Per visualizzarli, vai in *tagging* → clicca sul nodo → seleziona *set as a tag* per renderlo esplicito[^dt48-tagging].
-
-### Problema: `recursive directory` non mostra file in sottocartelle annidate
-La funzione `recursive directory` non attraversa cartelle nascoste (quelle che iniziano con `.`) né cartelle con nomi contenenti caratteri Unicode non ASCII (es. `Fotògrafía`). Usa `add to library` con navigazione manuale per queste strutture[^dt48-module-import].
+I tag si gestiscono nel modulo *tagging* e sono salvati sia nel database sia nei sidecar XMP. I tag gerarchici si creano con il carattere `|` per separare i livelli (per esempio `places|England|London`). Un nodo libero (per esempio `places|England`) può essere reso esplicito con *set as a tag* nel menu del modulo, così da essere associato implicitamente a tutte le immagini con i suoi sotto-tag. L'opzione *parents* decide se mostrare le categorie genitrici dei tag.[^tagging]
 
 ## Risorse
 
-- [darktable User Manual — Import & Review (v4.8)](https://docs.darktable.org/usermanual/development/en/overview/workflow/import-review/)  
-- [darktable User Manual — Module Reference: import (v4.8)](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/import/)  
-- [darktable User Manual — Preferences: Import (v4.8)](https://docs.darktable.org/usermanual/development/en/preferences-settings/import/)  
-- [darktable User Manual — Sidecar Files Import (v4.8)](https://docs.darktable.org/usermanual/development/en/overview/sidecar-files/sidecar-import/)  
-- [darktable FR — Importer des photos avec darktable 4.2.0](https://darktable.fr/posts/2023/01/importer-des-photos-avec-darktable-4.2.0/) (video tutorial in francese)
+- [Manuale darktable — Import & review](https://docs.darktable.org/usermanual/development/en/overview/workflow/import-review/)
+- [Manuale darktable — modulo import](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/import/)
+- [Manuale darktable — preferenze: import](https://docs.darktable.org/usermanual/development/en/preferences-settings/import/)
+- [Manuale darktable — importare sidecar di altre applicazioni](https://docs.darktable.org/usermanual/development/en/overview/sidecar-files/sidecar-import/)
 
 ## Fonti
 
-[^manual-overview]: *darktable User Manual -- Overview*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/overview/)
-[^dt54]: *[darktable 5.4 NEW UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q)* -- A Dabble in Photography
-[^piero-vera]: Piero Vera, *Darktable editing workflow: scene-referred update* -- Sezione cernita dettagliata con screenshot
-[^dt48-import-review]: *darktable user manual — import & review*, [docs.darktable.org/usermanual/development/en/overview/workflow/import-review/](https://docs.darktable.org/usermanual/development/en/overview/workflow/import-review/)
-[^dt48-module-import]: *darktable user manual — module reference: import*, [docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/import/](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/import/)
-[^dt48-preferences-import]: *darktable user manual — preferences: import*, [docs.darktable.org/usermanual/development/en/preferences-settings/import/](https://docs.darktable.org/usermanual/development/en/preferences-settings/import/)
-[^dt48-sidecar-import]: *darktable user manual — importing sidecar files generated by other applications*, [docs.darktable.org/usermanual/development/en/overview/sidecar-files/sidecar-import/](https://docs.darktable.org/usermanual/development/en/overview/sidecar-files/sidecar-import/)
-[^dt48-storage]: *darktable user manual — preferences: storage*, [docs.darktable.org/usermanual/development/en/preferences-settings/storage/](https://docs.darktable.org/usermanual/development/en/preferences-settings/storage/)
-[^dt42-fr-video]: *darktable FR — Importer des photos avec darktable 4.2.0*, [darktable.fr/posts/2023/01/importer-des-photos-avec-darktable-4.2.0/](https://darktable.fr/posts/2023/01/importer-des-photos-avec-darktable-4.2.0/)
-[^dt54-video]: *A Dabble in Photography — darktable 5.4 NEW UPDATE*, [youtube.com/watch?v=yiTqUgoWg6Q](https://www.youtube.com/watch?v=yiTqUgoWg6Q)
-[^dt48-tagging]: *darktable user manual — tagging*, [docs.darktable.org/usermanual/development/en/module-reference/utility-modules/shared/tagging/](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/shared/tagging/)
+[^import-review]: *darktable user manual — import & review*, [docs.darktable.org/usermanual/development/en/overview/workflow/import-review/](https://docs.darktable.org/usermanual/development/en/overview/workflow/import-review/)
+[^import-module]: *darktable user manual — module reference: import*, [docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/import/](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/import/)
+[^pref-import]: *darktable user manual — preferences: import*, [docs.darktable.org/usermanual/development/en/preferences-settings/import/](https://docs.darktable.org/usermanual/development/en/preferences-settings/import/)
+[^storage]: *darktable user manual — preferences: storage*, [docs.darktable.org/usermanual/development/en/preferences-settings/storage/](https://docs.darktable.org/usermanual/development/en/preferences-settings/storage/)
+[^sidecar]: *darktable user manual — sidecar files*, [docs.darktable.org/usermanual/development/en/overview/sidecar-files/sidecar/](https://docs.darktable.org/usermanual/development/en/overview/sidecar-files/sidecar/)
+[^sidecar-import]: *darktable user manual — importing sidecar files generated by other applications*, [docs.darktable.org/usermanual/development/en/overview/sidecar-files/sidecar-import/](https://docs.darktable.org/usermanual/development/en/overview/sidecar-files/sidecar-import/)
+[^rating]: *darktable user manual — star ratings & color labels* (lighttable, digital asset management), [docs.darktable.org/usermanual/development/en/lighttable/digital-asset-management/star-color/](https://docs.darktable.org/usermanual/development/en/lighttable/digital-asset-management/star-color/)
+[^selected]: *darktable user manual — module reference: actions on selection*, [docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/selected-image/](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/selected-image/)
+[^tagging]: *darktable user manual — tagging*, [docs.darktable.org/usermanual/development/en/module-reference/utility-modules/shared/tagging/](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/shared/tagging/)

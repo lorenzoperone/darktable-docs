@@ -23,13 +23,7 @@ Immagina un tramonto con un sole arancione intenso. Nel flusso display-referred,
 
 ## La pipeline scene-referred
 
-```mermaid
-flowchart TD
-    A["Fase lineare (scene-referred)<br/>RAW → bilanciamento bianco<br/>→ demosaicizzazione → esposizione<br/>→ calibrazione colore (CAT16)"] --> B["Moduli lineari<br/>(CB RGB, Tone EQ, Denoise...)"]
-    B --> C{"Tone mapping<br/>AgX / Sigmoid / Filmic"}
-    C --> D["Fase display<br/>vignettatura, filigrana,<br/>nitidezza, profilo output"]
-    D --> E["Esporta"]
-```
+<svg class="pipe" viewBox="0 0 900 286" role="img" aria-label="Fase lineare (scene-referred) RAW → bilanciamento bianco → demosaicizzazione → esposizione → calibrazione colore (CAT16) → Moduli lineari (CB RGB, Tone EQ, Denoise...) → Tone mapping AgX / Sigmoid / F"><defs><marker id="pa-scenereferred1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="126" rx="10"/><text class="pipe-t" x="144.0" y="47.4" text-anchor="middle">Fase lineare (scene-referred)</text><text class="pipe-m" x="144.0" y="67.4" text-anchor="middle">RAW → bilanciamento bianco</text><text class="pipe-m" x="144.0" y="87.4" text-anchor="middle">→ demosaicizzazione → esposizione</text><text class="pipe-m" x="144.0" y="107.4" text-anchor="middle">→ calibrazione colore (CAT16)</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="126" rx="10"/><text class="pipe-t" x="450.0" y="67.4" text-anchor="middle">Moduli lineari</text><text class="pipe-m" x="450.0" y="87.4" text-anchor="middle">(CB RGB, Tone EQ, Denoise...)</text><rect class="pipe-box pipe-accent" x="622.0" y="10" width="268.0" height="126" rx="10"/><text class="pipe-t" x="756.0" y="67.4" text-anchor="middle">Tone mapping</text><text class="pipe-m" x="756.0" y="87.4" text-anchor="middle">AgX / Sigmoid / Filmic</text><rect class="pipe-box" x="163.0" y="170" width="268.0" height="106" rx="10"/><text class="pipe-t" x="297.0" y="207.4" text-anchor="middle">Fase display</text><text class="pipe-m" x="297.0" y="227.4" text-anchor="middle">vignettatura, filigrana,</text><text class="pipe-m" x="297.0" y="247.4" text-anchor="middle">nitidezza, profilo output</text><rect class="pipe-box" x="469.0" y="170" width="268.0" height="106" rx="10"/><text class="pipe-t" x="603.0" y="227.4" text-anchor="middle">Esporta</text><path class="pipe-arr" d="M278.0 73.0H314.0" marker-end="url(#pa-scenereferred1)"/><path class="pipe-arr" d="M584.0 73.0H620.0" marker-end="url(#pa-scenereferred1)"/><path class="pipe-arr" d="M756.0 136.0V153.0H297.0V168.0" marker-end="url(#pa-scenereferred1)"/><path class="pipe-arr" d="M431.0 223.0H467.0" marker-end="url(#pa-scenereferred1)"/></svg>
 
 !!! danger "Moduli disabilitati"
     NON modificare *raw black/white point*, *input color profile*, *output color profile*. Sono essenziali per la pipeline.[^pipeline]  
