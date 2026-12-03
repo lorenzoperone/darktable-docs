@@ -135,7 +135,7 @@ L’algoritmo automatico usa il percentile definito (default 50%) e può essere 
 
 ## Fonti
 
-[^manual]: *darktable User Manual -- Exposure*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/exposure/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-exposure.md`
+[^manual]: *darktable User Manual -- Exposure*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/exposure/)
 [^firststeps]: *[darktable first steps ep01](https://www.youtube.com/watch?v=P4cL61ZHqFw)* — A Dabble in Photography
 [^lowlight]: *[Lowlight photos](https://www.youtube.com/watch?v=O7wXgmQZqiU)* — A Dabble in Photography
 [^landscape]: *[Landscape edit with AI](https://www.youtube.com/watch?v=OERXOFz9lEo)* — A Dabble in Photography

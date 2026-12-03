@@ -178,9 +178,9 @@ Per una foto RAW Olympus E-M5 scattata in condizioni di scarsa luce:
 
 ## Fonti
 
-[^manual-exposure]: *darktable User Manual -- Exposure module*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/exposure/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-exposure.md`
-[^manual-colorcal]: *darktable User Manual -- Color Calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-color-calibration.md`
-[^manual-denoise]: *darktable User Manual -- Denoise (profiled)*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/denoise-profiled/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-denoise-profiled.md`
+[^manual-exposure]: *darktable User Manual -- Exposure module*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/exposure/)
+[^manual-colorcal]: *darktable User Manual -- Color Calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/)
+[^manual-denoise]: *darktable User Manual -- Denoise (profiled)*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/denoise-profiled/)
 [^firststeps]: *[darktable first steps ep01](https://www.youtube.com/watch?v=P4cL61ZHqFw)* -- A Dabble in Photography
 [^pipeline]: *[The darktable pipeline for beginners](https://www.youtube.com/watch?v=1nPW6WPhhTo)* -- A Dabble in Photography
 [^dt54]: *[darktable 5.4 NEW UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q)* -- A Dabble in Photography
@@ -194,5 +194,5 @@ Per una foto RAW Olympus E-M5 scattata in condizioni di scarsa luce:
 [^masking-ep3]: *[darktable masking Episode 3](https://www.youtube.com/watch?v=wUrhoiU1bTM)* -- A Dabble in Photography
 [^b&w-street]: *[Full b&w edits in darktable for street photography](https://www.youtube.com/watch?v=f9szYMJ9wYo)* -- A Dabble in Photography
 [^dt38-new]: *[darktable 3.8 What is new?](https://www.youtube.com/watch?v=5smugZ5pXN0)* -- A Dabble in Photography
-[^processing]: *darktable User Manual — Processing Preferences*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/preferences-settings/processing/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-preferences-settings-processing.md`
+[^processing]: *darktable User Manual — Processing Preferences*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/preferences-settings/processing/)
 [^discuss-pixls]: *[darktable 5.4 - A Introductory Beginner Workflow](https://discuss.pixls.us/t/darktable-5-4-a-introductory-beginner-workflow-and-interactive-walkthrough/54755)* -- discuss.pixls.us

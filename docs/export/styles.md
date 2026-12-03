@@ -175,7 +175,7 @@ Gli stili vengono salvati come file `.dtstyle` in formato XML. Per condividerli:
 ## Fonti
 
 [^manual-presets]: *darktable User Manual -- Presets*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/processing-modules/presets/)
-[^manual-styles]: *darktable User Manual -- Styles*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/styles/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-utility-modules-lighttable-styles.md`
+[^manual-styles]: *darktable User Manual -- Styles*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/styles/)
 [^manual-batch]: *darktable User Manual -- Batch-editing*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/)
 [^dt54]: *[darktable 5.4 UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q)* -- A Dabble in Photography
 [^dt52]: *[darktable 5.2 Release](https://www.youtube.com/watch?v=YcLJMaDbfRA)* -- A Dabble in Photography

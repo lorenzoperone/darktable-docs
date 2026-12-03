@@ -229,9 +229,9 @@ La variabile `$(CATEGORY0(places))` funziona solo se il tag `places` è stato de
 
 ## Fonti
 
-[^manual-export]: *darktable User Manual -- Export*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-module-reference-utility-modules-lighttable-export.md`
+[^manual-export]: *darktable User Manual -- Export*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/)
 [^manual-presets]: *darktable User Manual -- Presets*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/processing-modules/presets/)
-[^manual-styles]: *darktable User Manual -- Styles*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/styles/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-module-reference-utility-modules-lighttable-styles.md`
+[^manual-styles]: *darktable User Manual -- Styles*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/styles/)
 [^manual-batch]: *darktable User Manual -- Batch-editing images*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/)
 [^firststeps]: *[darktable first steps ep01](https://www.youtube.com/watch?v=P4cL61ZHqFw)* -- A Dabble in Photography
 [^dt52]: *[New Release: darktable 5.2](https://www.youtube.com/watch?v=YcLJMaDbfRA)* -- A Dabble in Photography

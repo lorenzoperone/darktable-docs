@@ -124,9 +124,9 @@ Questo flusso garantisce che:
 ## Fonti
 
 [^manual-icc]: *darktable User Manual -- Input/Output Color Profile*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/input-color-profile/)
-[^manual-colormgmt]: *darktable User Manual -- Color Management*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/special-topics/color-management/) | `processed/darktable-usermanual-en/usermanual-48-en-special-topics-color-management-*.md`
+[^manual-colormgmt]: *darktable User Manual -- Color Management*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/special-topics/color-management/)
 [^pipeline]: *[The darktable pipeline for beginners](https://www.youtube.com/watch?v=1nPW6WPhhTo)* -- A Dabble in Photography
-[^pixls-profiling]: *PIXLS.US -- Profiling a Camera with darktable Chart*, [pixls.us](https://pixls.us/articles/profiling-a-camera-with-darktable-chart/) | `processed/pixls-articles/articles-profiling-a-camera-with-darktable-chart.md`
+[^pixls-profiling]: *PIXLS.US -- Profiling a Camera with darktable Chart*, [pixls.us](https://pixls.us/articles/profiling-a-camera-with-darktable-chart/)
 [^input-profile-manual]: *darktable user manual - input color profile*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/input-color-profile/)
 [^output-profile-manual]: *darktable user manual - output color profile*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/output-color-profile/)
 [^linear-rec2020-video]: *[ENG] Linear Rec2020*, A Dabble in Photography, [youtube.com/watch?v=DsZYv_aRWjE](https://www.youtube.com/watch?v=DsZYv_aRWjE)

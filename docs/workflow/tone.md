@@ -5,7 +5,7 @@ Il passaggio dai dati lineari infiniti alla gamma dinamica limitata del monitor 
 ## AgX: la scelta consigliata per darktable 5.4+
 
 AgX e' il tone mapper piu' recente ed e' progettato per gestire il viraggio dei colori saturi verso tonalita' sgradevoli quando si avvicinano al clipping -- il fenomeno dei **«Notorious 6»**.[^manual-agx]  
-L’algoritmo è basato su modelli fisici della risposta cromatica della pellicola analogica e include una gestione esplicita della *chromaticity compression* per evitare la perdita di purezza cromatica nelle alte luci[^dt54]. Il modulo è attivo di default nelle nuove installazioni di darktable 5.4+ quando è selezionato il profilo *scene-referred (agx)* nelle preferenze globali[^dt54].
+L’algoritmo è basato su modelli fisici della risposta cromatica della pellicola analogica e include una gestione esplicita della *chromaticity compression* per evitare la perdita di purezza cromatica nelle alte luci[^dt54]. Il modulo è attivo di default nelle nuove installazioni di darktable {{ dt_version }} quando è selezionato il profilo *scene-referred (agx)* nelle preferenze globali[^dt54].
 
 ### Procedura operativa
 
@@ -192,14 +192,14 @@ Riduci il parametro *skew* a `-0.25` e imposta *preserve hue* a `95%`. Evita val
 ## Fonti
 
 [^manual-agx]: *darktable User Manual -- AgX*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/agx/)
-[^manual-sigmoid]: *darktable User Manual -- Sigmoid*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-sigmoid.md`
-[^manual-filmic]: *darktable User Manual -- Filmic RGB*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/filmic-rgb/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-filmic-rgb.md`
+[^manual-sigmoid]: *darktable User Manual -- Sigmoid*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/)
+[^manual-filmic]: *darktable User Manual -- Filmic RGB*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/filmic-rgb/)
 [^manual-tone-eq]: *darktable User Manual -- Tone Equalizer*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/)
 [^agx-guide]: *[A guide to AGX in darktable](https://www.youtube.com/watch?v=iaZ2-QvOHyA)* -- A Dabble in Photography
 [^firststeps]: *[darktable first steps ep01](https://www.youtube.com/watch?v=P4cL61ZHqFw)* -- A Dabble in Photography
 [^dt54]: *[darktable 5.4 NEW UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q)* -- A Dabble in Photography
 [^lowlight]: *[Lowlight photos in darktable](https://www.youtube.com/watch?v=O7wXgmQZqiU)* -- A Dabble in Photography
 [^landscape]: *[Darktable landscape edit with AI](https://www.youtube.com/watch?v=OERXOFz9lEo)* -- A Dabble in Photography
-[^pixls-filmic-vs]: *discuss.pixls.us -- Compare and contrast: Filmic RGB vs AgX* | Copia locale: `processed/discuss-pixls/`
+[^pixls-filmic-vs]: *discuss.pixls.us -- Compare and contrast: Filmic RGB vs AgX*
 [^sigmoid-tutorial]: *[Utilisation du module Sigmoid](https://darktable.fr/posts/2023/01/utilisation-du-module-sigmoid/)* -- darktable.fr (tutoriel francese)
 [^filmic-v5]: *[Darktable Filmic v5](https://www.youtube.com/watch?v=K7ALyEU9fHY)* -- A Dabble in Photography

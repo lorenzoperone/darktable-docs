@@ -28,7 +28,7 @@
 
 ## Panoramica
 
-Il glossario definisce concetti fondamentali per comprendere la filosofia e l’architettura di darktable 5.4+. A differenza di Lightroom, darktable non è un’applicazione “display-referred” ma un sistema basato sulla fisica della luce: i dati RAW vengono mantenuti in uno spazio lineare e illimitato fino al momento finale di compressione tonale. Questo approccio consente un controllo preciso su alte luci, ombre profonde e relazioni cromatiche, evitando artefatti tipici dei flussi legacy.
+Il glossario definisce concetti fondamentali per comprendere la filosofia e l’architettura di darktable {{ dt_version }}. A differenza di Lightroom, darktable non è un’applicazione “display-referred” ma un sistema basato sulla fisica della luce: i dati RAW vengono mantenuti in uno spazio lineare e illimitato fino al momento finale di compressione tonale. Questo approccio consente un controllo preciso su alte luci, ombre profonde e relazioni cromatiche, evitando artefatti tipici dei flussi legacy.
 
 !!! tip "Perché questo conta"
     Un fotografo che migra da Lightroom deve abbandonare l’idea che “l’esposizione si regola con un cursore”. In darktable, l’esposizione (`exposure` modulo) posiziona il grigio medio della scena (18.45%), mentre la compressione tonale (`agx`, `sigmoid`, `filmic rgb`) gestisce la mappatura del dynamic range su uno schermo con gamut limitato. Questo separa chiaramente la correzione fotometrica dalla gestione percettiva.

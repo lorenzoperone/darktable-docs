@@ -4,7 +4,7 @@
 
 | Risorsa | Descrizione | Copia locale |
 |---------|-------------|-------------|
-| [darktable User Manual (EN)](https://docs.darktable.org/usermanual/development/en/) | Riferimento definitivo — include sezioni *Guides & Tutorials*, *Other Resources*, *Lua API* e traduzioni in 9 lingue (IT, FR, DE, ES, GL, PL, PT_BR, UK, NL) [^dt-manual-48-other-resources] | `processed/darktable-usermanual-en/` (277 file) |
+| [darktable User Manual (EN)](https://docs.darktable.org/usermanual/development/en/) | Riferimento definitivo — include sezioni *Guides & Tutorials*, *Other Resources*, *Lua API* e traduzioni in 9 lingue (IT, FR, DE, ES, GL, PL, PT_BR, UK, NL) [^dt-manual-48-other-resources]
 | [docs.darktable.org](https://docs.darktable.org/) | Documentazione tecnica completa: manuale utente, wiki GitHub, issue tracker, roadmap e specifiche tecniche dei moduli | — |
 | [Blog darktable](https://www.darktable.org/blog/) | Annunci ufficiali, note di rilascio, interviste agli sviluppatori e articoli tecnici sulle nuove architetture (es. GPU tiling, OpenCL scheduling profile "very fast GPU") [^dt-blog-2024] | — |
 
@@ -15,9 +15,9 @@
 
 | Risorsa | Descrizione | Copia locale |
 |---------|-------------|-------------|
-| [PIXLS.US — Articoli](https://pixls.us/articles/) | Tutorial fotografici di alta qualità, peer-reviewed, con RAW scaricabili e analisi quantitative (es. misurazione del rumore con *noise profiling*) | `processed/pixls-articles/` (36 file) |
-| [discuss.pixls.us — Forum](https://discuss.pixls.us/c/software/darktable) | Forum di riferimento, con risposte dirette da sviluppatori (Aurélien Pierre, Roman Lebedev, Tobias Ellinghaus), thread tecnici su pipeline, maschere AI e profiling | `processed/discuss-pixls/` (31 file) |
-| [darktable.fr](https://darktable.fr/) | Community francese attiva dal 2017, con 746 articoli locali, 12 canali YouTube segnalati e tutorial strutturati per livello (principiante → avanzato) [^darktable-fr-2026] | `processed/darktable-fr/` (746 file) |
+| [PIXLS.US — Articoli](https://pixls.us/articles/) | Tutorial fotografici di alta qualità, peer-reviewed, con RAW scaricabili e analisi quantitative (es. misurazione del rumore con *noise profiling*)
+| [discuss.pixls.us — Forum](https://discuss.pixls.us/c/software/darktable) | Forum di riferimento, con risposte dirette da sviluppatori (Aurélien Pierre, Roman Lebedev, Tobias Ellinghaus), thread tecnici su pipeline, maschere AI e profiling
+| [darktable.fr](https://darktable.fr/) | Community francese attiva dal 2017, con 746 articoli locali, 12 canali YouTube segnalati e tutorial strutturati per livello (principiante → avanzato) [^darktable-fr-2026]
 
 !!! info "Canali YouTube francesi integrati"
     Il sito `darktable.fr` ha documentato **7 canali YouTube dedicati**, tra cui:

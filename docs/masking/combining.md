@@ -184,11 +184,11 @@ Le maschere AI integrate sono **vettoriali**, non raster. Questo ha implicazioni
 ## Fonti
 
 [^manual]: *darktable User Manual -- Mask Manager*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/mask-manager/)
-[^manual-raster]: *darktable User Manual -- Raster Masks*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/raster/) | `processed/darktable-usermanual-en/usermanual-48-en-darkroom-masking-and-blending-masks-raster.md`
+[^manual-raster]: *darktable User Manual -- Raster Masks*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/raster/)
 [^dt54]: *[darktable 5.4 UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q)* -- A Dabble in Photography
 [^dt52]: *[darktable 5.2 Release](https://www.youtube.com/watch?v=YcLJMaDbfRA)* -- A Dabble in Photography
 [^nightsky]: *[Night Sky Full Edit](https://www.youtube.com/watch?v=5P0Yj_vqy5w)* -- A Dabble in Photography
 [^landscape]: *[Landscape edit with AI](https://www.youtube.com/watch?v=OERXOFz9lEo)* -- A Dabble in Photography
 [^extmasks]: *[External raster masks](https://www.youtube.com/watch?v=7sOAxcNaP4M)* -- A Dabble in Photography
 [^aimasks]: *[AI masks in darktable](https://www.youtube.com/watch?v=7yd5riDmUjk)* -- A Dabble in Photography
-[^gpu-thread]: *discuss.pixls.us -- GPU acceleration for AI features in Darktable* | `processed/discuss-pixls/t-gpu-acceleration-for-ai-features-in-darktable-help-needed-testing-install-scri.md`
+[^gpu-thread]: *discuss.pixls.us -- GPU acceleration for AI features in Darktable*

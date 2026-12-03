@@ -374,15 +374,15 @@ Il deblur può amplificare il clipping nei neri se il livello nero non è stato 
 
 ## Fonti
 
-[^manual]: *darktable User Manual -- Diffuse or Sharpen*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/diffuse/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-diffuse.md`
+[^manual]: *darktable User Manual -- Diffuse or Sharpen*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/diffuse/)
 [^street-bw]: *[Full B&W edits in darktable for street photography](https://www.youtube.com/watch?v=f9szYMJ9wYo)* -- A Dabble in Photography
 [^ir-photo]: *[Develop infrared photos with darktable](https://www.youtube.com/watch?v=PKK2QTPKsjY)* -- A Dabble in Photography
 [^denoise]: *[darktable pipeline for beginners](https://www.youtube.com/watch?v=1nPW6WPhhTo)* -- A Dabble in Photography
 [^lowlight]: *[Lowlight photos in darktable](https://www.youtube.com/watch?v=O7wXgmQZqiU)* -- A Dabble in Photography
 [^dragan]: *[The Dragan effect in darktable](https://www.youtube.com/watch?v=EuvG0lh8OB8)* -- A Dabble in Photography
-[^reference]: *darktable user manual - diffuse or sharpen*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/diffuse/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-diffuse.md`
+[^reference]: *darktable user manual - diffuse or sharpen*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/diffuse/)
 [^DV8eey79ukc]: *[ENG] darktable diffuse and sharpen (shorter version)*, [YouTube](https://www.youtube.com/watch?v=DV8eey79ukc) | Timestamp 05:50–10:00
 [^jHlPh7gt3Y0]: *[ENG] The diffuse and sharpen module*, [YouTube](https://www.youtube.com/watch?v=jHlPh7gt3Y0) | Timestamp 00:00–03:00
 [^f9szYMJ9wYo]: *[ENG] Full b&w edits in darktable for street photography*, [YouTube](https://www.youtube.com/watch?v=f9szYMJ9wYo) | Timestamp 13:00–15:20
 [^DzdGL30lYjU]: *[ENG] darktable Full edit #1*, [YouTube](https://www.youtube.com/watch?v=DzdGL30lYjU) | Timestamp 00:00–02:00
-[^mem-perf]: *darktable user manual - memory & performance tuning*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/special-topics/mem-performance/) | `processed/darktable-usermanual-en/usermanual-48-en-special-topics-mem-performance.md`
+[^mem-perf]: *darktable user manual - memory & performance tuning*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/special-topics/mem-performance/)

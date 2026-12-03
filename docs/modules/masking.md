@@ -164,7 +164,7 @@ Il modulo `drawn mask` include preset preconfigurati per accelerare il workflow.
 
 ## Risorse
 
-- 📘 **Manuale ufficiale**: [*darktable User Manual — Masking and Blending*](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/) | `processed/darktable-usermanual-en/usermanual-48-en-darkroom-masking-and-blending-*.md`  
+- 📘 **Manuale ufficiale**: [*darktable User Manual — Masking and Blending*](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/)
 - 📚 **Tutorial PIXLS.US**: [*Luminosity Masking in Darktable*](https://pixls.us/articles/luminosity-masking-in-darktable/) — con esempi passo-passo e analisi dell’istogramma[^pixls-luminosity]  
 - ▶️ **Video tutorial**:  
   - [darktable masking Episode 1](https://www.youtube.com/watch?v=807sNff1TMk) — Fondamenti geometrici  
@@ -175,21 +175,21 @@ Il modulo `drawn mask` include preset preconfigurati per accelerare il workflow.
 
 ## Fonti
 
-[^manual-masking]: *darktable User Manual -- Masking and Blending*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/) | `processed/darktable-usermanual-en/usermanual-48-en-darkroom-masking-and-blending-*.md`
-[^manual-blend]: *darktable User Manual -- Blend Modes*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/blend-modes/) | `processed/darktable-usermanual-en/usermanual-48-en-darkroom-masking-and-blending-blend-modes.md`
-[^manual-drawn]: *darktable User Manual -- Drawn Masks*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/drawn/) | `processed/darktable-usermanual-en/usermanual-48-en-darkroom-masking-and-blending-masks-drawn.md`
-[^manual-parametric]: *darktable User Manual -- Parametric Masks*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/parametric/) | `processed/darktable-usermanual-en/usermanual-48-en-darkroom-masking-and-blending-masks-parametric.md`
-[^manual-raster]: *darktable User Manual -- Raster Masks*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/raster/) | `processed/darktable-usermanual-en/usermanual-48-en-darkroom-masking-and-blending-masks-raster.md`
+[^manual-masking]: *darktable User Manual -- Masking and Blending*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/)
+[^manual-blend]: *darktable User Manual -- Blend Modes*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/blend-modes/)
+[^manual-drawn]: *darktable User Manual -- Drawn Masks*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/drawn/)
+[^manual-parametric]: *darktable User Manual -- Parametric Masks*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/parametric/)
+[^manual-raster]: *darktable User Manual -- Raster Masks*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/raster/)
 [^dragan]: *[The Dragan effect](https://www.youtube.com/watch?v=EuvG0lh8OB8)* — A Dabble in Photography
 [^orton]: *[The Orton effect](https://www.youtube.com/watch?v=OF7ZcDPQfeM)* — A Dabble in Photography
 [^landscape]: *[Landscape edit with AI](https://www.youtube.com/watch?v=OERXOFz9lEo)* — A Dabble in Photography
 [^dt54]: *[darktable 5.4 UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q)* — A Dabble in Photography
-[^pixls-luminosity]: *PIXLS.US — Luminosity Masking in Darktable*, [pixls.us](https://pixls.us/articles/luminosity-masking-in-darktable/) | `processed/pixls-articles/articles-luminosity-masking-in-darktable.md`
+[^pixls-luminosity]: *PIXLS.US — Luminosity Masking in Darktable*, [pixls.us](https://pixls.us/articles/luminosity-masking-in-darktable/)
 [^episode1]: *[ENG] darktable masking Episode 1*, [YouTube](https://www.youtube.com/watch?v=807sNff1TMk)
 [^episode2]: *[ENG] darktable masking Episode 2*, [YouTube](https://www.youtube.com/watch?v=P1W1tmk8HLk)
 [^episode3]: *[ENG] darktable masking Episode 3*, [YouTube](https://www.youtube.com/watch?v=wUrhoiU1bTM)
 [^episode5]: *[ENG] darktable masking Episode 5*, [YouTube](https://www.youtube.com/watch?v=eTSRnz-ZMzU)
-[^dt56-sam2]: *darktable 5.6 Release Notes — SAM2 Integration*, [docs.darktable.org](https://docs.darktable.org/release-notes/5.6/) | `processed/darktable-release-notes/release-notes-5.6-sam2.md`
+[^dt56-sam2]: *darktable 5.6 Release Notes — SAM2 Integration*, [docs.darktable.org](https://docs.darktable.org/release-notes/5.6/)
 [^episode1-210]: Frame 210, [Episode 1](https://www.youtube.com/watch?v=807sNff1TMk&t=210) — Display mask activation
 [^episode1-252]: Frame 252, [Episode 1](https://www.youtube.com/watch?v=807sNff1TMk&t=252) — Opacity reduction via Ctrl+scroll
 [^episode1-380]: Frame 380, [Episode 1](https://www.youtube.com/watch?v=807sNff1TMk&t=380) — Protected mode for geometric masks

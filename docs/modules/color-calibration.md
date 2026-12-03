@@ -164,8 +164,8 @@ I preset integrati di `color calibration` sono accessibili dal menu preset del m
 
 ## Fonti
 
-[^manual]: *darktable User Manual — Color Calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-color-calibration.md`
+[^manual]: *darktable User Manual — Color Calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/)
 [^pipeline]: *[The darktable pipeline for beginners](https://www.youtube.com/watch?v=1nPW6WPhhTo)* — A Dabble in Photography
 [^landscape]: *[Landscape edit with AI](https://www.youtube.com/watch?v=OERXOFz9lEo)* — A Dabble in Photography
 [^bw-edit]: *[Full b&w edits in darktable for street photography](https://www.youtube.com/watch?v=f9szYMJ9wYo)* — A Dabble in Photography
-[^MJJR8DJ3rr8]: *[Some Color calibration ideas](https://www.youtube.com/watch?v=MJJR8DJ3rr8)* — A Dabble in Photography, timestamp 05:20–09:40 | `processed/video-tutorials/MJJR8DJ3rr8.md`
+[^MJJR8DJ3rr8]: *[Some Color calibration ideas](https://www.youtube.com/watch?v=MJJR8DJ3rr8)* — A Dabble in Photography, timestamp 05:20–09:40

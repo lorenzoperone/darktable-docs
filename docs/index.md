@@ -10,6 +10,8 @@ Benvenuto nella guida operativa al flusso di lavoro **scene-referred** in darkta
     Il suo scopo e' accompagnarti dall'apertura del programma all'esportazione finale,
     con un ordine logico, esempi concreti e le ragioni dietro ogni scelta.
 
+Guida basata su darktable **{{ dt_version }}** (sorgenti {{ dt_source_tag }}) · ultimo aggiornamento: **{{ guide_updated }}**.
+
 ## Cosa trovi qui
 
 <div class="grid cards" markdown>
@@ -69,13 +71,7 @@ e la compressione tonale avviene solo a fine processo (Filmic RGB, AgX, Sigmoid)
 In darktable i dati attraversano una sequenza fissa di moduli chiamata **pixelpipe**.
 L'ordine e' il seguente:
 
-```mermaid
-flowchart LR
-    A["Fase lineare<br/><i>scene-referred</i><br/>8 moduli tecnici"] --> B{"Tone mapping<br/><i>scegline uno</i>"}
-    B --> C["Fase display<br/><i>display-referred</i><br/>5 moduli creativi"]
-    C --> D["Esporta"]
-
-```
+<svg class="pipe" viewBox="0 0 900 220" role="img" aria-label="Pipeline: fase lineare scene-referred, tone mapping, fase display-referred, esportazione"><style>.pipe{width:100%;height:auto;font-family:inherit}.pipe .box{fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);stroke-width:1.5}.pipe .accent{stroke:var(--md-accent-fg-color);stroke-width:2.5}.pipe .t{font-size:19px;font-weight:600;fill:var(--md-default-fg-color)}.pipe .s{font-size:14px;fill:var(--md-default-fg-color--light);font-style:italic}.pipe .m{font-size:15px;fill:var(--md-default-fg-color)}.pipe .arr{stroke:var(--md-default-fg-color--light);stroke-width:2;fill:none}.pipe .ah{fill:var(--md-default-fg-color--light)}</style><defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="box" x="10" y="20" width="215" height="180" rx="10"/><text class="t" x="117.5" y="62" text-anchor="middle">Fase lineare</text><text class="s" x="117.5" y="92" text-anchor="middle">scene-referred</text><text class="m" x="117.5" y="116" text-anchor="middle">rumore</text><text class="m" x="117.5" y="140" text-anchor="middle">esposizione</text><text class="m" x="117.5" y="164" text-anchor="middle">colore</text><rect class="box accent" x="263" y="20" width="215" height="180" rx="10"/><text class="t" x="370.5" y="62" text-anchor="middle">Tone mapping</text><text class="s" x="370.5" y="92" text-anchor="middle">uno solo tra</text><text class="m" x="370.5" y="116" text-anchor="middle">AgX</text><text class="m" x="370.5" y="140" text-anchor="middle">Filmic RGB</text><text class="m" x="370.5" y="164" text-anchor="middle">Sigmoid</text><rect class="box" x="516" y="20" width="215" height="180" rx="10"/><text class="t" x="623.5" y="62" text-anchor="middle">Fase display</text><text class="s" x="623.5" y="92" text-anchor="middle">display-referred</text><text class="m" x="623.5" y="116" text-anchor="middle">contrasto locale</text><text class="m" x="623.5" y="140" text-anchor="middle">finitura</text><rect class="box" x="769" y="20" width="121" height="180" rx="10"/><text class="t" x="829.5" y="62" text-anchor="middle">Esporta</text><path class="arr" d="M225 110H261" marker-end="url(#pa)"/><path class="arr" d="M478 110H514" marker-end="url(#pa)"/><path class="arr" d="M731 110H767" marker-end="url(#pa)"/></svg>
 
 Il dettaglio completo della pipeline è nella [sezione pipeline](pipeline/index.md).
 
@@ -99,11 +95,11 @@ Per **default, intervalli e preset** dei parametri la guida non si fida né dell
 
 ### Community PIXLS.US
 
-**36 articoli** da [pixls.us/articles](https://pixls.us/articles/) (tutorial fotografici) e **31 thread** da [discuss.pixls.us](https://discuss.pixls.us/c/software/darktable) (forum). Copie locali in `processed/pixls-articles/` e `processed/discuss-pixls/`.
+**36 articoli** da [pixls.us/articles](https://pixls.us/articles/) (tutorial fotografici) e **31 thread** da [discuss.pixls.us](https://discuss.pixls.us/c/software/darktable) (forum)..
 
 ### Community darktable.fr
 
-**746 pagine** dalla community francese [darktable.fr](https://darktable.fr/), inclusi tutorial, guide per versione e FAQ. Copie locali in `processed/darktable-fr/`.
+**746 pagine** dalla community francese [darktable.fr](https://darktable.fr/), inclusi tutorial, guide per versione e FAQ..
 
 ### Video tutorial (manualize)
 

@@ -1,6 +1,6 @@
 # Ritaglio (crop)
 
-Il modulo **crop** è il modulo dedicato al ritaglio geometrico in darktable 5.4+, progettato per sostituire definitivamente il modulo obsoleto *crop and rotate* a partire dalla versione 3.8[^crop-rotate-deprecated]. È posizionato nella pixelpipe *dopo* il modulo *retouch* (e più avanti del vecchio *crop and rotate*), garantendo che l’intera immagine originale rimanga disponibile per la creazione di sorgenti (*source spots*) nel modulo *retouch*[^crop-manual][^pipeline-order].
+Il modulo **crop** è il modulo dedicato al ritaglio geometrico in darktable {{ dt_version }}, progettato per sostituire definitivamente il modulo obsoleto *crop and rotate* a partire dalla versione 3.8[^crop-rotate-deprecated]. È posizionato nella pixelpipe *dopo* il modulo *retouch* (e più avanti del vecchio *crop and rotate*), garantendo che l’intera immagine originale rimanga disponibile per la creazione di sorgenti (*source spots*) nel modulo *retouch*[^crop-manual][^pipeline-order].
 
 !!! info "Posizione strategica nella pipeline"
     Il modulo `crop` è collocato nella fase finale della pipeline tecnica, subito prima dei moduli creativi (es. `color balance rgb`, `AGX`). Questo ordine permette di eseguire ritagli artistici *dopo* aver corretto rotazione, prospettiva e orientamento, preservando la massima flessibilità per interventi locali successivi[^crop-manual][^pipeline-beginner].

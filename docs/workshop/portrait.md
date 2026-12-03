@@ -205,7 +205,7 @@ Gli strumenti Impulse/Luminance/Chrominance NR dell'articolo originale apparteng
 
 ## Modulo `portrait skin tone retouch`: guida operativa
 
-Il modulo `portrait skin tone retouch` **non esiste come modulo nativo in darktable 5.4+**. Questa denominazione è un errore comune derivante da confusione con strumenti di altri software (es. Capture One, Adobe Camera Raw), oppure da vecchi tutorial pre-3.0 che facevano riferimento a workflow personalizzati basati su combinazioni di moduli. darktable non include un modulo monolitico dedicato al “ritocco pelle”, ma offre una pipeline flessibile e precisa per ottenere lo stesso risultato attraverso tre moduli fondamentali: **`tone equalizer`**, **`color equalizer`**, e **`retouch`**, spesso usati in sinergia con maschere parametriche e wavelet decomposition.
+Il modulo `portrait skin tone retouch` **non esiste come modulo nativo in darktable {{ dt_version }}**. Questa denominazione è un errore comune derivante da confusione con strumenti di altri software (es. Capture One, Adobe Camera Raw), oppure da vecchi tutorial pre-3.0 che facevano riferimento a workflow personalizzati basati su combinazioni di moduli. darktable non include un modulo monolitico dedicato al “ritocco pelle”, ma offre una pipeline flessibile e precisa per ottenere lo stesso risultato attraverso tre moduli fondamentali: **`tone equalizer`**, **`color equalizer`**, e **`retouch`**, spesso usati in sinergia con maschere parametriche e wavelet decomposition.
 
 Questo approccio consente un controllo granulare sui diversi aspetti della pelle — luminosità locale, saturazione cromatica, texture fine, imperfezioni — senza compromettere la linearità della pipeline scene-referred[^dt-manual-tone-equalizer].
 

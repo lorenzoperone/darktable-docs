@@ -272,11 +272,11 @@ Le maschere **shadows**, **mid-tones**, **highlights** sono calcolate *all’ing
 
 ## Fonti
 
-[^manual-colorbalance]: *darktable User Manual -- Color Balance RGB*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-balance-rgb/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-color-balance-rgb.md`
+[^manual-colorbalance]: *darktable User Manual -- Color Balance RGB*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-balance-rgb/)
 [^manual-coloreq]: *darktable User Manual -- Color Equalizer*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-equalizer/)
-[^manual-toneeq]: *darktable User Manual -- Tone Equalizer*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-tone-equalizer.md`
-[^manual-contrasteq]: *darktable User Manual -- Contrast Equalizer*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/contrast-equalizer/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-contrast-equalizer.md`
-[^manual-diffuse]: *darktable User Manual -- Diffuse or Sharpen*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/diffuse/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-diffuse.md`
+[^manual-toneeq]: *darktable User Manual -- Tone Equalizer*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/)
+[^manual-contrasteq]: *darktable User Manual -- Contrast Equalizer*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/contrast-equalizer/)
+[^manual-diffuse]: *darktable User Manual -- Diffuse or Sharpen*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/diffuse/)
 [^manual-lut3d]: *darktable User Manual -- LUT 3D*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/lut-3d/)
 [^pipeline]: *[The darktable pipeline for beginners](https://www.youtube.com/watch?v=1nPW6WPhhTo)* -- A Dabble in Photography
 [^dt54]: *[darktable 5.4 NEW UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q)* -- A Dabble in Photography

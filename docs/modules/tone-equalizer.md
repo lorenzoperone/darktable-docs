@@ -168,13 +168,13 @@ I preset integrati sono accessibili dal menu preset del modulo[^dt48]:
 
 ## Fonti
 
-[^manual]: *darktable User Manual -- Tone Equalizer*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-tone-equalizer.md`
-[^dt48]: *darktable user manual - tone equalizer*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-tone-equalizer.md`
+[^manual]: *darktable User Manual -- Tone Equalizer*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/)
+[^dt48]: *darktable user manual - tone equalizer*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/)
 [^dt54]: *[darktable 5.4 UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q)* -- A Dabble in Photography
 [^lowlight]: *[Lowlight photos](https://www.youtube.com/watch?v=O7wXgmQZqiU)* -- A Dabble in Photography
 [^nightsky]: *[Night Sky Full Edit](https://www.youtube.com/watch?v=5P0Yj_vqy5w)* -- A Dabble in Photography
-[^pixls-te]: *discuss.pixls.us -- Tone Equalizer discussions* | Copie locali in `processed/discuss-pixls/`
-[^dtfr-te]: *darktable.fr -- Tutorials Tone Equalizer* | Copie locali in `processed/darktable-fr/`
+[^pixls-te]: *discuss.pixls.us -- Tone Equalizer discussions*
+[^dtfr-te]: *darktable.fr -- Tutorials Tone Equalizer*
 [^f9sz]: *[Full b&w edits in darktable for street photography](https://www.youtube.com/watch?v=f9szYMJ9wYo)* -- A Dabble in Photography
-[^4z70D5zRAXw]: *[ENG] darktable masks Episode 4*, [YouTube](https://www.youtube.com/watch?v=4z70D5zRAXw) | `processed/video-tutorials/4z70D5zRAXw.md`
-[^KABRMukapek]: *[ENG] Darktable first steps EP04*, [YouTube](https://www.youtube.com/watch?v=KABRMukapek) | `processed/video-tutorials/KABRMukapek.md`
+[^4z70D5zRAXw]: *[ENG] darktable masks Episode 4*, [YouTube](https://www.youtube.com/watch?v=4z70D5zRAXw)
+[^KABRMukapek]: *[ENG] Darktable first steps EP04*, [YouTube](https://www.youtube.com/watch?v=KABRMukapek)

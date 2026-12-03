@@ -153,7 +153,7 @@ Ogni forma in un gruppo ha un operatore logico associato (visibile come icona a 
 
 ## Fonti
 
-[^manual]: *darktable User Manual -- Drawn Masks*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/drawn/) | `processed/darktable-usermanual-en/usermanual-48-en-darkroom-masking-and-blending-masks-drawn.md`
+[^manual]: *darktable User Manual -- Drawn Masks*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/drawn/)
 [^nightsky]: *[Night Sky Full Edit](https://www.youtube.com/watch?v=5P0Yj_vqy5w)* -- A Dabble in Photography
 [^dragan]: *[The Dragan effect](https://www.youtube.com/watch?v=EuvG0lh8OB8)* -- A Dabble in Photography
 [^landscape]: *[Landscape edit with AI](https://www.youtube.com/watch?v=OERXOFz9lEo)* -- A Dabble in Photography

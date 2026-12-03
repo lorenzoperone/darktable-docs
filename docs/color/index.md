@@ -12,5 +12,5 @@ Teoria e pratica della gestione colore in darktable.
 
 ## Fonti
 
-[^manual-color]: *darktable User Manual -- Color Management*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/special-topics/color-management/) | `processed/darktable-usermanual-en/usermanual-48-en-special-topics-color-management-*.md`
-[^pixls-rgb]: *PIXLS.US -- darktable 3: RGB or Lab? Which modules help?*, [pixls.us](https://pixls.us/articles/darktable-3-rgb-or-lab-which-modules-help/) | `processed/pixls-articles/articles-darktable-3-rgb-or-lab-which-modules-help.md`
+[^manual-color]: *darktable User Manual -- Color Management*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/special-topics/color-management/)
+[^pixls-rgb]: *PIXLS.US -- darktable 3: RGB or Lab? Which modules help?*, [pixls.us](https://pixls.us/articles/darktable-3-rgb-or-lab-which-modules-help/)

@@ -27,9 +27,9 @@ Le maschere sono lo strumento che trasforma darktable in un editor di precisione
 
 ## Fonti
 
-[^manual]: *darktable User Manual -- Masking and Blending*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/) | `processed/darktable-usermanual-en/usermanual-48-en-darkroom-masking-and-blending-*.md`
+[^manual]: *darktable User Manual -- Masking and Blending*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/)
 [^dt54]: *[darktable 5.4 UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q)* -- A Dabble in Photography
 [^landscape]: *[Landscape edit with AI](https://www.youtube.com/watch?v=OERXOFz9lEo)* -- A Dabble in Photography
 [^aimasks]: *[AI masks in darktable](https://www.youtube.com/watch?v=7yd5riDmUjk)* -- A Dabble in Photography
 [^bruce-williams]: Bruce Williams Photography, *Masks Part 1-7* -- Serie completa YouTube
-[^pixls-luminosity]: *PIXLS.US -- Luminosity Masking in Darktable*, [pixls.us](https://pixls.us/articles/luminosity-masking-in-darktable/) | `processed/pixls-articles/articles-luminosity-masking-in-darktable.md`
+[^pixls-luminosity]: *PIXLS.US -- Luminosity Masking in Darktable*, [pixls.us](https://pixls.us/articles/luminosity-masking-in-darktable/)

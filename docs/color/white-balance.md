@@ -33,7 +33,7 @@ Il modulo **Color Calibration** (tab CAT) esegue l'adattamento cromatico percett
 
 ## Flusso di lavoro completo
 
-Il flusso ottimale per un bilanciamento del bianco accurato in darktable 5.4+ richiede una sequenza rigorosa e una corretta configurazione delle preferenze:
+Il flusso ottimale per un bilanciamento del bianco accurato in darktable {{ dt_version }} richiede una sequenza rigorosa e una corretta configurazione delle preferenze:
 
 1. **Impostare il workflow moderno**:  
    `Preferences > Processing > Auto-apply chromatic adaptation defaults` → selezionare **"modern"**. Questo abilita l’uso automatico di `CAT16` e forza `White Balance` su `Camera Reference`[^manual-colorcal-48].  
@@ -141,14 +141,14 @@ Utilizzato per correzioni cromatiche globali avanzate (es. viraggio del cielo da
 
 ## Fonti
 
-[^manual-wb]: *darktable User Manual -- White Balance*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/white-balance/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-white-balance.md`
-[^manual-colorcal]: *darktable User Manual -- Color Calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-color-calibration.md`
+[^manual-wb]: *darktable User Manual -- White Balance*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/white-balance/)
+[^manual-colorcal]: *darktable User Manual -- Color Calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/)
 [^pipeline]: *[The darktable pipeline for beginners](https://www.youtube.com/watch?v=1nPW6WPhhTo)* — A Dabble in Photography
-[^manual-colorcal-48]: *darktable user manual — Color Calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/#) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-color-calibration.md`
-[^batch-editing]: *darktable user manual — Batch-editing images*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/#) | `processed/darktable-usermanual-en/usermanual-48-en-guides-tutorials-batch-editing.md`
-[^dabble-spot-color]: *A Dabble in Photography — What is new in darktable 4.0?*, [YouTube](https://www.youtube.com/watch?v=_EOGBmksHDw) | `screenshots/frame_00067_519.jpg`, `frame_00112_920.jpg`
-[^dabble-channel-mixer]: *A Dabble in Photography — Channel Mixer Part 2*, [YouTube](https://www.youtube.com/watch?v=QX_HItCqDtE) | `screenshots/frame_00480_000.jpg`, `frame_00944_539.jpg`
-[^dabble-bezold]: *A Dabble in Photography — How to get accurate colours in darktable*, [YouTube](https://www.youtube.com/watch?v=TMlF85TFIUo) | `screenshots/frame_00360_000.jpg`
-[^dabble-lowlight]: *A Dabble in Photography — Lowlight photos in darktable*, [YouTube](https://www.youtube.com/watch?v=O7wXgmQZqiU) | `screenshots/frame_00150_000.jpg`
-[^dabble-mjjr]: *A Dabble in Photography — Some Color calibration ideas*, [YouTube](https://www.youtube.com/watch?v=MJJR8DJ3rr8) | `screenshots/frame_00420_000.jpg`, `frame_00510_000.jpg`
-[^dabble-filmic]: *A Dabble in Photography — Filmic & Sigmoid Part 4*, [YouTube](https://www.youtube.com/watch?v=4KV9Ic-mPj0) | `screenshots/frame_00137_259.jpg`, `frame_00192_819.jpg`
+[^manual-colorcal-48]: *darktable user manual — Color Calibration*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/color-calibration/#)
+[^batch-editing]: *darktable user manual — Batch-editing images*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/#)
+[^dabble-spot-color]: *A Dabble in Photography — What is new in darktable 4.0?*, [YouTube](https://www.youtube.com/watch?v=_EOGBmksHDw)
+[^dabble-channel-mixer]: *A Dabble in Photography — Channel Mixer Part 2*, [YouTube](https://www.youtube.com/watch?v=QX_HItCqDtE)
+[^dabble-bezold]: *A Dabble in Photography — How to get accurate colours in darktable*, [YouTube](https://www.youtube.com/watch?v=TMlF85TFIUo)
+[^dabble-lowlight]: *A Dabble in Photography — Lowlight photos in darktable*, [YouTube](https://www.youtube.com/watch?v=O7wXgmQZqiU)
+[^dabble-mjjr]: *A Dabble in Photography — Some Color calibration ideas*, [YouTube](https://www.youtube.com/watch?v=MJJR8DJ3rr8)
+[^dabble-filmic]: *A Dabble in Photography — Filmic & Sigmoid Part 4*, [YouTube](https://www.youtube.com/watch?v=4KV9Ic-mPj0)

@@ -9,7 +9,7 @@ darktable offre tre tone mapper scene-referred. **Usane solo uno alla volta.**[^
 | **Complessita'** | Media | Bassa | Alta |
 | **Controllo** | Buono | Minimo | Massimo (controllo diretto su punti nero e bianco della scena)[^manual-filmic] |
 
-> Per un confronto approfondito: *discuss.pixls.us — Filmic vs Sigmoid vs AgX: some thoughts*[^pixls-compare] | Copie locali in `processed/discuss-pixls/`
+> Per un confronto approfondito: *discuss.pixls.us — Filmic vs Sigmoid vs AgX: some thoughts*[^pixls-compare]
 
 ## AgX
 
@@ -246,15 +246,15 @@ Se `threshold` è troppo alto, le aree clippate non vengono trattate: abbassalo 
 
 ## Fonti
 
-[^manual-filmic]: *darktable User Manual — Filmic RGB*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/filmic-rgb/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-processing-modules-filmic-rgb.md`
+[^manual-filmic]: *darktable User Manual — Filmic RGB*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/filmic-rgb/)
 [^manual-agx]: *darktable User Manual — AgX*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/agx/)
-[^manual-sigmoid]: *darktable User Manual — Sigmoid*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference/processing-modules-sigmoid.md`
+[^manual-sigmoid]: *darktable User Manual — Sigmoid*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/)
 [^agx-guide]: *[A guide to AGX in darktable](https://www.youtube.com/watch?v=iaZ2-QvOHyA)* -- A Dabble in Photography
 [^landscape]: *[Landscape edit with AI](https://www.youtube.com/watch?v=OERXOFz9lEo)* -- A Dabble in Photography
-[^pixls-compare]: *discuss.pixls.us — Filmic vs Sigmoid vs AgX* | `processed/discuss-pixls/`
+[^pixls-compare]: *discuss.pixls.us — Filmic vs Sigmoid vs AgX*
 [^filmic-541]: *darktable 5.4.1 release notes*, [github.com/darktable-org/darktable/releases/tag/release-5.4.1](https://github.com/darktable-org/darktable/releases/tag/release-5.4.1)
 [^filmic-v5-tramonti]: *[ENG] Darktable Filmic v5](https://www.youtube.com/watch?v=K7ALyEU9fHY)* -- A Dabble in Photography
 [^filmic-portrait]: *[ENG] How to make your images POP!](https://www.youtube.com/watch?v=PWyCbGHE3C0)* -- A Dabble in Photography
 [^filmic-night]: *[ENG] Filmic & Sigmoid Part 4](https://www.youtube.com/watch?v=4KV9Ic-mPj0)* -- A Dabble in Photography
 [^filmic-masking]: *darktable User Manual — Masking*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/masking/)
-[^tutorial-video-it]: *Filmic RGB: The Heart of Post-Production on Darktable*, [YouTube](https://www.youtube.com/watch?v=xtzav1-AjV4) | `processed/tutorial-video-it/xtzav1-AjV4.md`
+[^tutorial-video-it]: *Filmic RGB: The Heart of Post-Production on Darktable*, [YouTube](https://www.youtube.com/watch?v=xtzav1-AjV4)

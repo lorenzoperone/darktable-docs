@@ -9,4 +9,4 @@ Configurazione e formati di esportazione in darktable.
 
 ## Fonti
 
-[^manual]: *darktable User Manual -- Export*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-utility-modules-lighttable-export.md`
+[^manual]: *darktable User Manual -- Export*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/)

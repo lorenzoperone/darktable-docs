@@ -234,7 +234,7 @@ La funzione `recursive directory` non attraversa cartelle nascoste (quelle che i
 
 ## Fonti
 
-[^manual-overview]: *darktable User Manual -- Overview*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/overview/) | Copia locale: `processed/darktable-usermanual-en/usermanual-48-en-overview.md`
+[^manual-overview]: *darktable User Manual -- Overview*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/overview/)
 [^dt54]: *[darktable 5.4 NEW UPDATE](https://www.youtube.com/watch?v=yiTqUgoWg6Q)* -- A Dabble in Photography
 [^piero-vera]: Piero Vera, *Darktable editing workflow: scene-referred update* -- Sezione cernita dettagliata con screenshot
 [^dt48-import-review]: *darktable user manual — import & review*, [docs.darktable.org/usermanual/development/en/overview/workflow/import-review/](https://docs.darktable.org/usermanual/development/en/overview/workflow/import-review/)

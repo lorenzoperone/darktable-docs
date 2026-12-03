@@ -2,7 +2,7 @@
 
 ## Panoramica
 
-darktable 5.4+ offre un sistema di **acceleratori** (keyboard shortcuts) altamente flessibile e personalizzabile, progettato per supportare flussi di lavoro professionali e ad alta produttività. A differenza di Lightroom, dove le scorciatoie sono fisse o parzialmente modificabili, darktable permette di assegnare combinazioni chiave a *qualsiasi azione* dell’interfaccia — dai moduli di elaborazione alle funzioni globali, passando per maschere, snapshot, esportazione e persino controlli MIDI[^manual-48-shortcuts]. Il sistema è strutturato in tre livelli:  
+darktable {{ dt_version }} offre un sistema di **acceleratori** (keyboard shortcuts) altamente flessibile e personalizzabile, progettato per supportare flussi di lavoro professionali e ad alta produttività. A differenza di Lightroom, dove le scorciatoie sono fisse o parzialmente modificabili, darktable permette di assegnare combinazioni chiave a *qualsiasi azione* dell’interfaccia — dai moduli di elaborazione alle funzioni globali, passando per maschere, snapshot, esportazione e persino controlli MIDI[^manual-48-shortcuts]. Il sistema è strutturato in tre livelli:  
 - **Scorciatoie semplici** (simple shortcuts): combinazioni di tasti (es. `Ctrl+E`) senza movimento del mouse;  
 - **Scorciatoie estese** (extended shortcuts): combinazioni che includono rotella del mouse o movimento del cursore (es. `Ctrl+X` + scroll per regolare un slider);  
 - **Mapping visuale** (visual shortcut mapping): modalità interattiva per assegnare scorciatoie con un clic diretto sui widget UI[^manual-48-shortcuts].

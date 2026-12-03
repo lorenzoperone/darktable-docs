@@ -186,7 +186,7 @@ exif data:           off
 
 ## Fonti
 
-[^manual]: *darktable User Manual -- Export*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/) | `processed/darktable-usermanual-en/usermanual-48-en-module-reference-utility-modules-lighttable-export.md`
+[^manual]: *darktable User Manual -- Export*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/)
 [^firststeps]: *[darktable first steps ep01](https://www.youtube.com/watch?v=P4cL61ZHqFw)* — A Dabble in Photography
 [^newrelease52]: *[darktable 5.2 What's New?](https://www.youtube.com/watch?v=YcLJMaDbfRA)* — A Dabble in Photography
 [^dabble-ep03]: *[Darktable first steps ep 03](https://www.youtube.com/watch?v=F5AB-zi8yjU)* — A Dabble in Photography
