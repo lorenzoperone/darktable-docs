@@ -43,12 +43,12 @@ Il passo fondamentale è scambiare i canali rosso e blu usando **Color Calibrati
 
 ## Passo 3 — Conversione in Bianco e Nero
 
-Si aggiunge un'istanza di **Color Calibration** con il preset **black and white**. L'ordine nella pipeline è cruciale: questo modulo va posizionato **dopo** le correzioni cromatiche, subito prima di Filmic RGB.
+Si aggiunge un'istanza di **Color Calibration** per l'uscita monocromatica. L'ordine nella pipeline è cruciale: questo modulo va posizionato **dopo** le correzioni cromatiche, subito prima di Filmic RGB.
 
-| Parametro | Valore |
-|-----------|--------|
-| Preset | black and white |
-| Mode | monochrome |
+Esistono due strade, entrambe documentate:
+
+- **Preset monocromatici**: color calibration include i preset `monochrome | luminance-based`, `monochrome | ILFORD HP5+`, `monochrome | ILFORD DELTA 100`, `monochrome | ILFORD DELTA 400 - 3200`, `monochrome | ILFORD FP4+` e `monochrome | Fuji Acros 100` (nomi dai sorgenti 5.6.2). Applicane uno dal menu dei preset del modulo e valuta il risultato.
+- **Scheda gray**: nella scheda *gray* di color calibration i cursori R, G e B stabiliscono quanto ciascun canale contribuisce alla luminosità dell'uscita monocromatica[^color-calibration-ref].
 
 !!! warning "Ordine della pipeline"
     Posizionare l'istanza *bianco e nero* di Color Calibration **dopo** i moduli di correzione cromatica (es. subito prima di Filmic RGB) per evitare che neutralizzi le regolazioni di colore e brillantezza applicate in precedenza[^monochrome-guide].

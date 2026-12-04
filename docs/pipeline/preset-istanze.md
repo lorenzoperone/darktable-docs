@@ -45,7 +45,7 @@ Nella finestra di creazione preset, spunta **auto apply this preset to matching 
 | **Format** | Tipo di file | Checkbox per: raw, non-raw, HDR, monochrome, color.[^presets] |
 
 !!! tip "Riapplicare preset automatici"
-    Se disabiliti e riabiliti un modulo, puoi riapplicare i preset automatici facendo **Ctrl+click** sul pulsante *reset* nell'header del modulo.[^presets]
+    Non serve disabilitare e riabilitare il modulo: **Ctrl+click** sul pulsante *reset* nell'header del modulo ripristina le impostazioni del preset auto-applicato invece dei valori predefiniti.[^presets]
 
 ### Passo 3: Gestire le Istanze Multiple
 

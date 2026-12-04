@@ -40,6 +40,7 @@ Prima di disegnare il rettangolo, definisci il rapporto d’aspetto desiderato d
 Con il rapporto impostato:
 - **Crea il rettangolo**: clicca e trascina nell’area dell’immagine
 - **Ridimensiona**: trascina i maniglioni sui bordi o negli angoli
+- **Ridimensiona mantenendo il rapporto**: tieni premuto `Shift` mentre trascini un maniglione; nel sorgente 5.6.2 il centro del ritaglio resta bloccato e il rettangolo si ridimensiona in modo radiale con rapporto fisso[^crop-manual]
 - **Sposta**: clicca e trascina all’interno del rettangolo
 - **Muovi su un asse**: tieni premuto `Ctrl` (orizzontale) o `Shift` (verticale) mentre trascini[^crop-manual]
 
@@ -91,6 +92,9 @@ Il modulo `crop` è intenzionalmente posizionato *dopo* `retouch` nella pipeline
 
 !!! warning "Non usare crop per correggere la prospettiva"
     Il modulo `crop` non esegue alcuna interpolazione. Se utilizzi `crop` invece di `rotate and perspective` per “correggere” linee verticali, otterrai solo un’immagine ritagliata con linee inclinate — non rettificate. La correzione prospettica richiede l’interpolazione fornita da `rotate and perspective`[^crop-rotate-deprecated].
+
+!!! tip "Raddrizzare l'orizzonte con il tasto destro"
+    In `rotate and perspective` puoi trascinare col **tasto destro** del mouse lungo una linea che deve diventare orizzontale (o verticale): l'angolo di rotazione si regola di conseguenza. Il manuale precisa che funziona anche a modulo spento, purché nessun'altra funzione (per esempio la creazione di una maschera disegnata) usi il tasto destro[^rotate-persp-manual].
 
 ### Esempio: Correzione automatica del crop dopo rotazione
 
@@ -157,3 +161,4 @@ Il modulo `crop` include preset preconfigurati per casi d’uso comuni. Sono acc
 [^pipeline-beginner]: [ENG] The darktable pipeline for beginners, https://www.youtube.com/watch?v=1nPW6WPhhTo
 [^pixls-crop-bug]: Auto-crop from 'rotate and perspective' being disabled, https://discuss.pixls.us/t/auto-crop-from-rotate-and-perspective-being-disabled/57031
 [^pipeline-order]: darktable user manual - module order, https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/darkroom/module-order/
+[^rotate-persp-manual]: Manuale utente di darktable 5.6, modulo rotate and perspective, https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/rotate-and-perspective/

@@ -12,7 +12,7 @@ Il modulo opera in due modi distinti:
 1. **Effetto artistico**: attenuazione controllata di luminosità e saturazione su una forma geometrica centrata, regolabile in posizione, forma e gradiente.
 2. **Controllo visivo**: un controllo grafico sovrapposto all'immagine (compare quando il modulo ha il focus) che permette di modificare molti parametri e mostra l’estensione e la forma dell’effetto direttamente sull’immagine[^vignetting-manual].
 
-A differenza di strumenti come `exposure` con maschera ellittica, `vignetting` offre un controllo più rapido e intuitivo per effetti globali, ma **senza supporto per maschere parametriche o disegnate**. Per un controllo selettivo avanzato (es. vignettatura solo sul cielo), si raccomanda l’uso combinato di `exposure` + maschera ellittica + `color balance rgb`[^vignetting-manual].
+`vignetting` offre un controllo rapido e intuitivo per effetti globali e, come molti moduli, supporta il blending con maschere disegnate e parametriche (il sorgente 5.6.2 dichiara `IOP_FLAGS_SUPPORTS_BLENDING`): puoi quindi limitare l'effetto a una zona, per esempio vignettatura solo sul cielo, anche con `exposure` + maschera ellittica + `color balance rgb` [^vignetting-manual].
 
 ## Flusso di lavoro consigliato
 

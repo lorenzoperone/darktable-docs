@@ -10,7 +10,8 @@ Il flusso interno è: *input → guided mask generation → mask post-processing
 
 Il modulo è strutturato in tre schede complementari:
 - **Simple**: interfaccia a 9 slider (da –8 EV a 0 EV), ideale per regolazioni rapide e intuitive.
-- **Advanced**: curva tonale interattiva con 9 punti di controllo, sovrapposta all’istogramma della maschera, per precisione fine.
+- **Advanced**: curva tonale interattiva con 9 punti di controllo, sovrapposta all’istogramma della maschera, per precisione fine; qui si trovano anche `curve smoothing`, `mask exposure compensation` e `mask contrast compensation`[^dt48].
+  Un triangolo di avviso giallo nel grafico segnala che l’istogramma della maschera esce dai punti di controllo (nelle alte luci a destra, nelle ombre a sinistra).
 - **Masking**: controlli dedicati alla creazione, affinamento e bilanciamento della maschera stessa[^dt48].
 
 ## Flusso di lavoro
@@ -18,13 +19,13 @@ Il modulo è strutturato in tre schede complementari:
 ### 1. Preparazione della maschera (passo fondamentale)
 Prima di qualsiasi regolazione tonale, è essenziale ottimizzare la maschera guidata. Una maschera mal configurata produce transizioni artificiali o effetti indesiderati (es. "halos" o "banding"). Il flusso consigliato è:
 
-1. Passa alla scheda **«Masking»**
+1. Passa alla scheda **«Masking»** per stimatore e filtro della maschera (i due compensatori di esposizione e contrasto si trovano invece nella scheda **«Advanced»**, al passo 5)
 2. Imposta `luminance estimator` su **RGB euclidean norm** (valore predefinito, più robusto per immagini con illuminazione mista)[^dt48]
 3. Scegli `preserve details` → **eigf** (default, garantisce uniformità di sfocatura tra ombre e luci)[^dt48]
 4. Regola `smoothing diameter`:  
    - Per EIGF: **1–10%** della lunghezza del lato maggiore dell’immagine  
    - Valore tipico: **5%** (percentuale del lato maggiore dell’immagine: circa 150 px su un’immagine 2000×3000)[^dt48]  
-5. Usa i pulsanti bacchetta magica accanto a `mask exposure compensation` e `mask contrast compensation` per centrare e dilatare automaticamente l’istogramma della maschera[^dt54]  
+5. Nella scheda **«Advanced»** usa i pulsanti bacchetta magica accanto a `mask exposure compensation` e `mask contrast compensation` per centrare e dilatare automaticamente l’istogramma della maschera[^dt54]  
 6. Verifica la qualità della maschera cliccando su **«display exposure mask»**: la maschera deve mostrare transizioni morbide tra aree di diversa luminanza, senza granularità eccessiva né perdita di dettaglio nei bordi[^dt48]
 
 !!! info "Perché centrare l’istogramma?"
@@ -63,7 +64,7 @@ Dopo aver impostato le basi con l’interazione mouse:
 ### 5. Workflow da video tutorial: correzione di sovraesposizione HDR
 *Da [ENG] Darktable first steps EP04 (video-tutorials)*[^KABRMukapek]
 1. Apri un’immagine e guarda l’istogramma della maschera (da –8 a 0 EV): se i toni si concentrano in una zona stretta, la maschera non copre tutto il range utile
-2. Vai nella scheda **«Masking»**, clicca la bacchetta magica su `mask exposure compensation` per centrare l’istogramma
+2. Vai nella scheda **«Advanced»**, clicca la bacchetta magica su `mask exposure compensation` per centrare l’istogramma
 3. Regola manualmente `mask exposure compensation` a **–0.8 EV** per spostare l’istogramma verso sinistra e includere i toni chiari
 4. Aumenta `mask contrast compensation` (in EV; esempio dal video) per dilatare l’istogramma e migliorare la separazione tra cielo e nuvole
 5. Nella scheda **«Advanced»**, abbassa il punto a **+0.0 EV** di –0.6 EV per recuperare il cielo, e alza quello a **–2.0 EV** di +0.4 EV per rafforzare i dettagli della lavanda
@@ -117,7 +118,7 @@ Dopo aver impostato le basi con l’interazione mouse:
 - Problema: interni bui, finestra bianca  
 - Soluzione:  
   1. Nella scheda **Masking**, impostare `smoothing diameter` a **8%**, `edges refinement` a **500**, `filter diffusion` a **2**  
-  2. Usare la bacchetta magica su `mask exposure compensation` per centrare l’istogramma  
+  2. Nella scheda **Advanced** usare la bacchetta magica su `mask exposure compensation` per centrare l’istogramma  
   3. Nella scheda **Advanced**, abbassare il punto a **–6.0 EV** (interni) di –1.2 EV e alzare il punto a **+0.0 EV** (finestra) di +0.3 EV  
   4. Se servono transizioni più fluide, spostare `curve smoothing` verso destra (sotto circa 0.6)[^dt48]
 

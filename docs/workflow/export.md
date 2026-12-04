@@ -1,242 +1,191 @@
 # Esportazione
 
-L'ultimo atto del flusso di lavoro e' la trasformazione del master in un file distribuibile. Le scelte tecniche in questa fase hanno impatto diretto sulla qualita' percepita.[^manual-export]
+L'ultimo atto del flusso di lavoro è la trasformazione del master in un file distribuibile. Le scelte tecniche in questa fase hanno impatto diretto sulla qualità percepita. Per il confronto tra i formati vedi [Formati di esportazione](../export/formats.md); qui il focus è sul flusso di lavoro e sui parametri del modulo *export*.[^manual-export]
 
 ## Esportazione per il web
 
 | Parametro | Valore consigliato | Note |
 |-----------|-------------------|------|
-| **Formato** | JPEG | Universalmente supportato; compressione lossy ottimizzata per visualizzazione su schermo[^manual-export] |
-| **Qualita'** | 85-90 | Valori superiori non producono benefici visibili[^firststeps]; valori inferiori a 75 introducono artefatti visibili in aree omogenee (cielo, pelle)[^manual-export] |
-| **Profilo colore** | sRGB | Obbligatorio per la corretta visualizzazione nei browser; AdobeRGB non è interpretato correttamente da Chrome/Firefox/Safari[^output-profile] |
-| **Dimensione** | 2048px lato lungo | 1080px lato corto per Instagram; per Twitter/X: 1200×675px (16:9); per Facebook: 1200×630px[^manual-export] |
-| **Ricampionamento** | Lanczos3 | Migliore qualita'; `Bicubic` accettabile per esportazioni veloci; `Nearest Neighbor` solo per pixel-art[^manual-export] |
-| **Dithering** | Abilitato | Necessario per prevenire banding in cieli e ombre graduali quando si esporta in 8-bit[^dither-or-posterize] |
+| **Formato** | JPEG | Formato compresso con perdita, adatto alla visualizzazione su schermo |
+| **Qualità** | 90 | Il manuale suggerisce 90 come buon compromesso tra dimensione e qualità per la visualizzazione o il caricamento online; il valore predefinito (95) è pensato per archivio e stampa[^manual-export] |
+| **Profilo colore** | sRGB | Scelta prudente per la visualizzazione su schermo (indicazione dell'autore). Con `image settings` si rispetta il modulo *output color profile* di ogni immagine[^manual-export][^output-profile] |
+| **Dimensione** | `max size` in pixel | Imposta il lato massimo in base alla destinazione; `0` su una dimensione significa nessun vincolo[^manual-export] |
+| **Ricampionamento** | `high quality resampling` | Elabora l'immagine a piena risoluzione e la riduce solo alla fine: può dare una qualità migliore ma è sempre più lento[^manual-export] |
+| **Dithering** | Valuta il modulo *dither or posterize* | Il manuale lo cita per attenuare il banding (posterizzazione) nei gradienti[^dither-or-posterize] |
 
-!!! tip "Multi-preset (dt 5.2+)"
-    Nel modulo Esporta, le selezioni multi-preset restano in memoria tra le foto, permettendo esportazioni sequenziali senza tornare al Lighttable.[^dt52]
+!!! tip "Multi-preset"
+    Espandendo la sezione *multi-preset export* puoi esportare ogni immagine selezionata con più preset in un'unica operazione (ad esempio in più dimensioni per un sito web). Ogni preset deve avere un percorso file diverso, altrimenti i file si sovrascrivono a vicenda.[^manual-export]
 
 !!! warning "Verifica sovrascrittura"
-    Verificare l'opzione di sovrascrittura prima di esportare per non perdere file precedenti.[^firststeps]
+    Controlla l'opzione `on conflict` prima di esportare per non perdere file precedenti. In modalità *overwrite* darktable chiede una conferma una tantum prima dell'avvio del lavoro (disattivabile in preferenze > security).[^manual-export]
 
-### Esempio pratico: Web gallery responsive
-Per generare una galleria web con tre versioni (thumbnail, medium, full), crea tre preset:
-- `web/thumbnail`: JPEG, qualità 80, dimensione massima 400px, `store_masks=no`, `high_quality_resampling=yes`
-- `web/medium`: JPEG, qualità 85, dimensione massima 1200px, `profile=sRGB`, `intent=perceptual`
-- `web/full`: JPEG, qualità 90, dimensione massima 2048px, `dpi=72`, `allow_upscaling=no`
+### Esempio: tre versioni per una galleria web
 
-Usa il modulo **Stili** per applicare un watermark testuale (`$(FILE.NAME) | $(YEAR)`), attivato *solo* nel preset `web/thumbnail` tramite opzione `style` nel modulo Esporta[^manual-export].
+Crea un preset di esportazione per ciascuna versione, con un `filename template` diverso (ad esempio una sottocartella per versione), e selezionali insieme nel *multi-preset export*:
+
+- `web/piccola`: JPEG, `max size` ridotto, per le miniature
+- `web/media`: JPEG, qualità 90, `max size` intermedio
+- `web/grande`: JPEG, qualità 90, `max size` maggiore
+
+I nomi dei preset e le dimensioni sono un'organizzazione d'esempio: scegli i valori in base al sito di destinazione.[^manual-export]
+
+Se vuoi applicare solo in esportazione un'elaborazione specifica (ad esempio una nitidezza più forte per i file ridotti), usa l'opzione `style` del modulo: gli elementi dello stile vengono aggiunti temporaneamente alla history e non sovrascrivono quella originale.[^manual-export]
 
 ## Esportazione per la stampa
 
 | Parametro | Valore consigliato | Note |
 |-----------|-------------------|------|
-| **Formato** | TIFF 16-bit | Massima qualita'; JPEG alta qualita' se richiesto; EXR per archiviazione HDR[^manual-export] |
-| **Profilo colore** | AdobeRGB | Stampa offset; profilo ICC stampante se disponibile (da caricare in `$HOME/.config/darktable/color/out/`)[^output-profile] |
-| **Risoluzione** | 300 DPI min | 600 DPI per grande formato o archiviazione; impostabile direttamente in cm/inches[^manual-export] |
-| **Sharpening** | Dose extra | La carta assorbe l'inchiostro ammorbidendo l'immagine; applica sharpening *dopo* il ricampionamento[^manual-export] |
-| **Compressione** | LZW o ZIP | Compressione senza perdite; `deflate with predictor` per TIFF 16-bit[^darktable-cli] |
-| **Dithering** | Disabilitato | Non necessario in 16-bit; può introdurre rumore indesiderato[^dither-or-posterize] |
+| **Formato** | TIFF 16-bit | Formato senza perdita; in alternativa JPEG a qualità alta (95 è il default pensato per la stampa)[^manual-export] |
+| **Profilo colore** | Profilo ICC della stampante, se disponibile | Il profilo di esportazione è il punto d'ingresso della trasformazione verso il profilo della stampante[^manual-export] |
+| **Risoluzione** | `set size` in cm o inch e `dpi` | I pixel sono calcolati automaticamente; il dpi è scritto anche nell'Exif[^manual-export] |
+| **Sharpening** | Eventuale stile applicato in esportazione | Il manuale cita come esempio uno stile con nitidezza maggiore per i file ridotti[^manual-export] |
+| **Compressione TIFF** | `uncompressed`, `deflate` o `deflate with predictor` | Il livello (`compresslevel`) va da 0 a 9; più alto significa più compressione e più CPU[^darktable-cli][^manual-export] |
+| **Dithering** | In genere non necessario in 16-bit | Più bit per canale significano meno posterizzazione[^manual-export] |
 
-darktable permette di specificare le dimensioni in cm o pollici, calcolando automaticamente i pixel.  
-Esempio: per una stampa 30×45 cm a 300 DPI → `max size = 30 cm × 45 cm`, `dpi = 300` → output di **3543 × 5315 px**.
+darktable permette di specificare le dimensioni in cm o pollici e calcola automaticamente i pixel in base al `dpi`.
+Esempio: per una stampa 30×45 cm a 300 dpi, imposta `set size = in cm (for print)`, `max size = 30 × 45`, `dpi = 300`. Il calcolo (30 cm = 11,81 in × 300 ≈ 3543 px; 45 cm = 17,72 in × 300 ≈ 5315 px) dà circa **3543 × 5315 px**, a patto che l'immagine originale abbia abbastanza pixel o che `allow upscaling` sia attivo.[^manual-export]
 
 ## Archivio master
 
-Per l'archivio a lungo termine:
+Per l'archivio a lungo termine una scelta ragionevole (indicazione dell'autore) è un formato senza perdita:
 
-- **Formato**: TIFF 16-bit o EXR  
-- **Profilo**: ProPhoto RGB  
-- **Risoluzione**: Originale del sensore  
-- **Compressione**: Senza perdite (LZW per TIFF, PIZ per EXR)[^darktable-cli]  
-- **Metadati**: `exif data`, `metadata`, `develop history`, `geo tags` abilitati[^manual-export]  
-- **Masks**: `store_masks=yes` per TIFF/EXR/XCF[^manual-export]  
+- **Formato**: TIFF 16-bit (o EXR)
+- **Profilo**: un profilo di lavoro ampio, ad esempio ProPhoto RGB (`image settings` rispetta quanto impostato nel modulo *output color profile*)[^output-profile]
+- **Risoluzione**: dimensioni originali (`max size = 0 × 0`, dopo il crop)[^manual-export]
+- **Compressione**: senza perdita (per TIFF `uncompressed`, `deflate` o `deflate with predictor`; per EXR vedi [Formati di esportazione](../export/formats.md))[^darktable-cli]
+- **Masks**: `store masks` salva le maschere come livelli aggiuntivi (TIFF) o come canali (EXR e XCF)[^manual-export]
 
-Questo file master sara' il punto di partenza per qualsiasi futura ri-esportazione.  
-⚠️ **Attenzione**: L’embedding della storia di sviluppo (`develop history`) funziona solo con formati che supportano XMP (JPEG, TIFF, JPEG2000, JXL). Non è supportato da PNG o WebP[^manual-export].
+!!! note "Metadati"
+    Per alcuni formati valgono limitazioni sull'inclusione dei metadati: il manuale le descrive nella sezione del modulo *export* dedicata ai metadati.[^manual-export]
+
+Questo file master è il punto di partenza per qualsiasi futura ri-esportazione.
 
 ## Esportazione batch
 
-Nel tavolo luminoso, seleziona tutte le immagini, configura il modulo Esportazione e premi **«Esporta»**. darktable elabora tutte le immagini in coda, usando tutti i core della CPU.[^manual-export]
+Nel lighttable, seleziona le immagini, configura il modulo *export* e premi **start export**. L'esportazione parte come lavoro in background: una barra nel pannello sinistro mostra l'avanzamento, una notifica segnala il completamento di ogni file e puoi interrompere il lavoro con la «x» accanto alla barra.[^manual-export]
 
-!!! info "Performance"
-    L'esportazione di 100 foto a piena risoluzione con tutti i moduli attivi puo' richiedere 15-30 minuti su un MacBook Pro M3. OpenCL accelera significativamente il processo.
+### Ottimizzazione per i batch
 
-### Ottimizzazione avanzata per batch
-- Abilita `high_quality_resampling=yes` solo se ridimensioni *verso il basso* (evita doppio ricampionamento)[^manual-export]  
-- Imposta `allow_upscaling=no` per prevenire interpolazioni indesiderate  
-- Usa `on conflict = overwrite if changed` per aggiornare solo i file modificati dopo l’ultima esportazione[^manual-export]  
-- Per batch > 500 immagini, disattiva `store_masks` e `develop history` per ridurre tempo e spazio su disco  
+- `high quality resampling` elabora l'immagine a piena risoluzione e la riduce alla fine: qualità potenzialmente migliore, ma sempre più lento.[^manual-export]
+- Con `allow upscaling = no` le dimensioni esportate non superano quelle dell'originale (dopo il crop).[^manual-export]
+- `on conflict = overwrite if changed` sovrascrive il file solo se l'ultima esportazione registrata nel database non coincide con data/ora dell'ultima modifica del file.[^manual-export]
 
-## Preset, Stili e Automazione
+## Preset, stili e automazione
 
 ### Preset: singolo modulo
 
-Un preset e' un insieme salvato di impostazioni per un singolo modulo:[^manual-presets]
+Un preset è un insieme salvato di impostazioni per un singolo modulo; si gestisce dal menu dei preset nell'intestazione del modulo:[^manual-presets]
 
-1. Configura il modulo come desideri  
-2. Clicca sull'icona hamburger a destra del nome del modulo  
-3. Seleziona **«Salva nuovo preset»**  
-4. Configura l'applicazione automatica basata su EXIF (obiettivo, ISO range)  
-
-!!! tip "Organizzazione (dt 5.2+)"
-    Creare sottomenu personalizzati per i preset usando il carattere pipe (`|`) nel nome (es. `Paesaggio|Tramonto morbido`).[^dt52]
+1. Configura il modulo come desideri
+2. Apri il menu dei preset del modulo
+3. Salva le impostazioni come nuovo preset
 
 ### Stili: ricetta completa
 
-Uno stile e' una raccolta di impostazioni multi-modulo:[^manual-styles]
+Uno stile è una raccolta di impostazioni multi-modulo:[^manual-styles]
 
-1. Edita un'immagine fino al look desiderato  
-2. Nel tavolo luminoso, modulo **«Stili»** > **«Crea»**  
-3. Seleziona solo i moduli da includere  
-4. Nome significativo (es. «Paesaggio drammatico -- AgX + TE + CB warm»)  
+1. Rifinisci un'immagine fino al look desiderato
+2. Nel lighttable, usa il modulo **styles** per creare lo stile
+3. Includi solo i moduli che vuoi riutilizzare
+4. Dai un nome significativo
 
-!!! danger "Modalita' sovrascrittura"
-    Quando applichi uno stile in modalita' «sovrascrittura» perdi tutta la history stack precedente. Usa **sempre «appendi»** se hai gia' fatto regolazioni.
+!!! danger "Modalità sovrascrittura"
+    Applicare uno stile in modalità *overwrite* sostituisce la history stack dell'immagine di destinazione. Se hai già fatto regolazioni, usa la modalità *append*.[^manual-styles]
 
 ### Batch editing a due fasi
 
-Per serie con condizioni di luce variabili:[^manual-batch]
+Per serie con condizioni di luce variabili, il manuale propone di separare la correzione di base (profilo di calibrazione colore) dal look creativo; incolla la history in modalità *append* per non perdere il lavoro già fatto.[^manual-batch]
 
-**Fase 1 -- Primary color grading (neutralizzazione)**
+1. Correzione di base: ricava il profilo per ogni setup di luce e applicalo alle foto dello stesso setup
+2. Look creativo: costruiscilo su un'immagine di riferimento, copia solo i moduli artistici (non la calibrazione colore) e incollali in modalità *append* sull'intera serie
+3. Rifinisci foto per foto dove serve
 
-1. Color checker o superficie grigia per ogni setup di luce  
-2. Calibrazione Colore per estrarre un profilo  
-3. Copia e incolla su tutte le foto dello stesso setup  
+## Parametri del modulo export
 
-**Fase 2 -- Secondary color grading (look artistico)**
+Il modulo *export* ha tre sezioni principali: *storage options*, *format options* e *global options*.[^manual-export]
 
-1. Look creativo su un'immagine di riferimento  
-2. Copia solo i moduli artistici (NON la calibrazione colore)  
-3. Incolla in modalita' **Appendi** su tutta la serie  
+### Storage options
 
-!!! tip "Fine-tuning"
-    Barra spaziatrice per navigare tra le foto nella camera oscura, micro-aggiustamenti foto per foto dopo il batch paste. E' il metodo piu' efficiente.[^manual-batch]
+| Parametro | Valori | Note |
+|-----------|--------|------|
+| `target storage` | file su disco, appunti di sistema, template LaTeX, vari album web | Alcuni target chiedono informazioni aggiuntive (nome file, account)[^manual-export] |
+| `filename template` | Variabili darktable | Esempio: `$(SEQUENCE)` registra il numero progressivo dell'immagine esportata[^manual-export][^variables] |
+| `on conflict` | `create unique filename`, `overwrite`, `overwrite if changed`, `skip` | `create unique filename` aggiunge un intero al nome in conflitto; `skip` non esporta se il file esiste[^manual-export] |
 
-## Parametri dettagliati del modulo Export
+### Format options
 
-Il modulo **Export** dispone di 4 sezioni principali, ciascuna con parametri critici:
+| Parametro | Valori | Note |
+|-----------|--------|------|
+| `file format` | Dipende dal formato scelto | Compaiono opzioni aggiuntive in base al formato[^manual-export] |
+| `quality` | JPEG, WebP, J2K: 5–100 | Default JPEG 95 (archivio, stampa); 90 come compromesso per web e upload[^manual-export][^darktable-cli] |
+| `bit depth` | Dipende dal formato | Più bit significano meno posterizzazione/banding[^manual-export] |
+| `compression` / `compression level` | Dipende dal formato | TIFF: `uncompressed`, `deflate`, `deflate with predictor`, livello 0–9; PNG: 0–9; EXR: nove tipi di compressione[^darktable-cli] |
+| `b&w image` | Solo TIFF | Salva il monocromatico come un solo canale di grigio (file più piccoli) invece di tre canali RGB[^manual-export] |
 
-### 📁 Storage options
-| Parametro | Range/Valori | Default | Note |
-|-----------|------------|---------|------|
-| `target storage` | `file on disk`, `LaTeX book`, `web album`, `email` | `file on disk` | I plugin Lua possono aggiungere nuovi backend (es. `scp_export`)[^exporting-images-lua] |
-| `filename template` | Variabili dinamiche (vedi tabella sotto) | `${FILE_FOLDER}/darktable_exported/${FILE_NAME}` | Supporta 50+ variabili come `$(YEAR)`, `$(TAGS)`, `$(WIDTH.EXPORT)`[^variables] |
-| `on conflict` | `create unique filename`, `overwrite`, `overwrite if changed`, `skip` | `create unique filename` | `overwrite if changed` confronta timestamp XMP vs filesystem[^manual-export] |
+### Global options
 
-### 📄 Format options
-| Parametro | Range/Valori | Default | Note |
-|-----------|------------|---------|------|
-| `file format` | `JPEG`, `TIFF`, `PNG`, `WebP`, `JXL`, `EXR`, `PDF`, `XCF`, `PPM`, `PFM`, `copy` | `JPEG` | JXL offre compressione lossless con rapporto 2:1 rispetto a TIFF 16-bit[^darktable-cli] |
-| `quality` | JPEG/WebP/JXL: `5–100`; J2K: `5–100`; PDF: n/a | `95` | Per JPEG: `85` per web, `95` per stampa, `100` solo per archivio temporaneo[^manual-export] |
-| `bit depth` | `8`, `16`, `32` (dipende dal formato) | `8` (JPEG), `16` (TIFF) | `32` disponibile solo per EXR e XCF[^darktable-cli] |
-| `compression` | `none`, `LZW`, `ZIP`, `deflate`, `PIZ`, `DWAA`, ecc. | dipende dal formato | `PIZ` è ottimale per EXR con dati HDR[^darktable-cli] |
+| Parametro | Valori | Note |
+|-----------|--------|------|
+| `set size` | `in pixels`, `in cm`, `in inch`, `by scale` | `in cm`/`in inch` calcolano i pixel dal `dpi`; `by scale` è un moltiplicatore (0.5 dimezza larghezza e altezza)[^manual-export] |
+| `dpi` | Impostabile con le unità cm/inch | Salvato nell'Exif dell'immagine esportata; con `in pixels` o `by scale` è impostato automaticamente a 300[^manual-export] |
+| `max size` | Larghezza × altezza | `0` su una dimensione = nessun vincolo; entrambe a `0` = dimensioni originali (dopo il crop)[^manual-export] |
+| `allow upscaling` | `yes` / `no` | Con `no` l'output non supera le dimensioni dell'originale; usa l'interpolatore impostato nelle preferenze[^manual-export] |
+| `high quality resampling` | `yes` / `no` | Elabora a piena risoluzione e riduce alla fine; migliore qualità in certi casi, ma sempre più lento[^manual-export] |
+| `store masks` | `yes` / `no` | Maschere come livelli (TIFF) o canali (EXR, XCF)[^manual-export] |
+| `profile` | Profilo di output | `image settings` rispetta il modulo *output color profile* della singola immagine[^manual-export] |
+| `intent` | Intento di rendering | Definisce come sono trattati i colori fuori gamut[^manual-export] |
+| `style` | Uno stile salvato | Gli elementi dello stile sono aggiunti temporaneamente alla history; quella originale non è modificata[^manual-export] |
+| `mode` | `replace` / `append` | Con `append` gli elementi dello stile diventano istanze separate sopra quelle esistenti, che restano attive[^manual-export] |
 
-### 🌐 Global options
-| Parametro | Range/Valori | Default | Note |
-|-----------|------------|---------|------|
-| `set size` | `in pixels`, `in cm`, `in inch`, `by scale` | `in pixels` | `in cm` e `in inch` calcolano automaticamente i pixel in base al `dpi`[^manual-export] |
-| `dpi` | `1–5000` | `300` (se usato `in cm/inch`) | Memorizzato in Exif e utilizzato dai software di stampa[^manual-export] |
-| `max size` | `0–∞` px/cm/inch | `0 × 0` | `0` = nessun limite; `max size = 0 × 0` = esporta originale[^manual-export] |
-| `allow upscaling` | `yes`/`no` | `no` | Mai abilitare per fotografia reale: introduce artefatti irreversibili[^manual-export] |
-| `high quality resampling` | `yes`/`no` | `no` | Abilitare solo per downscale; rallenta del 20–40% ma migliora nitidezza[^manual-export] |
-| `store masks` | `yes`/`no` | `no` | Solo per TIFF/EXR/XCF; utile per ritocchi successivi in GIMP/Krita[^manual-export] |
-| `profile` | `image settings`, `sRGB`, `AdobeRGB`, `ProPhoto RGB`, `XYZ`, `linear RGB` | `image settings` | `image settings` rispetta il modulo `output color profile`[^output-profile] |
-| `intent` | `perceptual`, `relative colorimetric`, `saturation`, `absolute colorimetric` | `perceptual` | `relative colorimetric` preferito per stampa professionale[^output-profile] |
-| `style` | Nome di uno stile salvato | `(none)` | Applica lo stile *temporaneamente* all’export[^manual-export] |
-| `mode` | `replace history`, `append` | `replace history` | `append` mantiene la history originale[^manual-export] |
+### Variabili per il filename template
 
-### 🏷️ Metadata preferences
-Accessibile tramite pulsante **«preferences…»**, gestisce l’embedding dei metadati:
-- **Gruppi esportati**: `exif data`, `metadata`, `geo tags`, `tags`, `hierarchical tags`, `develop history`  
-- **Controllo fine**: per ogni campo Exif/IPTC/XMP, definisci una formula (es. `$(EXIF.YEAR)-$(EXIF.MONTH)` per `Iptc.Application2.DateCreated`)[^manual-export]  
-- **Attenzione**: `develop history` può fallire silenziosamente su file grandi (>100 MB) — non affidarsi per backup[^manual-export]  
+Il `filename template` usa le variabili darktable, nella forma `$(NOME)`. Alcuni esempi presenti nel manuale:[^variables]
 
-### Tabella variabili per `filename template`
-| Categoria | Esempi | Uso tipico |
-|----------|--------|-------------|
-| **File system** | `$(FILE.FOLDER)`, `$(FILE.NAME)`, `$(FILE.EXTENSION)` | Organizzazione cartelle (`${FILE.FOLDER}/web/${FILE.NAME}.jpg`) |
-| **Data/ora** | `$(YEAR)`, `$(MONTH)`, `$(DAY)`, `$(HOUR)` | Archiviazione cronologica (`${YEAR}/${MONTH}/${FILE.NAME}`) |
-| **Esposizione** | `$(EXIF.ISO)`, `$(EXIF.APERTURE)`, `$(EXIF.EXPOSURE)` | Naming tecnico (`${FILE.NAME}_ISO$(EXIF.ISO)_f$(EXIF.APERTURE).jpg`) |
-| **Geolocalizzazione** | `$(LATITUDE)`, `$(LONGITUDE)`, `$(GPS.LOCATION)` | Catalogazione geografica (`${GPS.LOCATION}/${FILE.NAME}`) |
-| **Tagging** | `$(TAGS)`, `$(CATEGORY0(places))`, `$(CATEGORY1(places))` | Strutture gerarchiche (`${CATEGORY0(places)}/${CATEGORY1(places)}/${FILE.NAME}`)[^variables] |
+| Categoria | Esempi |
+|----------|--------|
+| **File** | `$(FILE.FOLDER)`, `$(FILE.NAME)`, `$(FILE.EXTENSION)` |
+| **Data (import/export)** | `$(YEAR)`, `$(MONTH)`, `$(MONTH.LONG)`, `$(MONTH.SHORT)` |
+| **Exif** | `$(EXIF.YEAR)`, `$(EXIF.ISO)`, `$(EXIF.EXPOSURE)`, `$(EXIF.APERTURE)` |
+| **Geolocalizzazione** | `$(LATITUDE)`, `$(GPS.LATITUDE)`, `$(GPS.LOCATION)` |
+| **Tag** | `$(TAGS)`, `$(IMAGE.TAGS)`, `$(CATEGORY[n,category])` (tag di livello n di una categoria) |
 
-## Consigli operativi avanzati
+## Esportazione da riga di comando
 
-### ✅ Workflow sicuro per esportazioni ripetute
-1. Crea un preset `backup/master` con: `format=TIFF`, `bit depth=16`, `profile=ProPhoto RGB`, `store_masks=yes`, `develop history=yes`  
-2. Usa `on conflict = skip` per evitare sovrascritture accidentali  
-3. Attiva `metadata > exif data` e `metadata > metadata` per conservare informazioni critiche  
-4. Salva sempre il preset con nome descrittivo e data (es. `backup/master_2024-04`)  
+`darktable-cli` esporta senza interfaccia grafica. L'input può essere un file o una cartella; con una cartella di destinazione conviene indicare il formato con `--out-ext`. Le opzioni del formato si passano con `--core --conf plugins/imageio/format/<FORMATO>/<OPZIONE>=<VALORE>` e valgono solo per quell'esecuzione.[^darktable-cli]
 
-### ⚙️ Automazione CLI per server/stampa batch
-Per esportazioni non interattive (es. script di backup notturno):
 ```bash
 darktable-cli \
-  /home/user/raw/ \
-  /home/user/export/ \
+  /percorso/raw/ \
+  /percorso/export/ \
   --width 3543 \
   --height 5315 \
   --hq true \
   --out-ext tif \
-  --core --conf plugins/imageio/format/tiff/compress=2 \
-  --core --conf plugins/imageio/format/tiff/bpp=16
+  --core --conf plugins/imageio/format/tiff/bpp=16 \
+  --core --conf plugins/imageio/format/tiff/compress=2
 ```
-Questo comando esporta tutte le immagini RAW in TIFF 16-bit 30×45 cm (300 DPI), con compressione ZIP e ricampionamento ad alta qualità[^darktable-cli].
 
-### 🛑 Risoluzione problemi comuni
-- **Errore “ICC profile not found”**: verifica che il profilo sia in `$HOME/.config/darktable/color/out/` e riavvia darktable[^output-profile]  
-- **Esportazione lenta con OpenCL abilitato**: disattiva `high_quality_resampling` o usa `--core --disable-opencl`[^manual-export]  
-- **File esportati troppo piccoli**: controlla `max size` — se entrambi i valori sono `0`, darktable esporta a risoluzione nativa *dopo il crop*, non prima[^manual-export]  
-- **Tag gerarchici non esportati**: assicurati che `hierarchical tags` sia abilitato *e* che `tags` abbia la casella `omit hierarchy` deselezionata[^manual-export]  
+Questo comando esporta le immagini in TIFF a 16 bit entro 3543 × 5315 px, con compressione `deflate with predictor` (`compress=2`; `0` = uncompressed, `1` = deflate) e ricampionamento ad alta qualità (`--hq`, default true). Per applicare uno stile servono `--style <nome>` e il percorso della configurazione (`--core --configdir ~/.config/darktable`).[^darktable-cli]
 
-## Walkthrough da video tutorial
+## Risoluzione dei problemi
 
-### Esempio: Esportazione rapida da Camera Oscura
-*Da [darktable first steps ep01](https://www.youtube.com/watch?v=P4cL61ZHqFw) (00:04:12)*  
-1. Apri un’immagine in **Camera Oscura**, applica correzioni base (es. bilanciamento bianco, esposizione +0.3 EV, contrasto +12)  
-2. Premi `Ctrl+E` per aprire il modulo **Export** senza lasciare la Camera Oscura  
-3. Imposta `file format = JPEG`, `quality = 85`, `profile = sRGB`, `max size = 1920 × 1080`  
-4. Inserisci nel `filename template`: `${FILE.FOLDER}/web/${FILE.NAME}_web.jpg`  
-5. Clicca **«Export»**: il file viene salvato immediatamente, senza passare dal Lighttable[^firststeps]
-
-### Esempio: Stampa 30×40 cm con profilo ICC personalizzato
-*Da [New Release: darktable 5.2](https://www.youtube.com/watch?v=YcLJMaDbfRA) (00:11:28)*  
-1. Scarica il profilo ICC della tua stampante (es. `CanonPRO-1000-PhotoPaperPro-2023.icc`)  
-2. Copialo in `$HOME/.config/darktable/color/out/` e riavvia darktable  
-3. Nel modulo **Export**, imposta `set size = in cm`, `width = 30.0`, `height = 40.0`, `dpi = 300`  
-4. Imposta `profile = CanonPRO-1000-PhotoPaperPro-2023.icc`, `intent = relative colorimetric`  
-5. Seleziona `file format = TIFF`, `bit depth = 16`, `compression = ZIP`  
-6. Clicca **«Export»**: l’output sarà perfettamente calibrato per quella carta e stampante[^dt52]
-
-## Domande frequenti
-
-### Problema: Esportazione con `store_masks=yes` fallisce su TIFF senza errore visibile
-Quando `store_masks` è abilitato per TIFF, darktable tenta di scrivere i layer maschera come canali aggiuntivi. Se il file TIFF supera i 4 GB (limite del formato TIFF 32-bit), l’esportazione fallisce in silenzio senza messaggio. Soluzione: usare `EXR` o `XCF` per file > 2 GB, oppure disattivare `store_masks` e salvare le maschere separatamente in XMP[^manual-export].
-
-### Problema: Il watermark non appare nell’esportazione anche se configurato nello stile
-Lo stile contiene il modulo **Watermark**, ma l’opzione `show watermark` è disattivata nel modulo **Watermark** stesso. Perché venga esportato, `show watermark` deve essere attivato *nello stile* (non solo nel modulo attivo). Verifica che lo stile includa anche questo flag: `watermark.show_watermark=1`[^manual-export].
-
-### Problema: `$(CATEGORY0(places))` restituisce stringa vuota nonostante il tag esista
-La variabile `$(CATEGORY0(places))` funziona solo se il tag `places` è stato definito come **categoria** (non semplice tag) e se almeno un’immagine selezionata ha un tag figlio (es. `places|Italia`). Se `places` è un nodo libero o non ha figli, la variabile rimane vuota. Usa `$(TAGS)` per ottenere tutti i tag associati[^variables].
+- **File esportati più piccoli del previsto**: controlla `max size` e `allow upscaling`; con entrambe le dimensioni a `0` l'output ha le dimensioni originali dopo il crop.[^manual-export]
+- **Un file esistente non viene riesportato**: controlla `on conflict` (con `skip` o `overwrite if changed` il file può essere saltato).[^manual-export]
+- **Tag gerarchici**: l'opzione di preferenze *omit hierarchy in simple tag lists* fa includere nell'elenco semplice solo l'ultima parte della gerarchia (`foo|bar|baz` diventa `baz`).[^manual-export]
 
 ## Risorse
 
-- [darktable User Manual — Export](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/)  
-- [darktable User Manual — Variables](https://docs.darktable.org/usermanual/development/en/special-topics/variables/)  
-- [darktable CLI Reference](https://docs.darktable.org/usermanual/development/en/special-topics/program-invocation/darktable-cli/)  
-- [darktable Lua Scripting Guide](https://docs.darktable.org/usermanual/development/en/lua/exporting-images/)  
+- [Manuale utente di darktable 5.6 — export](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/)
+- [Manuale utente di darktable 5.6 — variabili](https://docs.darktable.org/usermanual/development/en/special-topics/variables/)
+- [Manuale utente di darktable 5.6 — darktable-cli](https://docs.darktable.org/usermanual/development/en/special-topics/program-invocation/darktable-cli/)
 
 ## Fonti
 
-[^manual-export]: *darktable User Manual -- Export*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/)
-[^manual-presets]: *darktable User Manual -- Presets*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/processing-modules/presets/)
-[^manual-styles]: *darktable User Manual -- Styles*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/styles/)
-[^manual-batch]: *darktable User Manual -- Batch-editing images*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/)
-[^firststeps]: *[darktable first steps ep01](https://www.youtube.com/watch?v=P4cL61ZHqFw)* -- A Dabble in Photography
-[^dt52]: *[New Release: darktable 5.2](https://www.youtube.com/watch?v=YcLJMaDbfRA)* -- A Dabble in Photography
-[^exporting-images-lua]: *darktable User Manual — Exporting images with lua*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/lua/exporting-images/)
-[^variables]: *darktable User Manual — Variables*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/special-topics/variables/)
-[^darktable-cli]: *darktable User Manual — darktable-cli*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/special-topics/program-invocation/darktable-cli/)
-[^output-profile]: *darktable User Manual — Output color profile*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/output-color-profile/)
-[^dither-or-posterize]: *darktable User Manual — Dither or posterize*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/dither-or-posterize/)
+[^manual-export]: Manuale utente di darktable 5.6 — Export, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/)
+[^manual-presets]: Manuale utente di darktable 5.6 — Presets, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/darkroom/processing-modules/presets/)
+[^manual-styles]: Manuale utente di darktable 5.6 — Styles, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/styles/)
+[^manual-batch]: Manuale utente di darktable 5.6 — Batch-editing images, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/)
+[^variables]: Manuale utente di darktable 5.6 — Variables, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/special-topics/variables/)
+[^darktable-cli]: Manuale utente di darktable 5.6 — darktable-cli, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/special-topics/program-invocation/darktable-cli/)
+[^output-profile]: Manuale utente di darktable 5.6 — Output color profile, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/output-color-profile/)
+[^dither-or-posterize]: Manuale utente di darktable 5.6 — Dither or posterize, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/dither-or-posterize/)

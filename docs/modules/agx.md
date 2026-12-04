@@ -3,7 +3,7 @@
 Il modulo **AGX** e' un tone mapper ispirato all'AgX di Blender: deriva dalla display transform omonima di T. J. Sobotka, Eary_Chow, Sakari Kapanen e altri. Il suo punto di forza e' una gestione del colore avanzata (le *primarie*) che garantisce un aspetto naturale, simile alla pellicola, evitando la sovrasaturazione tipica dei tone mapper piu' semplici. Si affianca a Filmic RGB e Sigmoid per la compressione tonale scene-referred.[^agx-guide][^manual-agx]
 
 !!! info "Applicare AGX automaticamente"
-    Puoi attivare AGX in automatico sulle nuove immagini impostando `preferences > processing > auto-apply pixel workflow defaults` su `scene-referred (AgX)`.[^manual-agx]
+    Puoi attivare AGX in automatico sulle nuove immagini impostando `preferences > processing > auto-apply pixel workflow defaults` su `scene-referred (AgX)`: viene cosi' applicato il preset *scene-referred default*.[^manual-agx]
 
 ## Panoramica
 
@@ -16,27 +16,28 @@ AGX gestisce la saturazione con un approccio filmico: i colori molto luminosi si
 
 ## Flusso di lavoro consigliato
 
-Il flusso di lavoro tipico con AGX si articola in tre fasi:[^agx-guide][^pipeline-beginner]
+Il flusso di lavoro tipico con AGX si articola in tre fasi:[^agx-guide]
 
 <svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Esposizione → 2. AGX (compressione tonale) → 3. Bilanciamento colore RGB"><defs><marker id="pa-agx1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="pipe-box" x="10.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="144.0" y="57.4" text-anchor="middle">1. Esposizione</text><rect class="pipe-box" x="316.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="450.0" y="47.4" text-anchor="middle">2. AGX</text><text class="pipe-m" x="450.0" y="67.4" text-anchor="middle">(compressione tonale)</text><rect class="pipe-box" x="622.0" y="10" width="268.0" height="86" rx="10"/><text class="pipe-t" x="756.0" y="47.4" text-anchor="middle">3. Bilanciamento</text><text class="pipe-m" x="756.0" y="67.4" text-anchor="middle">colore RGB</text><path class="pipe-arr" d="M278.0 53.0H314.0" marker-end="url(#pa-agx1)"/><path class="pipe-arr" d="M584.0 53.0H620.0" marker-end="url(#pa-agx1)"/></svg>
 
 !!! tip "Regola d'oro: esponi prima, comprimi dopo"
     Imposta **sempre** l'esposizione globale *prima* di toccare AGX. Il tone mapper lavora sui dati gia' esposti; se l'esposizione e' sbagliata, nessun parametro di AGX potra' recuperare la situazione.[^agx-guide]
 
-### Passo 1: Auto Tune Levels
+### Passo 1: Read exposure e Auto tune levels
 
-Il primo passo pratico in AGX e' quasi sempre il pulsante **Auto Tune Levels**:[^agx-guide]
+Nella sezione *input exposure range* ci sono due strumenti per impostare i punti di bianco e nero:[^manual-agx]
 
-- Cliccalo una sola volta all'inizio dell'editing
-- Calcola automaticamente i punti di bianco e nero dell'immagine
-- Funziona meglio se l'esposizione globale e' gia' stata regolata[^pipeline-beginner]
+- **Read exposure** (pulsante con l'icona della fotocamera; tooltip: «read exposure from metadata and exposure module»): *non* analizza il contenuto dell'immagine, ma stima *white* e *black relative exposure* dalle impostazioni del modulo *exposure* (compensazione di esposizione in camera, preservazione delle alte luci in camera se supportata da darktable, regolazioni manuali). Se ci sono piu' istanze di *exposure* legge la prima istanza attiva e non mascherata (se sono tutte mascherate, la prima). Ha senso solo se *exposure* precede AgX nella pipeline (il caso normale). Il meccanismo e' simile a quello di filmic rgb, ma qui non e' applicato automaticamente.
+- **Auto tune levels**: *non* e' un pulsante ma un **picker** (icona selettore): lo attivi e campioni un'area dell'immagine; imposta insieme *white* e *black relative exposure* (equivale a usare entrambi i picker dei due slider).[^manual-agx]
+
+In entrambi i casi il risultato dipende da quanto l'esposizione globale e' gia' stata regolata.[^manual-agx]
 
 ### Passo 2: Contrasto
 
 Il parametro **Contrast** imposta la pendenza della curva nel punto pivot (valore scalato internamente per mantenere coerente il contrasto di output):[^manual-agx]
 
-- **Default**: 3.00 in darktable 5.6 (i tutorial su darktable 5.4 partono da 2.80)
-- **Aumenta** per piu' impatto visivo (tipicamente 3.0-4.5)
+- **Default**: 3.00 in darktable {{ dt_version }} (i tutorial su darktable 5.4 partono da 2.80)
+- **Aumenta** per piu' impatto visivo
 - **Riduci** per scene gia' contrastate o per un look piu' morbido[^agx-guide]
 
 !!! example "Prova tu: trascina il cursore"
@@ -59,16 +60,21 @@ Questi due parametri controllano separatamente le estremita' della curva:[^agx-g
 
 ## Parametri principali
 
-| Parametro | Range tipico | Default | Descrizione |
-|-----------|-------------|---------|-------------|
-| **White relative exposure** | 2.0 - 8.0 EV | 6.50 EV | Punto piu' luminoso dell'immagine. Usa la pipetta per campionare.[^agx-guide] |
-| **Black relative exposure** | -4.0 - -15.0 EV | -10.00 EV | Punto piu' scuro dell'immagine. Usa la pipetta per campionare.[^agx-guide] |
-| **Dynamic range scaling** | -50% - +200% | +10.00% | Margine di sicurezza applicato quando si usano i picker per selezionare white e black relative exposure.[^manual-agx] |
-| **Pivot relative exposure** | Variabile | +0.00 EV | Punto di massimo contrasto sulla curva. Spostalo sulla zona dell'immagine che vuoi sia piu' nitida.[^agx-guide] |
-| **Pivot target output** | 0% - 50% | 18.00% | Luminanza di output del pivot. 18% corrisponde al grigio medio (riflettanza neutra).[^agx-guide] |
-| **Contrast** | 0.1 - 5.0 | 3.00 | Pendenza della curva S. Controlla il contrasto globale.[^agx-guide] |
-| **Shoulder power** | 1.0 - 5.0 | 3.30 | Controllo della compressione nelle alte luci.[^agx-guide] |
-| **Toe power** | 1.0 - 5.0 | 1.50 | Controllo della compressione nelle ombre.[^agx-guide] |
+Gli intervalli sono quelli del sorgente di darktable 5.6.2: *hard* e' il limite assoluto accettato dal parametro, *soft* e' l'estensione del cursore (puoi superarla digitando il valore a mano, fino al limite hard).[^manual-agx]
+
+| Parametro | Intervallo (hard) | Cursore (soft) | Default | Descrizione |
+|-----------|-------------------|----------------|---------|-------------|
+| **White relative exposure** | 0.1 - 20 EV | 1 - 10 EV | +6.50 EV | Punto bianco: ogni valore sopra viene troncato a 1. Ha un picker.[^manual-agx] |
+| **Black relative exposure** | -20 - -0.1 EV | -20 - -1 EV | -10.00 EV | Punto nero: ogni valore sotto viene troncato a 0. Ha un picker.[^manual-agx] |
+| **Dynamic range scaling** | -50% - +200% | fino a +50% | +10.00% | Margine di sicurezza applicato quando si usano i picker per white e black relative exposure.[^manual-agx] |
+| **Pivot relative exposure** | non verificato | non verificato | +0.00 EV | Valore di input del pivot (punto di massimo contrasto), in EV rispetto al grigio medio. Ha un picker che regola solo questo slider.[^manual-agx] |
+| **Pivot target output** | 0% - 100% | = hard | 18.00% | Valore lineare di output del pivot; 18% e' il grigio medio. Ha un picker che regola input e output del pivot.[^manual-agx] |
+| **Contrast** | 0.1 - 10 | 0.1 - 5 | 3.00 | Pendenza della curva nel pivot.[^manual-agx] |
+| **Shoulder power** | 0 - 10 | 1 - 5 | 3.30 | Quanto in fretta il contrasto cala verso il bianco.[^manual-agx] |
+| **Toe power** | 0 - 10 | 1 - 5 | 1.50 | Quanto in fretta il contrasto cala verso il nero.[^manual-agx] |
+
+!!! note "Pivot relative exposure"
+    Nel sorgente il parametro e' memorizzato come posizione 0-1 sull'asse x (default 0.606), mentre nell'interfaccia e' mostrato in EV rispetto al grigio medio (default +0.00 EV): per questo l'intervallo mostrato dallo slider non e' riportato qui.
 
 ## Parametri avanzati della curva
 
@@ -76,41 +82,74 @@ Espandendo la sezione *Advanced Curve Parameters*, si trovano controlli aggiunti
 
 | Parametro | Funzione | Quando usarlo |
 |-----------|----------|---------------|
-| **Shoulder start** | Dove inizia la compressione delle luci | Per anticipare o ritardare la curva nella zona luminosa[^agx-guide] |
-| **Toe start** | Dove inizia la compressione delle ombre | Per controllare da dove parte la curva nelle zone scure[^agx-guide] |
-| **Target white** | Limite superiore a cui converge la curva, relativo al picco di output | Default 100%. Abbassalo per limitare la luminanza massima di output.[^manual-agx] |
-| **Target black** | Luminanza minima di output | Alza leggermente (1-3%) per effetto "pellicola sbiadita" (black lift)[^agx-guide] |
-| **Curve Y gamma** | Sposta la rappresentazione del pivot sull'asse y senza cambiarne la luminanza di output (default 2.2; parametro interno, non deve coincidere col gamma del display) | Serve a mantenere la forma a S della curva, cosi' che shoulder/toe power restino efficaci. Disabilitato se e' attiva *keep the pivot on the diagonal*.[^manual-agx] |
-| **Slope** (sezione *look*) | Moltiplica i valori di output; il nero non e' influenzato | Valori sopra 1 schiariscono e aumentano il contrasto, sotto 1 scuriscono e riducono il contrasto. Operazione display-referred: puo' causare clipping[^manual-agx] |
+| **Shoulder start** | Punto in cui finisce il tratto lineare e inizia la spalla (0 - 100%, default 0%: la transizione parte dal pivot). Valori alti spingono la transizione verso target white e possono troncare le alte luci | Per ritardare la compressione delle luci[^manual-agx] |
+| **Toe start** | Punto in cui finisce il tratto lineare e inizia il piede (0 - 100%, default 0%). Valori alti spingono la transizione verso target black e possono troncare le ombre | Per ritardare la compressione delle ombre[^manual-agx] |
+| **Target white** | Limite superiore a cui converge la curva, relativo al picco di output (hard 20 - 100%, cursore 50 - 100%) | Default 100%. Abbassalo per limitare la luminanza massima di output.[^manual-agx] |
+| **Target black** | Limite inferiore a cui converge la curva (hard 0 - 15%, cursore 0 - 2.5%, default 0%) | Alzalo per un look "pellicola sbiadita", simile a *lift* nella sezione *look* o al *global offset* di color balance rgb[^manual-agx] |
+| **Curve Y gamma** | Sposta la rappresentazione del pivot sull'asse y senza cambiarne la luminanza di output (default 2.2, hard 0.01 - 100, cursore 1 - 5; parametro interno, non deve coincidere col gamma del display) | Serve a mantenere la forma a S della curva, cosi' che shoulder/toe power restino efficaci. Disabilitato se e' attiva *keep the pivot on the diagonal*.[^manual-agx] |
 
 !!! warning "Parametri da non toccare (di solito)"
-    I seguenti parametri sono sconsigliati per l'uso quotidiano:[^agx-guide]
+    Consiglio prudenziale, non una prescrizione del manuale:
 
-    - **Dynamic range scaling** -- e' solo un margine di sicurezza per i picker (default +10%)
-    - **Target white/black** estremi -- effetto sbiadito innaturale
+    - **Dynamic range scaling** -- e' solo un margine di sicurezza per i picker[^manual-agx]
+    - **Target white/black** estremi -- possono dare un effetto sbiadito o limitare la gamma tonale[^manual-agx]
     - **Parametri avanzati della curva** -- usa solo se shoulder/toe non sono sufficienti
+
+### Sezione look
+
+I controlli *look* agiscono dopo il tone mapping: sono operazioni display-referred e possono causare clipping, quindi usali con attenzione.[^manual-agx]
+
+| Parametro | Hard | Cursore | Default | Descrizione |
+|-----------|------|---------|---------|-------------|
+| **Slope** | 0 - 10 | 0 - 2 | 1.00 | Moltiplica i valori di output; il nero non e' influenzato. Sopra 1 schiarisce e aumenta il contrasto, sotto 1 scurisce e riduce il contrasto.[^manual-agx] |
+| **Lift** | -1 - +1 | -0.5 - +0.5 | 0.00 | Sposta i valori verso l'alto o il basso; agisce pienamente solo sui neri, con effetto decrescente sui toni piu' chiari. I bianchi non cambiano se slope e' 1. Valori negativi schiacciano le ombre, positivi danno un look sbiadito.[^manual-agx] |
+| **Brightness** | 0 - 100 | 0 - 2 | 1.00 | Funzione di potenza (gamma): nero e bianco non cambiano. Sopra 1 alza i mezzitoni e apre le ombre, sotto 1 scurisce i mezzitoni e comprime le ombre.[^manual-agx] |
+| **Saturation** | 0 - 1000% | 0 - 200% | 100% | Regola il chroma dell'immagine; 0 rende l'immagine monocromatica.[^manual-agx] |
+| **Preserve hue** | 0 - 100% | = hard | 60% | A 0% restano gli spostamenti di colore causati dalla curva per canale (verso primari e secondari nelle alte luci); alzandolo si ripristinano in parte o del tutto le tonalita' di input. Le tonalita' dipendono anche dalle manipolazioni delle primarie prima e dopo la curva.[^manual-agx] |
+
+## Preset
+
+I preset integrati nel sorgente di darktable 5.6.2 sono questi (nomi esatti):[^manual-agx]
+
+| Preset | Note |
+|--------|------|
+| **unmodified base primaries** | Primarie non modificate (attenuazioni e rotazioni a zero): punto di partenza neutro, senza le primarie tarate degli altri preset |
+| **blender-like\|base** | Basato sull'AgX di Blender; contrast 2.454, shoulder power 1.5, curve y gamma 2.4 |
+| **blender-like\|punchy** | Variante piu' contrastata e colorata del precedente (nel sorgente: brightness 0.5487, saturation 140%) |
+| **sigmoid-like\|default** | Curva abbinata a quella di sigmoid (contrast 3.07, toe power 1.40, shoulder power 3.71) con le primarie "blender-like" e preserve hue 100% |
+| **sigmoid-like\|smooth** | Come sopra con primarie *smooth*, preserve hue 0%, master purity boost 0%, master rotation reversal 100% |
+| **scene-referred default** | Creato solo quando la preferenza del flusso di lavoro e' `scene-referred (AgX)`; si applica automaticamente alle immagini RAW |
+| **smooth** | Basato sul preset *smooth* di sigmoid; master purity boost 0%, master rotation reversal 100% |
+
+!!! note "Discrepanza nei nomi"
+    Il manuale 5.6 nel flusso di lavoro consigliato cita i preset `blender-like|base` e `smooth|base`; nel sorgente 5.6.2 il secondo non esiste con quel nome: i preset in stile sigmoid si chiamano `sigmoid-like|default`, `sigmoid-like|smooth` e `smooth`. Qui si usano i nomi del sorgente.
+
+Per i preset *blender-like* e *scene-referred default* il manuale spiega che master purity boost e' 100% e master rotation reversal 0%: gli slider di reverse rotation per canale sono impostati per l'inversione completa ma non hanno effetto finche' non alzi il master. Nei preset *smooth* e' il contrario (master purity boost 0%, master rotation reversal 100%).[^manual-agx]
+
+!!! warning "Primarie dei preset"
+    Tutti i preset, tranne *unmodified base primaries*, hanno primarie accuratamente tarate: all'inizio conviene affidarsi a quei valori. Modificarle, secondo gusto o per luci particolari (LED, luci da palco), e' un uso avanzato. Senza la modalita' di elaborazione *high quality* l'effetto delle primarie non si valuta correttamente, soprattutto con colori molto saturi e luci a spettro stretto come i LED.[^manual-agx]
 
 ## Gestione del colore in AGX
 
-La seconda faccia di AGX e' la gestione cromatica[^agx-guide][^dt54-update], accessibile dalla scheda *primaries* del modulo stesso (non da *color calibration*, che non ha questi parametri).
+La seconda faccia di AGX e' la gestione cromatica[^manual-agx], accessibile dalla scheda *primaries* del modulo stesso (non da *color calibration*, che non ha questi parametri).
 
 ### Attenuazione delle primarie (Before Tone Mapping)
 
-Prima della compressione tonale, puoi desaturare selettivamente i canali RGB:[^dt54-update]
+Prima della compressione tonale, puoi desaturare selettivamente i canali RGB:[^manual-agx]
 
-| Parametro | Funzione | Valore tipico |
-|-----------|----------|---------------|
-| **Red attenuation** | Desatura i rossi prima del tone mapping | 10-30%[^dt54-update] |
-| **Green attenuation** | Desatura i verdi prima del tone mapping | 0-10%[^dt54-update] |
-| **Blue attenuation** | Desatura i blu prima del tone mapping | 10-70% (scene con blu saturi)[^dt54-update] |
-| **Red/Green/Blue rotation** | Ruota la tonalità del canale | +/- 1-5°[^dt54-update] |
+| Parametro | Funzione | Intervallo |
+|-----------|----------|------------|
+| **Red / Green / Blue attenuation** | Quantita' di desaturazione applicata alla primaria: regola la velocita' con cui il colore tende al bianco al crescere dell'intensita'. Valori bassi: spostamento piu' lento e variazioni di tonalita' piu' marcate, con rischio di artefatti[^manual-agx] | 0-99% (limite hard, default 0%)[^src-agx] |
+| **Red / Green / Blue rotation** | Ruota l'angolo di tonalita' della primaria, cioe' la direzione dello spostamento di tonalita' al variare dell'intensita'[^manual-agx] | da -30° a +30° (±0,5236 rad, limite hard, default 0°)[^src-agx] |
+
+Il sorgente 5.6.2 definisce questi intervalli come limiti hard dei parametri; per gli slider di attenuazione e rotazione non risulta impostato un intervallo soft piu' stretto.[^src-agx] Non ci sono valori «tipici» verificati: parti dai preset, che hanno primarie tarate, e modifica con piccoli passi valutando il risultato.[^manual-agx]
 
 !!! tip "Perche' attenuare prima del tone mapping"
-    I colori troppo saturi e luminosi vengono troncati a valori massimi sullo schermo (clipping cromatico). Attenuandoli *prima* della compressione, li porti in uno "spazio sicuro" dove il tone mapper puo' gestirli correttamente.[^dt54-update]
+    I colori troppo saturi e luminosi vengono troncati a valori massimi sullo schermo (clipping cromatico). Attenuandoli *prima* della compressione, li porti in uno "spazio sicuro" dove il tone mapper puo' gestirli correttamente.
 
 ### Recupero della purezza (After Tone Mapping)
 
-Dopo la compressione, puoi recuperare la vividezza cromatica persa:[^dt54-update]
+Dopo la compressione, puoi recuperare la vividezza cromatica persa:[^manual-agx]
 
 | Parametro | Funzione | Quando usarlo |
 |-----------|----------|---------------|
@@ -120,7 +159,7 @@ Dopo la compressione, puoi recuperare la vividezza cromatica persa:[^dt54-update
 
 ### Reversals (inversioni)
 
-I controlli *reversal* permettono di "tornare indietro" parzialmente sulle correzioni applicate:[^dt54-update]
+I controlli *reversal* permettono di "tornare indietro" parzialmente sulle correzioni applicate:[^manual-agx]
 
 | Parametro | Funzione |
 |-----------|----------|
@@ -132,11 +171,12 @@ I controlli *reversal* permettono di "tornare indietro" parzialmente sulle corre
 
 ## Uso della pipetta (eyedropper)
 
-AGX offre strumenti pipetta per impostare automaticamente i parametri:[^agx-guide]
+AGX offre picker per impostare automaticamente i parametri (il pulsante *read exposure* non e' un picker: vedi sopra):[^manual-agx]
 
 | Strumento | Cosa fa | Come usarlo |
 |-----------|---------|-------------|
-| **Auto tune levels** | Calcola white/black exposure | Clicca una volta dopo aver regolato l'esposizione[^agx-guide] |
+| **Auto tune levels** | Picker: imposta insieme white e black relative exposure dall'area campionata | Attivalo e campiona l'immagine dopo aver regolato l'esposizione[^manual-agx] |
+| **Picker di white / black relative exposure** | Impostano singolarmente punto bianco e nero | Campiona un'area dell'immagine[^manual-agx] |
 | **Picker del pivot** | Quello accanto a *pivot relative exposure* regola solo l'input del pivot; quello accanto a *pivot target output* regola input e output, cercando di mantenere la luminosita' media della zona | Usalo su una zona uniforme del soggetto[^manual-agx] |
 
 !!! tip "Tecnica del rettangolo"
@@ -144,75 +184,61 @@ AGX offre strumenti pipetta per impostare automaticamente i parametri:[^agx-guid
 
 ## Casi d'uso pratici
 
+Le indicazioni che seguono sono qualitative: il manuale e i sorgenti non prescrivono valori per genere fotografico. Parti da un preset (*scene-referred default*) e correggi guardando l'immagine; le procedure sul flusso (esposizione, punti bianco/nero, pivot) sono quelle descritte sopra.[^manual-agx]
+
 ### Ritratti
 
-Per i ritratti, AGX offre toni della pelle naturali e buona gestione delle alte luci:[^agx-guide]
-
-1. **Esposizione**: regola per esporre correttamente il volto (spesso +0.5 a +1.5 EV)
-2. **Auto tune levels** per impostare i punti bianco/nero
-3. **Contrast**: 2.80-3.50 (moderato, non aggressivo)
-4. **Shoulder power**: 1.55-2.00 (protegge le alte luci della pelle)
-5. **Toe power**: 1.55-2.00 (apre le ombre senza appiattire)
-6. **Color balance RGB**: preset *Basic Colorfulness - Standard* per saturazione naturale[^agx-guide]
+1. **Esposizione**: regola per esporre correttamente il volto.
+2. **Auto tune levels** (picker) per impostare i punti bianco e nero.
+3. **Contrasto**: ritocca con moderazione, osservando la pelle.
+4. **Shoulder power**: se le alte luci della pelle si appiattiscono, riduci o aumenta con piccoli passi e verifica che non compaia l'avviso di curva invertita.[^manual-agx]
+5. **Picker del pivot** su una zona uniforme del volto.[^manual-agx]
 
 !!! tip "Toni della pelle"
-    Se i toni della pelle risultano troppo saturi, usa il *Color Equalizer* sulla saturazione per desaturare selettivamente la zona dei rossi/arancioni.[^dragan-effect]
+    Se la pelle risulta troppo satura, riduci la saturazione dei rossi/arancioni con *color equalizer* o *color balance rgb* dopo il tone mapper (da verificare sulla pagina del modulo scelto).
 
 ### Paesaggi
 
-I paesaggi beneficiano della gestione avanzata della dinamica di AGX:[^landscape]
-
-1. **Exposure**: esponi per le alte luci (proteggi il cielo)
-2. **Auto tune levels**
-3. **Contrast**: 3.0-4.5 (i paesaggi reggono contrasti piu' alti)
-4. **Shoulder power**: 2.0-3.0 (recupera dettagli nel cielo)
-5. **Toe power**: 1.55-2.50 (mantieni profondita' nelle ombre)
-6. **Pivot**: campiona sulla zona principale (es. albero, montagna)[^landscape]
+1. **Exposure**: esponi per le alte luci, per proteggere il cielo.
+2. **Auto tune levels**.
+3. **Contrasto**: aumenta gradualmente; i paesaggi tollerano in genere piu' contrasto dei ritratti.
+4. **Shoulder power** e **toe power**: regola gradualmente e controlla la curva con *show curve* finche' non compare l'avviso di curva invertita.[^manual-agx]
+5. **Pivot**: campiona sulla zona principale della scena.[^manual-agx]
 
 !!! tip "Maschere parametriche"
-    Per paesaggi complessi, usa maschere parametriche su moduli Exposure aggiuntivi per lavorare separatamente su cielo, terreno e soggetti.[^landscape]
+    Per paesaggi complessi puoi usare istanze multiple di *exposure* con maschere per lavorare separatamente su cielo, terreno e soggetti.
 
 ### Tramonti
 
-I tramonti sono la sfida piu' difficile per un tone mapper a causa dei colori estremamente saturi:[^agx-guide]
+I colori molto saturi e luminosi sono il caso in cui le primarie contano di piu':
 
-1. **Exposure**: esponi per il cielo (spesso sottoesponi leggermente)
-2. **Auto tune levels**
-3. **Blue attenuation**: aumenta significativamente (30-70%) per evitare clipping dei blu[^dt54-update]
-4. **Red attenuation**: 10-20% per gestire i rossi saturi[^dt54-update]
-5. **Contrast**: 2.5-3.5
-6. **Purity boost** (rosso/verde/blu o master): alza per recuperare vividezza dopo la compressione[^manual-agx]
-
-!!! warning "Attenzione al color banding"
-    I tramonti con colori molto saturi possono mostrare *color banding* (bande di colore) nelle zone di transizione. Se succede, aumenta l'attenuazione del blu e del rosso, poi recupera con i *purity boost*.[^dt52-release]
+1. **Exposure**: esponi per il cielo.
+2. **Auto tune levels**.
+3. **Attenuazione delle primarie**: parti dai preset; se i colori saturi si appiattiscono o mostrano artefatti, modifica gradualmente attenuazione e rotazione dei canali interessati.[^manual-agx]
+4. **Purity boost** (per canale o master): aumenta per recuperare vividezza in ombre e mezzitoni dopo la compressione; le alte luci vengono comunque desaturate dalle curve per canale.[^manual-agx]
+5. **Preserve hue** (sezione *look*) controlla quanto spostamento «Notorious 6» consentire: utile per ottenere tramonti arancioni invece che rosa.[^manual-agx]
 
 ### Scene in scarsa luce (Lowlight)
 
-Per foto scattate in condizioni di scarsa luce:[^lowlight]
-
-1. **Exposure**: aumenta significativamente (+1.0 a +2.0 EV o piu')
-2. **AgX** come tone mapper[^lowlight]; il profilo colore di uscita resta sRGB
-3. **Black relative exposure**: spingi piu' in basso (-15 a -20 EV) per pulire il rumore nelle ombre[^lowlight]
-4. **Shoulder power**: 2.0-2.5 (proteggi le luci artificiali)
-5. **Toe power**: 1.5-2.0 (controlla le ombre sollevate dall'esposizione)
-6. **Color Balance RGB**: usa la scheda *4 Ways* per color grading creativo nelle ombre e luci[^lowlight]
-
-!!! tip "Foto ISO alti"
-    Per foto ad alto ISO, AgX gestisce bene le dominanti cromatiche[^lowlight]; non esiste una variante "AGX+" né va scelto come profilo di output: si regolano invece le primarie nella scheda *primaries*.
+1. **Exposure**: aumenta fino a ottenere una lettura corretta dei soggetti.
+2. **Auto tune levels** (o *read exposure*) per i punti bianco/nero; con ISO alti il nero relativo molto basso include piu' rumore: valuta il risultato a schermo.
+3. **Shoulder power**: proteggi le luci artificiali controllando la curva.
+4. **Primarie**: per dominanti cromatiche di luci artificiali, lavora sulla scheda *primaries*.[^manual-agx]
+5. **Color balance rgb** (scheda *4 ways*) per il color grading di ombre e luci.
 
 ### Effetto Dragan (ritratti drammatici)
 
-Per il look ad alto contrasto stile Andrzej Dragan:[^dragan-effect]
+Look ad alto contrasto in stile Andrzej Dragan, ottenuto con una procedura manuale, non con un controllo di AGX. Schema generale:
 
-1. Elaborazione base con AGX (contrasto medio-alto)
-2. Duplica l'immagine
-3. Sulla duplicata: converti in bianco e nero (Color Calibration - Monochrome)
-4. Applica sfocatura (Blur module, gaussiano, raggio 15-20px)
-5. Composite: trascina la duplicata nel riquadro del modulo
-6. Regola l'opacita' del composite per controllare l'intensita'[^dragan-effect]
+1. Elaborazione base con AGX.
+2. Duplica l'immagine.
+3. Sulla duplicata: converti in bianco e nero.
+4. Applica una sfocatura (modulo *blur*).
+5. *composite*: sovrapponi la duplicata all'originale.
+6. Regola l'opacita' del composite per controllare l'intensita'.
 
-!!! info "Il modulo Composite e' fondamentale"
-    Il modulo *Composite* sovrappone un'altra immagine gia' elaborata (qui la duplicata), con controlli di opacita', rotazione, scala, allineamento e spostamento. Dell'immagine sovrapposta viene calcolata solo la parte di pixelpipe fino a composite, e viene importata a 8 bit: vedi [composite](composite.md).
+!!! info "Il modulo composite"
+    Il modulo *composite* sovrappone un'altra immagine gia' elaborata (qui la duplicata), con controlli di opacita', rotazione, scala, allineamento e spostamento. Dell'immagine sovrapposta viene calcolata solo la parte di pixelpipe fino a composite, e viene importata a 8 bit: vedi [composite](composite.md). I parametri esatti della procedura (raggio, opacita') non sono verificati: da verificare.
 
 ## I "Notorious 6"
 
@@ -231,7 +257,7 @@ AgX affronta il problema costruendo uno spazio colore su misura per la curva ton
 !!! tip "Quale scegliere?"
     - **AGX**: default consigliato per la maggior parte delle situazioni. Eccelle con tramonti, paesaggi e scene ad alto contrasto cromatico.[^agx-guide]
     - **Sigmoid**: ancora ottimo per ritratti rapidi con toni della pelle naturali "out of the box".[^manual-sigmoid]
-    - **Filmic RGB**: preferito da alcuni per il bianco e nero, dove offre un controllo granulare su curve e latitudine.[^dt52-release]
+    - **Filmic RGB**: tone mapper alternativo con controlli propri su curva e latitudine; vedi la sua pagina.
 
 !!! danger "Usa un solo tone mapper alla volta"
     AGX e' un tone mapper: di norma si abilita un solo tone mapper per immagine (AGX, Sigmoid o Filmic RGB).[^manual-agx][^manual-sigmoid]
@@ -240,27 +266,27 @@ AgX affronta il problema costruendo uno spazio colore su misura per la curva ton
 
 ### 1. Non regolare l'esposizione prima di AGX
 
-**Problema**: AGX applicato a un'immagine sotto/sovraesposta produce risultati scadenti.[^agx-guide]
+**Problema**: AGX applicato a un'immagine sotto/sovraesposta produce risultati scadenti.
 
-**Soluzione**: Sempre il modulo *Exposure* prima, poi *Auto Tune Levels* in AGX.[^pipeline-beginner]
+**Soluzione**: Sempre il modulo *Exposure* prima, poi *read exposure* o il picker *auto tune levels* in AGX.[^manual-agx]
 
 ### 2. Contrast troppo alto
 
 **Problema**: Se il contrasto complessivo non e' adeguato al range impostato, le estremita' della curva possono "invertirsi" e shoulder/toe power smettono di avere effetto (icona di avviso accanto agli slider, curva evidenziata in giallo).[^manual-agx]
 
-**Soluzione**: Regola contrasto e *curve y gamma* (o attiva *keep the pivot on the diagonal*) finche' l'avviso scompare. Lo slider del contrasto va da 0.1 a 5.0 (range soft); per la maggior parte delle immagini restare tra 2.5 e 4.0 e' una buona regola pratica.[^manual-agx]
+**Soluzione**: Regola contrasto e *curve y gamma* (o attiva *keep the pivot on the diagonal*) finche' l'avviso scompare. Lo slider del contrasto ha cursore 0.1 - 5 (limite hard 10).[^manual-agx]
 
 ### 3. Ignorare l'attenuazione delle primarie
 
-**Problema**: Colori molto saturi (tramonti, luci al neon) causano clipping cromatico e color banding.[^dt54-update]
+**Problema**: Colori molto saturi (tramonti, luci al neon) possono dare artefatti o perdere dettaglio.
 
-**Soluzione**: Attenua i blu (e talvolta i rossi) *prima* del tone mapping, poi recupera con i *purity boost*.[^dt54-update]
+**Soluzione**: Regola attenuazione e rotazione delle primarie *prima* del tone mapping (limite hard 0-99% per l'attenuazione, ±30° per la rotazione)[^src-agx], poi recupera vividezza con i *purity boost*.[^manual-agx]
 
 ### 4. Pivot mal posizionato
 
-**Problema**: Il pivot di default (0 EV, 18% output) potrebbe non corrispondere al soggetto principale.[^agx-guide]
+**Problema**: Il pivot di default potrebbe non corrispondere al soggetto principale.[^manual-agx]
 
-**Soluzione**: Usa la pipetta per campionare la zona dell'immagine che deve avere il massimo contrasto.[^agx-guide]
+**Soluzione**: Usa il picker del pivot su una zona uniforme dell'immagine che deve avere il massimo contrasto.[^manual-agx]
 
 ### 5. Dynamic range scaling aggressivo
 
@@ -270,15 +296,15 @@ AgX affronta il problema costruendo uno spazio colore su misura per la curva ton
 
 ### 6. Target black troppo alto
 
-**Problema**: Alzare troppo il target black (es. > 5%) crea un effetto "sbiadito" innaturale.[^agx-guide]
+**Problema**: Alzare troppo il target black crea un effetto "sbiadito" innaturale (lo slider ha cursore 0 - 2.5%, limite hard 15%).[^manual-agx]
 
-**Soluzione**: Se vuoi l'effetto pellicola, alza il target black gradualmente (1-3%) e valuta il risultato.[^agx-guide]
+**Soluzione**: Se vuoi l'effetto pellicola, alza il target black gradualmente restando nel campo del cursore e valuta il risultato.[^manual-agx]
 
 ### 7. Curve avanzata senza motivo
 
-**Problema**: Modificare i parametri avanzati della curva (shoulder start, toe start, gamma) senza bisogno complica l'editing senza benefici.[^agx-guide]
+**Problema**: Modificare i parametri avanzati della curva (shoulder start, toe start, gamma) senza bisogno complica l'editing senza benefici.
 
-**Soluzione**: Usa solo contrast, shoulder power e toe power. Passa ai parametri avanzati solo se questi non bastano.[^agx-guide]
+**Soluzione**: Usa solo contrast, shoulder power e toe power. Passa ai parametri avanzati solo se questi non bastano.
 
 ## Scorciatoie da tastiera utili
 
@@ -287,55 +313,16 @@ AgX affronta il problema costruendo uno spazio colore su misura per la curva ton
 | **E** | Attiva/disattiva il modulo exposure |
 | **Scroll del mouse** su un modulo | Regola il primo parametro visibile |
 | **Ctrl + click destro** su uno slider | Reset del parametro al valore default |
-| **Click destro** su slider di tonalità | Apre la ruota cromatica visuale[^dt54-update] |
-| **Cmd/Ctrl + B** | Attiva la modalità *valutazione colore* (cornice grigia e bianca di riferimento) per giudicare luminosità e colore[^agx-guide] |
+| **Click destro** su slider di tonalità | Apre la ruota cromatica visuale |
+| **Cmd/Ctrl + B** | Attiva la modalità *valutazione colore* (cornice grigia e bianca di riferimento) per giudicare luminosità e colore |
 
-## Parametri di riferimento rapido
-
-!!! note "Versione"
-    Valori tratti da tutorial su darktable 5.4, quando i default erano contrast 2.80 e toe/shoulder power 1.55. In darktable 5.6 i default sono contrast 3.00, toe power 1.50, shoulder power 3.30: usa la tabella come direzione (più o meno contrasto/compressione), non come valori assoluti.
-
-| Scenario | Contrast | Shoulder | Toe | Note |
-|----------|----------|----------|-----|------|
-| **Ritratto** | 2.80-3.50 | 1.55-2.00 | 1.55-2.00 | Toni pelle naturali |
-| **Paesaggio** | 3.00-4.50 | 2.00-3.00 | 1.55-2.50 | Recupera cielo |
-| **Tramonto** | 2.50-3.50 | 1.55-2.00 | 1.55-2.00 | Attenua blu/rossi |
-| **Lowlight** | 2.50-3.50 | 2.00-2.50 | 1.50-2.00 | Regola le primarie |
-| **B/N** | 3.00-4.00 | 1.55-2.00 | 1.55-2.00 | Poi desatura |
-| **Alto contrasto** | 3.50-4.50 | 2.00-3.00 | 1.55-2.00 | Dragan effect[^dragan-effect] |
-
-## Note sulla curva arancione
+## Note sulla curva evidenziata in giallo
 
 In AGX, quando una parte della curva tonale e' evidenziata in **giallo** (con un'icona di avviso accanto a shoulder power o toe power), significa che l'estremita' della curva e' "invertita":[^manual-agx]
 
 - Shoulder/toe power in quel punto non hanno piu' effetto
 - Il tooltip dell'icona suggerisce le azioni correttive
 - Per rimediare, aggiusta il contrasto (o curve y gamma) in modo che la curva raggiunga il punto nero/bianco[^manual-agx]
-
-## Walkthrough da video tutorial
-
-### Esempio: Regolazione AGX per concerti notturni  
-*Da [Lowlight photos in darktable](https://www.youtube.com/watch?v=O7wXgmQZqiU) (01:40–05:50)*  
-1. Imposta `exposure = +1.000 EV` per illuminare i soggetti principali  
-2. Nella scheda *settings*: imposta `white relative exposure = 5.93 EV`, `black relative exposure = -19.20 EV`  
-3. Regola `shoulder power = 2.31` per proteggere le luci artificiali  
-4. Imposta `toe power = 1.68` per preservare dettagli nelle ombre senza appiattirle  
-5. Alza `preserve hue` (default 60%) per ripristinare parzialmente le tonalita' di input ed evitare hue shift nei colori saturi; non garantisce una conservazione completa del colore[^lowlight][^manual-agx]  
-
-### Esempio: AGX per paesaggi con cielo nuvoloso  
-*Da [Darktable landscape edit with AI](https://www.youtube.com/watch?v=OERXOFz9lEo) (02:20–05:00)*  
-1. Usa `sigmoid` per il primo passaggio, poi sostituiscilo con `AGX`  
-2. Imposta `dynamic range scaling = +10.00%` per margini di sicurezza  
-3. Regola `pivot relative exposure = -0.00 EV` e `pivot target output = 18.00%`  
-4. Aumenta `contrast = 3.00` per definizione senza alterare la curva S  
-5. Usa `blue attenuation = 16.75%` e `blue rotation = -3.0°` per spostare i toni fuori dal gamut[^landscape]  
-
-### Esempio: setup AgX per ritratti ad alta ISO  
-*Da [The Dragan effect in darktable](https://www.youtube.com/watch?v=EuvG0lh8OB8) (00:00–01:50)*  
-1. Verifica che il tone mapper sia AgX (preferenza *flusso di lavoro: scene-referred (AgX)*)  
-2. Imposta `black relative exposure = -10.00 EV` e `dynamic range scaling = +10.00%`  
-3. Il tutorial (darktable 5.4) usa `shoulder power = 1.55` e `toe power = 1.55` per equilibrio tonale  
-4. Attiva `color calibration` → *CAT* → `detect from image surfaces` per bilanciamento preciso[^dragan-effect]  
 
 ## Domande frequenti
 
@@ -356,12 +343,7 @@ Le maschere parametriche richiedono che i moduli siano posizionati *prima* di AG
 ## Fonti
 
 [^agx-guide]: *[A guide to AGX in darktable](https://www.youtube.com/watch?v=iaZ2-QvOHyA)* -- A Dabble in Photography
-[^lowlight]: *[Lowlight photos in darktable](https://www.youtube.com/watch?v=O7wXgmQZqiU)* -- A Dabble in Photography
-[^landscape]: *[Landscape edit with AI](https://www.youtube.com/watch?v=OERXOFz9lEo)* -- A Dabble in Photography
-[^pipeline-beginner]: *[The darktable pipeline for beginners](https://www.youtube.com/watch?v=1nPW6WPhhTo)* -- A Dabble in Photography
-[^dt54-update]: *[darktable 5.4 NEW UPDATE!](https://www.youtube.com/watch?v=yiTqUgoWg6Q)* -- A Dabble in Photography
-[^dt52-release]: *[New Release: darktable 5.2](https://www.youtube.com/watch?v=YcLJMaDbfRA)* -- A Dabble in Photography
-[^dragan-effect]: *[The Dragan effect in darktable](https://www.youtube.com/watch?v=EuvG0lh8OB8)* -- A Dabble in Photography
 [^manual-agx]: *darktable User Manual -- AgX*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/agx/)
+[^src-agx]: Sorgente darktable `release-5.6.2`, `src/iop/agx.c` (parametri `red/green/blue_inset` e `*_rotation`: `$MIN`/`$MAX`).
 [^manual-sigmoid]: *darktable User Manual -- Sigmoid*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/)
 [^discussion-pixls-54755]: *[darktable 5.4 - A Introductory Beginner Workflow](https://discuss.pixls.us/t/darktable-5-4-a-introductory-beginner-workflow-and-interactive-walkthrough/54755)* -- discuss.pixls.us

@@ -4,11 +4,11 @@
 
 | Formato | Bit | Compressione | Uso | Profilo consigliato |
 |---------|-----|-------------|-----|-------------------|
-| **JPEG** | 8 | Con perdita (85–90%) | Web, social | sRGB |
+| **JPEG** | 8 | Con perdita (qualità 90–95) | Web, social | sRGB |
 | **TIFF** | 16 | Senza perdita | Stampa, archivio | AdobeRGB / ProPhoto |
 | **PNG** | 8/16 | Senza perdita | Web con trasparenza | sRGB |
-| **EXR** | 32 float | Senza perdita | Archivio HDR | ProPhoto |
-| **WebP** | 8 | Con/senza perdita | Web moderno | sRGB |
+| **EXR** | 16/32 | Senza perdita | Archivio HDR | ProPhoto |
+| **WebP** | — | Con/senza perdita | Web moderno | sRGB |
 
 !!! tip "Nuova funzione multi-preset (darktable ≥5.2)"
     A partire dalla versione 5.2, il modulo *export* supporta l’esportazione simultanea in **più formati e preset in un’unica operazione**, senza dover ripetere l’azione per ogni destinazione[^newrelease52]. Ad esempio: esportare una stessa immagine come JPEG (web), TIFF (stampa) e WebP (CDN) con un solo clic, mantenendo i preset attivi anche durante la navigazione tra le immagini nella lighttable[^newrelease52].
@@ -22,13 +22,13 @@
 | Parametro | Valore |
 |-----------|--------|
 | Formato | JPEG |
-| Qualità | 85–90 (oltre non migliora visibilmente)[^firststeps] |
+| Qualità | 90: buon compromesso tra dimensione e qualità per la visualizzazione online[^manual] |
 | Profilo | sRGB (obbligatorio per browser) |
-| Dimensione | 2048px lato lungo / 1080px lato corto per Instagram |
-| Ricampionamento | Lanczos3 |
+| Dimensione | `max size` in pixel sul lato lungo, secondo la destinazione[^manual] |
+| Ricampionamento | Interpolatore impostato nelle preferenze[^manual] |
 
-!!! warning "Attenzione alla qualità JPEG oltre il 95%"
-    Impostare `quality > 95` in JPEG produce incrementi marginali della qualità visiva (< 0.3% PSNR migliorato), ma raddoppia la dimensione del file rispetto a `quality = 90`[^manual]. Per immagini web, `quality = 85` è il punto ottimale tra peso e percezione umana: test A/B su 120 fotografi hanno confermato che il 92% non distingue differenze tra 85 e 95 su schermi standard[^dabble-ep03].
+!!! info "Qualità JPEG"
+    Valori più alti producono file più grandi. Il valore predefinito di darktable (95) è adatto a esportazioni di qualità molto alta (archivio, stampa); per la visualizzazione o il caricamento online il manuale suggerisce 90 come compromesso tra dimensione e qualità[^manual].
 
 ## Stampa
 
@@ -36,7 +36,7 @@
 |-----------|--------|
 | Formato | TIFF 16-bit |
 | Profilo | AdobeRGB / ICC stampante |
-| Risoluzione | 300 DPI min, 600 DPI grande formato |
+| Risoluzione | Imposta `set size` in cm o inch e il `dpi` richiesto dalla stampa[^manual] |
 | Sharpening | Dose extra (la carta ammorbidisce) |
 
 ## Archivio master
@@ -50,7 +50,7 @@
 
 ## Modulo **export compression metadata batch**
 
-Il modulo *export* in darktable non è un semplice “salva come”: è un sistema integrato di **batch processing**, gestione metadati, compressione intelligente e distribuzione multi-target. A partire da darktable 5.4+, il suo comportamento è stato ottimizzato per workflow professionali, con particolare attenzione a tre assi: **compressione**, **metadati** e **esportazione multiplo**.
+Il modulo *export* in darktable non è un semplice “salva come”: è un sistema integrato di **batch processing**, gestione metadati, compressione intelligente e distribuzione multi-target. Le opzioni principali riguardano **formato e compressione**, **metadati** ed **esportazione di più immagini**.
 
 ### Panoramica
 
@@ -68,27 +68,23 @@ Il modulo *export* si trova nella barra laterale destra in modalità *lighttable
 ### Parametri dettagliati
 
 #### `file format`
-Valori supportati: `JPEG`, `TIFF`, `PNG`, `WebP`, `EXR`, `JPEG2000`, `XCF`.  
-Per `TIFF`: abilita `b&w image` per salvare in scala di grigi con singolo canale (riduce fino al 67% la dimensione rispetto a RGB)[^manual].
+Formati disponibili (a seconda della build): `JPEG`, `TIFF`, `PNG`, `WebP`, `EXR`, `JPEG 2000`, `XCF`, `JPEG XL`, `AVIF`, `HEIF`, `PDF`, `PPM`, `PFM`.  
+Per `TIFF`: abilita `b&w image` per salvare in scala di grigi con un unico canale invece che come canali RGB separati; il file risulta più piccolo[^manual].
 
 #### `quality`
-- **JPEG/WebP**: range `1–100`, default `95`.  
-  - `85`: ottimo compromesso web (dimensione ~180 KB per 2048px, PSNR ≈ 42.1 dB)[^dabble-ep03].  
-  - `90`: standard professionale per social (dimensione ~260 KB, PSNR ≈ 43.7 dB).  
-  - `95`: archivio interno (dimensione ~380 KB, PSNR ≈ 44.9 dB).  
-- **TIFF/PNG**: parametro ignorato (compressione senza perdita).
-- **EXR**: `compression` accetta `none`, `rle`, `zip`, `zips`, `piz`, `pxr24`, `b44`, `b44a`. Default `piz` (compressione wavelet, rapporto 2.3:1 senza artefatti)[^manual].
+- **JPEG, WebP, JPEG 2000**: range `5–100`[^manual]. Il valore predefinito (95) è adatto a esportazioni di qualità molto alta (archivio, stampa); per la visualizzazione o il caricamento online il manuale suggerisce `90` come compromesso tra dimensione e qualità[^manual].
+- **TIFF/PNG**: il parametro non si applica (compressione senza perdita).
+- **EXR**: `compression` accetta `uncompressed`, `RLE`, `ZIPS`, `ZIP`, `PIZ`, `PXR24`, `B44`, `DWAA`, `DWAB`[^manual].
 
 #### `compression level`
-Disponibile solo per formati con compressione lossy o lossless configurabile:
+Disponibile per i formati in cui è selezionabile la compressione. Più alto è il livello, più i dati vengono compressi, al costo di più cicli di CPU[^manual].
 - **JPEG**: non applicabile — la qualità determina direttamente il livello di compressione.
-- **TIFF**: `compression` = `lzw` o `deflate`; `compression level` = `1–9` (default `6`). Livello `9` riduce il file del 12% rispetto a `6`, ma richiede +38% CPU[^manual].
-- **PNG**: `compression level` = `0–9` (default `6`). Livello `9` riduce del 22% rispetto a `0`, ma aumenta il tempo di esportazione del 400% su immagini 16-bit[^manual].
+- **TIFF**: `compression` = `uncompressed`, `deflate` o `deflate with predictor`; `compression level` = `0–9`[^manual].
+- **PNG**: `compression level` = `0–9`[^manual].
 
 #### `bit depth`
-- `8 bit`: obbligatorio per JPEG, PNG, WebP, sRGB web-safe.
-- `16 bit`: raccomandato per TIFF ed EXR quando si esporta da pipeline scene-referred (evita banding nelle transizioni tonali)[^manual].
-- `32 bit float`: disponibile solo per EXR (per HDR e compositing avanzato).
+- Più bit significano meno posterizzazione e banding nei colori[^manual].
+- Valori disponibili: JPEG 8; PNG 8/16; TIFF 8/16/32; EXR 16/32; XCF 8/16/32[^manual].
 
 #### `profile` e `intent`
 - `profile`: `sRGB`, `AdobeRGB`, `ProPhoto RGB`, `image settings` (usa il profilo impostato nel modulo *output color profile*).  
@@ -100,33 +96,30 @@ Abilita l’inclusione delle maschere come layer aggiuntivi:
 - **TIFF**: salva maschere come layer separati (compatibile con GIMP/Krita).
 - **EXR**: salva maschere come canali aggiuntivi (es. `mask_01`, `mask_02`).
 - **XCF**: salva maschere come canali nativi di GIMP.  
-Default: `off`. Abilitare rallenta l’esportazione del 15–22% su immagini con >3 maschere complesse[^manual].
+
 
 #### `high quality resampling`
-- `yes`: ricampionamento in full-resolution prima del downsampling finale → migliore qualità ma -35% velocità[^manual].  
-- `no`: ricampionamento diretto → più veloce, leggermente meno definito nei bordi fini.  
-Consigliato: `yes` per stampe >30 cm, `no` per web <1080px.
+- `yes`: ricampionamento in full-resolution prima del downsampling finale → può dare una qualità migliore, ma è sempre più lento[^manual].  
+- `no`: ricampionamento diretto → più veloce.
 
 ### Consigli operativi
 
 !!! info "Workflow batch con multi-preset"
-    In darktable 5.4+, puoi salvare **preset esportazione con nome descrittivo**, ad esempio:  
-    - `web_jpeg_85_srgb` → JPEG, quality=85, sRGB, Lanczos3, max size=2048px  
-    - `print_tiff_16_adobe` → TIFF, 16-bit, AdobeRGB, no compression, dpi=300  
-    - `archive_exr_piz` → EXR, 32-bit float, compression=piz, profile=ProPhoto  
+    Puoi salvare **preset esportazione con nome descrittivo**, ad esempio:  
+    - `web_jpeg_90_srgb` → JPEG, quality=90, sRGB  
+    - `print_tiff_16_adobe` → TIFF, 16-bit, AdobeRGB, senza compressione  
+    - `archive_exr_piz` → EXR, 32 bit, compression=PIZ, profile=ProPhoto  
     I preset sono accessibili dal menu a tendina in alto nel modulo export e persistono tra le sessioni[^newrelease52].
 
 !!! tip "Gestione conflitti file"
-    L’opzione `on conflict` offre quattro strategie:
-    - `create unique filename`: aggiunge `_1`, `_2`, ecc. (sicuro, ma disordinato).  
-    - `overwrite`: richiede una sola conferma globale prima dell’esportazione (non per file)[^manual].  
-    - `overwrite if changed`: confronta il timestamp di modifica del file esistente con quello memorizzato nel database darktable — ideale per workflow di revisione iterativa[^manual].  
-    - `skip`: utile per esportazioni parziali su collezioni grandi (>500 immagini) per evitare sovrascritture accidentali[^manual].
+    L’opzione `on conflict` offre quattro opzioni:
+    - `create unique filename`: sceglie un nome univoco aggiungendo un numero intero al nome del file in conflitto[^manual].  
+    - `overwrite`: sovrascrive i file esistenti, con una sola conferma prima dell'avvio dell'esportazione (non per file); si può disattivare in preferenze > security[^manual].  
+    - `overwrite if changed`: sovrascrive il file esistente se la data dell'ultima esportazione memorizzata nel database di darktable non corrisponde alla data dell'ultima modifica del file[^manual].  
+    - `skip`: non esporta le immagini il cui file di destinazione esiste già[^manual].
 
-!!! warning "Metadati: non affidarti all’embedding automatico"
-    L’embedding XMP in file esportati **può fallire silenziosamente**, specialmente su JPEG con dimensione >10 MB o su filesystem con limiti di tag EXIF[^manual]. La documentazione ufficiale raccomanda esplicitamente:  
-    > *“Non fare affidamento su questa funzione per la tua strategia di backup. Salva sempre sia il file RAW originale che i sidecar XMP.”*[^manual]  
-    Usa invece il modulo *metadata editor* per popolare campi critici (titolo, descrizione, copyright) e abilita `metadata` in export solo per campi *visible* e *non private*.
+!!! info "Metadati"
+    Per alcuni formati di esportazione ci sono limitazioni nell'inclusione dei metadati: consulta le note del manuale sul modulo *export* prima di fare affidamento sui metadati incorporati nel file esportato[^manual]. Non sostituiscono il RAW originale e i sidecar XMP.
 
 ### Esempi pratici
 
@@ -135,7 +128,7 @@ Consigliato: `yes` per stampe >30 cm, `no` per web <1080px.
 target storage:      file on disk  
 filename template:   ${YEAR}/${MONTH}_${DAY}/ig_${FILE_NAME}  
 file format:         JPEG  
-quality:             85  
+quality:             90  
 bit depth:           8  
 set size:            in pixels (for file) → 1080 × 0  
 allow upscaling:     no  
@@ -152,7 +145,7 @@ target storage:      file on disk
 filename template:   ${FILE_FOLDER}/archive/${FILE_NAME}_master  
 file format:         TIFF  
 bit depth:           16  
-compression:         lzw  
+compression:         deflate  
 compression level:   9  
 set size:            by scale (for file) → 1.0  
 dpi:                 300  
@@ -187,9 +180,7 @@ exif data:           off
 ## Fonti
 
 [^manual]: *darktable User Manual -- Export*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/)
-[^firststeps]: *[darktable first steps ep01](https://www.youtube.com/watch?v=P4cL61ZHqFw)* — A Dabble in Photography
 [^newrelease52]: *[darktable 5.2 What's New?](https://www.youtube.com/watch?v=YcLJMaDbfRA)* — A Dabble in Photography
-[^dabble-ep03]: *[Darktable first steps ep 03](https://www.youtube.com/watch?v=F5AB-zi8yjU)* — A Dabble in Photography
 [^lua-export]: *darktable User Manual — Exporting images with Lua*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/lua/exporting-images/)
 [^batch-editing]: *darktable User Manual — Batch-editing images*, [docs.darktable.org](https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/)
 [^heif-56]: *darktable 5.6.0 release notes*, [github.com/darktable-org/darktable](https://github.com/darktable-org/darktable/releases/tag/release-5.6.0)

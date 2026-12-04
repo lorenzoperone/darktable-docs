@@ -23,26 +23,43 @@ Per configurare correttamente darktable, segui questo ordine logico:
 
 ### Passo 1: Impostare il flusso predefinito
 
-In **Preferences > processing > auto-apply pixel workflow defaults**, assicurati di selezionare **scene-referred** (o scene-referred con AGX a seconda della versione). Questo è il metodo raccomandato e predefinito dalle versioni recenti, che garantisce un'elaborazione fisicamente corretta e riduce gli artefatti.[^pixelpipe]
+In **Preferences > processing > auto-apply pixel workflow defaults** scegli il flusso applicato alle nuove modifiche di file RAW. In darktable {{ dt_version }} il valore predefinito è **scene-referred (sigmoid)**; le alternative scene-referred cambiano solo il modulo di tone mapping abilitato in automatico (filmic rgb, AgX, spektrafilm). Vedi la tabella nella sezione *Parametri principali*.[^pref-processing]
 
 ### Passo 2: Configurare le risorse (CPU / Memory)
 
-Vai in **Preferences > processing > CPU / memory**. Qui trovi il menu a tendina **darktable resources**. Le opzioni controllano quattro parametri interni definiti nel file `darktablerc` come `resource_level=a b c d`:[^mem-perf]
+Vai in **Preferences > processing > CPU / memory**. Qui trovi il menu a tendina **darktable resources**. Le opzioni controllano quattro parametri interni definiti nel file `darktablerc` come `resource_level=a b c d`. Il manuale descrive i tre livelli con queste quote approssimative di memoria di sistema e di memoria GPU:[^pref-processing]
 
-| Livello Risorse | Descrizione | Impatto su Sistema (es. 16GB RAM) |
-|-----------------|-------------|------------------------------------|
-| **default** | Bilanciato. | Usa ~8GB RAM di sistema e ~3.5GB VRAM su GPU da 6GB.[^mem-perf] |
-| **large** | Per workstation potenti. | Alloca più memoria, riducendo il tiling. |
-| **small** | Per sistemi con risorse limitate. | Forza il tiling per risparmiare RAM. |
+| Livello risorse | Memoria di sistema | Memoria GPU | Indicazione del manuale |
+|-----------------|--------------------|-------------|-------------------------|
+| **small** | circa 20% | circa 40% | Da usare solo se si eseguono contemporaneamente molte altre applicazioni impegnative. |
+| **default** | circa 60% | circa 70% | Consigliato se non si esportano molte immagini, con almeno 16 GB di RAM e 4 GB di memoria GPU. |
+| **large** | circa 75% | circa 90% | La scelta migliore se si usa solo darktable e/o si esportano molte immagini. |
+
+!!! note "Due descrizioni nel manuale"
+    La pagina di ottimizzazione del manuale esprime gli stessi livelli come frazioni di 1024 (`resource_default=512 8 128 700`, `resource_large=700 16 128 900`, `resource_small=128 4 64 400`): su un sistema con 16 GB di RAM, `default` assegna alla elaborazione dei moduli `16 * 512 / 1024` = 8 GB, e su una GPU da 6 GB circa 3,5 GB, perché il calcolo sottrae 600 MB di headroom. Le percentuali della pagina delle preferenze sono quindi indicative e non coincidono esattamente con questo calcolo.[^mem-perf]
 
 !!! tip "Tuning manuale (Avanzato)"
-    Puoi modificare manualmente i parametri nel file di configurazione `darktablerc`. Ad esempio, aumentando l'ultimo valore (frazione memoria GPU) puoi allocare più VRAM, ma attenzione al crash se superi i limiti fisici. Il sistema include automaticamente un headroom di 600MB per evitare overflow.[^mem-perf]
+    Puoi modificare manualmente i parametri nel file di configurazione `darktablerc`. Il manuale sconsiglia di aumentare l'ultimo valore (frazione di memoria GPU): se è troppo alto darktable può ricadere sulla CPU o andare in crash. Il calcolo include un headroom di 600 MB per evitare l'over-allocazione; per sfruttare più memoria GPU consiglia invece il livello **large**.[^mem-perf]
 
 ### Passo 3: Attivare OpenCL
 
 In **Preferences > processing > OpenCL**, assicurati che l'opzione **activate OpenCL** sia spuntata. darktable cercherà automaticamente la libreria `libOpenCL.so` (o equivalente Windows) e una GPU con almeno 1GB di memoria.[^activate-opencl]
 
-Se l'opzione è grigia, significa che l'inizializzazione è fallita (vedi sezione Risoluzione problemi).
+Se l'opzione è grigia, non è stato trovato hardware o driver OpenCL adatti (vedi sezione Risoluzione problemi). OpenCL può essere attivato e disattivato in qualsiasi momento, con effetto immediato.[^pref-processing] Nella stessa sezione trovi anche **OpenCL fast mode**, che usa un'ottimizzazione più aggressiva del compilatore a costo di una precisione ridotta con una perdita di qualità molto lieve.[^pref-processing]
+
+#### Driver OpenCL
+
+Il pannello **OpenCL drivers** offre un interruttore per la maggior parte dei driver disponibili. Il manuale indica che darktable non deve usare driver inaffidabili e deve avere **un solo driver attivo per dispositivo hardware**: i problemi si verificano di solito quando, oltre al driver del produttore, è installato un altro driver (come `rusticl`) o, su Windows, `OpenCLon12` tramite l'OpenCL Compatibility Pack. Su hardware meno comune, come le schede ARM, occorre attivare l'opzione di ripiego «other platforms». Se sospetti che un driver non funzioni, puoi disattivarlo qui.[^pref-processing]
+
+#### Dispositivi OpenCL
+
+Il pannello **OpenCL devices** elenca tutti i dispositivi rilevati, compresi quelli disabilitati, e sostituisce parte delle modifiche che prima si facevano a mano in `darktablerc`. Compare solo se darktable ha cercato i dispositivi OpenCL all'avvio: manca se OpenCL non è disponibile, se le compilazioni OpenCL sono ancora in corso o se OpenCL era disattivato nelle preferenze all'ultimo avvio.[^pref-processing]
+
+| Controllo | Funzione |
+|-----------|----------|
+| **use this OpenCL device** | Abilita o disabilita il singolo dispositivo (per esempio una GPU integrata più lenta). Ha effetto dopo il riavvio. Dispositivi identici condividono una sola voce di `darktablerc` e quindi un solo checkbox. |
+| **headroom** | Memoria GPU (in MB) che darktable non usa durante l'elaborazione OpenCL (default 600). Ha effetto immediato. Il campo è disattivato se **tuned GPU memory** è spento o se è in uso un solo dispositivo. |
+| **tuned GPU memory** | Se attivo, applica gli headroom definiti per dispositivo. Ha effetto immediato; è disattivato se è in uso un solo dispositivo, perché in quel caso darktable lo ignora. |
 
 ### Passo 4: Scegliere il profilo di scheduling
 
@@ -50,9 +67,9 @@ Sempre in **Preferences > processing > OpenCL > OpenCL scheduling profile**, sel
 
 | Profilo | Quando usarlo | Comportamento |
 |---------|---------------|---------------|
-| **default** | CPU veloce + GPU discreta moderata. | GPU per la vista centrale, CPU per anteprime/navigazione. |
-| **very fast GPU** | GPU molto potente (es. RTX serie 40, Radeon RX 7xxx). | GPU gestisce tutto sequenzialmente (vista + anteprime). |
-| **multiple GPUs** | Sistema con più GPU simili. | Distribuisce il carico su tutte le GPU disponibili, escludendo la CPU. |
+| **default** | Impostazione predefinita. | La GPU elabora il pixelpipe della vista centrale; la CPU elabora quello dell'anteprima. |
+| **very fast GPU** | GPU molto veloce. | Entrambi i pixelpipe sono elaborati in sequenza sulla GPU. |
+| **multiple GPUs** | Sistema con più GPU. | Entrambi i pixelpipe sono elaborati in parallelo su GPU diverse (vedi la sezione sui dispositivi multipli del manuale). |
 
 ## Parametri principali
 
@@ -60,8 +77,23 @@ Sempre in **Preferences > processing > OpenCL > OpenCL scheduling profile**, sel
 
 | Parametro | Opzioni | Default | Descrizione |
 |-----------|---------|---------|-------------|
-| **auto-apply pixel workflow defaults** | scene-referred, display-referred | scene-referred | Definisce l'ordine dei moduli e l'attivazione automatica di Exposure/Filmic/AGX.[^pixelpipe] |
-| **darktable resources** | default, large, small, etc. | default | Controlla la memoria massima per modulo, buffer tiling, cache thumbnail e memoria GPU.[^mem-perf] |
+| **auto-apply pixel workflow defaults** | scene-referred (filmic), scene-referred (sigmoid), scene-referred (AgX), scene-referred (spektrafilm), display-referred (legacy), none | scene-referred (sigmoid) | Sceglie moduli e ordine dei moduli applicati alle nuove modifiche di file RAW.[^pref-processing] |
+| **darktable resources** | small, default, large | default | Quota di memoria di sistema e di memoria GPU usata da darktable.[^pref-processing] |
+| **activate OpenCL support** | on, off | on | Accelerazione GPU della pipeline classica.[^pref-processing] |
+| **OpenCL scheduling profile** | default, very fast GPU, multiple GPUs | default | Distribuzione dei pixelpipe tra CPU e GPU.[^pref-processing] |
+
+Opzioni di **auto-apply pixel workflow defaults**, secondo il manuale:[^pref-processing]
+
+| Opzione | Effetto |
+|---------|---------|
+| **scene-referred (filmic)** | Presuppone elaborazione in uno spazio RGB lineare. Abilita *filmic rgb*, *exposure* e *color calibration* per le nuove modifiche e imposta l'ordine dei moduli su *v3.0 RAW*. |
+| **scene-referred (sigmoid)** (default) | Stesso flusso di *filmic*, ma abilita *sigmoid* come tone mapper al posto di *filmic rgb*. |
+| **scene-referred (AgX)** | Stesso flusso di *filmic*, ma abilita *AgX* come tone mapper. |
+| **scene-referred (spektrafilm)** | Stesso flusso di *filmic*, ma abilita *spektrafilm* come tone mapper. |
+| **display-referred (legacy)** | Modalità storica (predefinita fino a darktable 2.6): presuppone elaborazione soprattutto in Lab, abilita *base curve* e imposta l'ordine dei moduli su *legacy*. Per la cromatic adaptation usa solo *white balance*. |
+| **none** | Ordine dei moduli *v3.0 RAW*, *white balance* per la cromatic adaptation; nessun modulo di esposizione o tone mapping abilitato di default. |
+
+Nei flussi scene-referred *color calibration* lavora insieme a *white balance*, che deve essere attivo in modalità «Camera Reference» (viene impostato automaticamente).[^pref-processing] Il manuale precisa che con il flusso *filmic* *exposure* applica un'esposizione automatica di +0,7 EV e abilita «compensate camera exposure».[^pref-processing] La disponibilità di *spektrafilm* in {{ dt_version }} non è verificata sui sorgenti 5.6.2: segui il manuale.
 
 ### Preferenze AI (AI Acceleration)
 
@@ -79,7 +111,7 @@ Per utilizzare moduli come *Neural Restore*, devi puntare darktable a una librer
 Se la memoria (RAM o VRAM) insufficiente, darktable usa il **tiling**: l'immagine viene divisa in parti piccole, elaborate e poi ricomposte.[^mem-perf]
 
 *   **Vantaggio**: Permette di elaborare foto grandi anche con poca RAM.
-*   **Svantaggio**: È significativamente più lento (fino a 10 volte per alcuni moduli) e non supportato da tutti gli algoritmi.[^mem-perf]
+*   **Svantaggio**: è più lento dell'elaborazione senza tiling. Il manuale osserva che con GPU poco potente e molto tiling può convenire eseguire un modulo sulla CPU senza tiling.[^mem-perf]
 
 Se noti elaborazioni lente durante l'esportazione ma fluide nell'interfaccia, è probabile che il tiling si attivi solo a piena risoluzione. Aumenta il livello di risorse a "large" se possibile.
 
@@ -97,14 +129,27 @@ Se OpenCL non funziona o darktable crasha:
 
 ### Tuning Avanzato (darktablerc)
 
-Per utenti esperti, è possibile modificare il comportamento OpenCL per dispositivo nel file `darktablerc`. La chiave ha il formato `cldevice_VERSION_NOME=a b c d e f g`:[^mem-perf]
+Per utenti esperti, il manuale 5.6 descrive la configurazione OpenCL per dispositivo in `darktablerc`. La chiave ha il formato `cldevice_versione_nomecanonico=events:on/off asyncmode:on/off device:on/off unifraction: float`; la voce viene creata automaticamente per ogni nuovo dispositivo rilevato al primo avvio:[^mem-perf]
 
-| Parametro (a-g) | Default | Funzione |
-|-----------------|---------|----------|
-| **micro nap** (a) | 250 | Pausa in microsecondi per permettere alla GPU di aggiornare lo schermo. Aumenta se l'interfaccia scatta. A 0 se la GPU non gestisce il display.[^mem-perf] |
-| **pinned memory** (b) | 0 | Se 1, forza trasferimenti memoria "pinned" (più veloci su alcune GPU vecchie, raramente utile oggi).[^mem-perf] |
-| **asynchronous mode** (d) | 0 | Se 1, esegue la pipeline in modo asincrono per minor latenza. Se hai artefatti o crash, lascialo a 0.[^mem-perf] |
-| **advantage hint** (f) | 0.000 | Fattore di preferenza GPU vs CPU. Se la GPU è molto lenta rispetto alla CPU, alza questo valore per forzare l'uso della CPU.[^mem-perf] |
+| Parametro | Default | Funzione |
+|-----------|---------|----------|
+| **events** | on | Usa gli eventi OpenCL quando accoda i kernel.[^mem-perf] |
+| **asyncmode** | off | Se `on`, la pipeline gira in modo asincrono per minor latenza; in caso di errori OpenCL o kernel che falliscono riportalo a `off`. Con alcune vecchie schede AMD/ATI può produrre output corrotti.[^mem-perf] |
+| **device** | on | `off` disabilita il dispositivo. darktable lo imposta a `off` se rileva un malfunzionamento. Si può cambiare anche da *OpenCL devices* (effetto al riavvio).[^mem-perf] |
+| **unifraction** | 0.25 (intervallo 0.02-0.5) | Per i dispositivi che condividono la memoria con la CPU (per esempio Apple silicon o grafica integrata), limita la frazione di memoria usabile da OpenCL.[^mem-perf] |
+
+Il manuale descrive anche, per la scelta tra OpenCL con tiling e CPU senza tiling, un parametro **advantage hint**; la sua collocazione nelle preferenze di {{ dt_version }} non è verificata, quindi non è riportata qui.
+
+## Preferenze di backup (storage)
+
+Nella sezione **Preferences > storage** il manuale 5.6 elenca queste opzioni, che riguardano il database e i file XMP:[^pref-storage]
+
+| Opzione | Valori | Default | Funzione |
+|---------|--------|---------|----------|
+| **create database snapshot** | never, once a month, once a week, once a day, on close | once a week | Frequenza di creazione degli snapshot del database. |
+| **how many snapshots to keep** | numero; `-1` = illimitati | 10 | Snapshot conservati dopo la creazione di uno nuovo, esclusi i backup fatti al cambio di versione di darktable. |
+| **create XMP files** | never, on import, after edit | on import | Quando scrivere per la prima volta i file XMP; poi vengono aggiornati a ogni modifica o tag. Il manuale raccomanda «on import» o «after edit». |
+| **look for updated XMP files on startup** | on, off | off | Cerca all'avvio XMP modificati da altri software e propone di ricaricarli o sovrascriverli dal database. |
 
 ## Risorse aggiuntive
 
@@ -117,6 +162,8 @@ Per utenti esperti, è possibile modificare il comportamento OpenCL per disposit
 ## Fonti
 
 [^mem-perf]: [darktable user manual - memory & performance tuning](https://docs.darktable.org/usermanual/development/en/special-topics/mem-performance/)
+[^pref-processing]: Manuale utente di darktable 5.6, sezione «Preferences & Settings > processing» (auto-apply pixel workflow defaults, CPU / memory, OpenCL, OpenCL drivers, OpenCL devices).
+[^pref-storage]: Manuale utente di darktable 5.6, sezione «Preferences & Settings > storage» (database, XMP sidecar files).
 [^pixelpipe]: [darktable user manual - the pixelpipe & module order](https://docs.darktable.org/usermanual/development/en/darkroom/pixelpipe/the-pixelpipe-and-module-order/)
 [^activate-opencl]: [darktable user manual - activating OpenCL in darktable](https://docs.darktable.org/usermanual/development/en/special-topics/opencl/activate-opencl/)
 [^gpu-accel]: [darktable user manual - GPU acceleration](https://docs.darktable.org/usermanual/development/en/special-topics/ai/gpu-acceleration/)

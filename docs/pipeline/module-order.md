@@ -67,7 +67,7 @@ Il modulo **module order** permette di selezionare i preset predefiniti per l'el
     Se noti differenze marcate tra la vista Darkroom e l'export finale (es. nitidezza eccessiva a schermo), puoi abilitare la modalità **High Quality Processing**. Questa forza l'uso del pixelpipe di esportazione per la visualizzazione, garantendo che ciò che vedi sia ciò che esporti, a scapito della reattività del sistema. Usala solo a fine editing.[^pixelpipe-order]
 
 !!! info "Migrazione da Lightroom"
-    In Lightroom, l'ordine delle operazioni è spesso gestito internamente e nascosto all'utente (es. la correzione lente avviene sempre prima delle modifiche locali). In darktable, l'ordine è esplicito. Ricorda che nel workflow scene-referred, le operazioni di "grading" creativo (come *color balance rgb*) dovrebbero avvenire *dopo* il tone mapping, mentre le operazioni tecniche (es. *denoise*, *lens correction*) avvengono *prima* nello spazio lineare.[^pixelpipe-order]
+    In Lightroom, l'ordine delle operazioni è spesso gestito internamente e nascosto all'utente (es. la correzione lente avviene sempre prima delle modifiche locali). In darktable, l'ordine è esplicito. Ricorda che nel workflow scene-referred i moduli lavorano su dati lineari e l'ordine è quello della pipeline: le operazioni tecniche (es. *denoise*, *lens correction*) stanno nella parte iniziale, mentre *color balance rgb* è un modulo di grading scene-referred che il manuale colloca *prima* del tone mapper (i suoi controlli «before tone mapping» agiscono prima della curva di tone mapping).[^pixelpipe-order]
 
 ## Risorse aggiuntive
 

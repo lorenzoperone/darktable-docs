@@ -2,154 +2,113 @@
 
 ## Panoramica
 
-darktable {{ dt_version }} offre un sistema di **acceleratori** (keyboard shortcuts) altamente flessibile e personalizzabile, progettato per supportare flussi di lavoro professionali e ad alta produttività. A differenza di Lightroom, dove le scorciatoie sono fisse o parzialmente modificabili, darktable permette di assegnare combinazioni chiave a *qualsiasi azione* dell’interfaccia — dai moduli di elaborazione alle funzioni globali, passando per maschere, snapshot, esportazione e persino controlli MIDI[^manual-48-shortcuts]. Il sistema è strutturato in tre livelli:  
-- **Scorciatoie semplici** (simple shortcuts): combinazioni di tasti (es. `Ctrl+E`) senza movimento del mouse;  
-- **Scorciatoie estese** (extended shortcuts): combinazioni che includono rotella del mouse o movimento del cursore (es. `Ctrl+X` + scroll per regolare un slider);  
-- **Mapping visuale** (visual shortcut mapping): modalità interattiva per assegnare scorciatoie con un clic diretto sui widget UI[^manual-48-shortcuts].
+darktable {{ dt_version }} permette di assegnare scorciatoie a *qualsiasi azione* dell'interfaccia: pulsanti, slider, moduli, cambio di vista e così via, anche con dispositivi di input come MIDI e controller di gioco[^manual-shortcuts]. Una scorciatoia può combinare tasti (con i soli modificatori `shift`, `ctrl` e `alt`), la rotella del mouse, il movimento del cursore e pressioni lunghe o ripetute (ad esempio `e double-press`)[^manual-shortcuts].
 
-Tutte le scorciatoie sono contestuali: una stessa combinazione può attivare azioni diverse tra *Lighttable* e *Darkroom*, o tra moduli diversi. Inoltre, darktable supporta **istanze multiple di moduli**, e le scorciatoie possono essere configurate per agire sull’istanza *focalizzata*, *espansa*, *abilitata* o *non mascherata*, secondo regole prioritarie definite in `preferences > miscellaneous > shortcuts with multiple instances`[^manual-48-miscellaneous].
+Un'azione applica un *effetto* a un *elemento* di un *widget*: per esempio `e` + rotella cambia il valore (effetto) dello slider dell'esposizione (elemento) del modulo *exposure* (widget)[^manual-shortcuts]. Una scorciatoia può essere collegata a una sola azione per vista, ma lo stesso tasto può fare cose diverse in lighttable e in darkroom[^manual-shortcuts].
 
-!!! tip "Modalità Aiuto rapida"
-    Premi `H` in qualsiasi vista per visualizzare l’elenco completo delle scorciatoie attive *in quel momento*. L’elenco è dinamico e cambia in base alla vista corrente, ai moduli aperti e allo stato dei widget.
+Con più istanze dello stesso modulo, la regola che decide a quale istanza si applica la scorciatoia si imposta in `preferences > miscellaneous > shortcuts with multiple instances`[^manual-shortcuts-instances].
+
+!!! note "Scorciatoie predefinite"
+    Questa pagina riporta solo le scorciatoie predefinite documentate dal manuale utente di darktable {{ dt_version }}. L'elenco completo, compresi i tasti che hai personalizzato, è nella schermata di mappatura delle scorciatoie (`preferences > shortcuts`).
 
 ## Flusso di lavoro
 
-Il flusso ottimale per integrare le scorciatoie nel tuo workflow prevede tre fasi sequenziali:
+1. **Fase 1 - Esplorazione.** Controlla le scorciatoie già assegnate nella schermata `preferences > shortcuts`.
 
-1. **Fase 1 – Esplorazione e verifica**  
-   Usa `H` per identificare le scorciatoie già disponibili nella vista corrente. Verifica anche la finestra `Preferences > Shortcuts`: qui puoi filtrare per vista (`lighttable`, `darkroom`, `global`) e per tipo di azione (`buttons`, `toggles`, `sliders`). Le scorciatoie predefinite coprono ~90% delle operazioni quotidiane[^video-shortcuts-7usDvgrjvb4].
+2. **Fase 2 - Mappatura visuale** (la via consigliata dal manuale). Clicca sull'icona nel pannello superiore di qualsiasi vista, passa il mouse sul widget da controllare e premi il tasto da assegnare; per uno slider scorri anche la rotella o muovi il mouse. Il cursore indica cosa è possibile:
+    - **icona con "+"**: il widget è mappabile e si può anche aggiungere al [pannello di accesso rapido](https://docs.darktable.org/usermanual/development/en/darkroom/organization/quick-access-panel/) con Ctrl+clic;
+    - **icona senza segno**: il widget è mappabile ma non si può aggiungere all'accesso rapido;
+    - **icona di divieto**: nessun widget mappabile sotto il cursore.
 
-2. **Fase 2 – Personalizzazione mirata**  
-   Attiva la **modalità mapping visuale**: clicca sull’icona dedicata nella top panel. Il cursore cambia forma:
-   - ✅ **Icona tastiera + “+”**: widget aggiungibile al [Quick Access Panel](https://docs.darktable.org/usermanual/development/en/darkroom/organization/quick-access-panel/) (Ctrl+click);
-   - ⚠️ **Icona tastiera senza segno**: widget mappabile ma non aggiungibile al Quick Access;
-   - 🚫 **Cerchio rosso con barra**: area non mappabile (es. spazio vuoto, istogramma, aree non-widget).
+    Per cambiare la velocità predefinita di uno slider, scorri la rotella sopra lo slider mentre sei in modalità di mappatura visuale[^manual-shortcuts].
 
-3. **Fase 3 – Affinamento avanzato**  
-   Per scorciatoie complesse (es. regolazione fine di un parametro con `Ctrl+scroll`, o controllo MIDI), usa la finestra completa `Shortcuts Mapping Screen`. Qui puoi definire:
-   - `element`: quale parte del widget controllare (es. `value`, `button`, `preset`);
-   - `effect`: tipo di azione (es. `increase`, `decrease`, `reset`, `activate`);
-   - `speed`: velocità di variazione (da `0.01` a `10.0`, default `1.0`);
-   - `instance`: regola di selezione per moduli multi-istanza (es. `prefer focused instance`)[^manual-48-shortcuts].
+3. **Fase 3 - Schermata di mappatura.** Per un controllo più fine (elemento, effetto, istanza, azioni non visuali) clicca sul widget, o in un punto qualsiasi dello schermo, durante la mappatura visuale: si apre la schermata di mappatura[^manual-shortcuts].
 
-!!! warning "Attenzione al conflitto con i gesti del sistema"
-    Su macOS e Linux con touchpad abilitato, i gesti multi-finger (es. pinch-to-zoom) possono interferire con le scorciatoie estese. Disattiva temporaneamente *“Disable touchpad while typing”* nelle impostazioni del sistema se noti comportamenti imprevisti durante lo scroll con `Ctrl`[^manual-48-shortcuts].
+!!! info "Opzione «load default shortcuts at startup»"
+    In `preferences > miscellaneous > interface` l'opzione **load default shortcuts at startup** (default on) fa caricare prima le scorciatoie predefinite e poi quelle utente. Così i default si possono sovrascrivere con una nuova azione, ma non cancellare (verrebbero ricaricati al riavvio). Disattivandola si caricano solo le scorciatoie utente, ma non si ricevono le nuove scorciatoie aggiunte nelle versioni future finché non la riattivi[^manual-misc].
 
-## Navigazione generale
+## Navigazione e pannelli
 
-| Shortcut | Azione | Dettagli tecnici | Fonte |
-|----------|--------|------------------|-------|
-| ++l++ | Passa alla Lighttable | Attiva la vista `lighttable`; carica la collezione corrente. Non richiede conferma. | [Manual](https://docs.darktable.org/usermanual/development/en/preferences-settings/shortcuts/) |
-| ++d++ | Passa alla Darkroom | Attiva la vista `darkroom`; carica l’immagine selezionata in Lighttable. Se nessuna immagine è selezionata, apre l’ultima elaborata. | [Manual](https://docs.darktable.org/usermanual/development/en/preferences-settings/shortcuts/) |
-| ++tab++ | Mostra/nascondi pannelli laterali | Toggla visibilità di *entrambi* i pannelli (sinistro e destro). Effetto immediato, senza animazione. | [Manual](https://docs.darktable.org/usermanual/development/en/preferences-settings/shortcuts/) |
-| ++f11++ | Schermo intero | Attiva/disattiva la modalità fullscreen. In modalità fullscreen, la top panel e la bottom bar vengono nascoste. | [Manual](https://docs.darktable.org/usermanual/development/en/preferences-settings/shortcuts/) |
-| ++x++ | Vista culling (confronto) | Attiva la vista affiancata (side-by-side) con due immagini. Richiede almeno due immagini selezionate in Lighttable. | [Manual](https://docs.darktable.org/usermanual/development/en/lighttable/culling/) |
-| ++r++ | Scarta immagine (Reject) | Imposta `rating = -1` sull’immagine selezionata. Se più immagini sono selezionate, applica a tutte. | [Manual](https://docs.darktable.org/usermanual/development/en/lighttable/overview/) |
-| ++1++ – ++5++ | Assegna stelle | Imposta `rating = 1` a `5`. `0` rimuove il rating. Valori validi: `-1` (reject), `0–5` (stelle). Default: `0`. | [Manual](https://docs.darktable.org/usermanual/development/en/lighttable/overview/) |
-| ++f1++ – ++f5++ | Etichette colore | Assegna etichette colore: `F1`=rosso, `F2`=giallo, `F3`=verde, `F4`=blu, `F5`=viola. Ogni pressione *togglia* l’etichetta su tutte le immagini selezionate[^manual-48-overview]. | [Manual](https://docs.darktable.org/usermanual/development/en/lighttable/overview/) |
-| ++0++ | Rimuove tutti i rating | Imposta `rating = 0` su tutte le immagini selezionate. Utile per ripulire metadati prima di un nuovo batch. | [Manual](https://docs.darktable.org/usermanual/development/en/lighttable/overview/) |
-| ++ctrl+d++ | Duplica immagine(i) | Crea un duplicato virtuale che include la cronologia di sviluppo. Per un duplicato con cronologia vuota usa `Ctrl+Shift+D`. | [Manual](https://docs.darktable.org/usermanual/development/en/lighttable/overview/) |
-| ++w++ | Zoom temporaneo massimo | Mentre il tasto è premuto, ingrandisce al 100% l’immagine nella vista Lighttable. Rilasciando torna alla scala precedente. | [Manual](https://docs.darktable.org/usermanual/development/en/lighttable/overview/) |
-| ++ctrl+w++ | Zoom con focus | Come `W`, ma evidenzia le aree in fuoco con un overlay verde (richiede che `focus detection` sia abilitato in `preferences > lighttable > image preview`). | [Manual](https://docs.darktable.org/usermanual/development/en/lighttable/overview/) |
+| Scorciatoia | Azione |
+|-------------|--------|
+| ++l++ | Passa alla vista lighttable[^manual-views] |
+| ++d++ | Passa alla vista darkroom[^manual-views] |
+| ++m++ / ++p++ / ++s++ / ++t++ | Passa a map / print / slideshow / tethering[^manual-views] |
+| ++tab++ | Espande temporaneamente la vista centrale fino a riempire la finestra; premi di nuovo per tornare alla vista precedente[^manual-views] |
+| ++f11++ | Attiva/disattiva lo schermo intero[^manual-views] |
+| ++ctrl+shift+t++ | Mostra/nascondi il pannello superiore (tra l'immagine e il top banner)[^manual-views] |
+| ++ctrl+shift+b++ | Mostra/nascondi il pannello inferiore (tra l'immagine e filmstrip/timeline, se mostrata)[^manual-views] |
+| ++ctrl+shift+l++ | Mostra/nascondi il pannello sinistro[^manual-views] |
+| ++ctrl+shift+r++ | Mostra/nascondi il pannello destro[^manual-views] |
+| ++ctrl+f++ | Mostra/nascondi filmstrip/timeline[^manual-views] |
+| ++ctrl+h++ | Mostra/nascondi il top banner[^manual-views] |
+| ++b++ | Mostra/nascondi tutti i bordi e i controlli di collasso dei pannelli[^manual-views] |
+
+## Lighttable
+
+| Scorciatoia | Azione |
+|-------------|--------|
+| ++f1++ - ++f5++ | Aggiunge o rimuove un'etichetta colore (rosso, giallo, verde, blu, viola). L'etichetta viene aggiunta se *almeno una* delle immagini selezionate non ce l'ha, altrimenti viene rimossa[^manual-lighttable-keys] |
+| ++0++ - ++5++ | Imposta la valutazione a stelle[^manual-lighttable-keys] |
+| ++r++ | Scarta (reject) le immagini; premendo di nuovo ++r++ si annulla lo scarto[^manual-lighttable-keys][^manual-reject] |
+| ++ctrl+d++ | Duplica le immagini[^manual-lighttable-keys] |
+| ++ctrl+c++ / ++ctrl+v++ | Copia / incolla l'intera cronologia[^manual-lighttable-keys] |
+| ++ctrl+shift+c++ / ++ctrl+shift+v++ | Copia / incolla selettivamente la cronologia[^manual-lighttable-keys] |
+| ++w++ | Mentre il tasto è premuto, ingrandisce l'immagine corrente al massimo[^manual-lighttable-keys] |
+| ++ctrl+w++ | Come ++w++, ma mostra anche le aree a fuoco[^manual-lighttable-keys] |
+| ++f++ | Anteprima fissa (sticky preview): resta attiva senza tenere premuto ++w++; si può fare zoom e pan; ++f++ o ++esc++ per tornare alla vista precedente[^manual-lighttable-keys] |
 
 ## Darkroom
 
-| Shortcut | Azione | Dettagli tecnici | Fonte |
-|----------|--------|------------------|-------|
-| ++e++ | Regolazione rapida esposizione + rotella | Scorciatoia estesa: `E` + scroll della rotella regola `exposure` con step di `0.05 EV`. Range: `-4.0` a `+4.0 EV`. Default: `0.0`. | [Lowlight photos](https://www.youtube.com/watch?v=O7wXgmQZqiU)[^lowlight] |
-| ++cmd+b++ / ++ctrl+b++ | Bordo bianco valutazione colore | Attiva la funzione *color assessment*: mostra un bordo bianco intorno all’immagine per valutare il bilanciamento del bianco. Funziona solo in `darkroom`. | [First steps](https://www.youtube.com/watch?v=P4cL61ZHqFw)[^firststeps] |
-| ++ctrl+z++ | Annulla ultima modifica | Annulla l’ultima azione nell’history stack. Profondità massima: 100 azioni (configurabile in `preferences > darkroom > history stack size`). | [Manual](https://docs.darktable.org/usermanual/development/en/darkroom/history-stack/) |
-| ++ctrl+y++ | Ripristina modifica annullata | Ripristina l’ultima azione annullata. Non è un semplice “redo”: è il complemento esatto di `Ctrl+Z`. | [Manual](https://docs.darktable.org/usermanual/development/en/darkroom/history-stack/) |
-| ++ctrl+e++ | Esporta immagine | Esporta le immagini selezionate con le impostazioni correnti del modulo *export*, senza aprire finestre. | [Manual](https://docs.darktable.org/usermanual/development/en/export/) |
-| ++o++ | Indicatore di clipping | Attiva/disattiva l’indicatore di clipping (sovra e sottoesposizione) sull’immagine elaborata. | [Manual](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/) |
-| ++shift+o++ | Indicatore RAW sovraesposto | Attiva/disattiva l’indicatore *raw overexposed*, che segnala i pixel clippati nei dati RAW (a differenza di `O`, che segnala il clipping dopo l’elaborazione). | [Manual](https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/darkroom/raw-overexposed/) |
-| ++ctrl+shift+a++ | Deseleziona tutto | Deseleziona tutte le immagini (azione di selezione, non di esposizione). | [Manual](https://docs.darktable.org/usermanual/development/en/lighttable/overview/) |
-| ++space++ | Avanza all’immagine successiva | Nella vista `darkroom`, passa alla prossima immagine nella collezione corrente. Se sei all’ultima, torna alla prima. | [Video](https://www.youtube.com/watch?v=7usDvgrjvb4)[^video-shortcuts-7usDvgrjvb4] |
-| ++backspace++ | Torna all’immagine precedente | Come `space`, ma in direzione inversa. | [Video](https://www.youtube.com/watch?v=7usDvgrjvb4)[^video-shortcuts-7usDvgrjvb4] |
-| ++g++ | Attiva/disattiva guide di composizione | Mostra/nasconde linee di griglia (terzi, diagonali, golden ratio). Configurabili in `preferences > darkroom > composition guides`. | [Video](https://www.youtube.com/watch?v=7usDvgrjvb4)[^video-shortcuts-7usDvgrjvb4] |
-| ++ctrl+shift+l++ / ++ctrl+shift+r++ | Mostra/nascondi pannello sinistro/destro | Mostra o nasconde il pannello sinistro (`L`) o destro (`R`) in qualsiasi vista, non solo in quella affiancata. Utile per confronti puliti. | [dt 5.2](https://www.youtube.com/watch?v=YcLJMaDbfRA)[^dt52] |
-| ++a++ + rotella | Zoom/pan in vista affiancata | In vista side-by-side, `A` + scroll zooma sincronamente entrambe le immagini. `A` + drag sposta entrambe. | [dt 5.2](https://www.youtube.com/watch?v=YcLJMaDbfRA)[^dt52] |
+| Scorciatoia | Azione |
+|-------------|--------|
+| ++e++ | Imposta l'esposizione: dalla 5.4 è equivalente al clic destro sullo slider *exposure* (campo di inserimento del valore). Il tasto è registrato sullo slider in `exposure.c` (5.6.2). Valore consentito: da -18 a +18 EV (limiti hard), da -3 a +4 EV sul cursore (soft)[^manual-exposure][^exposure-src][^notes-54] |
+| ++ctrl+b++ | Attiva/disattiva la modalità di color assessment (ISO 12646): l'immagine viene rimpicciolita con un bordo grigio medio spesso e un bordo bianco sottile[^manual-assessment] |
+| ++shift+o++ | Attiva/disattiva l'avviso di raw sovraesposto (*raw overexposed warning*)[^manual-rawover] |
+| ++ctrl+z++ / ++ctrl+y++ | Annulla / ripristina l'ultima modifica. Il manuale lo documenta per le modifiche alle forme delle maschere sul canvas e per gli spostamenti nella vista mappa; la profondità dell'annullamento in darkroom non è verificata[^manual-undo] |
+| ++ctrl+shift+h++ | Mostra/nascondi il modulo scopes[^manual-scopes] |
 
-## Maschere
+## Maschere e slider
 
-| Shortcut | Azione | Dettagli tecnici | Fonte |
-|----------|--------|------------------|-------|
-| ++m++ | Mostra/nascondi overlay maschera | Toggla la visualizzazione dell’overlay rosa (default) sulle aree mascherate. Non influisce sulla maschera reale, solo sulla sua rappresentazione. | [Manual](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/) |
-| ++c++ | Mostra canale in scala di grigi | Visualizza la maschera come immagine in scala di grigi (0–255). Utile per verificare la precisione del tracciato. | [Manual](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/parametric/) |
-| ++a++ | Zoom senza modificare maschera (AI masks) | Abilita il pan/zoom *senza uscire dalla modalità di editing maschera*. Fondamentale per lavorare su dettagli piccoli. | [AI masks](https://www.youtube.com/watch?v=7yd5riDmUjk)[^aimasks] |
-| ++shift+click++ | Rimuovi punto di controllo (AI masks) | Clicca su un punto di controllo (handle) di una maschera AI per eliminarlo. Funziona solo quando la maschera è attiva e selezionata. | [AI masks](https://www.youtube.com/watch?v=7yd5riDmUjk)[^aimasks] |
-| ++shift+wheel++ | Regola feathering (AI masks) | `Shift` + scroll regola il parametro `feathering` della maschera attiva. Range: `0.0` (nessun blur) a `100.0` (massimo sfumatura). Default: `20.0`. | [AI masks](https://www.youtube.com/watch?v=7yd5riDmUjk)[^aimasks] |
-| ++ctrl+click++ | Aggiungi punto di controllo (AI masks) | Clicca su un’area dell’immagine per aggiungere un nuovo punto di controllo alla maschera AI. | [Manual](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/ai/) |
-| ++alt+click++ | Inverti maschera | Inverte la maschera attiva (bianco ↔ nero). Equivalente a cliccare sul pulsante `invert` nel modulo maschera. | [Manual](https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/parametric/) |
+| Scorciatoia | Azione |
+|-------------|--------|
+| rotella sopra una forma | Aumenta dimensione, sfumatura (feather), opacità, durezza o curvatura della forma; l'opzione `scroll down to increase mask parameters` inverte il verso[^manual-masks] |
+| ++shift++ + rotella (maschera a gradiente) | Comprime/espande la distanza tra le linee tratteggiate (opacità 100% e 0%) del gradiente[^manual-gradient] |
+| rotella sopra uno slider | Cambia il valore. Con ++shift++ il passo aumenta di 10 volte, con ++ctrl++ diminuisce di 10 volte (moltiplicatori modificabili in `preferences > shortcuts`, velocità delle azioni fallback/value)[^manual-sliders] |
+| doppio clic su uno slider | Ripristina il valore predefinito; Ctrl+doppio clic ripristina il valore dell'eventuale preset applicato automaticamente[^manual-sliders] |
+| clic destro su uno slider | Apre il pop-up per il controllo fine e l'inserimento numerico[^manual-sliders] |
 
-## Snapshot e confronto (dt 5.2+)
+## Parametri delle scorciatoie
 
-| Shortcut | Azione | Dettagli tecnici | Fonte |
-|----------|--------|------------------|-------|
-| ++a++ + rotella | Zoom/pan in vista affiancata | `A` + scroll zooma entrambe le immagini simultaneamente. `A` + drag sposta entrambe. Mantenendo `Ctrl`, lo zoom è più lento (`×0.1`); con `Shift`, più veloce (`×10`). | [dt 5.2](https://www.youtube.com/watch?v=YcLJMaDbfRA)[^dt52] |
-| ++ctrl+shift++ + regolazione vignettatura | Ruota/allunga mantenendo il soggetto | In `vignetting`, `Ctrl+Shift` + scroll regola `rotation` (range: `-180°` a `+180°`, step `1°`). Con `Shift` invece regola `strength` (range: `0–100%`). | [Lowlight](https://www.youtube.com/watch?v=O7wXgmQZqiU)[^lowlight] |
-
-Gli snapshot non hanno scorciatoie predefinite (i tasti `1`–`5` assegnano le stelle): si creano dal modulo *snapshots* nel pannello sinistro, e si possono associare a una scorciatoia personalizzata.
-
-## Parametri
-
-I parametri delle scorciatoie non sono solo “combinazioni di tasti”, ma configurazioni complete che definiscono *come* e *quanto* un’azione viene eseguita. I valori fondamentali sono:
-
-| Parametro | Descrizione | Range | Default | Nota |
-|-----------|-------------|-------|---------|------|
-| **Speed** | Velocità di variazione per slider e rotelle | `0.01` – `10.0` | `1.0` | Valori < `1.0` rallentano (es. `0.1` = 10× più lento); > `1.0` accelerano. Configurabile per ogni slider in modalità mapping visuale[^manual-48-shortcuts]. |
-| **Instance selection** | Regola di priorità per moduli multi-istanza | `focused`, `expanded`, `enabled`, `unmasked`, `last` | `last instance` | Impostata in `preferences > miscellaneous > shortcuts with multiple instances`. Determina quale istanza di `exposure`, `color calibration`, ecc., riceve la scorciatoia[^manual-48-miscellaneous]. |
-| **Effect** | Tipo di azione applicata | `activate`, `increase`, `decrease`, `reset`, `toggle` | dipende dal widget | Per un pulsante: `activate`; per uno slider: `increase`; per un toggle: `toggle`[^manual-48-shortcuts]. |
-| **Element** | Parte del widget controllata | `value`, `button`, `presets`, `show`, `enable` | `value` (slider), `button` (pulsante) | Essenziale per moduli con più funzioni (es. `show` espande, `enable` attiva/disattiva)[^manual-48-shortcuts]. |
+| Concetto | Descrizione |
+|----------|-------------|
+| **Widget / elemento / effetto** | L'azione applica un *effetto* a un *elemento* di un *widget*. Per esempio un pulsante può essere attivato come con un clic normale o come con Ctrl+clic; il valore di uno slider può essere modificato, aumentato/diminuito o ripristinato[^manual-shortcuts]. |
+| **Elementi dei moduli** | Tutti i moduli hanno `show` (espande/comprime) e `reset`; i moduli di elaborazione hanno anche `enable` (accende/spegne), `focus` e `instance`; il tipo `presets` permette di scegliere azioni dal menu dei preset[^manual-shortcuts]. |
+| **Selezione dell'istanza** | Con più istanze di un modulo valgono, nell'ordine: *prefer focused instance* (default on), *prefer expanded instances* (default off), *prefer enabled instances* (default off), *prefer unmasked instances* (default off), infine *selection order* (default «last instance»)[^manual-shortcuts-instances]. |
+| **Fallback** | Con «enable fallbacks» attivo, tenere premuto Ctrl rallenta di un fattore 10 le regolazioni con la rotella[^manual-shortcuts]. |
 
 ## Consigli
 
-- **Non sovraccaricare le combinazioni Ctrl/Cmd**: darktable riserva `Ctrl+lettera` per azioni globali critiche (es. `Ctrl+E` = export, `Ctrl+Z` = undo). Evita di sovrascriverle con azioni secondarie. Preferisci `Alt+lettera` o `Ctrl+Alt+lettera` per funzioni personalizzate[^manual-48-shortcuts].
-
-- **Usa i modifier per “modi contestuali”**: crea una scorciatoia `Alt+E` per attivare *solo* il modulo `exposure`, e `Alt+Shift+E` per attivarlo *e* focalizzarlo. Questo ti permette di costruire “macro” senza script[^video-shortcuts-7usDvgrjvb4].
-
-- **MIDI è production-ready**: controller come Loupedeck+, Behringer X-Touch Mini o Arturia BeatStep sono pienamente supportati. Per il BeatStep, usa la stringa di configurazione `BeatStep:63:16` in `preferences > miscellaneous > order or exclude midi devices` per abilitare l’encoding relativo e 16 encoder[^manual-48-midi].
-
-- **Resetta le scorciatoie con cautela**: `Restore > defaults` riporta *tutti* i tasti ai valori originali, cancellando le personalizzazioni. Usa invece `Restore > session start` per un rollback sicuro[^manual-48-shortcuts].
-
-- **Le scorciatoie non funzionano nei popup**: finestre come `export`, `preferences`, `history stack` bloccano l’input da tastiera. Chiudi i popup prima di usare scorciatoie globali[^manual-48-shortcuts].
-
-!!! info "Scorciatoie Lua: automazione avanzata"
-    Puoi creare scorciatoie che eseguono script Lua. Esempio: una scorciatoia che aumenta il rating di tutte le immagini selezionate di +1, con protezione da overflow (max 5 stelle):
-    ```lua
-    darktable.register_event("increase rating","shortcut",
-      function(event,shortcut)
-        local images = darktable.gui.action_images
-        for _,v in pairs(images) do
-          if v.rating < 5 then v.rating = v.rating + 1 end
-        end
-      end,"Increase rating (max 5)")
-    ```
-    Configurabile in `Preferences > Shortcuts > Lua`[^manual-48-lua].
-
-## Risorse
-
-- **[Guida ufficiale darktable 5.4 — Keyboard Shortcuts](https://docs.darktable.org/usermanual/development/en/overview/user-interface/keyboard-shortcuts/)**  
-  Documentazione completa, aggiornata alla versione corrente, con elenchi per vista e categoria.
-
-- **[Video tutorial: “Shortcuts in darktable” (A Dabble in Photography)](https://www.youtube.com/watch?v=7usDvgrjvb4)**  
-  Guida pratica passo-passo per la creazione, verifica e ottimizzazione delle scorciatoie, con focus su workflow reali.
-
-- **[darktable.fr — Sezione “Tutoriels”](https://darktable.fr/tags/tutoriel/)**  
-  Raccolta di tutorial in francese, inclusi approfondimenti su scorciatoie per street photography, B/N e correzione colore.
-
-- **[darktable-cmstest](https://docs.darktable.org/usermanual/development/en/special-topics/program-invocation/darktable-cmstest/)**  
-  Strumento CLI per diagnosticare problemi di input da tastiera/MIDI (avvia con `-d input` per log dettagliati)[^manual-48-midi].
+- **Riserva le combinazioni Ctrl+lettera già in uso**: molte sono assegnate di default (per esempio ++ctrl+d++, ++ctrl+c++, ++ctrl+v++, ++ctrl+w++ in lighttable); una scorciatoia può essere collegata a una sola azione per vista, e se tenti di riassegnarne una esistente il sistema segnala il conflitto e chiede se sostituirla[^manual-shortcuts].
+- **Controller MIDI**: il manuale descrive il supporto per controller MIDI come Arturia BeatStep, X-Touch Mini e Loupedeck/Loupedeck+. Il dispositivo si può escludere o ordinare con `preferences > miscellaneous > interface > order or exclude midi devices` (per esempio `BeatStep:63:16`; vedi la sezione sul supporto MIDI del manuale)[^manual-misc][^manual-midi].
+- **Backup**: il file `shortcutsrc` nella cartella di configurazione contiene la configurazione delle scorciatoie.
 
 ## Fonti
 
-[^manual-48-shortcuts]: *[darktable user manual - keyboard shortcuts](https://docs.darktable.org/usermanual/development/en/overview/user-interface/keyboard-shortcuts/)* — Official documentation, verified 2026-04-10.
-[^manual-48-miscellaneous]: *[darktable user manual - miscellaneous](https://docs.darktable.org/usermanual/development/en/preferences-settings/miscellaneous/)* — Official documentation, verified 2026-04-10.
-[^manual-48-midi]: *[darktable user manual - midi device support](https://docs.darktable.org/usermanual/development/en/special-topics/midi-device-support/)* — Official documentation, verified 2026-04-10.
-[^manual-48-lua]: *[darktable user manual - adding a simple shortcut](https://docs.darktable.org/usermanual/development/en/lua/simple-shortcut/)* — Official documentation, verified 2026-04-10.
-[^manual-48-overview]: *[darktable user manual - lighttable overview](https://docs.darktable.org/usermanual/development/en/lighttable/overview/)* — Official documentation, verified 2026-04-10.
-[^video-shortcuts-7usDvgrjvb4]: *[ENG] Shortcuts in darktable (A Dabble in Photography, 2026)* — Video tutorial, verified 2026-04-12.
-[^firststeps]: *[darktable first steps ep01](https://www.youtube.com/watch?v=P4cL61ZHqFw)* — A Dabble in Photography.
-[^lowlight]: *[Lowlight photos](https://www.youtube.com/watch?v=O7wXgmQZqiU)* — A Dabble in Photography.
-[^aimasks]: *[AI masks in darktable](https://www.youtube.com/watch?v=7yd5riDmUjk)* — A Dabble in Photography.
-[^dt52]: *[darktable 5.2 Release](https://www.youtube.com/watch?v=YcLJMaDbfRA)* — A Dabble in Photography.
+[^manual-shortcuts]: Manuale utente di darktable 5.6, sezione «shortcuts» (preferenze).
+[^manual-shortcuts-instances]: Manuale utente di darktable 5.6, sezione «miscellaneous > shortcuts with multiple instances».
+[^manual-misc]: Manuale utente di darktable 5.6, sezione «miscellaneous > interface».
+[^manual-views]: Manuale utente di darktable 5.6, panoramica dell'interfaccia (cambio di vista e visibilità dei pannelli).
+[^manual-lighttable-keys]: Manuale utente di darktable 5.6, lighttable, sezione «keyboard shortcuts» e anteprima a schermo intero.
+[^manual-reject]: Manuale utente di darktable 5.6, lighttable: «You can undo the rejection by clicking x or pressing R again».
+[^manual-exposure]: Manuale utente di darktable 5.6, modulo *exposure* e sezione sugli slider (limiti soft da -3 a +4 EV, limiti hard da -18 a +18 EV).
+[^exposure-src]: Sorgenti darktable 5.6.2, `src/iop/exposure.c` (`$MIN: -18.0 $MAX: 18.0`, soft range -3/+4, `dt_shortcut_register(... GDK_KEY_e ...)`).
+[^notes-54]: Note di rilascio di darktable 5.4: «`e` - set exposure compensation (equivalent to right-clicking on the exposure slider)».
+[^manual-assessment]: Manuale utente di darktable 5.6, sezione sul color assessment («Color assessment mode can also be toggled by pressing Ctrl+B»). Nella sezione «view-specific actions» lo stesso manuale usa `ctrl + b` come esempio per l'azione delle guide: verifica l'assegnazione effettiva nella schermata delle scorciatoie.
+[^manual-rawover]: Manuale utente di darktable 5.6, sezione sulle azioni globali («the predefined shortcut `shift + O` is associated to `views/darkroom/raw overexposed/toggle`»).
+[^manual-undo]: Manuale utente di darktable 5.6, sezioni sulla vista mappa e sulle forme delle maschere.
+[^manual-scopes]: Manuale utente di darktable 5.6, modulo *scopes* («default Ctrl+Shift+H»).
+[^manual-masks]: Manuale utente di darktable 5.6, preferenze «darkroom > scroll down to increase mask parameters».
+[^manual-gradient]: Manuale utente di darktable 5.6, maschere disegnate, forma *gradient*.
+[^manual-sliders]: Manuale utente di darktable 5.6, interazione con gli slider.
+[^manual-midi]: Manuale utente di darktable 5.6, sezione sul supporto dei dispositivi MIDI.
