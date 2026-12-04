@@ -1,6 +1,7 @@
 site_name: "Guida al post-processing con darktable"
 site_description: "Guida operativa al flusso di lavoro scene-referred in darktable"
 site_author: "Lorenzo Perone"
+copyright: '© Lorenzo Perone · Testi e materiali originali sotto licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" target="_blank" rel="license noopener">CC BY-SA 4.0</a>'
 site_url: "https://lorenzoperone.github.io/darktable-docs/"
 repo_url: "https://github.com/lorenzoperone/darktable-docs"
 repo_name: "lorenzoperone/darktable-docs"

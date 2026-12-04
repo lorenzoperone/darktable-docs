@@ -109,3 +109,9 @@ Per **default, intervalli e preset** dei parametri la guida non si fida né dell
 - **Fotografare per Stupire** (italiano, 10 video) — tutorial in italiano: interfaccia e catalogazione, bilanciamento del bianco, controllo colore, maschere parametriche, rimozione imperfezioni, riduzione rumore, equalizzatore toni, workflow ritratto
 
 Citati nelle pagine come `[^firststeps]`, `[^pipeline]`, `[^agx-guide]`, ecc.
+
+## Licenza
+
+I testi e i materiali originali di questa guida sono rilasciati con licenza [Creative Commons Attribuzione - Condividi allo stesso modo 4.0 Internazionale (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.it): puoi copiarli, distribuirli e adattarli, anche per scopi commerciali, citando l'autore (Lorenzo Perone), indicando le modifiche e rilasciando le opere derivate con la stessa licenza. Il testo completo è nel file [LICENSE](https://github.com/lorenzoperone/darktable-docs/blob/main/LICENSE) del repository.
+
+La licenza non si estende ai materiali di terzi citati o riprodotti nella guida (documentazione ufficiale, screenshot del software, immagini e contenuti delle fonti elencate sopra), che restano soggetti alle licenze dei rispettivi autori. Quando una pagina adatta materiale di un'altra fonte con licenza compatibile, la fonte è indicata nelle note a piè di pagina.
