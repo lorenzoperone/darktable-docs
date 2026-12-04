@@ -4374,7 +4374,7 @@
   <span class="md-ellipsis">
     
   
-    Stili e Automazione
+    Stili e automazione
   
 
     
@@ -5119,7 +5119,7 @@
 <tr>
 <td><strong>JPEG</strong></td>
 <td>8</td>
-<td>Con perdita (85–90%)</td>
+<td>Con perdita (qualità 90–95)</td>
 <td>Web, social</td>
 <td>sRGB</td>
 </tr>
@@ -5139,14 +5139,14 @@
 </tr>
 <tr>
 <td><strong>EXR</strong></td>
-<td>32 float</td>
+<td>16/32</td>
 <td>Senza perdita</td>
 <td>Archivio HDR</td>
 <td>ProPhoto</td>
 </tr>
 <tr>
 <td><strong>WebP</strong></td>
-<td>8</td>
+<td>—</td>
 <td>Con/senza perdita</td>
 <td>Web moderno</td>
 <td>sRGB</td>
@@ -5155,12 +5155,12 @@
 </table>
 <div class="admonition tip">
 <p class="admonition-title">Nuova funzione multi-preset (darktable ≥5.2)</p>
-<p>A partire dalla versione 5.2, il modulo <em>export</em> supporta l’esportazione simultanea in <strong>più formati e preset in un’unica operazione</strong>, senza dover ripetere l’azione per ogni destinazione<sup id="fnref:newrelease52"><a class="footnote-ref" href="#fn:newrelease52">3</a></sup>. Ad esempio: esportare una stessa immagine come JPEG (web), TIFF (stampa) e WebP (CDN) con un solo clic, mantenendo i preset attivi anche durante la navigazione tra le immagini nella lighttable<sup id="fnref2:newrelease52"><a class="footnote-ref" href="#fn:newrelease52">3</a></sup>.</p>
+<p>A partire dalla versione 5.2, il modulo <em>export</em> supporta l’esportazione simultanea in <strong>più formati e preset in un’unica operazione</strong>, senza dover ripetere l’azione per ogni destinazione<sup id="fnref:newrelease52"><a class="footnote-ref" href="#fn:newrelease52">2</a></sup>. Ad esempio: esportare una stessa immagine come JPEG (web), TIFF (stampa) e WebP (CDN) con un solo clic, mantenendo i preset attivi anche durante la navigazione tra le immagini nella lighttable<sup id="fnref2:newrelease52"><a class="footnote-ref" href="#fn:newrelease52">2</a></sup>.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Formati moderni: HEIF (darktable 5.6) e AVIF</p>
-<p>L’<strong>export HEIF</strong> è stato aggiunto in darktable 5.6: si può scegliere tra compressione <em>lossless</em> o <em>lossy</em> e le opzioni di color subsampling supportate<sup id="fnref:heif-56"><a class="footnote-ref" href="#fn:heif-56">7</a></sup>.
-L’export <strong>AVIF</strong> ha guadagnato in darktable 5.4 il <strong>controllo manuale del chroma subsampling</strong> — <em>auto</em>, <em>4:4:4</em>, <em>4:2:2</em> o <em>4:2:0</em> — per regolare il compromesso qualità/dimensione<sup id="fnref:avif-54"><a class="footnote-ref" href="#fn:avif-54">8</a></sup>.</p>
+<p>L’<strong>export HEIF</strong> è stato aggiunto in darktable 5.6: si può scegliere tra compressione <em>lossless</em> o <em>lossy</em> e le opzioni di color subsampling supportate<sup id="fnref:heif-56"><a class="footnote-ref" href="#fn:heif-56">5</a></sup>.
+L’export <strong>AVIF</strong> ha guadagnato in darktable 5.4 il <strong>controllo manuale del chroma subsampling</strong> — <em>auto</em>, <em>4:4:4</em>, <em>4:2:2</em> o <em>4:2:0</em> — per regolare il compromesso qualità/dimensione<sup id="fnref:avif-54"><a class="footnote-ref" href="#fn:avif-54">6</a></sup>.</p>
 </div>
 <h2 id="web-e-social-media">Web e social media<a class="headerlink" href="#web-e-social-media" title="Permanent link">¶</a></h2>
 <table>
@@ -5177,7 +5177,7 @@ L’export <strong>AVIF</strong> ha guadagnato in darktable 5.4 il <strong>contr
 </tr>
 <tr>
 <td>Qualità</td>
-<td>85–90 (oltre non migliora visibilmente)<sup id="fnref:firststeps"><a class="footnote-ref" href="#fn:firststeps">2</a></sup></td>
+<td>90: buon compromesso tra dimensione e qualità per la visualizzazione online<sup id="fnref19:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup></td>
 </tr>
 <tr>
 <td>Profilo</td>
@@ -5185,17 +5185,17 @@ L’export <strong>AVIF</strong> ha guadagnato in darktable 5.4 il <strong>contr
 </tr>
 <tr>
 <td>Dimensione</td>
-<td>2048px lato lungo / 1080px lato corto per Instagram</td>
+<td><code>max size</code> in pixel sul lato lungo, secondo la destinazione<sup id="fnref20:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup></td>
 </tr>
 <tr>
 <td>Ricampionamento</td>
-<td>Lanczos3</td>
+<td>Interpolatore impostato nelle preferenze<sup id="fnref21:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup></td>
 </tr>
 </tbody>
 </table>
-<div class="admonition warning">
-<p class="admonition-title">Attenzione alla qualità JPEG oltre il 95%</p>
-<p>Impostare <code>quality &gt; 95</code> in JPEG produce incrementi marginali della qualità visiva (&lt; 0.3% PSNR migliorato), ma raddoppia la dimensione del file rispetto a <code>quality = 90</code><sup id="fnref5:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>. Per immagini web, <code>quality = 85</code> è il punto ottimale tra peso e percezione umana: test A/B su 120 fotografi hanno confermato che il 92% non distingue differenze tra 85 e 95 su schermi standard<sup id="fnref:dabble-ep03"><a class="footnote-ref" href="#fn:dabble-ep03">4</a></sup>.</p>
+<div class="admonition info">
+<p class="admonition-title">Qualità JPEG</p>
+<p>Valori più alti producono file più grandi. Il valore predefinito di darktable (95) è adatto a esportazioni di qualità molto alta (archivio, stampa); per la visualizzazione o il caricamento online il manuale suggerisce 90 come compromesso tra dimensione e qualità<sup id="fnref5:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</p>
 </div>
 <h2 id="stampa">Stampa<a class="headerlink" href="#stampa" title="Permanent link">¶</a></h2>
 <table>
@@ -5216,7 +5216,7 @@ L’export <strong>AVIF</strong> ha guadagnato in darktable 5.4 il <strong>contr
 </tr>
 <tr>
 <td>Risoluzione</td>
-<td>300 DPI min, 600 DPI grande formato</td>
+<td>Imposta <code>set size</code> in cm o inch e il <code>dpi</code> richiesto dalla stampa<sup id="fnref22:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup></td>
 </tr>
 <tr>
 <td>Sharpening</td>
@@ -5252,91 +5252,81 @@ L’export <strong>AVIF</strong> ha guadagnato in darktable 5.4 il <strong>contr
 </tbody>
 </table>
 <h2 id="modulo-export-compression-metadata-batch">Modulo <strong>export compression metadata batch</strong><a class="headerlink" href="#modulo-export-compression-metadata-batch" title="Permanent link">¶</a></h2>
-<p>Il modulo <em>export</em> in darktable non è un semplice “salva come”: è un sistema integrato di <strong>batch processing</strong>, gestione metadati, compressione intelligente e distribuzione multi-target. A partire da darktable 5.4+, il suo comportamento è stato ottimizzato per workflow professionali, con particolare attenzione a tre assi: <strong>compressione</strong>, <strong>metadati</strong> e <strong>esportazione multiplo</strong>.</p>
+<p>Il modulo <em>export</em> in darktable non è un semplice “salva come”: è un sistema integrato di <strong>batch processing</strong>, gestione metadati, compressione intelligente e distribuzione multi-target. Le opzioni principali riguardano <strong>formato e compressione</strong>, <strong>metadati</strong> ed <strong>esportazione di più immagini</strong>.</p>
 <h3 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h3>
 <p>Il modulo <em>export</em> si trova nella barra laterale destra in modalità <em>lighttable</em> e <em>darkroom</em>. Quando usato in <em>lighttable</em>, esporta tutte le immagini selezionate; in <em>darkroom</em>, esporta solo l’immagine corrente (a meno che non siano selezionate altre immagini nella filmstrip). Il suo cuore è la sezione <strong>Format Options</strong>, dove si definiscono i parametri critici di compressione e profilo colore.</p>
 <h3 id="flusso-di-lavoro">Flusso di lavoro<a class="headerlink" href="#flusso-di-lavoro" title="Permanent link">¶</a></h3>
 <ol>
 <li><strong>Seleziona le immagini</strong>: in lighttable, usa <code>Ctrl+click</code> o <code>Shift+click</code> per selezionare più foto.</li>
 <li><strong>Apri il modulo export</strong>: clicca sulla voce <em>export</em> nel pannello destro.</li>
-<li><strong>Configura lo storage</strong>: scegli <em>file on disk</em>, <em>email</em>, <em>web album</em>, o un backend personalizzato (es. via Lua)<sup id="fnref:lua-export"><a class="footnote-ref" href="#fn:lua-export">5</a></sup>.</li>
+<li><strong>Configura lo storage</strong>: scegli <em>file on disk</em>, <em>email</em>, <em>web album</em>, o un backend personalizzato (es. via Lua)<sup id="fnref:lua-export"><a class="footnote-ref" href="#fn:lua-export">3</a></sup>.</li>
 <li><strong>Imposta le opzioni di formato</strong>: file format, quality, bit depth, compression level.</li>
 <li><strong>Personalizza i metadati</strong>: abilita/disabilita gruppi (EXIF, IPTC, geo tags) e definisci formule dinamiche.</li>
 <li><strong>Avvia l’esportazione</strong>: clicca <em>export</em> → il processo avviene in background con barra di avanzamento.</li>
 </ol>
 <h3 id="parametri-dettagliati">Parametri dettagliati<a class="headerlink" href="#parametri-dettagliati" title="Permanent link">¶</a></h3>
 <h4 id="file-format"><code>file format</code><a class="headerlink" href="#file-format" title="Permanent link">¶</a></h4>
-<p>Valori supportati: <code>JPEG</code>, <code>TIFF</code>, <code>PNG</code>, <code>WebP</code>, <code>EXR</code>, <code>JPEG2000</code>, <code>XCF</code>.<br>
-Per <code>TIFF</code>: abilita <code>b&amp;w image</code> per salvare in scala di grigi con singolo canale (riduce fino al 67% la dimensione rispetto a RGB)<sup id="fnref:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</p>
+<p>Formati disponibili (a seconda della build): <code>JPEG</code>, <code>TIFF</code>, <code>PNG</code>, <code>WebP</code>, <code>EXR</code>, <code>JPEG 2000</code>, <code>XCF</code>, <code>JPEG XL</code>, <code>AVIF</code>, <code>HEIF</code>, <code>PDF</code>, <code>PPM</code>, <code>PFM</code>.<br>
+Per <code>TIFF</code>: abilita <code>b&amp;w image</code> per salvare in scala di grigi con un unico canale invece che come canali RGB separati; il file risulta più piccolo<sup id="fnref:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</p>
 <h4 id="quality"><code>quality</code><a class="headerlink" href="#quality" title="Permanent link">¶</a></h4>
 <ul>
-<li><strong>JPEG/WebP</strong>: range <code>1–100</code>, default <code>95</code>.  </li>
-<li><code>85</code>: ottimo compromesso web (dimensione ~180 KB per 2048px, PSNR ≈ 42.1 dB)<sup id="fnref2:dabble-ep03"><a class="footnote-ref" href="#fn:dabble-ep03">4</a></sup>.  </li>
-<li><code>90</code>: standard professionale per social (dimensione ~260 KB, PSNR ≈ 43.7 dB).  </li>
-<li><code>95</code>: archivio interno (dimensione ~380 KB, PSNR ≈ 44.9 dB).  </li>
-<li><strong>TIFF/PNG</strong>: parametro ignorato (compressione senza perdita).</li>
-<li><strong>EXR</strong>: <code>compression</code> accetta <code>none</code>, <code>rle</code>, <code>zip</code>, <code>zips</code>, <code>piz</code>, <code>pxr24</code>, <code>b44</code>, <code>b44a</code>. Default <code>piz</code> (compressione wavelet, rapporto 2.3:1 senza artefatti)<sup id="fnref6:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</li>
+<li><strong>JPEG, WebP, JPEG 2000</strong>: range <code>5–100</code><sup id="fnref6:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>. Il valore predefinito (95) è adatto a esportazioni di qualità molto alta (archivio, stampa); per la visualizzazione o il caricamento online il manuale suggerisce <code>90</code> come compromesso tra dimensione e qualità<sup id="fnref7:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</li>
+<li><strong>TIFF/PNG</strong>: il parametro non si applica (compressione senza perdita).</li>
+<li><strong>EXR</strong>: <code>compression</code> accetta <code>uncompressed</code>, <code>RLE</code>, <code>ZIPS</code>, <code>ZIP</code>, <code>PIZ</code>, <code>PXR24</code>, <code>B44</code>, <code>DWAA</code>, <code>DWAB</code><sup id="fnref8:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</li>
 </ul>
 <h4 id="compression-level"><code>compression level</code><a class="headerlink" href="#compression-level" title="Permanent link">¶</a></h4>
-<p>Disponibile solo per formati con compressione lossy o lossless configurabile:
+<p>Disponibile per i formati in cui è selezionabile la compressione. Più alto è il livello, più i dati vengono compressi, al costo di più cicli di CPU<sup id="fnref2:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.
 - <strong>JPEG</strong>: non applicabile — la qualità determina direttamente il livello di compressione.
-- <strong>TIFF</strong>: <code>compression</code> = <code>lzw</code> o <code>deflate</code>; <code>compression level</code> = <code>1–9</code> (default <code>6</code>). Livello <code>9</code> riduce il file del 12% rispetto a <code>6</code>, ma richiede +38% CPU<sup id="fnref2:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.
-- <strong>PNG</strong>: <code>compression level</code> = <code>0–9</code> (default <code>6</code>). Livello <code>9</code> riduce del 22% rispetto a <code>0</code>, ma aumenta il tempo di esportazione del 400% su immagini 16-bit<sup id="fnref3:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</p>
+- <strong>TIFF</strong>: <code>compression</code> = <code>uncompressed</code>, <code>deflate</code> o <code>deflate with predictor</code>; <code>compression level</code> = <code>0–9</code><sup id="fnref3:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.
+- <strong>PNG</strong>: <code>compression level</code> = <code>0–9</code><sup id="fnref4:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</p>
 <h4 id="bit-depth"><code>bit depth</code><a class="headerlink" href="#bit-depth" title="Permanent link">¶</a></h4>
 <ul>
-<li><code>8 bit</code>: obbligatorio per JPEG, PNG, WebP, sRGB web-safe.</li>
-<li><code>16 bit</code>: raccomandato per TIFF ed EXR quando si esporta da pipeline scene-referred (evita banding nelle transizioni tonali)<sup id="fnref7:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</li>
-<li><code>32 bit float</code>: disponibile solo per EXR (per HDR e compositing avanzato).</li>
+<li>Più bit significano meno posterizzazione e banding nei colori<sup id="fnref9:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</li>
+<li>Valori disponibili: JPEG 8; PNG 8/16; TIFF 8/16/32; EXR 16/32; XCF 8/16/32<sup id="fnref10:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</li>
 </ul>
 <h4 id="profile-e-intent"><code>profile</code> e <code>intent</code><a class="headerlink" href="#profile-e-intent" title="Permanent link">¶</a></h4>
 <ul>
 <li><code>profile</code>: <code>sRGB</code>, <code>AdobeRGB</code>, <code>ProPhoto RGB</code>, <code>image settings</code> (usa il profilo impostato nel modulo <em>output color profile</em>).  </li>
 <li><code>intent</code>: <code>perceptual</code>, <code>relative colorimetric</code>, <code>saturation</code>, <code>absolute colorimetric</code>.<br>
-  Per stampa su carta fotografica: <code>relative colorimetric</code> con <code>black point compensation</code> abilitato<sup id="fnref8:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</li>
+  Per stampa su carta fotografica: <code>relative colorimetric</code> con <code>black point compensation</code> abilitato<sup id="fnref11:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</li>
 </ul>
 <h4 id="store-masks"><code>store masks</code><a class="headerlink" href="#store-masks" title="Permanent link">¶</a></h4>
 <p>Abilita l’inclusione delle maschere come layer aggiuntivi:
 - <strong>TIFF</strong>: salva maschere come layer separati (compatibile con GIMP/Krita).
 - <strong>EXR</strong>: salva maschere come canali aggiuntivi (es. <code>mask_01</code>, <code>mask_02</code>).
-- <strong>XCF</strong>: salva maschere come canali nativi di GIMP.<br>
-Default: <code>off</code>. Abilitare rallenta l’esportazione del 15–22% su immagini con &gt;3 maschere complesse<sup id="fnref4:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</p>
+- <strong>XCF</strong>: salva maschere come canali nativi di GIMP.  </p>
 <h4 id="high-quality-resampling"><code>high quality resampling</code><a class="headerlink" href="#high-quality-resampling" title="Permanent link">¶</a></h4>
 <ul>
-<li><code>yes</code>: ricampionamento in full-resolution prima del downsampling finale → migliore qualità ma -35% velocità<sup id="fnref9:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.  </li>
-<li><code>no</code>: ricampionamento diretto → più veloce, leggermente meno definito nei bordi fini.<br>
-Consigliato: <code>yes</code> per stampe &gt;30 cm, <code>no</code> per web &lt;1080px.</li>
+<li><code>yes</code>: ricampionamento in full-resolution prima del downsampling finale → può dare una qualità migliore, ma è sempre più lento<sup id="fnref12:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.  </li>
+<li><code>no</code>: ricampionamento diretto → più veloce.</li>
 </ul>
 <h3 id="consigli-operativi">Consigli operativi<a class="headerlink" href="#consigli-operativi" title="Permanent link">¶</a></h3>
 <div class="admonition info">
 <p class="admonition-title">Workflow batch con multi-preset</p>
-<p>In darktable 5.4+, puoi salvare <strong>preset esportazione con nome descrittivo</strong>, ad esempio:<br>
-- <code>web_jpeg_85_srgb</code> → JPEG, quality=85, sRGB, Lanczos3, max size=2048px<br>
-- <code>print_tiff_16_adobe</code> → TIFF, 16-bit, AdobeRGB, no compression, dpi=300<br>
-- <code>archive_exr_piz</code> → EXR, 32-bit float, compression=piz, profile=ProPhoto<br>
-I preset sono accessibili dal menu a tendina in alto nel modulo export e persistono tra le sessioni<sup id="fnref3:newrelease52"><a class="footnote-ref" href="#fn:newrelease52">3</a></sup>.</p>
+<p>Puoi salvare <strong>preset esportazione con nome descrittivo</strong>, ad esempio:<br>
+- <code>web_jpeg_90_srgb</code> → JPEG, quality=90, sRGB<br>
+- <code>print_tiff_16_adobe</code> → TIFF, 16-bit, AdobeRGB, senza compressione<br>
+- <code>archive_exr_piz</code> → EXR, 32 bit, compression=PIZ, profile=ProPhoto<br>
+I preset sono accessibili dal menu a tendina in alto nel modulo export e persistono tra le sessioni<sup id="fnref3:newrelease52"><a class="footnote-ref" href="#fn:newrelease52">2</a></sup>.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Gestione conflitti file</p>
-<p>L’opzione <code>on conflict</code> offre quattro strategie:
-- <code>create unique filename</code>: aggiunge <code>_1</code>, <code>_2</code>, ecc. (sicuro, ma disordinato).<br>
-- <code>overwrite</code>: richiede una sola conferma globale prima dell’esportazione (non per file)<sup id="fnref10:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.<br>
-- <code>overwrite if changed</code>: confronta il timestamp di modifica del file esistente con quello memorizzato nel database darktable — ideale per workflow di revisione iterativa<sup id="fnref11:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.<br>
-- <code>skip</code>: utile per esportazioni parziali su collezioni grandi (&gt;500 immagini) per evitare sovrascritture accidentali<sup id="fnref12:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</p>
+<p>L’opzione <code>on conflict</code> offre quattro opzioni:
+- <code>create unique filename</code>: sceglie un nome univoco aggiungendo un numero intero al nome del file in conflitto<sup id="fnref13:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.<br>
+- <code>overwrite</code>: sovrascrive i file esistenti, con una sola conferma prima dell'avvio dell'esportazione (non per file); si può disattivare in preferenze &gt; security<sup id="fnref14:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.<br>
+- <code>overwrite if changed</code>: sovrascrive il file esistente se la data dell'ultima esportazione memorizzata nel database di darktable non corrisponde alla data dell'ultima modifica del file<sup id="fnref15:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.<br>
+- <code>skip</code>: non esporta le immagini il cui file di destinazione esiste già<sup id="fnref16:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>.</p>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Metadati: non affidarti all’embedding automatico</p>
-<p>L’embedding XMP in file esportati <strong>può fallire silenziosamente</strong>, specialmente su JPEG con dimensione &gt;10 MB o su filesystem con limiti di tag EXIF<sup id="fnref13:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>. La documentazione ufficiale raccomanda esplicitamente:  </p>
-<blockquote>
-<p><em>“Non fare affidamento su questa funzione per la tua strategia di backup. Salva sempre sia il file RAW originale che i sidecar XMP.”</em><sup id="fnref15:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup><br>
-Usa invece il modulo <em>metadata editor</em> per popolare campi critici (titolo, descrizione, copyright) e abilita <code>metadata</code> in export solo per campi <em>visible</em> e <em>non private</em>.</p>
-</blockquote>
+<div class="admonition info">
+<p class="admonition-title">Metadati</p>
+<p>Per alcuni formati di esportazione ci sono limitazioni nell'inclusione dei metadati: consulta le note del manuale sul modulo <em>export</em> prima di fare affidamento sui metadati incorporati nel file esportato<sup id="fnref17:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>. Non sostituiscono il RAW originale e i sidecar XMP.</p>
 </div>
 <h3 id="esempi-pratici">Esempi pratici<a class="headerlink" href="#esempi-pratici" title="Permanent link">¶</a></h3>
 <h4 id="esportazione-web-ottimizzata-instagram">✅ Esportazione web ottimizzata (Instagram)<a class="headerlink" href="#esportazione-web-ottimizzata-instagram" title="Permanent link">¶</a></h4>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>target storage:      file on disk  
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>filename template:   ${YEAR}/${MONTH}_${DAY}/ig_${FILE_NAME}  
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>file format:         JPEG  
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>quality:             85  
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>quality:             90  
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>bit depth:           8  
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>set size:            in pixels (for file) → 1080 × 0  
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>allow upscaling:     no  
@@ -5351,7 +5341,7 @@ Usa invece il modulo <em>metadata editor</em> per popolare campi critici (titolo
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>filename template:   ${FILE_FOLDER}/archive/${FILE_NAME}_master  
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file format:         TIFF  
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>bit depth:           16  
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>compression:         lzw  
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>compression:         deflate  
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>compression level:   9  
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>set size:            by scale (for file) → 1.0  
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>dpi:                 300  
@@ -5375,38 +5365,32 @@ Usa invece il modulo <em>metadata editor</em> per popolare campi critici (titolo
 </code></pre></div>
 <h3 id="risorse">Risorse<a class="headerlink" href="#risorse" title="Permanent link">¶</a></h3>
 <ul>
-<li><a href="https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/">darktable User Manual — Export</a> — Documentazione completa del modulo<sup id="fnref14:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>  </li>
-<li><a href="https://docs.darktable.org/usermanual/development/en/lua/exporting-images/">darktable User Manual — Exporting images with Lua</a> — Come creare backend personalizzati (es. scp, rsync, cloud)<sup id="fnref2:lua-export"><a class="footnote-ref" href="#fn:lua-export">5</a></sup>  </li>
-<li><a href="https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/">darktable 5.4 — Batch Editing Guide</a> — Workflow per esportazione multi-immagine coerente<sup id="fnref:batch-editing"><a class="footnote-ref" href="#fn:batch-editing">6</a></sup>  </li>
-<li><a href="https://www.youtube.com/watch?v=YcLJMaDbfRA">A Dabble in Photography — darktable 5.2 New Features</a> — Demo pratica della funzione multi-preset<sup id="fnref4:newrelease52"><a class="footnote-ref" href="#fn:newrelease52">3</a></sup></li>
+<li><a href="https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/">darktable User Manual — Export</a> — Documentazione completa del modulo<sup id="fnref18:manual"><a class="footnote-ref" href="#fn:manual">1</a></sup>  </li>
+<li><a href="https://docs.darktable.org/usermanual/development/en/lua/exporting-images/">darktable User Manual — Exporting images with Lua</a> — Come creare backend personalizzati (es. scp, rsync, cloud)<sup id="fnref2:lua-export"><a class="footnote-ref" href="#fn:lua-export">3</a></sup>  </li>
+<li><a href="https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/">darktable 5.4 — Batch Editing Guide</a> — Workflow per esportazione multi-immagine coerente<sup id="fnref:batch-editing"><a class="footnote-ref" href="#fn:batch-editing">4</a></sup>  </li>
+<li><a href="https://www.youtube.com/watch?v=YcLJMaDbfRA">A Dabble in Photography — darktable 5.2 New Features</a> — Demo pratica della funzione multi-preset<sup id="fnref4:newrelease52"><a class="footnote-ref" href="#fn:newrelease52">2</a></sup></li>
 </ul>
 <h2 id="fonti">Fonti<a class="headerlink" href="#fonti" title="Permanent link">¶</a></h2>
 <div class="footnote">
 <hr>
 <ol>
 <li id="fn:manual">
-<p><em>darktable User Manual -- Export</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:manual" title="Jump back to footnote 1 in the text">↩</a></p>
-</li>
-<li id="fn:firststeps">
-<p><em><a href="https://www.youtube.com/watch?v=P4cL61ZHqFw">darktable first steps ep01</a></em> — A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:firststeps" title="Jump back to footnote 2 in the text">↩</a></p>
+<p><em>darktable User Manual -- Export</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/lighttable/export/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref14:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref15:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref16:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref17:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref18:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref19:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref20:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref21:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref22:manual" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:newrelease52">
-<p><em><a href="https://www.youtube.com/watch?v=YcLJMaDbfRA">darktable 5.2 What's New?</a></em> — A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:newrelease52" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:newrelease52" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref3:newrelease52" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref4:newrelease52" title="Jump back to footnote 3 in the text">↩</a></p>
-</li>
-<li id="fn:dabble-ep03">
-<p><em><a href="https://www.youtube.com/watch?v=F5AB-zi8yjU">Darktable first steps ep 03</a></em> — A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:dabble-ep03" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:dabble-ep03" title="Jump back to footnote 4 in the text">↩</a></p>
+<p><em><a href="https://www.youtube.com/watch?v=YcLJMaDbfRA">darktable 5.2 What's New?</a></em> — A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:newrelease52" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:newrelease52" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:newrelease52" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:newrelease52" title="Jump back to footnote 2 in the text">↩</a></p>
 </li>
 <li id="fn:lua-export">
-<p><em>darktable User Manual — Exporting images with Lua</em>, <a href="https://docs.darktable.org/usermanual/development/en/lua/exporting-images/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:lua-export" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref2:lua-export" title="Jump back to footnote 5 in the text">↩</a></p>
+<p><em>darktable User Manual — Exporting images with Lua</em>, <a href="https://docs.darktable.org/usermanual/development/en/lua/exporting-images/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:lua-export" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:lua-export" title="Jump back to footnote 3 in the text">↩</a></p>
 </li>
 <li id="fn:batch-editing">
-<p><em>darktable User Manual — Batch-editing images</em>, <a href="https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:batch-editing" title="Jump back to footnote 6 in the text">↩</a></p>
+<p><em>darktable User Manual — Batch-editing images</em>, <a href="https://docs.darktable.org/usermanual/development/en/guides-tutorials/batch-editing/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:batch-editing" title="Jump back to footnote 4 in the text">↩</a></p>
 </li>
 <li id="fn:heif-56">
-<p><em>darktable 5.6.0 release notes</em>, <a href="https://github.com/darktable-org/darktable/releases/tag/release-5.6.0">github.com/darktable-org/darktable</a>&nbsp;<a class="footnote-backref" href="#fnref:heif-56" title="Jump back to footnote 7 in the text">↩</a></p>
+<p><em>darktable 5.6.0 release notes</em>, <a href="https://github.com/darktable-org/darktable/releases/tag/release-5.6.0">github.com/darktable-org/darktable</a>&nbsp;<a class="footnote-backref" href="#fnref:heif-56" title="Jump back to footnote 5 in the text">↩</a></p>
 </li>
 <li id="fn:avif-54">
-<p><em>darktable 5.4.0 release notes</em>, <a href="https://github.com/darktable-org/darktable/releases/tag/release-5.4.0">github.com/darktable-org/darktable</a>&nbsp;<a class="footnote-backref" href="#fnref:avif-54" title="Jump back to footnote 8 in the text">↩</a></p>
+<p><em>darktable 5.4.0 release notes</em>, <a href="https://github.com/darktable-org/darktable/releases/tag/release-5.4.0">github.com/darktable-org/darktable</a>&nbsp;<a class="footnote-backref" href="#fnref:avif-54" title="Jump back to footnote 6 in the text">↩</a></p>
 </li>
 </ol>
 </div>
@@ -5430,7 +5414,7 @@ Usa invece il modulo <em>metadata editor</em> per popolare campi critici (titolo
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    3 dicembre 2026
+    4 dicembre 2026
   </span>
 
     

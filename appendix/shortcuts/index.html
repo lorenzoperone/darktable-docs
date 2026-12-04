@@ -4064,7 +4064,7 @@
   <span class="md-ellipsis">
     
   
-    Stili e Automazione
+    Stili e automazione
   
 
     
@@ -4488,10 +4488,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#navigazione-generale" class="md-nav__link">
+  <a href="#navigazione-e-pannelli" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Navigazione generale
+        Navigazione e pannelli
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lighttable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lighttable
       
     </span>
   </a>
@@ -4510,10 +4521,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#maschere" class="md-nav__link">
+  <a href="#maschere-e-slider" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Maschere
+        Maschere e slider
       
     </span>
   </a>
@@ -4521,21 +4532,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#snapshot-e-confronto-dt-52" class="md-nav__link">
+  <a href="#parametri-delle-scorciatoie" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Snapshot e confronto (dt 5.2+)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#parametri" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Parametri
+        Parametri delle scorciatoie
       
     </span>
   </a>
@@ -4547,17 +4547,6 @@
     <span class="md-ellipsis">
       
         Consigli
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#risorse" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Risorse
       
     </span>
   </a>
@@ -4696,10 +4685,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#navigazione-generale" class="md-nav__link">
+  <a href="#navigazione-e-pannelli" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Navigazione generale
+        Navigazione e pannelli
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lighttable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lighttable
       
     </span>
   </a>
@@ -4718,10 +4718,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#maschere" class="md-nav__link">
+  <a href="#maschere-e-slider" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Maschere
+        Maschere e slider
       
     </span>
   </a>
@@ -4729,21 +4729,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#snapshot-e-confronto-dt-52" class="md-nav__link">
+  <a href="#parametri-delle-scorciatoie" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Snapshot e confronto (dt 5.2+)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#parametri" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Parametri
+        Parametri delle scorciatoie
       
     </span>
   </a>
@@ -4755,17 +4744,6 @@
     <span class="md-ellipsis">
       
         Consigli
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#risorse" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Risorse
       
     </span>
   </a>
@@ -4805,126 +4783,138 @@
 
 <h1 id="scorciatoie-da-tastiera">Scorciatoie da tastiera<a class="headerlink" href="#scorciatoie-da-tastiera" title="Permanent link">¶</a></h1>
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
-<p>darktable 5.6 offre un sistema di <strong>acceleratori</strong> (keyboard shortcuts) altamente flessibile e personalizzabile, progettato per supportare flussi di lavoro professionali e ad alta produttività. A differenza di Lightroom, dove le scorciatoie sono fisse o parzialmente modificabili, darktable permette di assegnare combinazioni chiave a <em>qualsiasi azione</em> dell’interfaccia — dai moduli di elaborazione alle funzioni globali, passando per maschere, snapshot, esportazione e persino controlli MIDI<sup id="fnref:manual-48-shortcuts"><a class="footnote-ref" href="#fn:manual-48-shortcuts">1</a></sup>. Il sistema è strutturato in tre livelli:<br>
-- <strong>Scorciatoie semplici</strong> (simple shortcuts): combinazioni di tasti (es. <code>Ctrl+E</code>) senza movimento del mouse;<br>
-- <strong>Scorciatoie estese</strong> (extended shortcuts): combinazioni che includono rotella del mouse o movimento del cursore (es. <code>Ctrl+X</code> + scroll per regolare un slider);<br>
-- <strong>Mapping visuale</strong> (visual shortcut mapping): modalità interattiva per assegnare scorciatoie con un clic diretto sui widget UI<sup id="fnref2:manual-48-shortcuts"><a class="footnote-ref" href="#fn:manual-48-shortcuts">1</a></sup>.</p>
-<p>Tutte le scorciatoie sono contestuali: una stessa combinazione può attivare azioni diverse tra <em>Lighttable</em> e <em>Darkroom</em>, o tra moduli diversi. Inoltre, darktable supporta <strong>istanze multiple di moduli</strong>, e le scorciatoie possono essere configurate per agire sull’istanza <em>focalizzata</em>, <em>espansa</em>, <em>abilitata</em> o <em>non mascherata</em>, secondo regole prioritarie definite in <code>preferences &gt; miscellaneous &gt; shortcuts with multiple instances</code><sup id="fnref:manual-48-miscellaneous"><a class="footnote-ref" href="#fn:manual-48-miscellaneous">2</a></sup>.</p>
-<div class="admonition tip">
-<p class="admonition-title">Modalità Aiuto rapida</p>
-<p>Premi <code>H</code> in qualsiasi vista per visualizzare l’elenco completo delle scorciatoie attive <em>in quel momento</em>. L’elenco è dinamico e cambia in base alla vista corrente, ai moduli aperti e allo stato dei widget.</p>
+<p>darktable 5.6 permette di assegnare scorciatoie a <em>qualsiasi azione</em> dell'interfaccia: pulsanti, slider, moduli, cambio di vista e così via, anche con dispositivi di input come MIDI e controller di gioco<sup id="fnref:manual-shortcuts"><a class="footnote-ref" href="#fn:manual-shortcuts">1</a></sup>. Una scorciatoia può combinare tasti (con i soli modificatori <code>shift</code>, <code>ctrl</code> e <code>alt</code>), la rotella del mouse, il movimento del cursore e pressioni lunghe o ripetute (ad esempio <code>e double-press</code>)<sup id="fnref2:manual-shortcuts"><a class="footnote-ref" href="#fn:manual-shortcuts">1</a></sup>.</p>
+<p>Un'azione applica un <em>effetto</em> a un <em>elemento</em> di un <em>widget</em>: per esempio <code>e</code> + rotella cambia il valore (effetto) dello slider dell'esposizione (elemento) del modulo <em>exposure</em> (widget)<sup id="fnref3:manual-shortcuts"><a class="footnote-ref" href="#fn:manual-shortcuts">1</a></sup>. Una scorciatoia può essere collegata a una sola azione per vista, ma lo stesso tasto può fare cose diverse in lighttable e in darkroom<sup id="fnref4:manual-shortcuts"><a class="footnote-ref" href="#fn:manual-shortcuts">1</a></sup>.</p>
+<p>Con più istanze dello stesso modulo, la regola che decide a quale istanza si applica la scorciatoia si imposta in <code>preferences &gt; miscellaneous &gt; shortcuts with multiple instances</code><sup id="fnref:manual-shortcuts-instances"><a class="footnote-ref" href="#fn:manual-shortcuts-instances">2</a></sup>.</p>
+<div class="admonition note">
+<p class="admonition-title">Scorciatoie predefinite</p>
+<p>Questa pagina riporta solo le scorciatoie predefinite documentate dal manuale utente di darktable 5.6. L'elenco completo, compresi i tasti che hai personalizzato, è nella schermata di mappatura delle scorciatoie (<code>preferences &gt; shortcuts</code>).</p>
 </div>
 <h2 id="flusso-di-lavoro">Flusso di lavoro<a class="headerlink" href="#flusso-di-lavoro" title="Permanent link">¶</a></h2>
-<p>Il flusso ottimale per integrare le scorciatoie nel tuo workflow prevede tre fasi sequenziali:</p>
 <ol>
 <li>
-<p><strong>Fase 1 – Esplorazione e verifica</strong><br>
-   Usa <code>H</code> per identificare le scorciatoie già disponibili nella vista corrente. Verifica anche la finestra <code>Preferences &gt; Shortcuts</code>: qui puoi filtrare per vista (<code>lighttable</code>, <code>darkroom</code>, <code>global</code>) e per tipo di azione (<code>buttons</code>, <code>toggles</code>, <code>sliders</code>). Le scorciatoie predefinite coprono ~90% delle operazioni quotidiane<sup id="fnref:video-shortcuts-7usDvgrjvb4"><a class="footnote-ref" href="#fn:video-shortcuts-7usDvgrjvb4">6</a></sup>.</p>
+<p><strong>Fase 1 - Esplorazione.</strong> Controlla le scorciatoie già assegnate nella schermata <code>preferences &gt; shortcuts</code>.</p>
 </li>
 <li>
-<p><strong>Fase 2 – Personalizzazione mirata</strong><br>
-   Attiva la <strong>modalità mapping visuale</strong>: clicca sull’icona dedicata nella top panel. Il cursore cambia forma:</p>
+<p><strong>Fase 2 - Mappatura visuale</strong> (la via consigliata dal manuale). Clicca sull'icona nel pannello superiore di qualsiasi vista, passa il mouse sul widget da controllare e premi il tasto da assegnare; per uno slider scorri anche la rotella o muovi il mouse. Il cursore indica cosa è possibile:</p>
+<ul>
+<li><strong>icona con "+"</strong>: il widget è mappabile e si può anche aggiungere al <a href="https://docs.darktable.org/usermanual/development/en/darkroom/organization/quick-access-panel/">pannello di accesso rapido</a> con Ctrl+clic;</li>
+<li><strong>icona senza segno</strong>: il widget è mappabile ma non si può aggiungere all'accesso rapido;</li>
+<li><strong>icona di divieto</strong>: nessun widget mappabile sotto il cursore.</li>
+</ul>
+<p>Per cambiare la velocità predefinita di uno slider, scorri la rotella sopra lo slider mentre sei in modalità di mappatura visuale<sup id="fnref6:manual-shortcuts"><a class="footnote-ref" href="#fn:manual-shortcuts">1</a></sup>.</p>
 </li>
-<li>✅ <strong>Icona tastiera + “+”</strong>: widget aggiungibile al <a href="https://docs.darktable.org/usermanual/development/en/darkroom/organization/quick-access-panel/">Quick Access Panel</a> (Ctrl+click);</li>
-<li>⚠️ <strong>Icona tastiera senza segno</strong>: widget mappabile ma non aggiungibile al Quick Access;</li>
 <li>
-<p>🚫 <strong>Cerchio rosso con barra</strong>: area non mappabile (es. spazio vuoto, istogramma, aree non-widget).</p>
+<p><strong>Fase 3 - Schermata di mappatura.</strong> Per un controllo più fine (elemento, effetto, istanza, azioni non visuali) clicca sul widget, o in un punto qualsiasi dello schermo, durante la mappatura visuale: si apre la schermata di mappatura<sup id="fnref7:manual-shortcuts"><a class="footnote-ref" href="#fn:manual-shortcuts">1</a></sup>.</p>
 </li>
-<li>
-<p><strong>Fase 3 – Affinamento avanzato</strong><br>
-   Per scorciatoie complesse (es. regolazione fine di un parametro con <code>Ctrl+scroll</code>, o controllo MIDI), usa la finestra completa <code>Shortcuts Mapping Screen</code>. Qui puoi definire:</p>
-</li>
-<li><code>element</code>: quale parte del widget controllare (es. <code>value</code>, <code>button</code>, <code>preset</code>);</li>
-<li><code>effect</code>: tipo di azione (es. <code>increase</code>, <code>decrease</code>, <code>reset</code>, <code>activate</code>);</li>
-<li><code>speed</code>: velocità di variazione (da <code>0.01</code> a <code>10.0</code>, default <code>1.0</code>);</li>
-<li><code>instance</code>: regola di selezione per moduli multi-istanza (es. <code>prefer focused instance</code>)<sup id="fnref3:manual-48-shortcuts"><a class="footnote-ref" href="#fn:manual-48-shortcuts">1</a></sup>.</li>
 </ol>
-<div class="admonition warning">
-<p class="admonition-title">Attenzione al conflitto con i gesti del sistema</p>
-<p>Su macOS e Linux con touchpad abilitato, i gesti multi-finger (es. pinch-to-zoom) possono interferire con le scorciatoie estese. Disattiva temporaneamente <em>“Disable touchpad while typing”</em> nelle impostazioni del sistema se noti comportamenti imprevisti durante lo scroll con <code>Ctrl</code><sup id="fnref4:manual-48-shortcuts"><a class="footnote-ref" href="#fn:manual-48-shortcuts">1</a></sup>.</p>
+<div class="admonition info">
+<p class="admonition-title">Opzione «load default shortcuts at startup»</p>
+<p>In <code>preferences &gt; miscellaneous &gt; interface</code> l'opzione <strong>load default shortcuts at startup</strong> (default on) fa caricare prima le scorciatoie predefinite e poi quelle utente. Così i default si possono sovrascrivere con una nuova azione, ma non cancellare (verrebbero ricaricati al riavvio). Disattivandola si caricano solo le scorciatoie utente, ma non si ricevono le nuove scorciatoie aggiunte nelle versioni future finché non la riattivi<sup id="fnref:manual-misc"><a class="footnote-ref" href="#fn:manual-misc">3</a></sup>.</p>
 </div>
-<h2 id="navigazione-generale">Navigazione generale<a class="headerlink" href="#navigazione-generale" title="Permanent link">¶</a></h2>
+<h2 id="navigazione-e-pannelli">Navigazione e pannelli<a class="headerlink" href="#navigazione-e-pannelli" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
-<th>Shortcut</th>
+<th>Scorciatoia</th>
 <th>Azione</th>
-<th>Dettagli tecnici</th>
-<th>Fonte</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><span class="keys"><kbd class="key-l">L</kbd></span></td>
-<td>Passa alla Lighttable</td>
-<td>Attiva la vista <code>lighttable</code>; carica la collezione corrente. Non richiede conferma.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/preferences-settings/shortcuts/">Manual</a></td>
+<td>Passa alla vista lighttable<sup id="fnref:manual-views"><a class="footnote-ref" href="#fn:manual-views">4</a></sup></td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-d">D</kbd></span></td>
-<td>Passa alla Darkroom</td>
-<td>Attiva la vista <code>darkroom</code>; carica l’immagine selezionata in Lighttable. Se nessuna immagine è selezionata, apre l’ultima elaborata.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/preferences-settings/shortcuts/">Manual</a></td>
+<td>Passa alla vista darkroom<sup id="fnref2:manual-views"><a class="footnote-ref" href="#fn:manual-views">4</a></sup></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-m">M</kbd></span> / <span class="keys"><kbd class="key-p">P</kbd></span> / <span class="keys"><kbd class="key-s">S</kbd></span> / <span class="keys"><kbd class="key-t">T</kbd></span></td>
+<td>Passa a map / print / slideshow / tethering<sup id="fnref3:manual-views"><a class="footnote-ref" href="#fn:manual-views">4</a></sup></td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-tab">Tab</kbd></span></td>
-<td>Mostra/nascondi pannelli laterali</td>
-<td>Toggla visibilità di <em>entrambi</em> i pannelli (sinistro e destro). Effetto immediato, senza animazione.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/preferences-settings/shortcuts/">Manual</a></td>
+<td>Espande temporaneamente la vista centrale fino a riempire la finestra; premi di nuovo per tornare alla vista precedente<sup id="fnref4:manual-views"><a class="footnote-ref" href="#fn:manual-views">4</a></sup></td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-f11">F11</kbd></span></td>
-<td>Schermo intero</td>
-<td>Attiva/disattiva la modalità fullscreen. In modalità fullscreen, la top panel e la bottom bar vengono nascoste.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/preferences-settings/shortcuts/">Manual</a></td>
+<td>Attiva/disattiva lo schermo intero<sup id="fnref5:manual-views"><a class="footnote-ref" href="#fn:manual-views">4</a></sup></td>
 </tr>
 <tr>
-<td><span class="keys"><kbd class="key-x">X</kbd></span></td>
-<td>Vista culling (confronto)</td>
-<td>Attiva la vista affiancata (side-by-side) con due immagini. Richiede almeno due immagini selezionate in Lighttable.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/lighttable/culling/">Manual</a></td>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-t">T</kbd></span></td>
+<td>Mostra/nascondi il pannello superiore (tra l'immagine e il top banner)<sup id="fnref6:manual-views"><a class="footnote-ref" href="#fn:manual-views">4</a></sup></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-b">B</kbd></span></td>
+<td>Mostra/nascondi il pannello inferiore (tra l'immagine e filmstrip/timeline, se mostrata)<sup id="fnref7:manual-views"><a class="footnote-ref" href="#fn:manual-views">4</a></sup></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-l">L</kbd></span></td>
+<td>Mostra/nascondi il pannello sinistro<sup id="fnref8:manual-views"><a class="footnote-ref" href="#fn:manual-views">4</a></sup></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-r">R</kbd></span></td>
+<td>Mostra/nascondi il pannello destro<sup id="fnref9:manual-views"><a class="footnote-ref" href="#fn:manual-views">4</a></sup></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f">F</kbd></span></td>
+<td>Mostra/nascondi filmstrip/timeline<sup id="fnref10:manual-views"><a class="footnote-ref" href="#fn:manual-views">4</a></sup></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-h">H</kbd></span></td>
+<td>Mostra/nascondi il top banner<sup id="fnref11:manual-views"><a class="footnote-ref" href="#fn:manual-views">4</a></sup></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-b">B</kbd></span></td>
+<td>Mostra/nascondi tutti i bordi e i controlli di collasso dei pannelli<sup id="fnref12:manual-views"><a class="footnote-ref" href="#fn:manual-views">4</a></sup></td>
+</tr>
+</tbody>
+</table>
+<h2 id="lighttable">Lighttable<a class="headerlink" href="#lighttable" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Scorciatoia</th>
+<th>Azione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="keys"><kbd class="key-f1">F1</kbd></span> - <span class="keys"><kbd class="key-f5">F5</kbd></span></td>
+<td>Aggiunge o rimuove un'etichetta colore (rosso, giallo, verde, blu, viola). L'etichetta viene aggiunta se <em>almeno una</em> delle immagini selezionate non ce l'ha, altrimenti viene rimossa<sup id="fnref:manual-lighttable-keys"><a class="footnote-ref" href="#fn:manual-lighttable-keys">5</a></sup></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-0">0</kbd></span> - <span class="keys"><kbd class="key-5">5</kbd></span></td>
+<td>Imposta la valutazione a stelle<sup id="fnref2:manual-lighttable-keys"><a class="footnote-ref" href="#fn:manual-lighttable-keys">5</a></sup></td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-r">R</kbd></span></td>
-<td>Scarta immagine (Reject)</td>
-<td>Imposta <code>rating = -1</code> sull’immagine selezionata. Se più immagini sono selezionate, applica a tutte.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/lighttable/overview/">Manual</a></td>
-</tr>
-<tr>
-<td><span class="keys"><kbd class="key-1">1</kbd></span> – <span class="keys"><kbd class="key-5">5</kbd></span></td>
-<td>Assegna stelle</td>
-<td>Imposta <code>rating = 1</code> a <code>5</code>. <code>0</code> rimuove il rating. Valori validi: <code>-1</code> (reject), <code>0–5</code> (stelle). Default: <code>0</code>.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/lighttable/overview/">Manual</a></td>
-</tr>
-<tr>
-<td><span class="keys"><kbd class="key-f1">F1</kbd></span> – <span class="keys"><kbd class="key-f5">F5</kbd></span></td>
-<td>Etichette colore</td>
-<td>Assegna etichette colore: <code>F1</code>=rosso, <code>F2</code>=giallo, <code>F3</code>=verde, <code>F4</code>=blu, <code>F5</code>=viola. Ogni pressione <em>togglia</em> l’etichetta su tutte le immagini selezionate<sup id="fnref:manual-48-overview"><a class="footnote-ref" href="#fn:manual-48-overview">5</a></sup>.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/lighttable/overview/">Manual</a></td>
-</tr>
-<tr>
-<td><span class="keys"><kbd class="key-0">0</kbd></span></td>
-<td>Rimuove tutti i rating</td>
-<td>Imposta <code>rating = 0</code> su tutte le immagini selezionate. Utile per ripulire metadati prima di un nuovo batch.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/lighttable/overview/">Manual</a></td>
+<td>Scarta (reject) le immagini; premendo di nuovo <span class="keys"><kbd class="key-r">R</kbd></span> si annulla lo scarto<sup id="fnref3:manual-lighttable-keys"><a class="footnote-ref" href="#fn:manual-lighttable-keys">5</a></sup><sup id="fnref:manual-reject"><a class="footnote-ref" href="#fn:manual-reject">6</a></sup></td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-d">D</kbd></span></td>
-<td>Duplica immagine(i)</td>
-<td>Crea un duplicato virtuale che include la cronologia di sviluppo. Per un duplicato con cronologia vuota usa <code>Ctrl+Shift+D</code>.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/lighttable/overview/">Manual</a></td>
+<td>Duplica le immagini<sup id="fnref4:manual-lighttable-keys"><a class="footnote-ref" href="#fn:manual-lighttable-keys">5</a></sup></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> / <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-v">V</kbd></span></td>
+<td>Copia / incolla l'intera cronologia<sup id="fnref5:manual-lighttable-keys"><a class="footnote-ref" href="#fn:manual-lighttable-keys">5</a></sup></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-c">C</kbd></span> / <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-v">V</kbd></span></td>
+<td>Copia / incolla selettivamente la cronologia<sup id="fnref6:manual-lighttable-keys"><a class="footnote-ref" href="#fn:manual-lighttable-keys">5</a></sup></td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-w">W</kbd></span></td>
-<td>Zoom temporaneo massimo</td>
-<td>Mentre il tasto è premuto, ingrandisce al 100% l’immagine nella vista Lighttable. Rilasciando torna alla scala precedente.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/lighttable/overview/">Manual</a></td>
+<td>Mentre il tasto è premuto, ingrandisce l'immagine corrente al massimo<sup id="fnref7:manual-lighttable-keys"><a class="footnote-ref" href="#fn:manual-lighttable-keys">5</a></sup></td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-w">W</kbd></span></td>
-<td>Zoom con focus</td>
-<td>Come <code>W</code>, ma evidenzia le aree in fuoco con un overlay verde (richiede che <code>focus detection</code> sia abilitato in <code>preferences &gt; lighttable &gt; image preview</code>).</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/lighttable/overview/">Manual</a></td>
+<td>Come <span class="keys"><kbd class="key-w">W</kbd></span>, ma mostra anche le aree a fuoco<sup id="fnref8:manual-lighttable-keys"><a class="footnote-ref" href="#fn:manual-lighttable-keys">5</a></sup></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-f">F</kbd></span></td>
+<td>Anteprima fissa (sticky preview): resta attiva senza tenere premuto <span class="keys"><kbd class="key-w">W</kbd></span>; si può fare zoom e pan; <span class="keys"><kbd class="key-f">F</kbd></span> o <span class="keys"><kbd class="key-escape">Esc</kbd></span> per tornare alla vista precedente<sup id="fnref9:manual-lighttable-keys"><a class="footnote-ref" href="#fn:manual-lighttable-keys">5</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -4932,300 +4922,151 @@
 <table>
 <thead>
 <tr>
-<th>Shortcut</th>
+<th>Scorciatoia</th>
 <th>Azione</th>
-<th>Dettagli tecnici</th>
-<th>Fonte</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><span class="keys"><kbd class="key-e">E</kbd></span></td>
-<td>Regolazione rapida esposizione + rotella</td>
-<td>Scorciatoia estesa: <code>E</code> + scroll della rotella regola <code>exposure</code> con step di <code>0.05 EV</code>. Range: <code>-4.0</code> a <code>+4.0 EV</code>. Default: <code>0.0</code>.</td>
-<td><a href="https://www.youtube.com/watch?v=O7wXgmQZqiU">Lowlight photos</a><sup id="fnref:lowlight"><a class="footnote-ref" href="#fn:lowlight">8</a></sup></td>
+<td>Imposta l'esposizione: dalla 5.4 è equivalente al clic destro sullo slider <em>exposure</em> (campo di inserimento del valore). Il tasto è registrato sullo slider in <code>exposure.c</code> (5.6.2). Valore consentito: da -18 a +18 EV (limiti hard), da -3 a +4 EV sul cursore (soft)<sup id="fnref:manual-exposure"><a class="footnote-ref" href="#fn:manual-exposure">7</a></sup><sup id="fnref:exposure-src"><a class="footnote-ref" href="#fn:exposure-src">8</a></sup><sup id="fnref:notes-54"><a class="footnote-ref" href="#fn:notes-54">9</a></sup></td>
 </tr>
 <tr>
-<td><span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-b">B</kbd></span> / <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-b">B</kbd></span></td>
-<td>Bordo bianco valutazione colore</td>
-<td>Attiva la funzione <em>color assessment</em>: mostra un bordo bianco intorno all’immagine per valutare il bilanciamento del bianco. Funziona solo in <code>darkroom</code>.</td>
-<td><a href="https://www.youtube.com/watch?v=P4cL61ZHqFw">First steps</a><sup id="fnref:firststeps"><a class="footnote-ref" href="#fn:firststeps">7</a></sup></td>
-</tr>
-<tr>
-<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-z">Z</kbd></span></td>
-<td>Annulla ultima modifica</td>
-<td>Annulla l’ultima azione nell’history stack. Profondità massima: 100 azioni (configurabile in <code>preferences &gt; darkroom &gt; history stack size</code>).</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/darkroom/history-stack/">Manual</a></td>
-</tr>
-<tr>
-<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-y">Y</kbd></span></td>
-<td>Ripristina modifica annullata</td>
-<td>Ripristina l’ultima azione annullata. Non è un semplice “redo”: è il complemento esatto di <code>Ctrl+Z</code>.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/darkroom/history-stack/">Manual</a></td>
-</tr>
-<tr>
-<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-e">E</kbd></span></td>
-<td>Esporta immagine</td>
-<td>Esporta le immagini selezionate con le impostazioni correnti del modulo <em>export</em>, senza aprire finestre.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/export/">Manual</a></td>
-</tr>
-<tr>
-<td><span class="keys"><kbd class="key-o">O</kbd></span></td>
-<td>Indicatore di clipping</td>
-<td>Attiva/disattiva l’indicatore di clipping (sovra e sottoesposizione) sull’immagine elaborata.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/">Manual</a></td>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-b">B</kbd></span></td>
+<td>Attiva/disattiva la modalità di color assessment (ISO 12646): l'immagine viene rimpicciolita con un bordo grigio medio spesso e un bordo bianco sottile<sup id="fnref:manual-assessment"><a class="footnote-ref" href="#fn:manual-assessment">10</a></sup></td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-o">O</kbd></span></td>
-<td>Indicatore RAW sovraesposto</td>
-<td>Attiva/disattiva l’indicatore <em>raw overexposed</em>, che segnala i pixel clippati nei dati RAW (a differenza di <code>O</code>, che segnala il clipping dopo l’elaborazione).</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/darkroom/raw-overexposed/">Manual</a></td>
+<td>Attiva/disattiva l'avviso di raw sovraesposto (<em>raw overexposed warning</em>)<sup id="fnref:manual-rawover"><a class="footnote-ref" href="#fn:manual-rawover">11</a></sup></td>
 </tr>
 <tr>
-<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-a">A</kbd></span></td>
-<td>Deseleziona tutto</td>
-<td>Deseleziona tutte le immagini (azione di selezione, non di esposizione).</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/lighttable/overview/">Manual</a></td>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-z">Z</kbd></span> / <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-y">Y</kbd></span></td>
+<td>Annulla / ripristina l'ultima modifica. Il manuale lo documenta per le modifiche alle forme delle maschere sul canvas e per gli spostamenti nella vista mappa; la profondità dell'annullamento in darkroom non è verificata<sup id="fnref:manual-undo"><a class="footnote-ref" href="#fn:manual-undo">12</a></sup></td>
 </tr>
 <tr>
-<td><span class="keys"><kbd class="key-space">Space</kbd></span></td>
-<td>Avanza all’immagine successiva</td>
-<td>Nella vista <code>darkroom</code>, passa alla prossima immagine nella collezione corrente. Se sei all’ultima, torna alla prima.</td>
-<td><a href="https://www.youtube.com/watch?v=7usDvgrjvb4">Video</a><sup id="fnref3:video-shortcuts-7usDvgrjvb4"><a class="footnote-ref" href="#fn:video-shortcuts-7usDvgrjvb4">6</a></sup></td>
-</tr>
-<tr>
-<td><span class="keys"><kbd class="key-backspace">Backspace</kbd></span></td>
-<td>Torna all’immagine precedente</td>
-<td>Come <code>space</code>, ma in direzione inversa.</td>
-<td><a href="https://www.youtube.com/watch?v=7usDvgrjvb4">Video</a><sup id="fnref4:video-shortcuts-7usDvgrjvb4"><a class="footnote-ref" href="#fn:video-shortcuts-7usDvgrjvb4">6</a></sup></td>
-</tr>
-<tr>
-<td><span class="keys"><kbd class="key-g">G</kbd></span></td>
-<td>Attiva/disattiva guide di composizione</td>
-<td>Mostra/nasconde linee di griglia (terzi, diagonali, golden ratio). Configurabili in <code>preferences &gt; darkroom &gt; composition guides</code>.</td>
-<td><a href="https://www.youtube.com/watch?v=7usDvgrjvb4">Video</a><sup id="fnref5:video-shortcuts-7usDvgrjvb4"><a class="footnote-ref" href="#fn:video-shortcuts-7usDvgrjvb4">6</a></sup></td>
-</tr>
-<tr>
-<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-l">L</kbd></span> / <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-r">R</kbd></span></td>
-<td>Mostra/nascondi pannello sinistro/destro</td>
-<td>Mostra o nasconde il pannello sinistro (<code>L</code>) o destro (<code>R</code>) in qualsiasi vista, non solo in quella affiancata. Utile per confronti puliti.</td>
-<td><a href="https://www.youtube.com/watch?v=YcLJMaDbfRA">dt 5.2</a><sup id="fnref:dt52"><a class="footnote-ref" href="#fn:dt52">10</a></sup></td>
-</tr>
-<tr>
-<td><span class="keys"><kbd class="key-a">A</kbd></span> + rotella</td>
-<td>Zoom/pan in vista affiancata</td>
-<td>In vista side-by-side, <code>A</code> + scroll zooma sincronamente entrambe le immagini. <code>A</code> + drag sposta entrambe.</td>
-<td><a href="https://www.youtube.com/watch?v=YcLJMaDbfRA">dt 5.2</a><sup id="fnref2:dt52"><a class="footnote-ref" href="#fn:dt52">10</a></sup></td>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-h">H</kbd></span></td>
+<td>Mostra/nascondi il modulo scopes<sup id="fnref:manual-scopes"><a class="footnote-ref" href="#fn:manual-scopes">13</a></sup></td>
 </tr>
 </tbody>
 </table>
-<h2 id="maschere">Maschere<a class="headerlink" href="#maschere" title="Permanent link">¶</a></h2>
+<h2 id="maschere-e-slider">Maschere e slider<a class="headerlink" href="#maschere-e-slider" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
-<th>Shortcut</th>
+<th>Scorciatoia</th>
 <th>Azione</th>
-<th>Dettagli tecnici</th>
-<th>Fonte</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><span class="keys"><kbd class="key-m">M</kbd></span></td>
-<td>Mostra/nascondi overlay maschera</td>
-<td>Toggla la visualizzazione dell’overlay rosa (default) sulle aree mascherate. Non influisce sulla maschera reale, solo sulla sua rappresentazione.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/">Manual</a></td>
+<td>rotella sopra una forma</td>
+<td>Aumenta dimensione, sfumatura (feather), opacità, durezza o curvatura della forma; l'opzione <code>scroll down to increase mask parameters</code> inverte il verso<sup id="fnref:manual-masks"><a class="footnote-ref" href="#fn:manual-masks">14</a></sup></td>
 </tr>
 <tr>
-<td><span class="keys"><kbd class="key-c">C</kbd></span></td>
-<td>Mostra canale in scala di grigi</td>
-<td>Visualizza la maschera come immagine in scala di grigi (0–255). Utile per verificare la precisione del tracciato.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/parametric/">Manual</a></td>
+<td><span class="keys"><kbd class="key-shift">Shift</kbd></span> + rotella (maschera a gradiente)</td>
+<td>Comprime/espande la distanza tra le linee tratteggiate (opacità 100% e 0%) del gradiente<sup id="fnref:manual-gradient"><a class="footnote-ref" href="#fn:manual-gradient">15</a></sup></td>
 </tr>
 <tr>
-<td><span class="keys"><kbd class="key-a">A</kbd></span></td>
-<td>Zoom senza modificare maschera (AI masks)</td>
-<td>Abilita il pan/zoom <em>senza uscire dalla modalità di editing maschera</em>. Fondamentale per lavorare su dettagli piccoli.</td>
-<td><a href="https://www.youtube.com/watch?v=7yd5riDmUjk">AI masks</a><sup id="fnref:aimasks"><a class="footnote-ref" href="#fn:aimasks">9</a></sup></td>
+<td>rotella sopra uno slider</td>
+<td>Cambia il valore. Con <span class="keys"><kbd class="key-shift">Shift</kbd></span> il passo aumenta di 10 volte, con <span class="keys"><kbd class="key-control">Ctrl</kbd></span> diminuisce di 10 volte (moltiplicatori modificabili in <code>preferences &gt; shortcuts</code>, velocità delle azioni fallback/value)<sup id="fnref:manual-sliders"><a class="footnote-ref" href="#fn:manual-sliders">16</a></sup></td>
 </tr>
 <tr>
-<td>++shift+click++</td>
-<td>Rimuovi punto di controllo (AI masks)</td>
-<td>Clicca su un punto di controllo (handle) di una maschera AI per eliminarlo. Funziona solo quando la maschera è attiva e selezionata.</td>
-<td><a href="https://www.youtube.com/watch?v=7yd5riDmUjk">AI masks</a><sup id="fnref2:aimasks"><a class="footnote-ref" href="#fn:aimasks">9</a></sup></td>
+<td>doppio clic su uno slider</td>
+<td>Ripristina il valore predefinito; Ctrl+doppio clic ripristina il valore dell'eventuale preset applicato automaticamente<sup id="fnref2:manual-sliders"><a class="footnote-ref" href="#fn:manual-sliders">16</a></sup></td>
 </tr>
 <tr>
-<td>++shift+wheel++</td>
-<td>Regola feathering (AI masks)</td>
-<td><code>Shift</code> + scroll regola il parametro <code>feathering</code> della maschera attiva. Range: <code>0.0</code> (nessun blur) a <code>100.0</code> (massimo sfumatura). Default: <code>20.0</code>.</td>
-<td><a href="https://www.youtube.com/watch?v=7yd5riDmUjk">AI masks</a><sup id="fnref3:aimasks"><a class="footnote-ref" href="#fn:aimasks">9</a></sup></td>
-</tr>
-<tr>
-<td>++ctrl+click++</td>
-<td>Aggiungi punto di controllo (AI masks)</td>
-<td>Clicca su un’area dell’immagine per aggiungere un nuovo punto di controllo alla maschera AI.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/ai/">Manual</a></td>
-</tr>
-<tr>
-<td>++alt+click++</td>
-<td>Inverti maschera</td>
-<td>Inverte la maschera attiva (bianco ↔ nero). Equivalente a cliccare sul pulsante <code>invert</code> nel modulo maschera.</td>
-<td><a href="https://docs.darktable.org/usermanual/development/en/darkroom/masking-and-blending/masks/parametric/">Manual</a></td>
+<td>clic destro su uno slider</td>
+<td>Apre il pop-up per il controllo fine e l'inserimento numerico<sup id="fnref3:manual-sliders"><a class="footnote-ref" href="#fn:manual-sliders">16</a></sup></td>
 </tr>
 </tbody>
 </table>
-<h2 id="snapshot-e-confronto-dt-52">Snapshot e confronto (dt 5.2+)<a class="headerlink" href="#snapshot-e-confronto-dt-52" title="Permanent link">¶</a></h2>
+<h2 id="parametri-delle-scorciatoie">Parametri delle scorciatoie<a class="headerlink" href="#parametri-delle-scorciatoie" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
-<th>Shortcut</th>
-<th>Azione</th>
-<th>Dettagli tecnici</th>
-<th>Fonte</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="keys"><kbd class="key-a">A</kbd></span> + rotella</td>
-<td>Zoom/pan in vista affiancata</td>
-<td><code>A</code> + scroll zooma entrambe le immagini simultaneamente. <code>A</code> + drag sposta entrambe. Mantenendo <code>Ctrl</code>, lo zoom è più lento (<code>×0.1</code>); con <code>Shift</code>, più veloce (<code>×10</code>).</td>
-<td><a href="https://www.youtube.com/watch?v=YcLJMaDbfRA">dt 5.2</a><sup id="fnref3:dt52"><a class="footnote-ref" href="#fn:dt52">10</a></sup></td>
-</tr>
-<tr>
-<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd></span> + regolazione vignettatura</td>
-<td>Ruota/allunga mantenendo il soggetto</td>
-<td>In <code>vignetting</code>, <code>Ctrl+Shift</code> + scroll regola <code>rotation</code> (range: <code>-180°</code> a <code>+180°</code>, step <code>1°</code>). Con <code>Shift</code> invece regola <code>strength</code> (range: <code>0–100%</code>).</td>
-<td><a href="https://www.youtube.com/watch?v=O7wXgmQZqiU">Lowlight</a><sup id="fnref2:lowlight"><a class="footnote-ref" href="#fn:lowlight">8</a></sup></td>
-</tr>
-</tbody>
-</table>
-<p>Gli snapshot non hanno scorciatoie predefinite (i tasti <code>1</code>–<code>5</code> assegnano le stelle): si creano dal modulo <em>snapshots</em> nel pannello sinistro, e si possono associare a una scorciatoia personalizzata.</p>
-<h2 id="parametri">Parametri<a class="headerlink" href="#parametri" title="Permanent link">¶</a></h2>
-<p>I parametri delle scorciatoie non sono solo “combinazioni di tasti”, ma configurazioni complete che definiscono <em>come</em> e <em>quanto</em> un’azione viene eseguita. I valori fondamentali sono:</p>
-<table>
-<thead>
-<tr>
-<th>Parametro</th>
+<th>Concetto</th>
 <th>Descrizione</th>
-<th>Range</th>
-<th>Default</th>
-<th>Nota</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Speed</strong></td>
-<td>Velocità di variazione per slider e rotelle</td>
-<td><code>0.01</code> – <code>10.0</code></td>
-<td><code>1.0</code></td>
-<td>Valori &lt; <code>1.0</code> rallentano (es. <code>0.1</code> = 10× più lento); &gt; <code>1.0</code> accelerano. Configurabile per ogni slider in modalità mapping visuale<sup id="fnref8:manual-48-shortcuts"><a class="footnote-ref" href="#fn:manual-48-shortcuts">1</a></sup>.</td>
+<td><strong>Widget / elemento / effetto</strong></td>
+<td>L'azione applica un <em>effetto</em> a un <em>elemento</em> di un <em>widget</em>. Per esempio un pulsante può essere attivato come con un clic normale o come con Ctrl+clic; il valore di uno slider può essere modificato, aumentato/diminuito o ripristinato<sup id="fnref8:manual-shortcuts"><a class="footnote-ref" href="#fn:manual-shortcuts">1</a></sup>.</td>
 </tr>
 <tr>
-<td><strong>Instance selection</strong></td>
-<td>Regola di priorità per moduli multi-istanza</td>
-<td><code>focused</code>, <code>expanded</code>, <code>enabled</code>, <code>unmasked</code>, <code>last</code></td>
-<td><code>last instance</code></td>
-<td>Impostata in <code>preferences &gt; miscellaneous &gt; shortcuts with multiple instances</code>. Determina quale istanza di <code>exposure</code>, <code>color calibration</code>, ecc., riceve la scorciatoia<sup id="fnref2:manual-48-miscellaneous"><a class="footnote-ref" href="#fn:manual-48-miscellaneous">2</a></sup>.</td>
+<td><strong>Elementi dei moduli</strong></td>
+<td>Tutti i moduli hanno <code>show</code> (espande/comprime) e <code>reset</code>; i moduli di elaborazione hanno anche <code>enable</code> (accende/spegne), <code>focus</code> e <code>instance</code>; il tipo <code>presets</code> permette di scegliere azioni dal menu dei preset<sup id="fnref9:manual-shortcuts"><a class="footnote-ref" href="#fn:manual-shortcuts">1</a></sup>.</td>
 </tr>
 <tr>
-<td><strong>Effect</strong></td>
-<td>Tipo di azione applicata</td>
-<td><code>activate</code>, <code>increase</code>, <code>decrease</code>, <code>reset</code>, <code>toggle</code></td>
-<td>dipende dal widget</td>
-<td>Per un pulsante: <code>activate</code>; per uno slider: <code>increase</code>; per un toggle: <code>toggle</code><sup id="fnref9:manual-48-shortcuts"><a class="footnote-ref" href="#fn:manual-48-shortcuts">1</a></sup>.</td>
+<td><strong>Selezione dell'istanza</strong></td>
+<td>Con più istanze di un modulo valgono, nell'ordine: <em>prefer focused instance</em> (default on), <em>prefer expanded instances</em> (default off), <em>prefer enabled instances</em> (default off), <em>prefer unmasked instances</em> (default off), infine <em>selection order</em> (default «last instance»)<sup id="fnref2:manual-shortcuts-instances"><a class="footnote-ref" href="#fn:manual-shortcuts-instances">2</a></sup>.</td>
 </tr>
 <tr>
-<td><strong>Element</strong></td>
-<td>Parte del widget controllata</td>
-<td><code>value</code>, <code>button</code>, <code>presets</code>, <code>show</code>, <code>enable</code></td>
-<td><code>value</code> (slider), <code>button</code> (pulsante)</td>
-<td>Essenziale per moduli con più funzioni (es. <code>show</code> espande, <code>enable</code> attiva/disattiva)<sup id="fnref10:manual-48-shortcuts"><a class="footnote-ref" href="#fn:manual-48-shortcuts">1</a></sup>.</td>
+<td><strong>Fallback</strong></td>
+<td>Con «enable fallbacks» attivo, tenere premuto Ctrl rallenta di un fattore 10 le regolazioni con la rotella<sup id="fnref10:manual-shortcuts"><a class="footnote-ref" href="#fn:manual-shortcuts">1</a></sup>.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="consigli">Consigli<a class="headerlink" href="#consigli" title="Permanent link">¶</a></h2>
 <ul>
-<li>
-<p><strong>Non sovraccaricare le combinazioni Ctrl/Cmd</strong>: darktable riserva <code>Ctrl+lettera</code> per azioni globali critiche (es. <code>Ctrl+E</code> = export, <code>Ctrl+Z</code> = undo). Evita di sovrascriverle con azioni secondarie. Preferisci <code>Alt+lettera</code> o <code>Ctrl+Alt+lettera</code> per funzioni personalizzate<sup id="fnref5:manual-48-shortcuts"><a class="footnote-ref" href="#fn:manual-48-shortcuts">1</a></sup>.</p>
-</li>
-<li>
-<p><strong>Usa i modifier per “modi contestuali”</strong>: crea una scorciatoia <code>Alt+E</code> per attivare <em>solo</em> il modulo <code>exposure</code>, e <code>Alt+Shift+E</code> per attivarlo <em>e</em> focalizzarlo. Questo ti permette di costruire “macro” senza script<sup id="fnref2:video-shortcuts-7usDvgrjvb4"><a class="footnote-ref" href="#fn:video-shortcuts-7usDvgrjvb4">6</a></sup>.</p>
-</li>
-<li>
-<p><strong>MIDI è production-ready</strong>: controller come Loupedeck+, Behringer X-Touch Mini o Arturia BeatStep sono pienamente supportati. Per il BeatStep, usa la stringa di configurazione <code>BeatStep:63:16</code> in <code>preferences &gt; miscellaneous &gt; order or exclude midi devices</code> per abilitare l’encoding relativo e 16 encoder<sup id="fnref:manual-48-midi"><a class="footnote-ref" href="#fn:manual-48-midi">3</a></sup>.</p>
-</li>
-<li>
-<p><strong>Resetta le scorciatoie con cautela</strong>: <code>Restore &gt; defaults</code> riporta <em>tutti</em> i tasti ai valori originali, cancellando le personalizzazioni. Usa invece <code>Restore &gt; session start</code> per un rollback sicuro<sup id="fnref6:manual-48-shortcuts"><a class="footnote-ref" href="#fn:manual-48-shortcuts">1</a></sup>.</p>
-</li>
-<li>
-<p><strong>Le scorciatoie non funzionano nei popup</strong>: finestre come <code>export</code>, <code>preferences</code>, <code>history stack</code> bloccano l’input da tastiera. Chiudi i popup prima di usare scorciatoie globali<sup id="fnref7:manual-48-shortcuts"><a class="footnote-ref" href="#fn:manual-48-shortcuts">1</a></sup>.</p>
-</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Scorciatoie Lua: automazione avanzata</p>
-<p>Puoi creare scorciatoie che eseguono script Lua. Esempio: una scorciatoia che aumenta il rating di tutte le immagini selezionate di +1, con protezione da overflow (max 5 stelle):
-</p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">darktable</span><span class="p">.</span><span class="nf">register_event</span><span class="p">(</span><span class="s2">"increase rating"</span><span class="p">,</span><span class="s2">"shortcut"</span><span class="p">,</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="kr">function</span><span class="p">(</span><span class="nv">event</span><span class="p">,</span><span class="nv">shortcut</span><span class="p">)</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">images</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">darktable</span><span class="p">.</span><span class="py">gui</span><span class="p">.</span><span class="py">action_images</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="kr">for</span><span class="w"> </span><span class="nv">_</span><span class="p">,</span><span class="nv">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nb">pairs</span><span class="p">(</span><span class="nv">images</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">      </span><span class="kr">if</span><span class="w"> </span><span class="nv">v</span><span class="p">.</span><span class="py">rating</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="nv">v</span><span class="p">.</span><span class="py">rating</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">v</span><span class="p">.</span><span class="py">rating</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="kr">end</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="kr">end</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="kr">end</span><span class="p">,</span><span class="s2">"Increase rating (max 5)"</span><span class="p">)</span>
-</code></pre></div>
-Configurabile in <code>Preferences &gt; Shortcuts &gt; Lua</code><sup id="fnref:manual-48-lua"><a class="footnote-ref" href="#fn:manual-48-lua">4</a></sup>.<p></p>
-</div>
-<h2 id="risorse">Risorse<a class="headerlink" href="#risorse" title="Permanent link">¶</a></h2>
-<ul>
-<li>
-<p><strong><a href="https://docs.darktable.org/usermanual/development/en/overview/user-interface/keyboard-shortcuts/">Guida ufficiale darktable 5.4 — Keyboard Shortcuts</a></strong><br>
-  Documentazione completa, aggiornata alla versione corrente, con elenchi per vista e categoria.</p>
-</li>
-<li>
-<p><strong><a href="https://www.youtube.com/watch?v=7usDvgrjvb4">Video tutorial: “Shortcuts in darktable” (A Dabble in Photography)</a></strong><br>
-  Guida pratica passo-passo per la creazione, verifica e ottimizzazione delle scorciatoie, con focus su workflow reali.</p>
-</li>
-<li>
-<p><strong><a href="https://darktable.fr/tags/tutoriel/">darktable.fr — Sezione “Tutoriels”</a></strong><br>
-  Raccolta di tutorial in francese, inclusi approfondimenti su scorciatoie per street photography, B/N e correzione colore.</p>
-</li>
-<li>
-<p><strong><a href="https://docs.darktable.org/usermanual/development/en/special-topics/program-invocation/darktable-cmstest/">darktable-cmstest</a></strong><br>
-  Strumento CLI per diagnosticare problemi di input da tastiera/MIDI (avvia con <code>-d input</code> per log dettagliati)<sup id="fnref2:manual-48-midi"><a class="footnote-ref" href="#fn:manual-48-midi">3</a></sup>.</p>
-</li>
+<li><strong>Riserva le combinazioni Ctrl+lettera già in uso</strong>: molte sono assegnate di default (per esempio <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-d">D</kbd></span>, <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>, <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-v">V</kbd></span>, <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-w">W</kbd></span> in lighttable); una scorciatoia può essere collegata a una sola azione per vista, e se tenti di riassegnarne una esistente il sistema segnala il conflitto e chiede se sostituirla<sup id="fnref5:manual-shortcuts"><a class="footnote-ref" href="#fn:manual-shortcuts">1</a></sup>.</li>
+<li><strong>Controller MIDI</strong>: il manuale descrive il supporto per controller MIDI come Arturia BeatStep, X-Touch Mini e Loupedeck/Loupedeck+. Il dispositivo si può escludere o ordinare con <code>preferences &gt; miscellaneous &gt; interface &gt; order or exclude midi devices</code> (per esempio <code>BeatStep:63:16</code>; vedi la sezione sul supporto MIDI del manuale)<sup id="fnref2:manual-misc"><a class="footnote-ref" href="#fn:manual-misc">3</a></sup><sup id="fnref:manual-midi"><a class="footnote-ref" href="#fn:manual-midi">17</a></sup>.</li>
+<li><strong>Backup</strong>: il file <code>shortcutsrc</code> nella cartella di configurazione contiene la configurazione delle scorciatoie.</li>
 </ul>
 <h2 id="fonti">Fonti<a class="headerlink" href="#fonti" title="Permanent link">¶</a></h2>
 <div class="footnote">
 <hr>
 <ol>
-<li id="fn:manual-48-shortcuts">
-<p><em><a href="https://docs.darktable.org/usermanual/development/en/overview/user-interface/keyboard-shortcuts/">darktable user manual - keyboard shortcuts</a></em> — Official documentation, verified 2026-04-10.&nbsp;<a class="footnote-backref" href="#fnref:manual-48-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-48-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-48-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual-48-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual-48-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual-48-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual-48-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual-48-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual-48-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual-48-shortcuts" title="Jump back to footnote 1 in the text">↩</a></p>
+<li id="fn:manual-shortcuts">
+<p>Manuale utente di darktable 5.6, sezione «shortcuts» (preferenze).&nbsp;<a class="footnote-backref" href="#fnref:manual-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual-shortcuts" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual-shortcuts" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
-<li id="fn:manual-48-miscellaneous">
-<p><em><a href="https://docs.darktable.org/usermanual/development/en/preferences-settings/miscellaneous/">darktable user manual - miscellaneous</a></em> — Official documentation, verified 2026-04-10.&nbsp;<a class="footnote-backref" href="#fnref:manual-48-miscellaneous" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-48-miscellaneous" title="Jump back to footnote 2 in the text">↩</a></p>
+<li id="fn:manual-shortcuts-instances">
+<p>Manuale utente di darktable 5.6, sezione «miscellaneous &gt; shortcuts with multiple instances».&nbsp;<a class="footnote-backref" href="#fnref:manual-shortcuts-instances" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-shortcuts-instances" title="Jump back to footnote 2 in the text">↩</a></p>
 </li>
-<li id="fn:manual-48-midi">
-<p><em><a href="https://docs.darktable.org/usermanual/development/en/special-topics/midi-device-support/">darktable user manual - midi device support</a></em> — Official documentation, verified 2026-04-10.&nbsp;<a class="footnote-backref" href="#fnref:manual-48-midi" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-48-midi" title="Jump back to footnote 3 in the text">↩</a></p>
+<li id="fn:manual-misc">
+<p>Manuale utente di darktable 5.6, sezione «miscellaneous &gt; interface».&nbsp;<a class="footnote-backref" href="#fnref:manual-misc" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-misc" title="Jump back to footnote 3 in the text">↩</a></p>
 </li>
-<li id="fn:manual-48-lua">
-<p><em><a href="https://docs.darktable.org/usermanual/development/en/lua/simple-shortcut/">darktable user manual - adding a simple shortcut</a></em> — Official documentation, verified 2026-04-10.&nbsp;<a class="footnote-backref" href="#fnref:manual-48-lua" title="Jump back to footnote 4 in the text">↩</a></p>
+<li id="fn:manual-views">
+<p>Manuale utente di darktable 5.6, panoramica dell'interfaccia (cambio di vista e visibilità dei pannelli).&nbsp;<a class="footnote-backref" href="#fnref:manual-views" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-views" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-views" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual-views" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual-views" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual-views" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual-views" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual-views" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual-views" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual-views" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref11:manual-views" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref12:manual-views" title="Jump back to footnote 4 in the text">↩</a></p>
 </li>
-<li id="fn:manual-48-overview">
-<p><em><a href="https://docs.darktable.org/usermanual/development/en/lighttable/overview/">darktable user manual - lighttable overview</a></em> — Official documentation, verified 2026-04-10.&nbsp;<a class="footnote-backref" href="#fnref:manual-48-overview" title="Jump back to footnote 5 in the text">↩</a></p>
+<li id="fn:manual-lighttable-keys">
+<p>Manuale utente di darktable 5.6, lighttable, sezione «keyboard shortcuts» e anteprima a schermo intero.&nbsp;<a class="footnote-backref" href="#fnref:manual-lighttable-keys" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-lighttable-keys" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-lighttable-keys" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual-lighttable-keys" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual-lighttable-keys" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual-lighttable-keys" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual-lighttable-keys" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual-lighttable-keys" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual-lighttable-keys" title="Jump back to footnote 5 in the text">↩</a></p>
 </li>
-<li id="fn:video-shortcuts-7usDvgrjvb4">
-<p><em>[ENG] Shortcuts in darktable (A Dabble in Photography, 2026)</em> — Video tutorial, verified 2026-04-12.&nbsp;<a class="footnote-backref" href="#fnref:video-shortcuts-7usDvgrjvb4" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref2:video-shortcuts-7usDvgrjvb4" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref3:video-shortcuts-7usDvgrjvb4" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref4:video-shortcuts-7usDvgrjvb4" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref5:video-shortcuts-7usDvgrjvb4" title="Jump back to footnote 6 in the text">↩</a></p>
+<li id="fn:manual-reject">
+<p>Manuale utente di darktable 5.6, lighttable: «You can undo the rejection by clicking x or pressing R again».&nbsp;<a class="footnote-backref" href="#fnref:manual-reject" title="Jump back to footnote 6 in the text">↩</a></p>
 </li>
-<li id="fn:firststeps">
-<p><em><a href="https://www.youtube.com/watch?v=P4cL61ZHqFw">darktable first steps ep01</a></em> — A Dabble in Photography.&nbsp;<a class="footnote-backref" href="#fnref:firststeps" title="Jump back to footnote 7 in the text">↩</a></p>
+<li id="fn:manual-exposure">
+<p>Manuale utente di darktable 5.6, modulo <em>exposure</em> e sezione sugli slider (limiti soft da -3 a +4 EV, limiti hard da -18 a +18 EV).&nbsp;<a class="footnote-backref" href="#fnref:manual-exposure" title="Jump back to footnote 7 in the text">↩</a></p>
 </li>
-<li id="fn:lowlight">
-<p><em><a href="https://www.youtube.com/watch?v=O7wXgmQZqiU">Lowlight photos</a></em> — A Dabble in Photography.&nbsp;<a class="footnote-backref" href="#fnref:lowlight" title="Jump back to footnote 8 in the text">↩</a><a class="footnote-backref" href="#fnref2:lowlight" title="Jump back to footnote 8 in the text">↩</a></p>
+<li id="fn:exposure-src">
+<p>Sorgenti darktable 5.6.2, <code>src/iop/exposure.c</code> (<code>$MIN: -18.0 $MAX: 18.0</code>, soft range -3/+4, <code>dt_shortcut_register(... GDK_KEY_e ...)</code>).&nbsp;<a class="footnote-backref" href="#fnref:exposure-src" title="Jump back to footnote 8 in the text">↩</a></p>
 </li>
-<li id="fn:aimasks">
-<p><em><a href="https://www.youtube.com/watch?v=7yd5riDmUjk">AI masks in darktable</a></em> — A Dabble in Photography.&nbsp;<a class="footnote-backref" href="#fnref:aimasks" title="Jump back to footnote 9 in the text">↩</a><a class="footnote-backref" href="#fnref2:aimasks" title="Jump back to footnote 9 in the text">↩</a><a class="footnote-backref" href="#fnref3:aimasks" title="Jump back to footnote 9 in the text">↩</a></p>
+<li id="fn:notes-54">
+<p>Note di rilascio di darktable 5.4: «<code>e</code> - set exposure compensation (equivalent to right-clicking on the exposure slider)».&nbsp;<a class="footnote-backref" href="#fnref:notes-54" title="Jump back to footnote 9 in the text">↩</a></p>
 </li>
-<li id="fn:dt52">
-<p><em><a href="https://www.youtube.com/watch?v=YcLJMaDbfRA">darktable 5.2 Release</a></em> — A Dabble in Photography.&nbsp;<a class="footnote-backref" href="#fnref:dt52" title="Jump back to footnote 10 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt52" title="Jump back to footnote 10 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt52" title="Jump back to footnote 10 in the text">↩</a></p>
+<li id="fn:manual-assessment">
+<p>Manuale utente di darktable 5.6, sezione sul color assessment («Color assessment mode can also be toggled by pressing Ctrl+B»). Nella sezione «view-specific actions» lo stesso manuale usa <code>ctrl + b</code> come esempio per l'azione delle guide: verifica l'assegnazione effettiva nella schermata delle scorciatoie.&nbsp;<a class="footnote-backref" href="#fnref:manual-assessment" title="Jump back to footnote 10 in the text">↩</a></p>
+</li>
+<li id="fn:manual-rawover">
+<p>Manuale utente di darktable 5.6, sezione sulle azioni globali («the predefined shortcut <code>shift + O</code> is associated to <code>views/darkroom/raw overexposed/toggle</code>»).&nbsp;<a class="footnote-backref" href="#fnref:manual-rawover" title="Jump back to footnote 11 in the text">↩</a></p>
+</li>
+<li id="fn:manual-undo">
+<p>Manuale utente di darktable 5.6, sezioni sulla vista mappa e sulle forme delle maschere.&nbsp;<a class="footnote-backref" href="#fnref:manual-undo" title="Jump back to footnote 12 in the text">↩</a></p>
+</li>
+<li id="fn:manual-scopes">
+<p>Manuale utente di darktable 5.6, modulo <em>scopes</em> («default Ctrl+Shift+H»).&nbsp;<a class="footnote-backref" href="#fnref:manual-scopes" title="Jump back to footnote 13 in the text">↩</a></p>
+</li>
+<li id="fn:manual-masks">
+<p>Manuale utente di darktable 5.6, preferenze «darkroom &gt; scroll down to increase mask parameters».&nbsp;<a class="footnote-backref" href="#fnref:manual-masks" title="Jump back to footnote 14 in the text">↩</a></p>
+</li>
+<li id="fn:manual-gradient">
+<p>Manuale utente di darktable 5.6, maschere disegnate, forma <em>gradient</em>.&nbsp;<a class="footnote-backref" href="#fnref:manual-gradient" title="Jump back to footnote 15 in the text">↩</a></p>
+</li>
+<li id="fn:manual-sliders">
+<p>Manuale utente di darktable 5.6, interazione con gli slider.&nbsp;<a class="footnote-backref" href="#fnref:manual-sliders" title="Jump back to footnote 16 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-sliders" title="Jump back to footnote 16 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-sliders" title="Jump back to footnote 16 in the text">↩</a></p>
+</li>
+<li id="fn:manual-midi">
+<p>Manuale utente di darktable 5.6, sezione sul supporto dei dispositivi MIDI.&nbsp;<a class="footnote-backref" href="#fnref:manual-midi" title="Jump back to footnote 17 in the text">↩</a></p>
 </li>
 </ol>
 </div>
@@ -5249,7 +5090,7 @@ Configurabile in <code>Preferences &gt; Shortcuts &gt; Lua</code><sup id="fnref:
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    3 dicembre 2026
+    4 dicembre 2026
   </span>
 
     

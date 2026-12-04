@@ -4369,7 +4369,7 @@
   <span class="md-ellipsis">
     
   
-    Stili e Automazione
+    Stili e automazione
   
 
     
@@ -5100,24 +5100,25 @@
 <p>Il flusso interno è: <em>input → guided mask generation → mask post-processing → exposure lookup → output</em>.</p>
 <p>Il modulo è strutturato in tre schede complementari:
 - <strong>Simple</strong>: interfaccia a 9 slider (da –8 EV a 0 EV), ideale per regolazioni rapide e intuitive.
-- <strong>Advanced</strong>: curva tonale interattiva con 9 punti di controllo, sovrapposta all’istogramma della maschera, per precisione fine.
-- <strong>Masking</strong>: controlli dedicati alla creazione, affinamento e bilanciamento della maschera stessa<sup id="fnref4:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>.</p>
+- <strong>Advanced</strong>: curva tonale interattiva con 9 punti di controllo, sovrapposta all’istogramma della maschera, per precisione fine; qui si trovano anche <code>curve smoothing</code>, <code>mask exposure compensation</code> e <code>mask contrast compensation</code><sup id="fnref4:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>.
+  Un triangolo di avviso giallo nel grafico segnala che l’istogramma della maschera esce dai punti di controllo (nelle alte luci a destra, nelle ombre a sinistra).
+- <strong>Masking</strong>: controlli dedicati alla creazione, affinamento e bilanciamento della maschera stessa<sup id="fnref5:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>.</p>
 <h2 id="flusso-di-lavoro">Flusso di lavoro<a class="headerlink" href="#flusso-di-lavoro" title="Permanent link">¶</a></h2>
 <h3 id="1-preparazione-della-maschera-passo-fondamentale">1. Preparazione della maschera (passo fondamentale)<a class="headerlink" href="#1-preparazione-della-maschera-passo-fondamentale" title="Permanent link">¶</a></h3>
 <p>Prima di qualsiasi regolazione tonale, è essenziale ottimizzare la maschera guidata. Una maschera mal configurata produce transizioni artificiali o effetti indesiderati (es. "halos" o "banding"). Il flusso consigliato è:</p>
 <ol>
-<li>Passa alla scheda <strong>«Masking»</strong></li>
-<li>Imposta <code>luminance estimator</code> su <strong>RGB euclidean norm</strong> (valore predefinito, più robusto per immagini con illuminazione mista)<sup id="fnref10:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></li>
-<li>Scegli <code>preserve details</code> → <strong>eigf</strong> (default, garantisce uniformità di sfocatura tra ombre e luci)<sup id="fnref11:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></li>
+<li>Passa alla scheda <strong>«Masking»</strong> per stimatore e filtro della maschera (i due compensatori di esposizione e contrasto si trovano invece nella scheda <strong>«Advanced»</strong>, al passo 5)</li>
+<li>Imposta <code>luminance estimator</code> su <strong>RGB euclidean norm</strong> (valore predefinito, più robusto per immagini con illuminazione mista)<sup id="fnref11:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></li>
+<li>Scegli <code>preserve details</code> → <strong>eigf</strong> (default, garantisce uniformità di sfocatura tra ombre e luci)<sup id="fnref12:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></li>
 <li>Regola <code>smoothing diameter</code>:  </li>
 <li>Per EIGF: <strong>1–10%</strong> della lunghezza del lato maggiore dell’immagine  </li>
-<li>Valore tipico: <strong>5%</strong> (percentuale del lato maggiore dell’immagine: circa 150 px su un’immagine 2000×3000)<sup id="fnref12:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>  </li>
-<li>Usa i pulsanti bacchetta magica accanto a <code>mask exposure compensation</code> e <code>mask contrast compensation</code> per centrare e dilatare automaticamente l’istogramma della maschera<sup id="fnref2:dt54"><a class="footnote-ref" href="#fn:dt54">3</a></sup>  </li>
-<li>Verifica la qualità della maschera cliccando su <strong>«display exposure mask»</strong>: la maschera deve mostrare transizioni morbide tra aree di diversa luminanza, senza granularità eccessiva né perdita di dettaglio nei bordi<sup id="fnref13:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></li>
+<li>Valore tipico: <strong>5%</strong> (percentuale del lato maggiore dell’immagine: circa 150 px su un’immagine 2000×3000)<sup id="fnref13:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>  </li>
+<li>Nella scheda <strong>«Advanced»</strong> usa i pulsanti bacchetta magica accanto a <code>mask exposure compensation</code> e <code>mask contrast compensation</code> per centrare e dilatare automaticamente l’istogramma della maschera<sup id="fnref2:dt54"><a class="footnote-ref" href="#fn:dt54">3</a></sup>  </li>
+<li>Verifica la qualità della maschera cliccando su <strong>«display exposure mask»</strong>: la maschera deve mostrare transizioni morbide tra aree di diversa luminanza, senza granularità eccessiva né perdita di dettaglio nei bordi<sup id="fnref14:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></li>
 </ol>
 <div class="admonition info">
 <p class="admonition-title">Perché centrare l’istogramma?</p>
-<p>L’istogramma della maschera deve coprire il più possibile l’intero range di 9 EV (da –8 a +0 EV) per garantire che tutti i 9 punti di controllo della curva siano attivamente utilizzabili. Se l’istogramma è compresso in una sola zona (es. solo tra –4 e –2 EV), i punti esterni non avranno alcun effetto<sup id="fnref14:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>.</p>
+<p>L’istogramma della maschera deve coprire il più possibile l’intero range di 9 EV (da –8 a +0 EV) per garantire che tutti i 9 punti di controllo della curva siano attivamente utilizzabili. Se l’istogramma è compresso in una sola zona (es. solo tra –4 e –2 EV), i punti esterni non avranno alcun effetto<sup id="fnref15:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>.</p>
 </div>
 <h3 id="2-regolazione-interattiva-core-workflow">2. Regolazione interattiva (core workflow)<a class="headerlink" href="#2-regolazione-interattiva-core-workflow" title="Permanent link">¶</a></h3>
 <p>La funzionalità più potente del Tone Equalizer:</p>
@@ -5132,11 +5133,11 @@
 - <strong>Croce</strong>: posizione esatta del pixel
 - <strong>Etichetta di testo</strong>: intensità della maschera in quel punto, in EV (es. <code>–3.2 EV</code>); la tonalità del <strong>cerchio esterno</strong> indica la stessa intensità
 - <strong>Cerchio interno</strong>: intensità modificata dopo applicazione della curva (più chiaro = schiarito, più scuro = scurito)
-- <strong>Arco sinistro</strong>: entità della modifica (lunghezza proporzionale a ±EV applicati)<sup id="fnref5:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></p>
+- <strong>Arco sinistro</strong>: entità della modifica (lunghezza proporzionale a ±EV applicati)<sup id="fnref6:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></p>
 <h3 id="3-affinamento-manuale-e-combinazione-con-altri-moduli">3. Affinamento manuale e combinazione con altri moduli<a class="headerlink" href="#3-affinamento-manuale-e-combinazione-con-altri-moduli" title="Permanent link">¶</a></h3>
 <p>Dopo aver impostato le basi con l’interazione mouse:
 - Passa alla scheda <strong>«Simple»</strong> per regolazioni globali rapide (es. sollevare tutti i mezzi toni di +0.3 EV)
-- Usa <strong>«Advanced»</strong> per correggere transizioni: sposta <code>curve smoothing</code> a destra per rendere più graduali le transizioni tra i punti di controllo, ma oltre circa 0.6 la curva può diventare instabile (oscillazioni)<sup id="fnref6:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>
+- Usa <strong>«Advanced»</strong> per correggere transizioni: sposta <code>curve smoothing</code> a destra per rendere più graduali le transizioni tra i punti di controllo, ma oltre circa 0.6 la curva può diventare instabile (oscillazioni)<sup id="fnref7:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>
 - Combina con <em>filmic rgb</em>: se <em>filmic</em> comprime le alte luci, usa <em>tone equalizer</em> per rilanciare specifiche zone (es. volti in controluce) senza riaprire il clipping<sup id="fnref:nightsky"><a class="footnote-ref" href="#fn:nightsky">5</a></sup></p>
 <h3 id="4-workflow-da-video-tutorial-maschere-parametriche-e-selezione-cromatica">4. Workflow da video tutorial: maschere parametriche e selezione cromatica<a class="headerlink" href="#4-workflow-da-video-tutorial-maschere-parametriche-e-selezione-cromatica" title="Permanent link">¶</a></h3>
 <p><em>Da [ENG] darktable masks Episode 4 (video-tutorials)</em><sup id="fnref:4z70D5zRAXw"><a class="footnote-ref" href="#fn:4z70D5zRAXw">9</a></sup>
@@ -5149,7 +5150,7 @@
 <h3 id="5-workflow-da-video-tutorial-correzione-di-sovraesposizione-hdr">5. Workflow da video tutorial: correzione di sovraesposizione HDR<a class="headerlink" href="#5-workflow-da-video-tutorial-correzione-di-sovraesposizione-hdr" title="Permanent link">¶</a></h3>
 <p><em>Da [ENG] Darktable first steps EP04 (video-tutorials)</em><sup id="fnref:KABRMukapek"><a class="footnote-ref" href="#fn:KABRMukapek">10</a></sup>
 1. Apri un’immagine e guarda l’istogramma della maschera (da –8 a 0 EV): se i toni si concentrano in una zona stretta, la maschera non copre tutto il range utile
-2. Vai nella scheda <strong>«Masking»</strong>, clicca la bacchetta magica su <code>mask exposure compensation</code> per centrare l’istogramma
+2. Vai nella scheda <strong>«Advanced»</strong>, clicca la bacchetta magica su <code>mask exposure compensation</code> per centrare l’istogramma
 3. Regola manualmente <code>mask exposure compensation</code> a <strong>–0.8 EV</strong> per spostare l’istogramma verso sinistra e includere i toni chiari
 4. Aumenta <code>mask contrast compensation</code> (in EV; esempio dal video) per dilatare l’istogramma e migliorare la separazione tra cielo e nuvole
 5. Nella scheda <strong>«Advanced»</strong>, abbassa il punto a <strong>+0.0 EV</strong> di –0.6 EV per recuperare il cielo, e alza quello a <strong>–2.0 EV</strong> di +0.4 EV per rafforzare i dettagli della lavanda
@@ -5169,7 +5170,7 @@
 <td><strong>9 cursori per zona tonale</strong> (<em>blacks</em>, <em>deep shadows</em>, <em>shadows</em>, <em>light shadows</em>, <em>mid-tones</em>, <em>dark highlights</em>, <em>highlights</em>, <em>whites</em>, <em>speculars</em>)</td>
 <td>Correzione in EV per ciascuna delle nove zone della maschera, da –8 a 0 EV in passi di 1 EV</td>
 <td>–2.00 a +2.00 EV / <strong>0.00 EV</strong></td>
-<td>Nomi, intervallo e default dai sorgenti 5.6.2 (<code>toneequal.c</code>); il manuale parla di «nove zone» da –8 a 0 EV<sup id="fnref16:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
+<td>Nomi, intervallo e default dai sorgenti 5.6.2 (<code>toneequal.c</code>); il manuale parla di «nove zone» da –8 a 0 EV<sup id="fnref17:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Mask exposure compensation</strong></td>
@@ -5181,25 +5182,25 @@
 <td><strong>Mask contrast compensation</strong></td>
 <td>Dilata o comprime l’istogramma della maschera</td>
 <td>–16 a +16 EV (cursore –2…+2) / <strong>0.00 EV</strong></td>
-<td>Dilata o comprime l'istogramma della maschera; usa la bacchetta magica per un primo valore<sup id="fnref17:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
+<td>Dilata o comprime l'istogramma della maschera; usa la bacchetta magica per un primo valore<sup id="fnref18:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Curve smoothing</strong></td>
 <td>Interpolazione tra i punti di controllo della curva</td>
 <td>–2,33 a +1,67 (cursore –1…+1) / <strong>0.00</strong></td>
-<td>A destra le transizioni sono più graduali, ma oltre circa 0.6 possono comparire oscillazioni; a sinistra la curva è più regolare ma i passaggi tonali più duri<sup id="fnref18:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
+<td>A destra le transizioni sono più graduali, ma oltre circa 0.6 possono comparire oscillazioni; a sinistra la curva è più regolare ma i passaggi tonali più duri<sup id="fnref19:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Filter diffusion</strong></td>
 <td>Numero di iterazioni del filtro di sfocatura</td>
 <td>1–20 / <strong>1</strong></td>
-<td>Più iterazioni rendono la maschera più sfocata di un solo passaggio; il manuale non indica un fattore preciso<sup id="fnref19:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
+<td>Più iterazioni rendono la maschera più sfocata di un solo passaggio; il manuale non indica un fattore preciso<sup id="fnref20:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Edges refinement/feathering</strong></td>
 <td>Precisione nel seguire i bordi ad alto contrasto</td>
 <td>0,01–10000 (cursore 0,1–50) / <strong>1.0</strong></td>
-<td>Precisione con cui la maschera segue i bordi ad alto contrasto; valori bassi danno gradienti più morbidi ma possono produrre aloni<sup id="fnref20:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
+<td>Precisione con cui la maschera segue i bordi ad alto contrasto; valori bassi danno gradienti più morbidi ma possono produrre aloni<sup id="fnref21:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Smoothing diameter</strong></td>
@@ -5256,9 +5257,9 @@
 <li>Problema: interni bui, finestra bianca  </li>
 <li>Soluzione:  </li>
 <li>Nella scheda <strong>Masking</strong>, impostare <code>smoothing diameter</code> a <strong>8%</strong>, <code>edges refinement</code> a <strong>500</strong>, <code>filter diffusion</code> a <strong>2</strong>  </li>
-<li>Usare la bacchetta magica su <code>mask exposure compensation</code> per centrare l’istogramma  </li>
+<li>Nella scheda <strong>Advanced</strong> usare la bacchetta magica su <code>mask exposure compensation</code> per centrare l’istogramma  </li>
 <li>Nella scheda <strong>Advanced</strong>, abbassare il punto a <strong>–6.0 EV</strong> (interni) di –1.2 EV e alzare il punto a <strong>+0.0 EV</strong> (finestra) di +0.3 EV  </li>
-<li>Se servono transizioni più fluide, spostare <code>curve smoothing</code> verso destra (sotto circa 0.6)<sup id="fnref15:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></li>
+<li>Se servono transizioni più fluide, spostare <code>curve smoothing</code> verso destra (sotto circa 0.6)<sup id="fnref16:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup></li>
 </ul>
 <h4 id="selezione-di-fiori-viola-con-maschera-parametrica">✅ Selezione di fiori viola con maschera parametrica<a class="headerlink" href="#selezione-di-fiori-viola-con-maschera-parametrica" title="Permanent link">¶</a></h4>
 <p><em>Da [ENG] darktable masks Episode 4 (video-tutorials)</em><sup id="fnref3:4z70D5zRAXw"><a class="footnote-ref" href="#fn:4z70D5zRAXw">9</a></sup><br>
@@ -5271,13 +5272,13 @@
   5. Applicare <code>boost factor</code> a <strong>+0.6 EV</strong> per schiarire solo i fiori viola, lasciando inalterato lo sfondo<sup id="fnref4:4z70D5zRAXw"><a class="footnote-ref" href="#fn:4z70D5zRAXw">9</a></sup></p>
 <h2 id="domande-frequenti">Domande frequenti<a class="headerlink" href="#domande-frequenti" title="Permanent link">¶</a></h2>
 <h3 id="problema-maschera-con-artefatti-a-grana-o-a-blocchi">Problema: Maschera con artefatti "a grana" o "a blocchi"<a class="headerlink" href="#problema-maschera-con-artefatti-a-grana-o-a-blocchi" title="Permanent link">¶</a></h3>
-<p>Questo indica una <code>mask quantization</code> troppo alta o una <code>smoothing diameter</code> insufficiente. Riduci <code>mask quantization</code> a <strong>0.0</strong> e aumenta <code>smoothing diameter</code> a <strong>6–8%</strong>, quindi verifica con <code>display exposure mask</code>. Se persiste, passa da <code>eigf</code> a <code>averaged eigf</code> per mitigare la sfocatura eccessiva<sup id="fnref7:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>.</p>
+<p>Questo indica una <code>mask quantization</code> troppo alta o una <code>smoothing diameter</code> insufficiente. Riduci <code>mask quantization</code> a <strong>0.0</strong> e aumenta <code>smoothing diameter</code> a <strong>6–8%</strong>, quindi verifica con <code>display exposure mask</code>. Se persiste, passa da <code>eigf</code> a <code>averaged eigf</code> per mitigare la sfocatura eccessiva<sup id="fnref8:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>.</p>
 <h3 id="problema-effetto-halo-attorno-ai-bordi-dopo-regolazione">Problema: Effetto "halo" attorno ai bordi dopo regolazione<a class="headerlink" href="#problema-effetto-halo-attorno-ai-bordi-dopo-regolazione" title="Permanent link">¶</a></h3>
-<p>Di solito dipende da un valore troppo basso di <code>edges refinement/feathering</code> (valori bassi danno gradienti più morbidi ma possono produrre aloni) o da uno <code>smoothing diameter</code> troppo grande rispetto alla scala dei dettagli: alza il feathering e riduci il diametro per far seguire meglio i contorni alla maschera. Un <code>curve smoothing</code> oltre circa 0.6 non causa aloni ma oscillazioni della curva<sup id="fnref8:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>.</p>
+<p>Di solito dipende da un valore troppo basso di <code>edges refinement/feathering</code> (valori bassi danno gradienti più morbidi ma possono produrre aloni) o da uno <code>smoothing diameter</code> troppo grande rispetto alla scala dei dettagli: alza il feathering e riduci il diametro per far seguire meglio i contorni alla maschera. Un <code>curve smoothing</code> oltre circa 0.6 non causa aloni ma oscillazioni della curva<sup id="fnref9:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>.</p>
 <h3 id="problema-nessun-effetto-visibile-anche-dopo-regolazione-della-curva">Problema: Nessun effetto visibile anche dopo regolazione della curva<a class="headerlink" href="#problema-nessun-effetto-visibile-anche-dopo-regolazione-della-curva" title="Permanent link">¶</a></h3>
 <p>Verifica che l’istogramma della maschera copra effettivamente il range EV del punto modificato: se il punto a –4.0 EV è attivo ma l’istogramma della maschera ha picco solo tra –1.0 e 0 EV, quel punto non influenzerà nulla. Usa la bacchetta magica su <code>mask exposure compensation</code> e <code>mask contrast compensation</code> per espanderlo<sup id="fnref:dt54"><a class="footnote-ref" href="#fn:dt54">3</a></sup>.</p>
 <h2 id="preset-integrati">Preset integrati<a class="headerlink" href="#preset-integrati" title="Permanent link">¶</a></h2>
-<p>I preset integrati sono accessibili dal menu preset del modulo<sup id="fnref9:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>:</p>
+<p>I preset integrati sono accessibili dal menu preset del modulo<sup id="fnref10:dt48"><a class="footnote-ref" href="#fn:dt48">2</a></sup>:</p>
 <table>
 <thead>
 <tr>
@@ -5336,7 +5337,7 @@ Il video <em>Full b&amp;w edits in darktable for street photography</em> dimostr
 <p><em>darktable User Manual -- Tone Equalizer</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:manual" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:dt48">
-<p><em>darktable user manual - tone equalizer</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref7:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref8:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref9:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref10:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref11:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref12:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref13:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref14:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref15:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref16:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref17:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref18:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref19:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref20:dt48" title="Jump back to footnote 2 in the text">↩</a></p>
+<p><em>darktable user manual - tone equalizer</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/tone-equalizer/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref7:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref8:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref9:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref10:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref11:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref12:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref13:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref14:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref15:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref16:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref17:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref18:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref19:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref20:dt48" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref21:dt48" title="Jump back to footnote 2 in the text">↩</a></p>
 </li>
 <li id="fn:dt54">
 <p><em><a href="https://www.youtube.com/watch?v=yiTqUgoWg6Q">darktable 5.4 UPDATE</a></em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:dt54" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:dt54" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref3:dt54" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref4:dt54" title="Jump back to footnote 3 in the text">↩</a></p>
@@ -5384,7 +5385,7 @@ Il video <em>Full b&amp;w edits in darktable for street photography</em> dimostr
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    3 dicembre 2026
+    4 dicembre 2026
   </span>
 
     

@@ -4064,7 +4064,7 @@
   <span class="md-ellipsis">
     
   
-    Stili e Automazione
+    Stili e automazione
   
 
     
@@ -4290,6 +4290,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Passo 3: Attivare OpenCL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#driver-opencl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Driver OpenCL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dispositivi-opencl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dispositivi OpenCL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -4394,6 +4422,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preferenze-di-backup-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preferenze di backup (storage)
+      
+    </span>
+  </a>
   
 </li>
       
@@ -4800,6 +4839,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Passo 3: Attivare OpenCL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#driver-opencl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Driver OpenCL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dispositivi-opencl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dispositivi OpenCL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -4908,6 +4975,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#preferenze-di-backup-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preferenze di backup (storage)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#risorse-aggiuntive" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4950,7 +5028,7 @@
 
 
 <h1 id="preferenze-elaborazione-e-openclgpu">Preferenze: elaborazione e OpenCL/GPU<a class="headerlink" href="#preferenze-elaborazione-e-openclgpu" title="Permanent link">¶</a></h1>
-<p>La configurazione delle preferenze di elaborazione e dell'accelerazione hardware in darktable è fondamentale per garantire un flusso di lavoro fluido e sfruttare appieno la potenza del proprio sistema. Questa sezione copre la gestione della pipeline (scene-referred vs display-referred), l'allocazione delle risorse (CPU/RAM), l'accelerazione OpenCL per i moduli classici e l'accelerazione GPU dedicata per le funzionalità di Intelligenza Artificiale (AI).<sup id="fnref:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup><sup id="fnref:pixelpipe"><a class="footnote-ref" href="#fn:pixelpipe">2</a></sup></p>
+<p>La configurazione delle preferenze di elaborazione e dell'accelerazione hardware in darktable è fondamentale per garantire un flusso di lavoro fluido e sfruttare appieno la potenza del proprio sistema. Questa sezione copre la gestione della pipeline (scene-referred vs display-referred), l'allocazione delle risorse (CPU/RAM), l'accelerazione OpenCL per i moduli classici e l'accelerazione GPU dedicata per le funzionalità di Intelligenza Artificiale (AI).<sup id="fnref:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup><sup id="fnref:pixelpipe"><a class="footnote-ref" href="#fn:pixelpipe">4</a></sup></p>
 <div class="admonition info">
 <p class="admonition-title">Dove trovare queste impostazioni</p>
 <p>Tutte le impostazioni descritte si trovano nel menu principale sotto <strong>Preferences</strong> (Preferenze), principalmente nelle sezioni <strong>Processing</strong> (Elaborazione) e <strong>AI</strong>.</p>
@@ -4958,11 +5036,11 @@
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
 <p>Le preferenze di elaborazione in darktable controllano tre strati distinti di performance e logica:</p>
 <ol>
-<li><strong>Logica della Pipeline</strong>: Definisce se l'immagine viene elaborata mantenendo i dati lineari (scene-referred) o compressi (display-referred). Questo controlla l'ordine dei moduli e le impostazioni predefinite.<sup id="fnref3:pixelpipe"><a class="footnote-ref" href="#fn:pixelpipe">2</a></sup></li>
-<li><strong>Gestione Risorse (CPU/Memoria)</strong>: Decide quanta RAM e quanta memoria della GPU sono allocate a darktable. Un'allocazione insufficiente costringe il software a usare il "tiling" (elaborazione a tile), che è più lento.<sup id="fnref5:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></li>
+<li><strong>Logica della Pipeline</strong>: Definisce se l'immagine viene elaborata mantenendo i dati lineari (scene-referred) o compressi (display-referred). Questo controlla l'ordine dei moduli e le impostazioni predefinite.<sup id="fnref2:pixelpipe"><a class="footnote-ref" href="#fn:pixelpipe">4</a></sup></li>
+<li><strong>Gestione Risorse (CPU/Memoria)</strong>: Decide quanta RAM e quanta memoria della GPU sono allocate a darktable. Un'allocazione insufficiente costringe il software a usare il "tiling" (elaborazione a tile), che è più lento.<sup id="fnref4:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></li>
 <li><strong>Accelerazione Hardware</strong>:<ul>
-<li><strong>OpenCL</strong>: Accelerazione generale per i moduli di elaborazione standard (es. denoise, diffuse, sharpen).<sup id="fnref3:activate-opencl"><a class="footnote-ref" href="#fn:activate-opencl">3</a></sup></li>
-<li><strong>AI (ONNX Runtime)</strong>: Accelerazione specifica per moduli neurali come <em>Neural Restore</em> (denoise, upscale), richiedente librerie aggiuntive.<sup id="fnref2:gpu-accel"><a class="footnote-ref" href="#fn:gpu-accel">4</a></sup></li>
+<li><strong>OpenCL</strong>: Accelerazione generale per i moduli di elaborazione standard (es. denoise, diffuse, sharpen).<sup id="fnref3:activate-opencl"><a class="footnote-ref" href="#fn:activate-opencl">5</a></sup></li>
+<li><strong>AI (ONNX Runtime)</strong>: Accelerazione specifica per moduli neurali come <em>Neural Restore</em> (denoise, upscale), richiedente librerie aggiuntive.<sup id="fnref2:gpu-accel"><a class="footnote-ref" href="#fn:gpu-accel">6</a></sup></li>
 </ul>
 </li>
 </ol>
@@ -4970,44 +5048,78 @@
 <p>Per configurare correttamente darktable, segui questo ordine logico:</p>
 <p><svg class="pipe" viewBox="0 0 900 106" role="img" aria-label="1. Flusso di lavoro (scene-referred) → 2. Risorse di sistema (RAM/GPU) → 3. Attiva OpenCL → 4. Accelerazione AI (opzionale)"><defs><marker id="pa-processing1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="pipe-ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="pipe-box" x="10.0" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="105.8" y="47.4" text-anchor="middle">1. Flusso di lavoro</text><text class="pipe-m" x="105.8" y="67.4" text-anchor="middle">(scene-referred)</text><rect class="pipe-box" x="239.5" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="335.2" y="47.4" text-anchor="middle">2. Risorse di sistema</text><text class="pipe-m" x="335.2" y="67.4" text-anchor="middle">(RAM/GPU)</text><rect class="pipe-box" x="469.0" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="564.8" y="57.4" text-anchor="middle">3. Attiva OpenCL</text><rect class="pipe-box" x="698.5" y="10" width="191.5" height="86" rx="10"></rect><text class="pipe-t" x="794.2" y="47.4" text-anchor="middle">4. Accelerazione AI</text><text class="pipe-m" x="794.2" y="67.4" text-anchor="middle">(opzionale)</text><path class="pipe-arr" d="M201.5 53.0H237.5" marker-end="url(#pa-processing1)"></path><path class="pipe-arr" d="M431.0 53.0H467.0" marker-end="url(#pa-processing1)"></path><path class="pipe-arr" d="M660.5 53.0H696.5" marker-end="url(#pa-processing1)"></path></svg></p>
 <h3 id="passo-1-impostare-il-flusso-predefinito">Passo 1: Impostare il flusso predefinito<a class="headerlink" href="#passo-1-impostare-il-flusso-predefinito" title="Permanent link">¶</a></h3>
-<p>In <strong>Preferences &gt; processing &gt; auto-apply pixel workflow defaults</strong>, assicurati di selezionare <strong>scene-referred</strong> (o scene-referred con AGX a seconda della versione). Questo è il metodo raccomandato e predefinito dalle versioni recenti, che garantisce un'elaborazione fisicamente corretta e riduce gli artefatti.<sup id="fnref2:pixelpipe"><a class="footnote-ref" href="#fn:pixelpipe">2</a></sup></p>
+<p>In <strong>Preferences &gt; processing &gt; auto-apply pixel workflow defaults</strong> scegli il flusso applicato alle nuove modifiche di file RAW. In darktable 5.6 il valore predefinito è <strong>scene-referred (sigmoid)</strong>; le alternative scene-referred cambiano solo il modulo di tone mapping abilitato in automatico (filmic rgb, AgX, spektrafilm). Vedi la tabella nella sezione <em>Parametri principali</em>.<sup id="fnref:pref-processing"><a class="footnote-ref" href="#fn:pref-processing">2</a></sup></p>
 <h3 id="passo-2-configurare-le-risorse-cpu-memory">Passo 2: Configurare le risorse (CPU / Memory)<a class="headerlink" href="#passo-2-configurare-le-risorse-cpu-memory" title="Permanent link">¶</a></h3>
-<p>Vai in <strong>Preferences &gt; processing &gt; CPU / memory</strong>. Qui trovi il menu a tendina <strong>darktable resources</strong>. Le opzioni controllano quattro parametri interni definiti nel file <code>darktablerc</code> come <code>resource_level=a b c d</code>:<sup id="fnref2:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></p>
+<p>Vai in <strong>Preferences &gt; processing &gt; CPU / memory</strong>. Qui trovi il menu a tendina <strong>darktable resources</strong>. Le opzioni controllano quattro parametri interni definiti nel file <code>darktablerc</code> come <code>resource_level=a b c d</code>. Il manuale descrive i tre livelli con queste quote approssimative di memoria di sistema e di memoria GPU:<sup id="fnref2:pref-processing"><a class="footnote-ref" href="#fn:pref-processing">2</a></sup></p>
 <table>
 <thead>
 <tr>
-<th>Livello Risorse</th>
-<th>Descrizione</th>
-<th>Impatto su Sistema (es. 16GB RAM)</th>
+<th>Livello risorse</th>
+<th>Memoria di sistema</th>
+<th>Memoria GPU</th>
+<th>Indicazione del manuale</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><strong>small</strong></td>
+<td>circa 20%</td>
+<td>circa 40%</td>
+<td>Da usare solo se si eseguono contemporaneamente molte altre applicazioni impegnative.</td>
+</tr>
+<tr>
 <td><strong>default</strong></td>
-<td>Bilanciato.</td>
-<td>Usa ~8GB RAM di sistema e ~3.5GB VRAM su GPU da 6GB.<sup id="fnref8:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></td>
+<td>circa 60%</td>
+<td>circa 70%</td>
+<td>Consigliato se non si esportano molte immagini, con almeno 16 GB di RAM e 4 GB di memoria GPU.</td>
 </tr>
 <tr>
 <td><strong>large</strong></td>
-<td>Per workstation potenti.</td>
-<td>Alloca più memoria, riducendo il tiling.</td>
-</tr>
-<tr>
-<td><strong>small</strong></td>
-<td>Per sistemi con risorse limitate.</td>
-<td>Forza il tiling per risparmiare RAM.</td>
+<td>circa 75%</td>
+<td>circa 90%</td>
+<td>La scelta migliore se si usa solo darktable e/o si esportano molte immagini.</td>
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">Due descrizioni nel manuale</p>
+<p>La pagina di ottimizzazione del manuale esprime gli stessi livelli come frazioni di 1024 (<code>resource_default=512 8 128 700</code>, <code>resource_large=700 16 128 900</code>, <code>resource_small=128 4 64 400</code>): su un sistema con 16 GB di RAM, <code>default</code> assegna alla elaborazione dei moduli <code>16 * 512 / 1024</code> = 8 GB, e su una GPU da 6 GB circa 3,5 GB, perché il calcolo sottrae 600 MB di headroom. Le percentuali della pagina delle preferenze sono quindi indicative e non coincidono esattamente con questo calcolo.<sup id="fnref5:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></p>
+</div>
 <div class="admonition tip">
 <p class="admonition-title">Tuning manuale (Avanzato)</p>
-<p>Puoi modificare manualmente i parametri nel file di configurazione <code>darktablerc</code>. Ad esempio, aumentando l'ultimo valore (frazione memoria GPU) puoi allocare più VRAM, ma attenzione al crash se superi i limiti fisici. Il sistema include automaticamente un headroom di 600MB per evitare overflow.<sup id="fnref6:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></p>
+<p>Puoi modificare manualmente i parametri nel file di configurazione <code>darktablerc</code>. Il manuale sconsiglia di aumentare l'ultimo valore (frazione di memoria GPU): se è troppo alto darktable può ricadere sulla CPU o andare in crash. Il calcolo include un headroom di 600 MB per evitare l'over-allocazione; per sfruttare più memoria GPU consiglia invece il livello <strong>large</strong>.<sup id="fnref6:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></p>
 </div>
 <h3 id="passo-3-attivare-opencl">Passo 3: Attivare OpenCL<a class="headerlink" href="#passo-3-attivare-opencl" title="Permanent link">¶</a></h3>
-<p>In <strong>Preferences &gt; processing &gt; OpenCL</strong>, assicurati che l'opzione <strong>activate OpenCL</strong> sia spuntata. darktable cercherà automaticamente la libreria <code>libOpenCL.so</code> (o equivalente Windows) e una GPU con almeno 1GB di memoria.<sup id="fnref:activate-opencl"><a class="footnote-ref" href="#fn:activate-opencl">3</a></sup></p>
-<p>Se l'opzione è grigia, significa che l'inizializzazione è fallita (vedi sezione Risoluzione problemi).</p>
+<p>In <strong>Preferences &gt; processing &gt; OpenCL</strong>, assicurati che l'opzione <strong>activate OpenCL</strong> sia spuntata. darktable cercherà automaticamente la libreria <code>libOpenCL.so</code> (o equivalente Windows) e una GPU con almeno 1GB di memoria.<sup id="fnref:activate-opencl"><a class="footnote-ref" href="#fn:activate-opencl">5</a></sup></p>
+<p>Se l'opzione è grigia, non è stato trovato hardware o driver OpenCL adatti (vedi sezione Risoluzione problemi). OpenCL può essere attivato e disattivato in qualsiasi momento, con effetto immediato.<sup id="fnref3:pref-processing"><a class="footnote-ref" href="#fn:pref-processing">2</a></sup> Nella stessa sezione trovi anche <strong>OpenCL fast mode</strong>, che usa un'ottimizzazione più aggressiva del compilatore a costo di una precisione ridotta con una perdita di qualità molto lieve.<sup id="fnref4:pref-processing"><a class="footnote-ref" href="#fn:pref-processing">2</a></sup></p>
+<h4 id="driver-opencl">Driver OpenCL<a class="headerlink" href="#driver-opencl" title="Permanent link">¶</a></h4>
+<p>Il pannello <strong>OpenCL drivers</strong> offre un interruttore per la maggior parte dei driver disponibili. Il manuale indica che darktable non deve usare driver inaffidabili e deve avere <strong>un solo driver attivo per dispositivo hardware</strong>: i problemi si verificano di solito quando, oltre al driver del produttore, è installato un altro driver (come <code>rusticl</code>) o, su Windows, <code>OpenCLon12</code> tramite l'OpenCL Compatibility Pack. Su hardware meno comune, come le schede ARM, occorre attivare l'opzione di ripiego «other platforms». Se sospetti che un driver non funzioni, puoi disattivarlo qui.<sup id="fnref5:pref-processing"><a class="footnote-ref" href="#fn:pref-processing">2</a></sup></p>
+<h4 id="dispositivi-opencl">Dispositivi OpenCL<a class="headerlink" href="#dispositivi-opencl" title="Permanent link">¶</a></h4>
+<p>Il pannello <strong>OpenCL devices</strong> elenca tutti i dispositivi rilevati, compresi quelli disabilitati, e sostituisce parte delle modifiche che prima si facevano a mano in <code>darktablerc</code>. Compare solo se darktable ha cercato i dispositivi OpenCL all'avvio: manca se OpenCL non è disponibile, se le compilazioni OpenCL sono ancora in corso o se OpenCL era disattivato nelle preferenze all'ultimo avvio.<sup id="fnref6:pref-processing"><a class="footnote-ref" href="#fn:pref-processing">2</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Controllo</th>
+<th>Funzione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>use this OpenCL device</strong></td>
+<td>Abilita o disabilita il singolo dispositivo (per esempio una GPU integrata più lenta). Ha effetto dopo il riavvio. Dispositivi identici condividono una sola voce di <code>darktablerc</code> e quindi un solo checkbox.</td>
+</tr>
+<tr>
+<td><strong>headroom</strong></td>
+<td>Memoria GPU (in MB) che darktable non usa durante l'elaborazione OpenCL (default 600). Ha effetto immediato. Il campo è disattivato se <strong>tuned GPU memory</strong> è spento o se è in uso un solo dispositivo.</td>
+</tr>
+<tr>
+<td><strong>tuned GPU memory</strong></td>
+<td>Se attivo, applica gli headroom definiti per dispositivo. Ha effetto immediato; è disattivato se è in uso un solo dispositivo, perché in quel caso darktable lo ignora.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="passo-4-scegliere-il-profilo-di-scheduling">Passo 4: Scegliere il profilo di scheduling<a class="headerlink" href="#passo-4-scegliere-il-profilo-di-scheduling" title="Permanent link">¶</a></h3>
-<p>Sempre in <strong>Preferences &gt; processing &gt; OpenCL &gt; OpenCL scheduling profile</strong>, seleziona come distribuire il carico tra CPU e GPU:<sup id="fnref:scheduling-profile"><a class="footnote-ref" href="#fn:scheduling-profile">5</a></sup></p>
+<p>Sempre in <strong>Preferences &gt; processing &gt; OpenCL &gt; OpenCL scheduling profile</strong>, seleziona come distribuire il carico tra CPU e GPU:<sup id="fnref:scheduling-profile"><a class="footnote-ref" href="#fn:scheduling-profile">7</a></sup></p>
 <table>
 <thead>
 <tr>
@@ -5019,18 +5131,18 @@
 <tbody>
 <tr>
 <td><strong>default</strong></td>
-<td>CPU veloce + GPU discreta moderata.</td>
-<td>GPU per la vista centrale, CPU per anteprime/navigazione.</td>
+<td>Impostazione predefinita.</td>
+<td>La GPU elabora il pixelpipe della vista centrale; la CPU elabora quello dell'anteprima.</td>
 </tr>
 <tr>
 <td><strong>very fast GPU</strong></td>
-<td>GPU molto potente (es. RTX serie 40, Radeon RX 7xxx).</td>
-<td>GPU gestisce tutto sequenzialmente (vista + anteprime).</td>
+<td>GPU molto veloce.</td>
+<td>Entrambi i pixelpipe sono elaborati in sequenza sulla GPU.</td>
 </tr>
 <tr>
 <td><strong>multiple GPUs</strong></td>
-<td>Sistema con più GPU simili.</td>
-<td>Distribuisce il carico su tutte le GPU disponibili, escludendo la CPU.</td>
+<td>Sistema con più GPU.</td>
+<td>Entrambi i pixelpipe sono elaborati in parallelo su GPU diverse (vedi la sezione sui dispositivi multipli del manuale).</td>
 </tr>
 </tbody>
 </table>
@@ -5048,20 +5160,68 @@
 <tbody>
 <tr>
 <td><strong>auto-apply pixel workflow defaults</strong></td>
-<td>scene-referred, display-referred</td>
-<td>scene-referred</td>
-<td>Definisce l'ordine dei moduli e l'attivazione automatica di Exposure/Filmic/AGX.<sup id="fnref4:pixelpipe"><a class="footnote-ref" href="#fn:pixelpipe">2</a></sup></td>
+<td>scene-referred (filmic), scene-referred (sigmoid), scene-referred (AgX), scene-referred (spektrafilm), display-referred (legacy), none</td>
+<td>scene-referred (sigmoid)</td>
+<td>Sceglie moduli e ordine dei moduli applicati alle nuove modifiche di file RAW.<sup id="fnref10:pref-processing"><a class="footnote-ref" href="#fn:pref-processing">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>darktable resources</strong></td>
-<td>default, large, small, etc.</td>
+<td>small, default, large</td>
 <td>default</td>
-<td>Controlla la memoria massima per modulo, buffer tiling, cache thumbnail e memoria GPU.<sup id="fnref9:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></td>
+<td>Quota di memoria di sistema e di memoria GPU usata da darktable.<sup id="fnref11:pref-processing"><a class="footnote-ref" href="#fn:pref-processing">2</a></sup></td>
+</tr>
+<tr>
+<td><strong>activate OpenCL support</strong></td>
+<td>on, off</td>
+<td>on</td>
+<td>Accelerazione GPU della pipeline classica.<sup id="fnref12:pref-processing"><a class="footnote-ref" href="#fn:pref-processing">2</a></sup></td>
+</tr>
+<tr>
+<td><strong>OpenCL scheduling profile</strong></td>
+<td>default, very fast GPU, multiple GPUs</td>
+<td>default</td>
+<td>Distribuzione dei pixelpipe tra CPU e GPU.<sup id="fnref13:pref-processing"><a class="footnote-ref" href="#fn:pref-processing">2</a></sup></td>
 </tr>
 </tbody>
 </table>
+<p>Opzioni di <strong>auto-apply pixel workflow defaults</strong>, secondo il manuale:<sup id="fnref7:pref-processing"><a class="footnote-ref" href="#fn:pref-processing">2</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Opzione</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>scene-referred (filmic)</strong></td>
+<td>Presuppone elaborazione in uno spazio RGB lineare. Abilita <em>filmic rgb</em>, <em>exposure</em> e <em>color calibration</em> per le nuove modifiche e imposta l'ordine dei moduli su <em>v3.0 RAW</em>.</td>
+</tr>
+<tr>
+<td><strong>scene-referred (sigmoid)</strong> (default)</td>
+<td>Stesso flusso di <em>filmic</em>, ma abilita <em>sigmoid</em> come tone mapper al posto di <em>filmic rgb</em>.</td>
+</tr>
+<tr>
+<td><strong>scene-referred (AgX)</strong></td>
+<td>Stesso flusso di <em>filmic</em>, ma abilita <em>AgX</em> come tone mapper.</td>
+</tr>
+<tr>
+<td><strong>scene-referred (spektrafilm)</strong></td>
+<td>Stesso flusso di <em>filmic</em>, ma abilita <em>spektrafilm</em> come tone mapper.</td>
+</tr>
+<tr>
+<td><strong>display-referred (legacy)</strong></td>
+<td>Modalità storica (predefinita fino a darktable 2.6): presuppone elaborazione soprattutto in Lab, abilita <em>base curve</em> e imposta l'ordine dei moduli su <em>legacy</em>. Per la cromatic adaptation usa solo <em>white balance</em>.</td>
+</tr>
+<tr>
+<td><strong>none</strong></td>
+<td>Ordine dei moduli <em>v3.0 RAW</em>, <em>white balance</em> per la cromatic adaptation; nessun modulo di esposizione o tone mapping abilitato di default.</td>
+</tr>
+</tbody>
+</table>
+<p>Nei flussi scene-referred <em>color calibration</em> lavora insieme a <em>white balance</em>, che deve essere attivo in modalità «Camera Reference» (viene impostato automaticamente).<sup id="fnref8:pref-processing"><a class="footnote-ref" href="#fn:pref-processing">2</a></sup> Il manuale precisa che con il flusso <em>filmic</em> <em>exposure</em> applica un'esposizione automatica di +0,7 EV e abilita «compensate camera exposure».<sup id="fnref9:pref-processing"><a class="footnote-ref" href="#fn:pref-processing">2</a></sup> La disponibilità di <em>spektrafilm</em> in 5.6 non è verificata sui sorgenti 5.6.2: segui il manuale.</p>
 <h3 id="preferenze-ai-ai-acceleration">Preferenze AI (AI Acceleration)<a class="headerlink" href="#preferenze-ai-ai-acceleration" title="Permanent link">¶</a></h3>
-<p>Per utilizzare moduli come <em>Neural Restore</em>, devi puntare darktable a una libreria <strong>ONNX Runtime</strong> compatibile con la tua GPU. Questo non è OpenCL, ma un backend separato.<sup id="fnref:gpu-accel"><a class="footnote-ref" href="#fn:gpu-accel">4</a></sup></p>
+<p>Per utilizzare moduli come <em>Neural Restore</em>, devi puntare darktable a una libreria <strong>ONNX Runtime</strong> compatibile con la tua GPU. Questo non è OpenCL, ma un backend separato.<sup id="fnref:gpu-accel"><a class="footnote-ref" href="#fn:gpu-accel">6</a></sup></p>
 <table>
 <thead>
 <tr>
@@ -5074,67 +5234,106 @@
 <tr>
 <td><strong>ONNX Runtime library</strong></td>
 <td>Percorso file (es. <code>onnxruntime.dll</code>)</td>
-<td>Il percorso della libreria scaricata. Usa il pulsante <strong>detect</strong> per trovarla automaticamente.<sup id="fnref3:gpu-accel"><a class="footnote-ref" href="#fn:gpu-accel">4</a></sup></td>
+<td>Il percorso della libreria scaricata. Usa il pulsante <strong>detect</strong> per trovarla automaticamente.<sup id="fnref3:gpu-accel"><a class="footnote-ref" href="#fn:gpu-accel">6</a></sup></td>
 </tr>
 <tr>
 <td><strong>AI acceleration</strong></td>
 <td>auto, CUDA, DirectML, CoreML, ROCm, OpenVINO</td>
-<td>Seleziona il provider di esecuzione (Execution Provider) basato sulla tua GPU (NVIDIA, AMD, Intel).<sup id="fnref4:gpu-accel"><a class="footnote-ref" href="#fn:gpu-accel">4</a></sup></td>
+<td>Seleziona il provider di esecuzione (Execution Provider) basato sulla tua GPU (NVIDIA, AMD, Intel).<sup id="fnref4:gpu-accel"><a class="footnote-ref" href="#fn:gpu-accel">6</a></sup></td>
 </tr>
 </tbody>
 </table>
 <h2 id="risoluzione-problemi-e-tuning-avanzato">Risoluzione problemi e Tuning Avanzato<a class="headerlink" href="#risoluzione-problemi-e-tuning-avanzato" title="Permanent link">¶</a></h2>
 <h3 id="tiling-e-performance">Tiling e Performance<a class="headerlink" href="#tiling-e-performance" title="Permanent link">¶</a></h3>
-<p>Se la memoria (RAM o VRAM) insufficiente, darktable usa il <strong>tiling</strong>: l'immagine viene divisa in parti piccole, elaborate e poi ricomposte.<sup id="fnref3:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></p>
+<p>Se la memoria (RAM o VRAM) insufficiente, darktable usa il <strong>tiling</strong>: l'immagine viene divisa in parti piccole, elaborate e poi ricomposte.<sup id="fnref2:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></p>
 <ul>
 <li><strong>Vantaggio</strong>: Permette di elaborare foto grandi anche con poca RAM.</li>
-<li><strong>Svantaggio</strong>: È significativamente più lento (fino a 10 volte per alcuni moduli) e non supportato da tutti gli algoritmi.<sup id="fnref7:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></li>
+<li><strong>Svantaggio</strong>: è più lento dell'elaborazione senza tiling. Il manuale osserva che con GPU poco potente e molto tiling può convenire eseguire un modulo sulla CPU senza tiling.<sup id="fnref7:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></li>
 </ul>
 <p>Se noti elaborazioni lente durante l'esportazione ma fluide nell'interfaccia, è probabile che il tiling si attivi solo a piena risoluzione. Aumenta il livello di risorse a "large" se possibile.</p>
 <h3 id="debug-opencl">Debug OpenCL<a class="headerlink" href="#debug-opencl" title="Permanent link">¶</a></h3>
 <p>Se OpenCL non funziona o darktable crasha:</p>
 <ol>
-<li>Avvia darktable da terminale con: <code>darktable -d opencl -d perf</code><sup id="fnref2:activate-opencl"><a class="footnote-ref" href="#fn:activate-opencl">3</a></sup><sup id="fnref:problems"><a class="footnote-ref" href="#fn:problems">6</a></sup></li>
+<li>Avvia darktable da terminale con: <code>darktable -d opencl -d perf</code><sup id="fnref2:activate-opencl"><a class="footnote-ref" href="#fn:activate-opencl">5</a></sup><sup id="fnref:problems"><a class="footnote-ref" href="#fn:problems">8</a></sup></li>
 <li>Cerca errori come <code>[opencl_init] FINALLY ...</code> o messaggi di contesto non creato.</li>
-<li>Se il driver è incompatibile o instabile, avvia con <code>darktable --disable-opencl</code>. La CPU è altamente ottimizzata e funzionerà comunque correttamente.<sup id="fnref2:problems"><a class="footnote-ref" href="#fn:problems">6</a></sup><sup id="fnref:still-doesnt-work"><a class="footnote-ref" href="#fn:still-doesnt-work">7</a></sup></li>
+<li>Se il driver è incompatibile o instabile, avvia con <code>darktable --disable-opencl</code>. La CPU è altamente ottimizzata e funzionerà comunque correttamente.<sup id="fnref2:problems"><a class="footnote-ref" href="#fn:problems">8</a></sup><sup id="fnref:still-doesnt-work"><a class="footnote-ref" href="#fn:still-doesnt-work">9</a></sup></li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Problemi comuni</p>
 <ul>
-<li><strong>Driver Mismatch</strong>: Assicurati che il modulo kernel del driver corrisponda alla versione di <code>libOpenCL.so</code>. Riavvia dopo un aggiornamento driver.<sup id="fnref3:problems"><a class="footnote-ref" href="#fn:problems">6</a></sup></li>
-<li><strong>Più driver OpenCL</strong>: Avere installati contemporaneamente driver Intel, AMD e NVIDIA (es. su Windows con OpenCL Compatibility Pack) può causare conflitti. Disabilita quelli non necessari.<sup id="fnref4:problems"><a class="footnote-ref" href="#fn:problems">6</a></sup></li>
+<li><strong>Driver Mismatch</strong>: Assicurati che il modulo kernel del driver corrisponda alla versione di <code>libOpenCL.so</code>. Riavvia dopo un aggiornamento driver.<sup id="fnref3:problems"><a class="footnote-ref" href="#fn:problems">8</a></sup></li>
+<li><strong>Più driver OpenCL</strong>: Avere installati contemporaneamente driver Intel, AMD e NVIDIA (es. su Windows con OpenCL Compatibility Pack) può causare conflitti. Disabilita quelli non necessari.<sup id="fnref4:problems"><a class="footnote-ref" href="#fn:problems">8</a></sup></li>
 </ul>
 </div>
 <h3 id="tuning-avanzato-darktablerc">Tuning Avanzato (darktablerc)<a class="headerlink" href="#tuning-avanzato-darktablerc" title="Permanent link">¶</a></h3>
-<p>Per utenti esperti, è possibile modificare il comportamento OpenCL per dispositivo nel file <code>darktablerc</code>. La chiave ha il formato <code>cldevice_VERSION_NOME=a b c d e f g</code>:<sup id="fnref4:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></p>
+<p>Per utenti esperti, il manuale 5.6 descrive la configurazione OpenCL per dispositivo in <code>darktablerc</code>. La chiave ha il formato <code>cldevice_versione_nomecanonico=events:on/off asyncmode:on/off device:on/off unifraction: float</code>; la voce viene creata automaticamente per ogni nuovo dispositivo rilevato al primo avvio:<sup id="fnref3:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></p>
 <table>
 <thead>
 <tr>
-<th>Parametro (a-g)</th>
+<th>Parametro</th>
 <th>Default</th>
 <th>Funzione</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>micro nap</strong> (a)</td>
-<td>250</td>
-<td>Pausa in microsecondi per permettere alla GPU di aggiornare lo schermo. Aumenta se l'interfaccia scatta. A 0 se la GPU non gestisce il display.<sup id="fnref10:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></td>
+<td><strong>events</strong></td>
+<td>on</td>
+<td>Usa gli eventi OpenCL quando accoda i kernel.<sup id="fnref8:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></td>
 </tr>
 <tr>
-<td><strong>pinned memory</strong> (b)</td>
-<td>0</td>
-<td>Se 1, forza trasferimenti memoria "pinned" (più veloci su alcune GPU vecchie, raramente utile oggi).<sup id="fnref11:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></td>
+<td><strong>asyncmode</strong></td>
+<td>off</td>
+<td>Se <code>on</code>, la pipeline gira in modo asincrono per minor latenza; in caso di errori OpenCL o kernel che falliscono riportalo a <code>off</code>. Con alcune vecchie schede AMD/ATI può produrre output corrotti.<sup id="fnref9:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></td>
 </tr>
 <tr>
-<td><strong>asynchronous mode</strong> (d)</td>
-<td>0</td>
-<td>Se 1, esegue la pipeline in modo asincrono per minor latenza. Se hai artefatti o crash, lascialo a 0.<sup id="fnref12:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></td>
+<td><strong>device</strong></td>
+<td>on</td>
+<td><code>off</code> disabilita il dispositivo. darktable lo imposta a <code>off</code> se rileva un malfunzionamento. Si può cambiare anche da <em>OpenCL devices</em> (effetto al riavvio).<sup id="fnref10:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></td>
 </tr>
 <tr>
-<td><strong>advantage hint</strong> (f)</td>
-<td>0.000</td>
-<td>Fattore di preferenza GPU vs CPU. Se la GPU è molto lenta rispetto alla CPU, alza questo valore per forzare l'uso della CPU.<sup id="fnref13:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></td>
+<td><strong>unifraction</strong></td>
+<td>0.25 (intervallo 0.02-0.5)</td>
+<td>Per i dispositivi che condividono la memoria con la CPU (per esempio Apple silicon o grafica integrata), limita la frazione di memoria usabile da OpenCL.<sup id="fnref11:mem-perf"><a class="footnote-ref" href="#fn:mem-perf">1</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>Il manuale descrive anche, per la scelta tra OpenCL con tiling e CPU senza tiling, un parametro <strong>advantage hint</strong>; la sua collocazione nelle preferenze di 5.6 non è verificata, quindi non è riportata qui.</p>
+<h2 id="preferenze-di-backup-storage">Preferenze di backup (storage)<a class="headerlink" href="#preferenze-di-backup-storage" title="Permanent link">¶</a></h2>
+<p>Nella sezione <strong>Preferences &gt; storage</strong> il manuale 5.6 elenca queste opzioni, che riguardano il database e i file XMP:<sup id="fnref:pref-storage"><a class="footnote-ref" href="#fn:pref-storage">3</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Opzione</th>
+<th>Valori</th>
+<th>Default</th>
+<th>Funzione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>create database snapshot</strong></td>
+<td>never, once a month, once a week, once a day, on close</td>
+<td>once a week</td>
+<td>Frequenza di creazione degli snapshot del database.</td>
+</tr>
+<tr>
+<td><strong>how many snapshots to keep</strong></td>
+<td>numero; <code>-1</code> = illimitati</td>
+<td>10</td>
+<td>Snapshot conservati dopo la creazione di uno nuovo, esclusi i backup fatti al cambio di versione di darktable.</td>
+</tr>
+<tr>
+<td><strong>create XMP files</strong></td>
+<td>never, on import, after edit</td>
+<td>on import</td>
+<td>Quando scrivere per la prima volta i file XMP; poi vengono aggiornati a ogni modifica o tag. Il manuale raccomanda «on import» o «after edit».</td>
+</tr>
+<tr>
+<td><strong>look for updated XMP files on startup</strong></td>
+<td>on, off</td>
+<td>off</td>
+<td>Cerca all'avvio XMP modificati da altri software e propone di ricaricarli o sovrascriverli dal database.</td>
 </tr>
 </tbody>
 </table>
@@ -5151,25 +5350,31 @@
 <hr>
 <ol>
 <li id="fn:mem-perf">
-<p><a href="https://docs.darktable.org/usermanual/development/en/special-topics/mem-performance/">darktable user manual - memory &amp; performance tuning</a>&nbsp;<a class="footnote-backref" href="#fnref:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref12:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref13:mem-perf" title="Jump back to footnote 1 in the text">↩</a></p>
+<p><a href="https://docs.darktable.org/usermanual/development/en/special-topics/mem-performance/">darktable user manual - memory &amp; performance tuning</a>&nbsp;<a class="footnote-backref" href="#fnref:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref8:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref9:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref10:mem-perf" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref11:mem-perf" title="Jump back to footnote 1 in the text">↩</a></p>
+</li>
+<li id="fn:pref-processing">
+<p>Manuale utente di darktable 5.6, sezione «Preferences &amp; Settings &gt; processing» (auto-apply pixel workflow defaults, CPU / memory, OpenCL, OpenCL drivers, OpenCL devices).&nbsp;<a class="footnote-backref" href="#fnref:pref-processing" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:pref-processing" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:pref-processing" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:pref-processing" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:pref-processing" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:pref-processing" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref7:pref-processing" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref8:pref-processing" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref9:pref-processing" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref10:pref-processing" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref11:pref-processing" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref12:pref-processing" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref13:pref-processing" title="Jump back to footnote 2 in the text">↩</a></p>
+</li>
+<li id="fn:pref-storage">
+<p>Manuale utente di darktable 5.6, sezione «Preferences &amp; Settings &gt; storage» (database, XMP sidecar files).&nbsp;<a class="footnote-backref" href="#fnref:pref-storage" title="Jump back to footnote 3 in the text">↩</a></p>
 </li>
 <li id="fn:pixelpipe">
-<p><a href="https://docs.darktable.org/usermanual/development/en/darkroom/pixelpipe/the-pixelpipe-and-module-order/">darktable user manual - the pixelpipe &amp; module order</a>&nbsp;<a class="footnote-backref" href="#fnref:pixelpipe" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:pixelpipe" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:pixelpipe" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:pixelpipe" title="Jump back to footnote 2 in the text">↩</a></p>
+<p><a href="https://docs.darktable.org/usermanual/development/en/darkroom/pixelpipe/the-pixelpipe-and-module-order/">darktable user manual - the pixelpipe &amp; module order</a>&nbsp;<a class="footnote-backref" href="#fnref:pixelpipe" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:pixelpipe" title="Jump back to footnote 4 in the text">↩</a></p>
 </li>
 <li id="fn:activate-opencl">
-<p><a href="https://docs.darktable.org/usermanual/development/en/special-topics/opencl/activate-opencl/">darktable user manual - activating OpenCL in darktable</a>&nbsp;<a class="footnote-backref" href="#fnref:activate-opencl" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:activate-opencl" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref3:activate-opencl" title="Jump back to footnote 3 in the text">↩</a></p>
+<p><a href="https://docs.darktable.org/usermanual/development/en/special-topics/opencl/activate-opencl/">darktable user manual - activating OpenCL in darktable</a>&nbsp;<a class="footnote-backref" href="#fnref:activate-opencl" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref2:activate-opencl" title="Jump back to footnote 5 in the text">↩</a><a class="footnote-backref" href="#fnref3:activate-opencl" title="Jump back to footnote 5 in the text">↩</a></p>
 </li>
 <li id="fn:gpu-accel">
-<p><a href="https://docs.darktable.org/usermanual/development/en/special-topics/ai/gpu-acceleration/">darktable user manual - GPU acceleration</a>&nbsp;<a class="footnote-backref" href="#fnref:gpu-accel" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref2:gpu-accel" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref3:gpu-accel" title="Jump back to footnote 4 in the text">↩</a><a class="footnote-backref" href="#fnref4:gpu-accel" title="Jump back to footnote 4 in the text">↩</a></p>
+<p><a href="https://docs.darktable.org/usermanual/development/en/special-topics/ai/gpu-acceleration/">darktable user manual - GPU acceleration</a>&nbsp;<a class="footnote-backref" href="#fnref:gpu-accel" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref2:gpu-accel" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref3:gpu-accel" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref4:gpu-accel" title="Jump back to footnote 6 in the text">↩</a></p>
 </li>
 <li id="fn:scheduling-profile">
-<p><a href="https://docs.darktable.org/usermanual/development/en/special-topics/opencl/scheduling-profile/">darktable user manual - scheduling profile</a>&nbsp;<a class="footnote-backref" href="#fnref:scheduling-profile" title="Jump back to footnote 5 in the text">↩</a></p>
+<p><a href="https://docs.darktable.org/usermanual/development/en/special-topics/opencl/scheduling-profile/">darktable user manual - scheduling profile</a>&nbsp;<a class="footnote-backref" href="#fnref:scheduling-profile" title="Jump back to footnote 7 in the text">↩</a></p>
 </li>
 <li id="fn:problems">
-<p><a href="https://docs.darktable.org/usermanual/development/en/special-topics/opencl/problems-solutions/">darktable user manual - possible problems &amp; solutions</a>&nbsp;<a class="footnote-backref" href="#fnref:problems" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref2:problems" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref3:problems" title="Jump back to footnote 6 in the text">↩</a><a class="footnote-backref" href="#fnref4:problems" title="Jump back to footnote 6 in the text">↩</a></p>
+<p><a href="https://docs.darktable.org/usermanual/development/en/special-topics/opencl/problems-solutions/">darktable user manual - possible problems &amp; solutions</a>&nbsp;<a class="footnote-backref" href="#fnref:problems" title="Jump back to footnote 8 in the text">↩</a><a class="footnote-backref" href="#fnref2:problems" title="Jump back to footnote 8 in the text">↩</a><a class="footnote-backref" href="#fnref3:problems" title="Jump back to footnote 8 in the text">↩</a><a class="footnote-backref" href="#fnref4:problems" title="Jump back to footnote 8 in the text">↩</a></p>
 </li>
 <li id="fn:still-doesnt-work">
-<p><a href="https://docs.darktable.org/usermanual/development/en/special-topics/opencl/still-doesnt-work/">darktable user manual - OpenCL still does not run for me</a>&nbsp;<a class="footnote-backref" href="#fnref:still-doesnt-work" title="Jump back to footnote 7 in the text">↩</a></p>
+<p><a href="https://docs.darktable.org/usermanual/development/en/special-topics/opencl/still-doesnt-work/">darktable user manual - OpenCL still does not run for me</a>&nbsp;<a class="footnote-backref" href="#fnref:still-doesnt-work" title="Jump back to footnote 9 in the text">↩</a></p>
 </li>
 </ol>
 </div>
@@ -5193,7 +5398,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    27 giugno 2026
+    4 dicembre 2026
   </span>
 
     
