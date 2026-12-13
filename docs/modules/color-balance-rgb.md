@@ -145,6 +145,9 @@ darktable include quattro preset, tutti della famiglia *basic colorfulness*. Las
 
 Il preset *legacy* usa JzAzBz, la formula originale, e la croma globale anziché la saturazione globale. Per altri look (teal & orange, bianco e nero, ecc.) non esistono preset nativi. Per i singoli preset non sono state verificate indicazioni d'uso ufficiali: i valori sopra sono quelli del sorgente.
 
+!!! example "Confronta i preset: trascina il cursore"
+    --8<-- "snippets/compare-colorbalancergb.md"
+
 ## Domande frequenti
 
 ### Problema: dopo aver usato `global power` compaiono artefatti nelle alte luci

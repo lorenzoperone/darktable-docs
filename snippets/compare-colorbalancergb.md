@@ -1,0 +1,3 @@
+<div class="dt-lesson" data-mode="compare" data-steps='[{"title": "senza color balance rgb", "img": "../../images/lezioni/compare-colorbalancergb/passo-0.jpg"}, {"title": "standard", "img": "../../images/lezioni/compare-colorbalancergb/passo-1.jpg"}, {"title": "natural skin", "img": "../../images/lezioni/compare-colorbalancergb/passo-2.jpg"}, {"title": "vibrant colors", "img": "../../images/lezioni/compare-colorbalancergb/passo-3.jpg"}]'></div>
+
+<p class="dt-sweep__caption">I tre preset nativi <em>basic colorfulness</em> (darktable UCS) sulla stessa foto: cambiano solo la saturazione per ombre e luci (valori nella tabella qui sopra). Render generati con <code>darktable-cli</code>.</p>

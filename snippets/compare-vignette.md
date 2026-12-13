@@ -1,0 +1,3 @@
+<div class="dt-lesson" data-mode="compare" data-steps='[{"title": "senza vignettatura", "img": "../../images/lezioni/compare-vignette/passo-0.jpg"}, {"title": "preset lomo", "img": "../../images/lezioni/compare-vignette/passo-1.jpg"}, {"title": "default del modulo", "img": "../../images/lezioni/compare-vignette/passo-2.jpg"}, {"title": "default, saturazione 0", "img": "../../images/lezioni/compare-vignette/passo-3.jpg"}]'></div>
+
+<p class="dt-sweep__caption">Preset <em>lomo</em> (fall-off start 40%, radius 100%, brightness −1,00, saturation +0,50) e valori di default del modulo (80%, 50%, −0,50, −0,50); l'ultima variante azzera solo la desaturazione ai bordi. Render generati con <code>darktable-cli</code>.</p>

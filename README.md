@@ -25,7 +25,8 @@ darktable-docs/
 │   ├── appendix/          # Glossario, nomi dei moduli IT/EN, scorciatoie, FAQ, risorse
 │   ├── images/            # Screenshot dei moduli; images/lezioni/ = render e XMP delle lezioni
 │   └── assets/            # CSS + javascripts/lesson.js (widget interattivi)
-├── snippets/              # Frammenti inclusi nelle pagine (esploratori di parametro)
+├── snippets/              # Frammenti inclusi nelle pagine (esploratori, confronti prima/dopo)
+├── presets/               # Preset di gruppi di moduli darktable.info (generato da d3_preset_darktable_info.py)
 ├── tutor/                 # Pannello Lua "tutor" per darktable (vedi tutor/README.md)
 ├── hooks/                 # Hook MkDocs (date di contenuto)
 ├── mkdocs.yml             # Config MkDocs + Material theme
@@ -49,6 +50,12 @@ generatore delle lezioni) sono locali e non sono versionati in questo repository
   (solo il blocco darktable, senza metadati personali) e un widget di confronto prima/dopo.
 - **Esploratori di parametro**: cursori su render precalcolati (AgX contrast, esposizione,
   temperatura dell'illuminante) nelle pagine dei moduli, inclusi con `snippets/`.
+- **Confronti prima/dopo dei preset**: slider tra la foto senza il modulo e le sue varianti
+  (preset nativi o default dal sorgente), resi con `darktable-cli` come le lezioni. Primi esempi
+  in color balance rgb e vignetting.
+- **Preset dei gruppi di moduli**: `presets/darktable-info.dtpreset` riproduce i gruppi Basics e
+  Details di [darktable.info](https://darktable.info/en/) (CC BY-SA 4.0), con moduli e controlli
+  di accesso rapido verificati sui sorgenti 5.6.2. Si importa da preferenze → preset → importa.
 - **Tutor in darktable**: per ogni lezione uno zip (`docs/esercizi/kit/`) con un pannello Lua che
   mostra le istruzioni, verifica il passo e, su richiesta, applica la soluzione. Provato su
   darktable 5.6.2; installazione nel `LEGGIMI.txt` dello zip e in `tutor/README.md`.

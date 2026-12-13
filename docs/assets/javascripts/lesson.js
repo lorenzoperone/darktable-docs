@@ -11,12 +11,14 @@
     if (!steps || steps.length < 2) return;
     root.dataset.ready = "1";
 
+    // data-mode="compare": varianti di un modulo, sempre confrontate con il passo 0
+    const compare = root.dataset.mode === "compare";
     let current = 1;
-    let ref = "prev"; // "prev" = passo precedente, "first" = apertura
+    let ref = compare ? "first" : "prev"; // "prev" = passo precedente, "first" = apertura
 
     root.innerHTML = `
       <div class="dt-lesson__bar" role="tablist" aria-label="Passi della lezione"></div>
-      <div class="dt-lesson__ref">
+      <div class="dt-lesson__ref"${compare ? " hidden" : ""}>
         Confronta con:
         <label><input type="radio" name="ref-${Math.random().toString(36).slice(2)}" value="prev" checked> passo precedente</label>
         <label><input type="radio" name="ref" value="first"> apertura</label>
@@ -49,7 +51,7 @@
       b.type = "button";
       b.className = "dt-lesson__step";
       b.setAttribute("role", "tab");
-      b.textContent = `${i}. ${s.title}`;
+      b.textContent = compare ? s.title : `${i}. ${s.title}`;
       b.addEventListener("click", () => { current = i; render(); });
       bar.appendChild(b);
     });
@@ -68,8 +70,8 @@
       after.src = steps[current].img;
       before.alt = `Prima: ${steps[r].title}`;
       after.alt = `Dopo: ${steps[current].title}`;
-      labL.textContent = `${r}. ${steps[r].title}`;
-      labR.textContent = `${current}. ${steps[current].title}`;
+      labL.textContent = compare ? steps[r].title : `${r}. ${steps[r].title}`;
+      labR.textContent = compare ? steps[current].title : `${current}. ${steps[current].title}`;
       bar.querySelectorAll("button").forEach((b, i) => {
         const on = i + 1 === current;
         b.classList.toggle("is-active", on);

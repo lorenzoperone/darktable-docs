@@ -1,0 +1,34 @@
+{
+  "slug": "compare-vignette",
+  "title": "",
+  "steps": [
+    {
+      "n": 0,
+      "title": "senza vignettatura",
+      "text": "",
+      "img": "passo-0.jpg",
+      "xmp": "passo-0.xmp"
+    },
+    {
+      "n": 1,
+      "title": "preset lomo",
+      "text": "",
+      "img": "passo-1.jpg",
+      "xmp": "passo-1.xmp"
+    },
+    {
+      "n": 2,
+      "title": "default del modulo",
+      "text": "",
+      "img": "passo-2.jpg",
+      "xmp": "passo-2.xmp"
+    },
+    {
+      "n": 3,
+      "title": "default, saturazione 0",
+      "text": "",
+      "img": "passo-3.jpg",
+      "xmp": "passo-3.xmp"
+    }
+  ]
+}

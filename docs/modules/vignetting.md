@@ -117,6 +117,9 @@ darktable include un solo preset integrato per `vignetting`, accessibile dal men
 |---|---|---|
 | **lomo** | Look da fotocamera giocattolo (Lomo) | `fall-off start = 40%`, `fall-off radius = 100%`, `brightness = -1.00`, `saturation = +0.50` |
 
+!!! example "Confronta: trascina il cursore"
+    --8<-- "snippets/compare-vignette.md"
+
 ## Riferimenti visuali
 
 ![Interfaccia del modulo vignetting (Vignettatura) in darktable](../images/ui-vignetting.png)
