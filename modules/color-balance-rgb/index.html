@@ -5336,6 +5336,11 @@
 </tbody>
 </table>
 <p>Il preset <em>legacy</em> usa JzAzBz, la formula originale, e la croma globale anziché la saturazione globale. Per altri look (teal &amp; orange, bianco e nero, ecc.) non esistono preset nativi. Per i singoli preset non sono state verificate indicazioni d'uso ufficiali: i valori sopra sono quelli del sorgente.</p>
+<div class="admonition example">
+<p class="admonition-title">Confronta i preset: trascina il cursore</p>
+<p></p><div class="dt-lesson" data-mode="compare" data-steps="[{&quot;title&quot;: &quot;senza color balance rgb&quot;, &quot;img&quot;: &quot;../../images/lezioni/compare-colorbalancergb/passo-0.jpg&quot;}, {&quot;title&quot;: &quot;standard&quot;, &quot;img&quot;: &quot;../../images/lezioni/compare-colorbalancergb/passo-1.jpg&quot;}, {&quot;title&quot;: &quot;natural skin&quot;, &quot;img&quot;: &quot;../../images/lezioni/compare-colorbalancergb/passo-2.jpg&quot;}, {&quot;title&quot;: &quot;vibrant colors&quot;, &quot;img&quot;: &quot;../../images/lezioni/compare-colorbalancergb/passo-3.jpg&quot;}]"></div><p></p>
+<p></p><p class="dt-sweep__caption">I tre preset nativi <em>basic colorfulness</em> (darktable UCS) sulla stessa foto: cambiano solo la saturazione per ombre e luci (valori nella tabella qui sopra). Render generati con <code>darktable-cli</code>.</p><p></p>
+</div>
 <h2 id="domande-frequenti">Domande frequenti<a class="headerlink" href="#domande-frequenti" title="Permanent link">¶</a></h2>
 <h3 id="problema-dopo-aver-usato-global-power-compaiono-artefatti-nelle-alte-luci">Problema: dopo aver usato <code>global power</code> compaiono artefatti nelle alte luci<a class="headerlink" href="#problema-dopo-aver-usato-global-power-compaiono-artefatti-nelle-alte-luci" title="Permanent link">¶</a></h3>
 <p><code>global power</code> è una funzione che si comporta in modo diverso sopra e sotto 1 e, in una pipeline senza limiti dove il bianco è tipicamente maggiore di 1, va normalizzata con <code>white fulcrum</code>. Se lo lasci al valore predefinito (0 EV) possono comparire artefatti nei moduli a valle, ad esempio nella ricostruzione delle alte luci di filmic rgb. Usa il selettore accanto a <code>white fulcrum</code> per impostarlo sulla luminanza massima di una zona selezionata <sup id="fnref15:manual-cbrgb"><a class="footnote-ref" href="#fn:manual-cbrgb">1</a></sup>.</p>
@@ -5389,7 +5394,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    29 novembre 2026
+    13 dicembre 2026
   </span>
 
     
