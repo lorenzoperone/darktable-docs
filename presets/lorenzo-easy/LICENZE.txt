@@ -1,0 +1,13 @@
+Lorenzo easy è un adattamento di "DT Pro" di darktable.info
+(https://darktable.info/en/), con modifiche descritte in LEGGIMI.txt.
+
+- Gruppi di moduli e scorciatoie: adattati da darktable.info, licenza
+  Creative Commons Attribuzione - Condividi allo stesso modo 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/deed.it).
+  L'adattamento è distribuito con la stessa licenza.
+- Tema (cartella themes): derivato da DT-Pro-dark-SC di darktable.info e dal
+  foglio di stile di darktable 5.6.2; licenza GNU GPL v3 o successiva
+  (https://www.gnu.org/licenses/gpl-3.0.html), come darktable.
+
+Adattamento: Lorenzo Perone, guida "Post-processing con darktable"
+(https://lorenzoperone.github.io/darktable-docs/).

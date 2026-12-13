@@ -1,0 +1,83 @@
+.dt_icon {
+    background-image: url("lorenzo-easy-svg/default.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-top: 2px;
+    margin-left: 4px;
+    min-height: 12px;
+    min-width: 24px;
+    opacity: 0.5;
+}
+
+/* Active Modules (Q) - Bleibt laut deiner Anweisung unverändert oder nutzt default */
+#iop-panel-icon-active {
+    background-image: url("lorenzo-easy-svg/default.svg");
+}
+
+/* Spalte 1 */
+#iop-panel-icon-atrous {
+    /* Contrast Equalizer */
+    background-image: url("lorenzo-easy-svg/w.svg");
+}
+
+#iop-panel-icon-colorbalancergb {
+    /* Color Balance RGB */
+    background-image: url("lorenzo-easy-svg/e.svg");
+}
+
+#iop-panel-icon-ashift {
+    /* Rotate & Persp. */
+    background-image: url("lorenzo-easy-svg/r.svg");
+}
+
+#iop-panel-icon-cacorrect {
+    /* Raw Chrom. Abber. */
+    background-image: url("lorenzo-easy-svg/t.svg");
+}
+
+/* Spalte 2 */
+#iop-panel-icon-agx {
+    /* AgX (oft filmic Nachfolger) */
+    background-image: url("lorenzo-easy-svg/a.svg");
+}
+
+#iop-panel-icon-channelmixerrgb {
+    /* Color Calibration */
+    background-image: url("lorenzo-easy-svg/s.svg");
+}
+
+#iop-panel-icon-toneequal {
+    /* Tone Equalizer */
+    background-image: url("lorenzo-easy-svg/d.svg");
+}
+
+#iop-panel-icon-exposure {
+    /* Exposure */
+    background-image: url("lorenzo-easy-svg/f.svg");
+}
+
+/* Spalte 3 */
+#iop-panel-icon-retouch {
+    /* Retouch: tasto Z (layout italiano; in DT Pro era Y) */
+    background-image: url("lorenzo-easy-svg/z.svg");
+}
+
+#iop-panel-icon-colorequal {
+    /* Color Equalizer */
+    background-image: url("lorenzo-easy-svg/x.svg");
+}
+
+#iop-panel-icon-crop {
+    /* Crop */
+    background-image: url("lorenzo-easy-svg/c.svg");
+}
+
+#iop-panel-icon-denoiseprofile {
+    /* Denoise (Profiled) */
+    background-image: url("lorenzo-easy-svg/v.svg");
+}
+
+#iop-panel-icon-lens {
+    /* Lens Corrections */
+    background-image: url("lorenzo-easy-svg/b.svg");
+}

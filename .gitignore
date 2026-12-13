@@ -31,6 +31,7 @@ version_bump.py
 # Ondata I: generatore lezioni + fact-check (contengono percorsi del NAS di Lorenzo)
 i3_*.py
 i6_*.py
+i7_*.py
 lessons/
 
 # Output di lavoro locali (screenshot batch, probe, backup XMP, skill Qwen)

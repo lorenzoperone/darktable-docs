@@ -1,0 +1,44 @@
+Lorenzo easy: configurazione semplificata di darktable
+=======================================================
+
+Tre parti indipendenti: puoi installarne una sola o tutte.
+Provato con darktable 5.6.2 su macOS; tastiera italiana.
+I nomi di menu e pulsanti sono quelli dell'interfaccia inglese di darktable.
+
+1. Tema con le lettere delle scorciatoie
+   Copia il contenuto della cartella "themes" nella cartella dei temi di darktable:
+     macOS / Linux:  ~/.config/darktable/themes/
+     Windows:        %LOCALAPPDATA%\darktable\themes\
+   Poi in darktable: preferences (ingranaggio) > scheda "general" > theme "Lorenzo-easy".
+   Sull'intestazione dei moduli principali compare la lettera della scorciatoia.
+
+2. Gruppi di moduli
+   preferences > scheda "presets" > "import" > scegli "Lorenzo easy.dtpreset".
+   In camera oscura, dal menu dei gruppi di moduli (in alto nel pannello destro)
+   scegli "Lorenzo easy": due schede, Basics e Details, più l'accesso rapido.
+
+3. Scorciatoie da tastiera (solo camera oscura)
+   preferences > scheda "shortcuts" > "import…" > scegli "shortcutsrc-lorenzo-easy.txt".
+   Vengono cambiati solo i tasti presenti nel file; le altre scorciatoie restano.
+   Mappa stampabile: mappa-scorciatoie.pdf (A4 orizzontale) in questo pacchetto.
+
+   Se avevi già importato le scorciatoie DT Pro di darktable.info, retouch resta anche
+   sul tasto Y: cancella quella scorciatoia dalla scheda "shortcuts" (cerca "retouch").
+
+Come si usano le scorciatoie
+   Tieni premuto il tasto di un modulo e:
+     - muovi il mouse su/giù o sinistra/destra, oppure usa la rotella: cambia un cursore;
+     - clic sinistro: riporta il modulo ai valori predefiniti.
+   Premuto e rilasciato da solo, il tasto apre il modulo.
+
+Differenze rispetto a DT Pro (darktable.info)
+   - retouch su Z invece che su Y (su tastiera italiana Z è nella fila in basso);
+   - S su/giù: gamut compression; E sinistra/destra e su/giù: tinta e croma globali
+     di color balance rgb (scheda 4 ways), come nella scheda stampabile di DT Pro;
+   - T + clic riporta ai valori predefiniti raw chromatic aberrations (il modulo di T);
+   - tolti black level correction su F e i gesti su G (G cambia solo vista);
+   - tema basato sul foglio di stile di darktable 5.6.2.
+
+Per tornare indietro: nella scheda "shortcuts" usa "restore…" oppure rimetti il
+file shortcutsrc di backup; il tema si cambia dalle preferenze; il preset dei gruppi si
+cancella dal menu dei gruppi di moduli.

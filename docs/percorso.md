@@ -16,11 +16,12 @@ La guida ha due anime: un **percorso** da seguire in ordine e un **manuale di ri
 | 2 | [Flusso di lavoro](workflow/index.md) | La sequenza dei passaggi e i moduli che contano davvero |
 | 3 | [Lezione interattiva](workflow/lezione-interattiva.md) | Il flusso base applicato a una foto reale, passo per passo |
 | 4 | [Importazione](workflow/import.md) | Portare le foto in darktable senza sorprese |
-| 5 | [La lighttable](lighttable/index.md) | Libreria, selezione e valutazioni |
-| 6 | [Esposizione](workflow/exposure.md) | Fissare la luminosità dei toni medi |
-| 7 | [Tone mapping](workflow/tone.md) | Comprimere la gamma dinamica con AgX, Sigmoid o Filmic |
-| 8 | [Cronologia](pipeline/history-stack.md) | Tornare indietro, confrontare, ripartire |
-| 9 | [Esportazione](workflow/export.md) | JPEG per il web e file per la stampa |
+| 5 | [Prepara darktable](workflow/prepara-darktable.md) | Gruppi di moduli, scorciatoie e tema del pacchetto Lorenzo easy |
+| 6 | [La lighttable](lighttable/index.md) | Libreria, selezione e valutazioni |
+| 7 | [Esposizione](workflow/exposure.md) | Fissare la luminosità dei toni medi |
+| 8 | [Tone mapping](workflow/tone.md) | Comprimere la gamma dinamica con AgX, Sigmoid o Filmic |
+| 9 | [Cronologia](pipeline/history-stack.md) | Tornare indietro, confrontare, ripartire |
+| 10 | [Esportazione](workflow/export.md) | JPEG per il web e file per la stampa |
 
 **Pratica:** [Migrazione da Lightroom](workshop/from-lightroom.md), se arrivi da Lightroom.
 
