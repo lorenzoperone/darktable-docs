@@ -32,7 +32,13 @@ version_bump.py
 i3_*.py
 i6_*.py
 i7_*.py
+i8_*.py
+i9_*.py
 lessons/
+
+# Assistente di sviluppo e materiale archiviato (repo privato darktable-docs-lab)
+assist/
+archive/
 
 # Output di lavoro locali (screenshot batch, probe, backup XMP, skill Qwen)
 g1_output/

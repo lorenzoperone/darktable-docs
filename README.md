@@ -57,6 +57,9 @@ generatore delle lezioni) sono locali e non sono versionati in questo repository
   moduli, scorciatoie per la tastiera italiana, tema con la lettera della scorciatoia sui moduli e
   mappa stampabile A4. Adattato da DT Pro di darktable.info (CC BY-SA 4.0; tema GPLv3); lo zip
   scaricabile è in `docs/esercizi/kit/lorenzo-easy.zip`.
+- **Infografica del flusso base** (`presets/infografiche/flusso-base.pdf`, sorgente HTML accanto):
+  A4 stampabile dei cinque passi del tutorial base di darktable.info (CC BY-SA 4.0), con lens
+  correction come passo preliminare e i tasti del pacchetto Lorenzo easy.
 - **Preset dei gruppi di moduli**: `presets/darktable-info.dtpreset` riproduce i gruppi Basics e
   Details di [darktable.info](https://darktable.info/en/) (CC BY-SA 4.0), con moduli e controlli
   di accesso rapido verificati sui sorgenti 5.6.2. Si importa da preferenze → preset → importa.
