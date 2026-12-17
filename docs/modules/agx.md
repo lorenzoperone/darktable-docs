@@ -218,6 +218,21 @@ I colori molto saturi e luminosi sono il caso in cui le primarie contano di piu'
 4. **Purity boost** (per canale o master): aumenta per recuperare vividezza in ombre e mezzitoni dopo la compressione; le alte luci vengono comunque desaturate dalle curve per canale.[^manual-agx]
 5. **Preserve hue** (sezione *look*) controlla quanto spostamento «Notorious 6» consentire: utile per ottenere tramonti arancioni invece che rosa.[^manual-agx]
 
+#### Esempio: il sole nell'inquadratura
+
+Con il sole in campo la gamma dinamica della scena supera di molto quella che la curva può comprimere senza perdite: si sceglie quanta parte del disco e dell'alone portare al bianco e quanto scure lasciare le sagome. Lo fanno i due estremi dell'intervallo di AgX: tutto ciò che sta sopra *white relative exposure* diventa bianco, tutto ciò che sta sotto *black relative exposure* diventa nero.[^manual-agx]
+
+Nel confronto, uno sviluppo reale di un tramonto tra i pioppi in controluce:
+
+- **default** (+6,50 / −10,00 EV): il sole resta un disco arancione con poco bianco, ma l'intera scena è scura e chiusa;
+- **solo il bianco abbassato** a +3,69 EV: l'immagine si schiarisce tutta, il cielo si sbiadisce e l'area bianca attorno al sole si allarga;
+- **bianco e nero stretti insieme** (+3,69 / −7,12 EV, la scelta dell'autore): alzare il nero riporta profondità alle sagome e ricompatta il cielo; il sole resta bianco ma con un alone contenuto.
+
+--8<-- "snippets/esempio-agx-sole.md"
+
+!!! tip "Come arrivarci sulla tua foto"
+    Parti dai picker di *white* e *black relative exposure* (o da *auto tune levels*), poi correggi a occhio: abbassa il bianco finché il cielo attorno al sole ha la luminosità che vuoi, e alza il nero (verso lo zero) finché le sagome sono abbastanza scure. Ogni spostamento cambia anche i mezzitoni: ricontrolla il pivot e il contrasto.[^manual-agx]
+
 ### Scene in scarsa luce (Lowlight)
 
 1. **Exposure**: aumenta fino a ottenere una lettura corretta dei soggetti.

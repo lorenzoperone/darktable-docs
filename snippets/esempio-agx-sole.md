@@ -1,0 +1,3 @@
+<div class="dt-lesson" data-mode="compare" data-steps='[{"title": "bianco e nero di default (+6,50 / −10,00 EV)", "img": "../../images/lezioni/esempio-agx-sole/passo-0.jpg"}, {"title": "solo il bianco a +3,69 EV", "img": "../../images/lezioni/esempio-agx-sole/passo-1.jpg"}, {"title": "sviluppo dell’autore (+3,69 / −7,12 EV)", "img": "../../images/lezioni/esempio-agx-sole/passo-2.jpg"}]'></div>
+
+<p class="dt-sweep__caption">Stesso sviluppo (bilanciamento 4152 K, tone equalizer, color balance rgb, pivot, toe e shoulder di AgX invariati); cambiano solo <em>white relative exposure</em> e <em>black relative exposure</em>. Pixel con almeno un canale al bianco: 0,1% · 6,8% · 2,8%. Render generati con <code>darktable-cli</code> dallo sviluppo reale.</p>
