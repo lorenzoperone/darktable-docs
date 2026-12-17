@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -54,7 +54,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1821,6 +1821,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Tramonti">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#esempio-il-sole-nellinquadratura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esempio: il sole nell'inquadratura
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -5260,6 +5277,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Tramonti">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#esempio-il-sole-nellinquadratura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esempio: il sole nell'inquadratura
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -5523,13 +5557,13 @@
 <p>Il modulo <strong>AGX</strong> e' un tone mapper ispirato all'AgX di Blender: deriva dalla display transform omonima di T. J. Sobotka, Eary_Chow, Sakari Kapanen e altri. Il suo punto di forza e' una gestione del colore avanzata (le <em>primarie</em>) che garantisce un aspetto naturale, simile alla pellicola, evitando la sovrasaturazione tipica dei tone mapper piu' semplici. Si affianca a Filmic RGB e Sigmoid per la compressione tonale scene-referred.<sup id="fnref:agx-guide"><a class="footnote-ref" href="#fn:agx-guide">1</a></sup><sup id="fnref:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <div class="admonition info">
 <p class="admonition-title">Applicare AGX automaticamente</p>
-<p>Puoi attivare AGX in automatico sulle nuove immagini impostando <code>preferences &gt; processing &gt; auto-apply pixel workflow defaults</code> su <code>scene-referred (AgX)</code>: viene cosi' applicato il preset <em>scene-referred default</em>.<sup id="fnref32:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p>Puoi attivare AGX in automatico sulle nuove immagini impostando <code>preferences &gt; processing &gt; auto-apply pixel workflow defaults</code> su <code>scene-referred (AgX)</code>: viene cosi' applicato il preset <em>scene-referred default</em>.<sup id="fnref33:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 </div>
 <h2 id="panoramica">Panoramica<a class="headerlink" href="#panoramica" title="Permanent link">¶</a></h2>
 <p>AGX gestisce due aspetti fondamentali in un unico modulo:</p>
 <ol>
 <li><strong>Compressione tonale</strong> (scheda <em>settings</em>) -- comprime l'ampia gamma dinamica del RAW nel range visualizzabile dello schermo</li>
-<li><strong>Gestione del colore</strong> (scheda <em>primaries</em>) -- controlla attenuazione e rotazione delle primarie prima della curva, e purity boost e reverse rotation dopo la compressione<sup id="fnref33:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
+<li><strong>Gestione del colore</strong> (scheda <em>primaries</em>) -- controlla attenuazione e rotazione delle primarie prima della curva, e purity boost e reverse rotation dopo la compressione<sup id="fnref34:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
 </ol>
 <p>AGX gestisce la saturazione con un approccio filmico: i colori molto luminosi si desaturano naturalmente.<sup id="fnref2:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup> Le primarie servono a prevenire il cosiddetto effetto "<strong>Notorious 6</strong>": con una semplice curva per canale, gli oggetti colorati tendono a spostarsi verso colori primari o secondari puri e innaturali al crescere dell'intensita'.<sup id="fnref3:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <h2 id="flusso-di-lavoro-consigliato">Flusso di lavoro consigliato<a class="headerlink" href="#flusso-di-lavoro-consigliato" title="Permanent link">¶</a></h2>
@@ -5543,7 +5577,7 @@
 <p>Nella sezione <em>input exposure range</em> ci sono due strumenti per impostare i punti di bianco e nero:<sup id="fnref4:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <ul>
 <li><strong>Read exposure</strong> (pulsante con l'icona della fotocamera; tooltip: «read exposure from metadata and exposure module»): <em>non</em> analizza il contenuto dell'immagine, ma stima <em>white</em> e <em>black relative exposure</em> dalle impostazioni del modulo <em>exposure</em> (compensazione di esposizione in camera, preservazione delle alte luci in camera se supportata da darktable, regolazioni manuali). Se ci sono piu' istanze di <em>exposure</em> legge la prima istanza attiva e non mascherata (se sono tutte mascherate, la prima). Ha senso solo se <em>exposure</em> precede AgX nella pipeline (il caso normale). Il meccanismo e' simile a quello di filmic rgb, ma qui non e' applicato automaticamente.</li>
-<li><strong>Auto tune levels</strong>: <em>non</em> e' un pulsante ma un <strong>picker</strong> (icona selettore): lo attivi e campioni un'area dell'immagine; imposta insieme <em>white</em> e <em>black relative exposure</em> (equivale a usare entrambi i picker dei due slider).<sup id="fnref34:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
+<li><strong>Auto tune levels</strong>: <em>non</em> e' un pulsante ma un <strong>picker</strong> (icona selettore): lo attivi e campioni un'area dell'immagine; imposta insieme <em>white</em> e <em>black relative exposure</em> (equivale a usare entrambi i picker dei due slider).<sup id="fnref35:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
 </ul>
 <p>In entrambi i casi il risultato dipende da quanto l'esposizione globale e' gia' stata regolata.<sup id="fnref5:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <h3 id="passo-2-contrasto">Passo 2: Contrasto<a class="headerlink" href="#passo-2-contrasto" title="Permanent link">¶</a></h3>
@@ -5576,18 +5610,18 @@
 <tr>
 <td><strong>Shoulder Power</strong></td>
 <td>Compressione alte luci</td>
-<td>Determina quanto in fretta il contrasto cala avvicinandosi al bianco: valori alti = curva piu' decisa, che mantiene il contrasto piu' a lungo prima di un roll-off piu' brusco.<sup id="fnref51:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Determina quanto in fretta il contrasto cala avvicinandosi al bianco: valori alti = curva piu' decisa, che mantiene il contrasto piu' a lungo prima di un roll-off piu' brusco.<sup id="fnref53:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Toe Power</strong></td>
 <td>Compressione ombre</td>
-<td>Determina quanto in fretta il contrasto cala avvicinandosi al nero: valori alti = curva piu' decisa, che mantiene il contrasto piu' a lungo prima di un roll-off piu' brusco.<sup id="fnref52:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Determina quanto in fretta il contrasto cala avvicinandosi al nero: valori alti = curva piu' decisa, che mantiene il contrasto piu' a lungo prima di un roll-off piu' brusco.<sup id="fnref54:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Non esagerare</p>
-<p>Se il contrasto complessivo non basta a raggiungere il punto nero e/o bianco, una o entrambe le estremita' della curva possono "invertirsi" e shoulder/toe power diventano inefficaci. In tal caso compare un'icona di avviso accanto allo slider (con un suggerimento nel tooltip) e, con <em>show curve</em> espanso, la parte interessata della curva e' evidenziata in giallo.<sup id="fnref35:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p>Se il contrasto complessivo non basta a raggiungere il punto nero e/o bianco, una o entrambe le estremita' della curva possono "invertirsi" e shoulder/toe power diventano inefficaci. In tal caso compare un'icona di avviso accanto allo slider (con un suggerimento nel tooltip) e, con <em>show curve</em> espanso, la parte interessata della curva e' evidenziata in giallo.<sup id="fnref36:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 </div>
 <h2 id="parametri-principali">Parametri principali<a class="headerlink" href="#parametri-principali" title="Permanent link">¶</a></h2>
 <p>Gli intervalli sono quelli del sorgente di darktable 5.6.2: <em>hard</em> e' il limite assoluto accettato dal parametro, <em>soft</em> e' l'estensione del cursore (puoi superarla digitando il valore a mano, fino al limite hard).<sup id="fnref7:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
@@ -5607,56 +5641,56 @@
 <td>0.1 - 20 EV</td>
 <td>1 - 10 EV</td>
 <td>+6.50 EV</td>
-<td>Punto bianco: ogni valore sopra viene troncato a 1. Ha un picker.<sup id="fnref53:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Punto bianco: ogni valore sopra viene troncato a 1. Ha un picker.<sup id="fnref55:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Black relative exposure</strong></td>
 <td>-20 - -0.1 EV</td>
 <td>-20 - -1 EV</td>
 <td>-10.00 EV</td>
-<td>Punto nero: ogni valore sotto viene troncato a 0. Ha un picker.<sup id="fnref54:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Punto nero: ogni valore sotto viene troncato a 0. Ha un picker.<sup id="fnref56:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Dynamic range scaling</strong></td>
 <td>-50% - +200%</td>
 <td>fino a +50%</td>
 <td>+10.00%</td>
-<td>Margine di sicurezza applicato quando si usano i picker per white e black relative exposure.<sup id="fnref55:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Margine di sicurezza applicato quando si usano i picker per white e black relative exposure.<sup id="fnref57:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Pivot relative exposure</strong></td>
 <td>non verificato</td>
 <td>non verificato</td>
 <td>+0.00 EV</td>
-<td>Valore di input del pivot (punto di massimo contrasto), in EV rispetto al grigio medio. Ha un picker che regola solo questo slider.<sup id="fnref56:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Valore di input del pivot (punto di massimo contrasto), in EV rispetto al grigio medio. Ha un picker che regola solo questo slider.<sup id="fnref58:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Pivot target output</strong></td>
 <td>0% - 100%</td>
 <td>= hard</td>
 <td>18.00%</td>
-<td>Valore lineare di output del pivot; 18% e' il grigio medio. Ha un picker che regola input e output del pivot.<sup id="fnref57:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Valore lineare di output del pivot; 18% e' il grigio medio. Ha un picker che regola input e output del pivot.<sup id="fnref59:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Contrast</strong></td>
 <td>0.1 - 10</td>
 <td>0.1 - 5</td>
 <td>3.00</td>
-<td>Pendenza della curva nel pivot.<sup id="fnref58:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Pendenza della curva nel pivot.<sup id="fnref60:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Shoulder power</strong></td>
 <td>0 - 10</td>
 <td>1 - 5</td>
 <td>3.30</td>
-<td>Quanto in fretta il contrasto cala verso il bianco.<sup id="fnref59:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Quanto in fretta il contrasto cala verso il bianco.<sup id="fnref61:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Toe power</strong></td>
 <td>0 - 10</td>
 <td>1 - 5</td>
 <td>1.50</td>
-<td>Quanto in fretta il contrasto cala verso il nero.<sup id="fnref60:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Quanto in fretta il contrasto cala verso il nero.<sup id="fnref62:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -5678,27 +5712,27 @@
 <tr>
 <td><strong>Shoulder start</strong></td>
 <td>Punto in cui finisce il tratto lineare e inizia la spalla (0 - 100%, default 0%: la transizione parte dal pivot). Valori alti spingono la transizione verso target white e possono troncare le alte luci</td>
-<td>Per ritardare la compressione delle luci<sup id="fnref61:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Per ritardare la compressione delle luci<sup id="fnref63:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Toe start</strong></td>
 <td>Punto in cui finisce il tratto lineare e inizia il piede (0 - 100%, default 0%). Valori alti spingono la transizione verso target black e possono troncare le ombre</td>
-<td>Per ritardare la compressione delle ombre<sup id="fnref62:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Per ritardare la compressione delle ombre<sup id="fnref64:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Target white</strong></td>
 <td>Limite superiore a cui converge la curva, relativo al picco di output (hard 20 - 100%, cursore 50 - 100%)</td>
-<td>Default 100%. Abbassalo per limitare la luminanza massima di output.<sup id="fnref63:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Default 100%. Abbassalo per limitare la luminanza massima di output.<sup id="fnref65:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Target black</strong></td>
 <td>Limite inferiore a cui converge la curva (hard 0 - 15%, cursore 0 - 2.5%, default 0%)</td>
-<td>Alzalo per un look "pellicola sbiadita", simile a <em>lift</em> nella sezione <em>look</em> o al <em>global offset</em> di color balance rgb<sup id="fnref64:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Alzalo per un look "pellicola sbiadita", simile a <em>lift</em> nella sezione <em>look</em> o al <em>global offset</em> di color balance rgb<sup id="fnref66:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Curve Y gamma</strong></td>
 <td>Sposta la rappresentazione del pivot sull'asse y senza cambiarne la luminanza di output (default 2.2, hard 0.01 - 100, cursore 1 - 5; parametro interno, non deve coincidere col gamma del display)</td>
-<td>Serve a mantenere la forma a S della curva, cosi' che shoulder/toe power restino efficaci. Disabilitato se e' attiva <em>keep the pivot on the diagonal</em>.<sup id="fnref65:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Serve a mantenere la forma a S della curva, cosi' che shoulder/toe power restino efficaci. Disabilitato se e' attiva <em>keep the pivot on the diagonal</em>.<sup id="fnref67:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -5706,8 +5740,8 @@
 <p class="admonition-title">Parametri da non toccare (di solito)</p>
 <p>Consiglio prudenziale, non una prescrizione del manuale:</p>
 <ul>
-<li><strong>Dynamic range scaling</strong> -- e' solo un margine di sicurezza per i picker<sup id="fnref49:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
-<li><strong>Target white/black</strong> estremi -- possono dare un effetto sbiadito o limitare la gamma tonale<sup id="fnref50:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
+<li><strong>Dynamic range scaling</strong> -- e' solo un margine di sicurezza per i picker<sup id="fnref51:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
+<li><strong>Target white/black</strong> estremi -- possono dare un effetto sbiadito o limitare la gamma tonale<sup id="fnref52:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
 <li><strong>Parametri avanzati della curva</strong> -- usa solo se shoulder/toe non sono sufficienti</li>
 </ul>
 </div>
@@ -5729,35 +5763,35 @@
 <td>0 - 10</td>
 <td>0 - 2</td>
 <td>1.00</td>
-<td>Moltiplica i valori di output; il nero non e' influenzato. Sopra 1 schiarisce e aumenta il contrasto, sotto 1 scurisce e riduce il contrasto.<sup id="fnref66:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Moltiplica i valori di output; il nero non e' influenzato. Sopra 1 schiarisce e aumenta il contrasto, sotto 1 scurisce e riduce il contrasto.<sup id="fnref68:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Lift</strong></td>
 <td>-1 - +1</td>
 <td>-0.5 - +0.5</td>
 <td>0.00</td>
-<td>Sposta i valori verso l'alto o il basso; agisce pienamente solo sui neri, con effetto decrescente sui toni piu' chiari. I bianchi non cambiano se slope e' 1. Valori negativi schiacciano le ombre, positivi danno un look sbiadito.<sup id="fnref67:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Sposta i valori verso l'alto o il basso; agisce pienamente solo sui neri, con effetto decrescente sui toni piu' chiari. I bianchi non cambiano se slope e' 1. Valori negativi schiacciano le ombre, positivi danno un look sbiadito.<sup id="fnref69:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Brightness</strong></td>
 <td>0 - 100</td>
 <td>0 - 2</td>
 <td>1.00</td>
-<td>Funzione di potenza (gamma): nero e bianco non cambiano. Sopra 1 alza i mezzitoni e apre le ombre, sotto 1 scurisce i mezzitoni e comprime le ombre.<sup id="fnref68:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Funzione di potenza (gamma): nero e bianco non cambiano. Sopra 1 alza i mezzitoni e apre le ombre, sotto 1 scurisce i mezzitoni e comprime le ombre.<sup id="fnref70:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Saturation</strong></td>
 <td>0 - 1000%</td>
 <td>0 - 200%</td>
 <td>100%</td>
-<td>Regola il chroma dell'immagine; 0 rende l'immagine monocromatica.<sup id="fnref69:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Regola il chroma dell'immagine; 0 rende l'immagine monocromatica.<sup id="fnref71:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Preserve hue</strong></td>
 <td>0 - 100%</td>
 <td>= hard</td>
 <td>60%</td>
-<td>A 0% restano gli spostamenti di colore causati dalla curva per canale (verso primari e secondari nelle alte luci); alzandolo si ripristinano in parte o del tutto le tonalita' di input. Le tonalita' dipendono anche dalle manipolazioni delle primarie prima e dopo la curva.<sup id="fnref70:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>A 0% restano gli spostamenti di colore causati dalla curva per canale (verso primari e secondari nelle alte luci); alzandolo si ripristinano in parte o del tutto le tonalita' di input. Le tonalita' dipendono anche dalle manipolazioni delle primarie prima e dopo la curva.<sup id="fnref72:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -5808,7 +5842,7 @@
 <p>Per i preset <em>blender-like</em> e <em>scene-referred default</em> il manuale spiega che master purity boost e' 100% e master rotation reversal 0%: gli slider di reverse rotation per canale sono impostati per l'inversione completa ma non hanno effetto finche' non alzi il master. Nei preset <em>smooth</em> e' il contrario (master purity boost 0%, master rotation reversal 100%).<sup id="fnref10:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <div class="admonition warning">
 <p class="admonition-title">Primarie dei preset</p>
-<p>Tutti i preset, tranne <em>unmodified base primaries</em>, hanno primarie accuratamente tarate: all'inizio conviene affidarsi a quei valori. Modificarle, secondo gusto o per luci particolari (LED, luci da palco), e' un uso avanzato. Senza la modalita' di elaborazione <em>high quality</em> l'effetto delle primarie non si valuta correttamente, soprattutto con colori molto saturi e luci a spettro stretto come i LED.<sup id="fnref36:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p>Tutti i preset, tranne <em>unmodified base primaries</em>, hanno primarie accuratamente tarate: all'inizio conviene affidarsi a quei valori. Modificarle, secondo gusto o per luci particolari (LED, luci da palco), e' un uso avanzato. Senza la modalita' di elaborazione <em>high quality</em> l'effetto delle primarie non si valuta correttamente, soprattutto con colori molto saturi e luci a spettro stretto come i LED.<sup id="fnref37:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 </div>
 <h2 id="gestione-del-colore-in-agx">Gestione del colore in AGX<a class="headerlink" href="#gestione-del-colore-in-agx" title="Permanent link">¶</a></h2>
 <p>La seconda faccia di AGX e' la gestione cromatica<sup id="fnref11:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup>, accessibile dalla scheda <em>primaries</em> del modulo stesso (non da <em>color calibration</em>, che non ha questi parametri).</p>
@@ -5825,12 +5859,12 @@
 <tbody>
 <tr>
 <td><strong>Red / Green / Blue attenuation</strong></td>
-<td>Quantita' di desaturazione applicata alla primaria: regola la velocita' con cui il colore tende al bianco al crescere dell'intensita'. Valori bassi: spostamento piu' lento e variazioni di tonalita' piu' marcate, con rischio di artefatti<sup id="fnref71:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Quantita' di desaturazione applicata alla primaria: regola la velocita' con cui il colore tende al bianco al crescere dell'intensita'. Valori bassi: spostamento piu' lento e variazioni di tonalita' piu' marcate, con rischio di artefatti<sup id="fnref73:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 <td>0-99% (limite hard, default 0%)<sup id="fnref3:src-agx"><a class="footnote-ref" href="#fn:src-agx">3</a></sup></td>
 </tr>
 <tr>
 <td><strong>Red / Green / Blue rotation</strong></td>
-<td>Ruota l'angolo di tonalita' della primaria, cioe' la direzione dello spostamento di tonalita' al variare dell'intensita'<sup id="fnref72:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Ruota l'angolo di tonalita' della primaria, cioe' la direzione dello spostamento di tonalita' al variare dell'intensita'<sup id="fnref74:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 <td>da -30° a +30° (±0,5236 rad, limite hard, default 0°)<sup id="fnref4:src-agx"><a class="footnote-ref" href="#fn:src-agx">3</a></sup></td>
 </tr>
 </tbody>
@@ -5854,17 +5888,17 @@
 <tr>
 <td><strong>Reverse all</strong> / <strong>Set from above</strong></td>
 <td><em>Reverse all</em> imposta il processing come se i master reversal fossero al 100% e i purity boost uguali alle attenuazioni; <em>Set from above</em> copia i valori dalla sezione <em>before tone mapping</em> e lascia gli slider regolabili</td>
-<td>Per semplificare l'interfaccia o come punto di partenza<sup id="fnref73:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Per semplificare l'interfaccia o come punto di partenza<sup id="fnref75:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Master purity boost</strong></td>
 <td>Moltiplicatore globale dei purity boost per canale</td>
-<td>Per aumentare o ridurre in blocco il loro effetto<sup id="fnref74:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Per aumentare o ridurre in blocco il loro effetto<sup id="fnref76:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Red/Green/Blue purity boost</strong></td>
 <td>Ripristina la purezza cromatica dopo la curva</td>
-<td>Piu' colore, ma con artefatti se esagerato; combinato con l'attenuazione desatura selettivamente le luci<sup id="fnref75:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Piu' colore, ma con artefatti se esagerato; combinato con l'attenuazione desatura selettivamente le luci<sup id="fnref77:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 </tbody>
 </table>
@@ -5890,7 +5924,7 @@
 </table>
 <div class="admonition info">
 <p class="admonition-title">Come funzionano le reversals</p>
-<p>Le reverse rotation possono invertire solo in parte gli spostamenti di tonalita' (quelle sulle luci dovuti al "Notorious 6" non vengono recuperati del tutto); per la saturazione si usano invece i purity boost.<sup id="fnref37:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p>Le reverse rotation possono invertire solo in parte gli spostamenti di tonalita' (quelle sulle luci dovuti al "Notorious 6" non vengono recuperati del tutto); per la saturazione si usano invece i purity boost.<sup id="fnref38:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 </div>
 <h2 id="uso-della-pipetta-eyedropper">Uso della pipetta (eyedropper)<a class="headerlink" href="#uso-della-pipetta-eyedropper" title="Permanent link">¶</a></h2>
 <p>AGX offre picker per impostare automaticamente i parametri (il pulsante <em>read exposure</em> non e' un picker: vedi sopra):<sup id="fnref16:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
@@ -5906,23 +5940,23 @@
 <tr>
 <td><strong>Auto tune levels</strong></td>
 <td>Picker: imposta insieme white e black relative exposure dall'area campionata</td>
-<td>Attivalo e campiona l'immagine dopo aver regolato l'esposizione<sup id="fnref76:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Attivalo e campiona l'immagine dopo aver regolato l'esposizione<sup id="fnref78:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Picker di white / black relative exposure</strong></td>
 <td>Impostano singolarmente punto bianco e nero</td>
-<td>Campiona un'area dell'immagine<sup id="fnref77:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Campiona un'area dell'immagine<sup id="fnref79:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 <tr>
 <td><strong>Picker del pivot</strong></td>
 <td>Quello accanto a <em>pivot relative exposure</em> regola solo l'input del pivot; quello accanto a <em>pivot target output</em> regola input e output, cercando di mantenere la luminosita' media della zona</td>
-<td>Usalo su una zona uniforme del soggetto<sup id="fnref78:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
+<td>Usalo su una zona uniforme del soggetto<sup id="fnref80:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition tip">
 <p class="admonition-title">Tecnica del rettangolo</p>
-<p>Per risultati piu' prevedibili usa i picker su aree uniformi: transizioni tonali improvvise nell'area selezionata fanno variare molto i valori medi, quindi pivot input e output.<sup id="fnref38:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p>Per risultati piu' prevedibili usa i picker su aree uniformi: transizioni tonali improvvise nell'area selezionata fanno variare molto i valori medi, quindi pivot input e output.<sup id="fnref39:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 </div>
 <h2 id="casi-duso-pratici">Casi d'uso pratici<a class="headerlink" href="#casi-duso-pratici" title="Permanent link">¶</a></h2>
 <p>Le indicazioni che seguono sono qualitative: il manuale e i sorgenti non prescrivono valori per genere fotografico. Parti da un preset (<em>scene-referred default</em>) e correggi guardando l'immagine; le procedure sul flusso (esposizione, punti bianco/nero, pivot) sono quelle descritte sopra.<sup id="fnref17:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
@@ -5931,8 +5965,8 @@
 <li><strong>Esposizione</strong>: regola per esporre correttamente il volto.</li>
 <li><strong>Auto tune levels</strong> (picker) per impostare i punti bianco e nero.</li>
 <li><strong>Contrasto</strong>: ritocca con moderazione, osservando la pelle.</li>
-<li><strong>Shoulder power</strong>: se le alte luci della pelle si appiattiscono, riduci o aumenta con piccoli passi e verifica che non compaia l'avviso di curva invertita.<sup id="fnref39:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
-<li><strong>Picker del pivot</strong> su una zona uniforme del volto.<sup id="fnref40:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
+<li><strong>Shoulder power</strong>: se le alte luci della pelle si appiattiscono, riduci o aumenta con piccoli passi e verifica che non compaia l'avviso di curva invertita.<sup id="fnref40:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
+<li><strong>Picker del pivot</strong> su una zona uniforme del volto.<sup id="fnref41:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">Toni della pelle</p>
@@ -5943,8 +5977,8 @@
 <li><strong>Exposure</strong>: esponi per le alte luci, per proteggere il cielo.</li>
 <li><strong>Auto tune levels</strong>.</li>
 <li><strong>Contrasto</strong>: aumenta gradualmente; i paesaggi tollerano in genere piu' contrasto dei ritratti.</li>
-<li><strong>Shoulder power</strong> e <strong>toe power</strong>: regola gradualmente e controlla la curva con <em>show curve</em> finche' non compare l'avviso di curva invertita.<sup id="fnref41:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
-<li><strong>Pivot</strong>: campiona sulla zona principale della scena.<sup id="fnref42:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
+<li><strong>Shoulder power</strong> e <strong>toe power</strong>: regola gradualmente e controlla la curva con <em>show curve</em> finche' non compare l'avviso di curva invertita.<sup id="fnref42:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
+<li><strong>Pivot</strong>: campiona sulla zona principale della scena.<sup id="fnref43:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">Maschere parametriche</p>
@@ -5955,16 +5989,32 @@
 <ol>
 <li><strong>Exposure</strong>: esponi per il cielo.</li>
 <li><strong>Auto tune levels</strong>.</li>
-<li><strong>Attenuazione delle primarie</strong>: parti dai preset; se i colori saturi si appiattiscono o mostrano artefatti, modifica gradualmente attenuazione e rotazione dei canali interessati.<sup id="fnref43:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
-<li><strong>Purity boost</strong> (per canale o master): aumenta per recuperare vividezza in ombre e mezzitoni dopo la compressione; le alte luci vengono comunque desaturate dalle curve per canale.<sup id="fnref44:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
-<li><strong>Preserve hue</strong> (sezione <em>look</em>) controlla quanto spostamento «Notorious 6» consentire: utile per ottenere tramonti arancioni invece che rosa.<sup id="fnref45:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
+<li><strong>Attenuazione delle primarie</strong>: parti dai preset; se i colori saturi si appiattiscono o mostrano artefatti, modifica gradualmente attenuazione e rotazione dei canali interessati.<sup id="fnref44:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
+<li><strong>Purity boost</strong> (per canale o master): aumenta per recuperare vividezza in ombre e mezzitoni dopo la compressione; le alte luci vengono comunque desaturate dalle curve per canale.<sup id="fnref45:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
+<li><strong>Preserve hue</strong> (sezione <em>look</em>) controlla quanto spostamento «Notorious 6» consentire: utile per ottenere tramonti arancioni invece che rosa.<sup id="fnref46:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
 </ol>
+<h4 id="esempio-il-sole-nellinquadratura">Esempio: il sole nell'inquadratura<a class="headerlink" href="#esempio-il-sole-nellinquadratura" title="Permanent link">¶</a></h4>
+<p>Con il sole in campo la gamma dinamica della scena supera di molto quella che la curva può comprimere senza perdite: si sceglie quanta parte del disco e dell'alone portare al bianco e quanto scure lasciare le sagome. Lo fanno i due estremi dell'intervallo di AgX: tutto ciò che sta sopra <em>white relative exposure</em> diventa bianco, tutto ciò che sta sotto <em>black relative exposure</em> diventa nero.<sup id="fnref18:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p>Nel confronto, uno sviluppo reale di un tramonto tra i pioppi in controluce:</p>
+<ul>
+<li><strong>default</strong> (+6,50 / −10,00 EV): il sole resta un disco arancione con poco bianco, ma l'intera scena è scura e chiusa;</li>
+<li><strong>solo il bianco abbassato</strong> a +3,69 EV: l'immagine si schiarisce tutta, il cielo si sbiadisce e l'area bianca attorno al sole si allarga;</li>
+<li><strong>bianco e nero stretti insieme</strong> (+3,69 / −7,12 EV, la scelta dell'autore): alzare il nero riporta profondità alle sagome e ricompatta il cielo; il sole resta bianco ma con un alone contenuto.</li>
+</ul>
+<div class="dt-lesson" data-mode="compare" data-steps="[{&quot;title&quot;: &quot;bianco e nero di default (+6,50 / −10,00 EV)&quot;, &quot;img&quot;: &quot;../../images/lezioni/esempio-agx-sole/passo-0.jpg&quot;}, {&quot;title&quot;: &quot;solo il bianco a +3,69 EV&quot;, &quot;img&quot;: &quot;../../images/lezioni/esempio-agx-sole/passo-1.jpg&quot;}, {&quot;title&quot;: &quot;sviluppo dell’autore (+3,69 / −7,12 EV)&quot;, &quot;img&quot;: &quot;../../images/lezioni/esempio-agx-sole/passo-2.jpg&quot;}]"></div>
+
+<p class="dt-sweep__caption">Stesso sviluppo (bilanciamento 4152 K, tone equalizer, color balance rgb, pivot, toe e shoulder di AgX invariati); cambiano solo <em>white relative exposure</em> e <em>black relative exposure</em>. Pixel con almeno un canale al bianco: 0,1% · 6,8% · 2,8%. Render generati con <code>darktable-cli</code> dallo sviluppo reale.</p>
+
+<div class="admonition tip">
+<p class="admonition-title">Come arrivarci sulla tua foto</p>
+<p>Parti dai picker di <em>white</em> e <em>black relative exposure</em> (o da <em>auto tune levels</em>), poi correggi a occhio: abbassa il bianco finché il cielo attorno al sole ha la luminosità che vuoi, e alza il nero (verso lo zero) finché le sagome sono abbastanza scure. Ogni spostamento cambia anche i mezzitoni: ricontrolla il pivot e il contrasto.<sup id="fnref47:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+</div>
 <h3 id="scene-in-scarsa-luce-lowlight">Scene in scarsa luce (Lowlight)<a class="headerlink" href="#scene-in-scarsa-luce-lowlight" title="Permanent link">¶</a></h3>
 <ol>
 <li><strong>Exposure</strong>: aumenta fino a ottenere una lettura corretta dei soggetti.</li>
 <li><strong>Auto tune levels</strong> (o <em>read exposure</em>) per i punti bianco/nero; con ISO alti il nero relativo molto basso include piu' rumore: valuta il risultato a schermo.</li>
 <li><strong>Shoulder power</strong>: proteggi le luci artificiali controllando la curva.</li>
-<li><strong>Primarie</strong>: per dominanti cromatiche di luci artificiali, lavora sulla scheda <em>primaries</em>.<sup id="fnref46:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
+<li><strong>Primarie</strong>: per dominanti cromatiche di luci artificiali, lavora sulla scheda <em>primaries</em>.<sup id="fnref48:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
 <li><strong>Color balance rgb</strong> (scheda <em>4 ways</em>) per il color grading di ombre e luci.</li>
 </ol>
 <h3 id="effetto-dragan-ritratti-drammatici">Effetto Dragan (ritratti drammatici)<a class="headerlink" href="#effetto-dragan-ritratti-drammatici" title="Permanent link">¶</a></h3>
@@ -5982,8 +6032,8 @@
 <p>Il modulo <em>composite</em> sovrappone un'altra immagine gia' elaborata (qui la duplicata), con controlli di opacita', rotazione, scala, allineamento e spostamento. Dell'immagine sovrapposta viene calcolata solo la parte di pixelpipe fino a composite, e viene importata a 8 bit: vedi <a href="../composite/">composite</a>. I parametri esatti della procedura (raggio, opacita') non sono verificati: da verificare.</p>
 </div>
 <h2 id="i-notorious-6">I "Notorious 6"<a class="headerlink" href="#i-notorious-6" title="Permanent link">¶</a></h2>
-<p>Il manuale usa l'espressione "Notorious 6" per un effetto tipico delle curve per canale: i colori vivaci tendono a spostarsi verso i colori primari (rosso, verde, blu) e secondari (giallo, ciano, magenta) puri, in modo innaturale, man mano che l'intensita' cambia, soprattutto nelle alte luci.<sup id="fnref18:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
-<p>AgX affronta il problema costruendo uno spazio colore su misura per la curva tonale: regolando le primarie <em>prima</em> della curva si ottiene un "percorso verso il bianco" piu' graduale, in cui i colori si desaturano e cambiano tonalita' in modo piu' naturale. Le curve per canale desaturano comunque le alte luci, indipendentemente dall'attenuazione; AgX sfrutta anzi lo spostamento "Notorious 6" per esaltare le variazioni di tonalita' date dalla rotazione delle primarie (ad esempio per ottenere tramonti arancioni invece che rosa). Quanto di questo spostamento consentire si controlla con lo slider <em>preserve hue</em> nella sezione <em>look</em>.<sup id="fnref19:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p>Il manuale usa l'espressione "Notorious 6" per un effetto tipico delle curve per canale: i colori vivaci tendono a spostarsi verso i colori primari (rosso, verde, blu) e secondari (giallo, ciano, magenta) puri, in modo innaturale, man mano che l'intensita' cambia, soprattutto nelle alte luci.<sup id="fnref19:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p>AgX affronta il problema costruendo uno spazio colore su misura per la curva tonale: regolando le primarie <em>prima</em> della curva si ottiene un "percorso verso il bianco" piu' graduale, in cui i colori si desaturano e cambiano tonalita' in modo piu' naturale. Le curve per canale desaturano comunque le alte luci, indipendentemente dall'attenuazione; AgX sfrutta anzi lo spostamento "Notorious 6" per esaltare le variazioni di tonalita' date dalla rotazione delle primarie (ad esempio per ottenere tramonti arancioni invece che rosa). Quanto di questo spostamento consentire si controlla con lo slider <em>preserve hue</em> nella sezione <em>look</em>.<sup id="fnref20:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <h2 id="agx-vs-filmic-rgb-vs-sigmoid">AGX vs Filmic RGB vs Sigmoid<a class="headerlink" href="#agx-vs-filmic-rgb-vs-sigmoid" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -6025,27 +6075,27 @@
 </div>
 <div class="admonition danger">
 <p class="admonition-title">Usa un solo tone mapper alla volta</p>
-<p>AGX e' un tone mapper: di norma si abilita un solo tone mapper per immagine (AGX, Sigmoid o Filmic RGB).<sup id="fnref47:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup><sup id="fnref:manual-sigmoid"><a class="footnote-ref" href="#fn:manual-sigmoid">4</a></sup></p>
+<p>AGX e' un tone mapper: di norma si abilita un solo tone mapper per immagine (AGX, Sigmoid o Filmic RGB).<sup id="fnref49:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup><sup id="fnref:manual-sigmoid"><a class="footnote-ref" href="#fn:manual-sigmoid">4</a></sup></p>
 </div>
 <h2 id="errori-comuni-e-come-evitarli">Errori comuni e come evitarli<a class="headerlink" href="#errori-comuni-e-come-evitarli" title="Permanent link">¶</a></h2>
 <h3 id="1-non-regolare-lesposizione-prima-di-agx">1. Non regolare l'esposizione prima di AGX<a class="headerlink" href="#1-non-regolare-lesposizione-prima-di-agx" title="Permanent link">¶</a></h3>
 <p><strong>Problema</strong>: AGX applicato a un'immagine sotto/sovraesposta produce risultati scadenti.</p>
-<p><strong>Soluzione</strong>: Sempre il modulo <em>Exposure</em> prima, poi <em>read exposure</em> o il picker <em>auto tune levels</em> in AGX.<sup id="fnref20:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p><strong>Soluzione</strong>: Sempre il modulo <em>Exposure</em> prima, poi <em>read exposure</em> o il picker <em>auto tune levels</em> in AGX.<sup id="fnref21:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <h3 id="2-contrast-troppo-alto">2. Contrast troppo alto<a class="headerlink" href="#2-contrast-troppo-alto" title="Permanent link">¶</a></h3>
-<p><strong>Problema</strong>: Se il contrasto complessivo non e' adeguato al range impostato, le estremita' della curva possono "invertirsi" e shoulder/toe power smettono di avere effetto (icona di avviso accanto agli slider, curva evidenziata in giallo).<sup id="fnref21:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
-<p><strong>Soluzione</strong>: Regola contrasto e <em>curve y gamma</em> (o attiva <em>keep the pivot on the diagonal</em>) finche' l'avviso scompare. Lo slider del contrasto ha cursore 0.1 - 5 (limite hard 10).<sup id="fnref22:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p><strong>Problema</strong>: Se il contrasto complessivo non e' adeguato al range impostato, le estremita' della curva possono "invertirsi" e shoulder/toe power smettono di avere effetto (icona di avviso accanto agli slider, curva evidenziata in giallo).<sup id="fnref22:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p><strong>Soluzione</strong>: Regola contrasto e <em>curve y gamma</em> (o attiva <em>keep the pivot on the diagonal</em>) finche' l'avviso scompare. Lo slider del contrasto ha cursore 0.1 - 5 (limite hard 10).<sup id="fnref23:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <h3 id="3-ignorare-lattenuazione-delle-primarie">3. Ignorare l'attenuazione delle primarie<a class="headerlink" href="#3-ignorare-lattenuazione-delle-primarie" title="Permanent link">¶</a></h3>
 <p><strong>Problema</strong>: Colori molto saturi (tramonti, luci al neon) possono dare artefatti o perdere dettaglio.</p>
-<p><strong>Soluzione</strong>: Regola attenuazione e rotazione delle primarie <em>prima</em> del tone mapping (limite hard 0-99% per l'attenuazione, ±30° per la rotazione)<sup id="fnref2:src-agx"><a class="footnote-ref" href="#fn:src-agx">3</a></sup>, poi recupera vividezza con i <em>purity boost</em>.<sup id="fnref23:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p><strong>Soluzione</strong>: Regola attenuazione e rotazione delle primarie <em>prima</em> del tone mapping (limite hard 0-99% per l'attenuazione, ±30° per la rotazione)<sup id="fnref2:src-agx"><a class="footnote-ref" href="#fn:src-agx">3</a></sup>, poi recupera vividezza con i <em>purity boost</em>.<sup id="fnref24:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <h3 id="4-pivot-mal-posizionato">4. Pivot mal posizionato<a class="headerlink" href="#4-pivot-mal-posizionato" title="Permanent link">¶</a></h3>
-<p><strong>Problema</strong>: Il pivot di default potrebbe non corrispondere al soggetto principale.<sup id="fnref24:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
-<p><strong>Soluzione</strong>: Usa il picker del pivot su una zona uniforme dell'immagine che deve avere il massimo contrasto.<sup id="fnref25:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p><strong>Problema</strong>: Il pivot di default potrebbe non corrispondere al soggetto principale.<sup id="fnref25:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p><strong>Soluzione</strong>: Usa il picker del pivot su una zona uniforme dell'immagine che deve avere il massimo contrasto.<sup id="fnref26:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <h3 id="5-dynamic-range-scaling-aggressivo">5. Dynamic range scaling aggressivo<a class="headerlink" href="#5-dynamic-range-scaling-aggressivo" title="Permanent link">¶</a></h3>
-<p><strong>Problema</strong>: Il dynamic range scaling e' un margine di sicurezza applicato quando si usano i picker per white e black relative exposure; un valore poco adatto sposta quei punti e puo' far perdere dettaglio.<sup id="fnref26:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
-<p><strong>Soluzione</strong>: Il default +10% va bene per la maggior parte dei casi; dopo i picker puoi comunque correggere a mano white e black relative exposure.<sup id="fnref27:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p><strong>Problema</strong>: Il dynamic range scaling e' un margine di sicurezza applicato quando si usano i picker per white e black relative exposure; un valore poco adatto sposta quei punti e puo' far perdere dettaglio.<sup id="fnref27:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p><strong>Soluzione</strong>: Il default +10% va bene per la maggior parte dei casi; dopo i picker puoi comunque correggere a mano white e black relative exposure.<sup id="fnref28:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <h3 id="6-target-black-troppo-alto">6. Target black troppo alto<a class="headerlink" href="#6-target-black-troppo-alto" title="Permanent link">¶</a></h3>
-<p><strong>Problema</strong>: Alzare troppo il target black crea un effetto "sbiadito" innaturale (lo slider ha cursore 0 - 2.5%, limite hard 15%).<sup id="fnref28:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
-<p><strong>Soluzione</strong>: Se vuoi l'effetto pellicola, alza il target black gradualmente restando nel campo del cursore e valuta il risultato.<sup id="fnref29:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p><strong>Problema</strong>: Alzare troppo il target black crea un effetto "sbiadito" innaturale (lo slider ha cursore 0 - 2.5%, limite hard 15%).<sup id="fnref29:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p><strong>Soluzione</strong>: Se vuoi l'effetto pellicola, alza il target black gradualmente restando nel campo del cursore e valuta il risultato.<sup id="fnref30:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <h3 id="7-curve-avanzata-senza-motivo">7. Curve avanzata senza motivo<a class="headerlink" href="#7-curve-avanzata-senza-motivo" title="Permanent link">¶</a></h3>
 <p><strong>Problema</strong>: Modificare i parametri avanzati della curva (shoulder start, toe start, gamma) senza bisogno complica l'editing senza benefici.</p>
 <p><strong>Soluzione</strong>: Usa solo contrast, shoulder power e toe power. Passa ai parametri avanzati solo se questi non bastano.</p>
@@ -6081,17 +6131,17 @@
 </tbody>
 </table>
 <h2 id="note-sulla-curva-evidenziata-in-giallo">Note sulla curva evidenziata in giallo<a class="headerlink" href="#note-sulla-curva-evidenziata-in-giallo" title="Permanent link">¶</a></h2>
-<p>In AGX, quando una parte della curva tonale e' evidenziata in <strong>giallo</strong> (con un'icona di avviso accanto a shoulder power o toe power), significa che l'estremita' della curva e' "invertita":<sup id="fnref30:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
+<p>In AGX, quando una parte della curva tonale e' evidenziata in <strong>giallo</strong> (con un'icona di avviso accanto a shoulder power o toe power), significa che l'estremita' della curva e' "invertita":<sup id="fnref31:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></p>
 <ul>
 <li>Shoulder/toe power in quel punto non hanno piu' effetto</li>
 <li>Il tooltip dell'icona suggerisce le azioni correttive</li>
-<li>Per rimediare, aggiusta il contrasto (o curve y gamma) in modo che la curva raggiunga il punto nero/bianco<sup id="fnref48:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
+<li>Per rimediare, aggiusta il contrasto (o curve y gamma) in modo che la curva raggiunga il punto nero/bianco<sup id="fnref50:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup></li>
 </ul>
 <h2 id="domande-frequenti">Domande frequenti<a class="headerlink" href="#domande-frequenti" title="Permanent link">¶</a></h2>
 <h3 id="problema-agx-non-viene-applicato-automaticamente">Problema: AgX non viene applicato automaticamente<a class="headerlink" href="#problema-agx-non-viene-applicato-automaticamente" title="Permanent link">¶</a></h3>
 <p>AgX è un modulo (tone mapper), non un profilo colore: non compare nel menu dei profili di ingresso o di uscita. Per applicarlo di default, imposta <code>Preferences &gt; Processing &gt; auto-apply pixel workflow defaults</code> su <code>scene-referred (AgX)</code><sup id="fnref:discussion-pixls-54755"><a class="footnote-ref" href="#fn:discussion-pixls-54755">5</a></sup>; in alternativa attivalo a mano dal gruppo dei moduli.  </p>
 <h3 id="problema-la-curva-tonale-non-si-aggiorna-in-tempo-reale">Problema: La curva tonale non si aggiorna in tempo reale<a class="headerlink" href="#problema-la-curva-tonale-non-si-aggiorna-in-tempo-reale" title="Permanent link">¶</a></h3>
-<p>Il grafico della sezione <em>show curve</em> non è interattivo: illustra soltanto l’effetto degli slider, quindi si aggiorna quando li muovi, non il contrario. Se non lo vedi, espandi la sezione <em>show curve</em><sup id="fnref31:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup>  </p>
+<p>Il grafico della sezione <em>show curve</em> non è interattivo: illustra soltanto l’effetto degli slider, quindi si aggiorna quando li muovi, non il contrario. Se non lo vedi, espandi la sezione <em>show curve</em><sup id="fnref32:manual-agx"><a class="footnote-ref" href="#fn:manual-agx">2</a></sup>  </p>
 <h3 id="problema-maschere-parametriche-non-funzionano-con-agx">Problema: Maschere parametriche non funzionano con AGX<a class="headerlink" href="#problema-maschere-parametriche-non-funzionano-con-agx" title="Permanent link">¶</a></h3>
 <p>Le maschere parametriche richiedono che i moduli siano posizionati <em>prima</em> di AGX nella pipeline (es. <code>exposure</code>, <code>color equalizer</code>). Se applichi una maschera a un modulo <em>dopo</em> AGX, i valori tonali saranno già compressi e la maschera perderà precisione. Usa sempre <code>tone equalizer</code> o <code>color calibration</code> <em>prima</em> di AGX per mascherature precise<sup id="fnref2:discussion-pixls-54755"><a class="footnote-ref" href="#fn:discussion-pixls-54755">5</a></sup>  </p>
 <h2 id="riferimenti-visuali">Riferimenti visuali<a class="headerlink" href="#riferimenti-visuali" title="Permanent link">¶</a></h2>
@@ -6105,7 +6155,7 @@
 <p><em><a href="https://www.youtube.com/watch?v=iaZ2-QvOHyA">A guide to AGX in darktable</a></em> -- A Dabble in Photography&nbsp;<a class="footnote-backref" href="#fnref:agx-guide" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:agx-guide" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref3:agx-guide" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref4:agx-guide" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref5:agx-guide" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref6:agx-guide" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref7:agx-guide" title="Jump back to footnote 1 in the text">↩</a></p>
 </li>
 <li id="fn:manual-agx">
-<p><em>darktable User Manual -- AgX</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/agx/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref11:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref12:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref13:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref14:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref15:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref16:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref17:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref18:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref19:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref20:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref21:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref22:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref23:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref24:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref25:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref26:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref27:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref28:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref29:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref30:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref31:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref32:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref33:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref34:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref35:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref36:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref37:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref38:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref39:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref40:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref41:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref42:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref43:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref44:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref45:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref46:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref47:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref48:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref49:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref50:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref51:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref52:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref53:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref54:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref55:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref56:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref57:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref58:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref59:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref60:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref61:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref62:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref63:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref64:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref65:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref66:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref67:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref68:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref69:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref70:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref71:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref72:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref73:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref74:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref75:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref76:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref77:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref78:manual-agx" title="Jump back to footnote 2 in the text">↩</a></p>
+<p><em>darktable User Manual -- AgX</em>, <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/agx/">docs.darktable.org</a>&nbsp;<a class="footnote-backref" href="#fnref:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref4:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref5:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref6:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref7:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref8:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref9:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref10:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref11:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref12:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref13:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref14:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref15:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref16:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref17:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref18:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref19:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref20:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref21:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref22:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref23:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref24:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref25:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref26:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref27:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref28:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref29:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref30:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref31:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref32:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref33:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref34:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref35:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref36:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref37:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref38:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref39:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref40:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref41:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref42:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref43:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref44:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref45:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref46:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref47:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref48:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref49:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref50:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref51:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref52:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref53:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref54:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref55:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref56:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref57:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref58:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref59:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref60:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref61:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref62:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref63:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref64:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref65:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref66:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref67:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref68:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref69:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref70:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref71:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref72:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref73:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref74:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref75:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref76:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref77:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref78:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref79:manual-agx" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref80:manual-agx" title="Jump back to footnote 2 in the text">↩</a></p>
 </li>
 <li id="fn:src-agx">
 <p>Sorgente darktable <code>release-5.6.2</code>, <code>src/iop/agx.c</code> (parametri <code>red/green/blue_inset</code> e <code>*_rotation</code>: <code>$MIN</code>/<code>$MAX</code>).&nbsp;<a class="footnote-backref" href="#fnref:src-agx" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref2:src-agx" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref3:src-agx" title="Jump back to footnote 3 in the text">↩</a><a class="footnote-backref" href="#fnref4:src-agx" title="Jump back to footnote 3 in the text">↩</a></p>
@@ -6138,7 +6188,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    4 dicembre 2026
+    17 dicembre 2026
   </span>
 
     
